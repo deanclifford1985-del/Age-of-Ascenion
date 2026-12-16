@@ -109,9 +109,9 @@ namespace Ascension
         readonly Shapes draw = new Shapes();
         readonly List<Mesh> owned = new List<Mesh>();
         readonly List<Mesh> ground = new List<Mesh>();
-        readonly List<Batch>[] groups = new List<Batch>[9];
-        readonly Mesh[] models = new Mesh[9];
-        readonly int[] counts = new int[9];
+        readonly List<Batch>[] groups = new List<Batch>[13];
+        readonly Mesh[] models = new Mesh[13];
+        readonly int[] counts = new int[13];
         Mesh sitesMesh;
         Texture2D land;
         Transform figure, legs, halo;
@@ -144,7 +144,30 @@ namespace Ascension
             {
                 groups[i] = new List<Batch>();
                 models[i] = MakeMesh("Grove " + i, false);
-                if (i < 4)
+                if(i>=9)
+                {
+                    if(i<=10)
+                    {
+                        draw.Cone(V(0,-.19f,0),.14f,1.34f,0x563728,6,.57f);
+                        if(i==9)
+                            for(int j=0;j<4;j++)
+                                draw.Cone(V(0,.49f+j*.48f,0),.81f-j*.14f,1.24f,0x153b37+j*0x0c1009,7,.03f,1,.08f,.15f);
+                        else for(int j=0;j<4;j++)
+                        {
+                            var p=V(.44f*Mathf.Cos(2*j),.68f+j*.21f,.41f*Mathf.Sin(2*j));
+                            draw.Cone(p,.34f,.48f,0x374a32,7,1.82f);
+                            draw.Cone(p+Vector3.up*.47f,.63f,.57f,0x617737+j*0x0b0703,7,.42f,1,.14f);
+                        }
+                    }
+                    else
+                    {
+                        float h=i==11?1.23f:2.28f;
+                        draw.Cone(V(0,-.3f,0),.94f,h,0x4d5861,5,.64f,.85f,.32f);
+                        draw.Cone(V(.32f,h-.30f,0),.60f,.34f,0x89918c,5,.76f,.85f,-.14f);
+                        draw.Cone(V(-.4f,-.26f,.28f),.53f,h*.73f,0x636769,6,.52f,.72f,-.28f);
+                    }
+                }
+                else if (i < 4)
                 {
                     int leaf = new[] {0x415b32, 0x496138, 0x38533a, 0x566535}[i];
                     draw.Cone(new Vector3(0,-.21f,0),.115f,1,0x614027,6,.64f);
@@ -236,6 +259,13 @@ namespace Ascension
                 bool tree = tile == 1;
                 int kind = tree ? (rng.Next(11)==0 ? 4 : rng.Next(4)) : (tile==2?5:7)+rng.Next(2);
                 float scale = tree ? .69f+Rand()*.47f : .74f+Rand()*.52f;
+                if(map==12)
+                {
+                    float patch=Mathf.PerlinNoise(p.x*.22f,p.z*.22f);
+                    if(tree && kind!=4) kind=patch>.55f?10:9;
+                    if(!tree && i%3!=0) kind=tile==2?11:12;
+                    scale*=.54f+.85f*patch;
+                }
                 Place(kind, p, scale, Rand()*360);
             }
             for (int i = 0; i < surface.Length; i++)
@@ -244,6 +274,18 @@ namespace Ascension
                 surface[i].a = 236;
                 if (i%w.n < w.n-1 && !w.Water(i+1)) surface[i+1].a = (byte)Mathf.Max(surface[i+1].a, 99);
                 if (i >= w.n && !w.Water(i-w.n)) surface[i-w.n].a = (byte)Mathf.Max(surface[i-w.n].a, 65);
+            }
+            mat.SetFloat("_Crownmere",map==12?1:0);
+            // Small verge clusters leave both bridge mouths and the founding area clear.
+            if(map==12) for(int k=0;k<52;k++)
+            {
+                float a=k*2*Mathf.PI/52;
+                if(Mathf.Abs(Mathf.Sin(a))<.38f || k%7<2) continue;
+                float r=11.45f+.62f*Mathf.Sin(k*35);
+                int id=w.At(V(80+Mathf.Cos(a)*r,0,80+Mathf.Sin(a)*r));
+                if(w.tiles[id]!=0)continue;
+                Place(k%4==0?4:k%3==0?10:9,w.Pos(id),.61f+.21f*Mathf.Sin(k*5),k*137);
+                surface[id].a=148;
             }
             land.SetPixels32(surface);
             land.Apply(false);

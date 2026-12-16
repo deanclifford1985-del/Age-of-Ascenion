@@ -100,7 +100,47 @@ namespace Ascension
             {
                 if(!all && seen[w.Site(a)].r==0) continue;
                 Vector2 q=ToUI(w.Pos(w.Site(a))+Vector3.up*.9f);
-                if(cam.orthographicSize>=30)
+                if(map==12 && cam.orthographicSize>=30)
+                {
+                    bool crown=a.k=="Island";
+                    bool food=a.k=="Fish" || a.k=="Berries" || a.k=="Deer";
+                    int rim=a.used?Muted:crown?Gold:food?0x87d6b0:0xe5ad76;
+                    float radius=crown?12:9;
+                    Bar(new Rect(q.x-radius-1,q.y-radius-1,2*radius+2,2*radius+2),Deep);
+                    Bar(new Rect(q.x-radius,q.y-radius,2*radius,2*radius),rim);
+                    Bar(new Rect(q.x-radius+1,q.y-radius+1,2*radius-2,2*radius-2),Ink);
+                    if(crown)
+                    {
+                        for(int t=-1;t<=1;t++)
+                            Bar(new Rect(q.x+5*t-2,q.y-(t==0?6:3),4,t==0?10:7),Gold);
+                        Bar(new Rect(q.x-7,q.y+3,14,2),Gold);
+                    }
+                    else
+                    {
+                        // Seven rows of five pixels, most significant bit on the left.
+                        string glyph=a.k switch
+                        {
+                            "Chest"    => "000E1F111B1F00",
+                            "Crypt"    => "0E11151515151F",
+                            "Ruins"    => "041F000A0A0A1F",
+                            "Refugees" => "04040A0A151511",
+                            "Fish"     => "0006091F190600",
+                            "Deer"     => "11151F0A0E0404",
+                            "Berries"  => "060C001B1B0E04",
+                            "Gold"     => "00040E1F0E0400",
+                            "Stone"    => "000E1211191F00",
+                            _          => "0000040E040000"
+                        };
+                        for(int row=0;row<7;row++)
+                        {
+                            int bits=System.Int32.Parse(glyph.Substring(2*row,2),System.Globalization.NumberStyles.HexNumber);
+                            for(int col=0;col<5;col++)
+                                if((bits & (16>>col))!=0)
+                                    Bar(new Rect(q.x-5+2*col,q.y-7+2*row,2,2),rim);
+                        }
+                    }
+                }
+                else if(cam.orthographicSize>=30)
                 {
                     Diamond(q,5,Deep);
                     Diamond(q,3.6f,a.used?Muted:Gold);

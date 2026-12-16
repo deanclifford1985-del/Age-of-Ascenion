@@ -22,6 +22,7 @@ Shader "Ascension/Survey"
             TEXTURE2D(_Land); SAMPLER(sampler_Land);
             CBUFFER_START(UnityPerMaterial)
                 float _SoilToggle;
+                float _Crownmere;
                 float4 _Scout;
             CBUFFER_END
             struct App { float4 p : POSITION; float4 c : COLOR; float2 anchor : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
@@ -65,6 +66,17 @@ Shader "Ascension/Survey"
                 float3 grass = lerp(float3(.80,.70,.37),float3(.663,.71,.36),smoothstep(.16,.48,land.g));
                 grass = lerp(grass,float3(.515,.632,.292),smoothstep(.49,.96,land.g));
                 grass = (grass+tone*float3(.145,.133,.061))*shade;
+                if(_Crownmere>.5)
+                {
+                    float meadow=smoothstep(.15,.89,land.g*.5+patch*.22+.28*noise(p*.14));
+                    grass=lerp(float3(.72,.63,.36),float3(.36,.52,.31),meadow)*shade;
+                    grass+=.135*tone+.024*(noise(p*5.)-.5);
+                    float2 delta=abs(p-80.);
+                    float path=(1.-smoothstep(.45,1.65,delta.y+tone))*(1.-smoothstep(13.,15.,delta.x));
+                    float plaza=1.-smoothstep(1.52,2.36,length(delta)+tone*.4);
+                    grass=lerp(grass,float3(.76,.625,.39)+tone*.17,max(.54*path,plaza));
+                    bank+=.062*(noise(p*1.1)-.5);
+                }
                 float3 fertile = lerp(float3(.72,.34,.16),float3(.94,.78,.32),smoothstep(.2,.67,land.g));
                 fertile = lerp(fertile,float3(.10,.79,.47),smoothstep(.65,.72,land.g));
                 grass = lerp(grass,fertile*(shade+tone*.17),_SoilToggle);
@@ -77,7 +89,14 @@ Shader "Ascension/Survey"
                 float ripple = noise(wave*float2(1.05,9.)+float2(speed,-speed));
                 float light = smoothstep(.79,.90,ripple)*smoothstep(.51,.73,patch);
                 water += .34*light*saturate(1.-length(fwidth(p))*4.);
-                water += .21*smoothstep(.32,.385,bank);
+                if(_Crownmere>.5)
+                {
+                    water=lerp(float3(.075,.23,.32),float3(.14,.57,.55),saturate(.75*land.r+bank+.35*tone));
+                    water+=.25*light*saturate(1.-length(fwidth(p))*4.);
+                    float surf=bank+.033*sin(28.*bank+_Time.y*1.3+patch*7.)+.023*(ripple-.5);
+                    water+=float3(.48,.37,.27)*smoothstep(.24,.38,surf);
+                }
+                else water += .21*smoothstep(.32,.385,bank);
                 float2 offset=(p-_Scout.xy)/_Scout.z;
                 float shadow=1.-smoothstep(.17,.71,length((offset-float2(.09,-.05))*float2(.92,1.3)));
                 return lerp(water,grass,smoothstep(.399,.44,bank)) * (1.-land.a*.54)*(1.-.38*shadow)*(1.-.47*contact);
@@ -87,6 +106,16 @@ Shader "Ascension/Survey"
                 float2 center = (i.xz+.5)/161.;
                 float3 fog = SAMPLE_TEXTURE2D(_FogMap,sampler_FogMap,center).rgb;
                 float f = fog.r;
+                if(_Crownmere>.5 && f>0.)
+                {
+                    // Feather only inwards. Sites still use the exact discovery texel below.
+                    float2 dx=float2(.93/161.,0.);
+                    float avg=.25*(SAMPLE_TEXTURE2D_LOD(_FogMap,sampler_FogMap,center+dx,0).r+
+                        SAMPLE_TEXTURE2D_LOD(_FogMap,sampler_FogMap,center-dx,0).r+
+                        SAMPLE_TEXTURE2D_LOD(_FogMap,sampler_FogMap,center+dx.yx,0).r+
+                        SAMPLE_TEXTURE2D_LOD(_FogMap,sampler_FogMap,center-dx.yx,0).r);
+                    f=min(f,avg*avg);
+                }
                 float3 color = i.c.rgb;
                 if (i.c.a < .1) color = ground(i.xz,i.c.r,fog.b);
                 if (i.anchor.x >= 0.)

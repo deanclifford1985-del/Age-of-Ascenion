@@ -108,7 +108,30 @@ namespace Ascension
                     }
                     if(j==right) break;
                     int tint=j%2==0 ? 0xc4af92 : 0xbda98d;
-                    draw.Quad(a-half,b-half,b+half,a+half,Shapes.RGB(tint));
+                    if(map==12)
+                    {
+                        for(int plank=0;plank<3;plank++)
+                        {
+                            var u=Vector3.Lerp(a,b,plank/3f);
+                            var v=Vector3.Lerp(a,b,(plank+.94f)/3f);
+                            draw.Quad(u-half,v-half,v+half,u+half,Shapes.RGB((j+plank)%2==0?0xad7951:0xb88659));
+                        }
+                        foreach(int side in new[]{-1,1})
+                        {
+                            var rail=half*side;
+                            var offset=rail*.75f+Vector3.up*.012f;
+                            draw.Quad(a+offset,b+offset,b+offset+V(0,0,.09f),a+offset+V(0,0,.09f),Shapes.RGB(0x65432f));
+                            if(j==left || j==right-1)
+                            {
+                                var foot=(j==left?a:b)+rail;
+                                draw.Cone(foot,.53f,1.19f,0x545665,8,.75f);
+                                draw.Cone(foot+V(0,1.17f,0),.47f,.14f,Brass,8,.92f);
+                                draw.Cone(foot+V(0,1.31f,0),.29f,.54f,0xffda81,6,.87f);
+                                draw.Cone(foot+V(0,1.84f,0),.44f,.46f,0x24415a,6,.09f);
+                            }
+                        }
+                    }
+                    else draw.Quad(a-half,b-half,b+half,a+half,Shapes.RGB(tint));
                     foreach(int side in new[]{-1,1})
                     {
                         var edge=half*side;
@@ -251,6 +274,27 @@ namespace Ascension
                     draw.Box(P(0,.69f,0),.78f,.28f,.11f,0xc78b46);
                     break;
                 case "Island":
+                    if(map==12)
+                    {
+                        // The crown beacon and its stepped plinth share the site's fog anchor.
+                        draw.Cone(p,1.69f,.24f,0x54535a,12,.94f);
+                        draw.Cone(P(0,.24f,0),1.49f,.19f,0xc6ad82,12,.93f);
+                        draw.Cone(P(0,.43f,0),1.22f,.37f,0x32465a,8,.78f);
+                        draw.Cone(P(0,.8f,0),1.04f,.13f,Brass,8,.95f);
+                        draw.Cone(P(0,.93f,0),.84f,1.67f,0xe1c596,8,.8f);
+                        for(int j=0;j<8;j++)
+                        {
+                            var spoke=V(Mathf.Sin(j*Mathf.PI/4),0,Mathf.Cos(j*Mathf.PI/4));
+                            draw.Cone(p+spoke*.78f+Vector3.up*.93f,.17f,1.71f,0x344b61,5,.68f);
+                            draw.Cone(p+spoke*.87f+Vector3.up*2.83f,.27f,j%2==0?1.15f:.77f,0xf3b743,5,.05f);
+                        }
+                        draw.Cone(P(0,2.58f,0),.86f,.32f,0x193952,8,1.3f);
+                        draw.Cone(P(0,2.90f,0),1.13f,.16f,Brass,8,.97f);
+                        draw.Cone(P(0,3.06f,0),.52f,.79f,0x159491,8,.78f);
+                        draw.Cone(P(0,3.85f,0),.41f,.78f,0x85f8df,8,0);
+                        Flag(P(0,3.07f,.36f),2.34f);
+                        break;
+                    }
                     draw.Cone(p,1.15f,.25f,0x928571,9,.91f);
                     draw.Cone(P(0,.25f,0),.74f,.33f,0xceba90,8,.87f);
                     draw.Cone(P(0,.55f,0),.46f,1.07f,0xa2977e,6,.89f);
