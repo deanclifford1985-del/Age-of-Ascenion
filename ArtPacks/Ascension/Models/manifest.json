@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Crown_Civilian",
+    "triangles": 14138,
+    "joints": 12,
+    "height": 1.93
+  },
+  {
+    "id": "Crown_Lumberjack",
+    "triangles": 15614,
+    "joints": 12,
+    "height": 1.93
+  },
+  {
+    "id": "Crown_Gatherer",
+    "triangles": 22594,
+    "joints": 12,
+    "height": 2.11
+  },
+  {
+    "id": "Crown_Farmer",
+    "triangles": 14106,
+    "joints": 12,
+    "height": 2.05
+  },
+  {
+    "id": "Crown_Fisher",
+    "triangles": 15546,
+    "joints": 12,
+    "height": 2.33
+  },
+  {
+    "id": "Crown_Builder",
+    "triangles": 15346,
+    "joints": 12,
+    "height": 1.9
+  },
+  {
+    "id": "Crown_Miner",
+    "triangles": 15746,
+    "joints": 12,
+    "height": 1.9
+  },
+  {
+    "id": "Crown_Melee",
+    "triangles": 18052,
+    "joints": 12,
+    "height": 2.17
+  },
+  {
+    "id": "Crown_Archer",
+    "triangles": 15040,
+    "joints": 12,
+    "height": 2.11
+  },
+  {
+    "id": "Crown_Caster",
+    "triangles": 16920,
+    "joints": 12,
+    "height": 2.24
+  },
+  {
+    "id": "Crown_General",
+    "triangles": 20224,
+    "joints": 12,
+    "height": 2.6
+  },
+  {
+    "id": "Grove_Civilian",
+    "triangles": 15450,
+    "joints": 12,
+    "height": 1.97
+  },
+  {
+    "id": "Grove_Lumberjack",
+    "triangles": 16574,
+    "joints": 12,
+    "height": 1.97
+  },
+  {
+    "id": "Grove_Gatherer",
+    "triangles": 23906,
+    "joints": 12,
+    "height": 2.11
+  },
+  {
+    "id": "Grove_Farmer",
+    "triangles": 15418,
+    "joints": 12,
+    "height": 2.05
+  },
+  {
+    "id": "Grove_Fisher",
+    "triangles": 16506,
+    "joints": 12,
+    "height": 2.33
+  },
+  {
+    "id": "Grove_Builder",
+    "triangles": 16658,
+    "joints": 12,
+    "height": 1.97
+  },
+  {
+    "id": "Grove_Miner",
+    "triangles": 16706,
+    "joints": 12,
+    "height": 1.97
+  },
+  {
+    "id": "Grove_Melee",
+    "triangles": 21392,
+    "joints": 17,
+    "height": 2.41
+  },
+  {
+    "id": "Grove_Archer",
+    "triangles": 16352,
+    "joints": 12,
+    "height": 2.11
+  },
+  {
+    "id": "Grove_Caster",
+    "triangles": 18342,
+    "joints": 12,
+    "height": 2.23
+  },
+  {
+    "id": "Grove_General",
+    "triangles": 23076,
+    "joints": 17,
+    "height": 2.9
+  },
+  {
+    "id": "Crown_Knight",
+    "triangles": 23564,
+    "joints": 17,
+    "height": 3.05
+  },
+  {
+    "id": "Grove_Treewalker",
+    "triangles": 17632,
+    "joints": 7,
+    "height": 3.56
+  },
+  {
+    "id": "Crown_Elara",
+    "triangles": 18512,
+    "joints": 12,
+    "height": 2.2
+  },
+  {
+    "id": "Crown_Orin",
+    "triangles": 18944,
+    "joints": 12,
+    "height": 2.31
+  },
+  {
+    "id": "Grove_Thorn",
+    "triangles": 24532,
+    "joints": 17,
+    "height": 2.96
+  },
+  {
+    "id": "Grove_Ilyon",
+    "triangles": 20314,
+    "joints": 12,
+    "height": 2.29
+  },
+  {
+    "id": "Free_Mira",
+    "triangles": 21502,
+    "joints": 12,
+    "height": 2.11
+  },
+  {
+    "id": "Free_Michael",
+    "triangles": 22386,
+    "joints": 14,
+    "height": 2.39
+  }
+]

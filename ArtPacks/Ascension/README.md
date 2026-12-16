@@ -1,0 +1,16 @@
+# Age of Ascension | Unit art pack 01
+
+## Unity handoff
+
+Use a separate art preview scene and a version-controlled working copy. Extract outside Assets. Copy the Models and Editor folders into Assets/AscensionRoster. Keep Source outside Unity. Wait for the FBX imports to finish. In Unity 6 URP run Ascension > Build roster prefabs. The included editor script creates missing prefabs in Assets/AscensionRoster/Prefabs and reuses a two-sided URP Lit material. It skips existing prefab paths. If importing manually, use Generic rigs, imported normals and the supplied AscensionPalette.png as the sRGB base map with Render Face set to Both. Preserve UV0. Model pivots are at ground level, Blender units are metres, source faces local -Y with Z up. Check forward axis on the visual child of your unit controller.
+
+Crown means Human, Grove means Nature and Free means universal. Start with Crown_Melee, Grove_Melee, Crown_Archer, Grove_Archer, Crown_Orin and Grove_Treewalker. Place 5 of each melee and ranged unit, 1 Orin and 1 Treewalker for the reference encounter. Keep hit boxes independent of plumes, banners, wings and tree canopies. Inspect from all sides at actual camera zoom and check shadows on the bridge. Record unit identification without labels at 45 and 99 px, paying particular attention to worker pairs and the two ranks of caster. Match unit footprints in Unity. The scale chart normalizes framing for comparison.
+
+## Files and limits
+
+- Source/Ascension.blend contains all 30 editable meshes in a grid with individual armatures and a packed atlas. Select a rig in Pose Mode to adjust the stance. These are segmented, rigid-weight preview rigs. Hands and tools follow the forearm. The horse body and centaur use bespoke proportions. Finish skin weighting, joint deformation, facial work, feet, grip sockets and animation before production. No clips, AI, audio, VFX or combat controller are bundled.
+- Models/manifest.json records exported triangle targets, heights including props and joint counts. The full-detail models use an atlas with shared gradient swatches. Create and profile reduced LODs before large army deployment. Verify animation bounds and normals in Unity.
+- Source/FBX-check.json records Blender reimport results. Art contains transparent 720 px and 256 px elevated renders. Source/build_roster.py regenerates the set with Blender 5.3 in background mode in a fresh folder. It resets the Blender scene. Run only in a separate process: blender -b --factory-startup -P build_roster.py -- all
+- Rules/ASCENSION_RULES.md describes six original interpretations and signature effects, eligibility and counterplay. Rules/HeroOffers.cs is a pure C# helper for the math. Copy it to the runtime project when implementing ascension. The match must supply nominations, roles, deeds, slots, persistent rolls, rank logic and effect implementations. Apply MeetsTraining before either progression mode. The ranked meter uses zero prior failures.
+- These are first-pass Blender models and proposed gameplay rules. Integration, Unity import, animation, LOD profiling and balance validation remain open. Preserve the current M1A exploration scene and report results in the project handoff.
+
