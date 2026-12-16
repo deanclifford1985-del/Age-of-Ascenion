@@ -1,4 +1,56 @@
-﻿# Crownmere · Milestone 1A visual review
+﻿# Milestone 1A · Crownmere art review
+
+**The latest Island #12 revision is ready for visual review.** The new landmark is a single keep with five blue roofs, crenellations, a gold-edged banner and a stepped entrance. The scout wears a plumed helmet and a pleated blue mantle. A winding footpath meets the new stone bridges. Pale shores, teal water, grass tufts and small clusters of pines follow the supplied village reference.
+
+These are native procedural Unity meshes. The keep marks the existing Island discovery. It does not produce resources or establish a settlement. The scene maintains the existing bridge elevations, route costs and visibility rules.
+
+## Matched Game views
+
+| View | Previous review · f58c22d | Current build · 6ebca1b |
+| --- | --- | --- |
+| West start | ![Previous west](images/after/west.png) | ![West under fog](images/royal/west.png) |
+| Crossing | ![Previous bridge](images/after/bridge.png) | ![Scout on the bridge](images/royal/bridge.png) |
+| Island | ![Previous clearing](images/after/island.png) | ![Keep and paths](images/royal/island.png) |
+| Full reveal | ![Previous overview](images/after/overview.png) | ![Full Crownmere map](images/royal/overview.png) |
+
+| Scout at 5 | Keep at 5 |
+| --- | --- |
+| ![Herald](images/royal/herald.png) | ![Crownmere keep](images/royal/keep.png) |
+
+## Current test record
+
+The review worktree at `C:\Users\DeanC\Ascension-M1-Verify` used `crownmere-review` on top of fetched `ebb0088`. Publication targets `deanclifford1985-del/Age-of-Ascenion`, branch `milestone-1-exploration`. The original worktree and baseline branch remain intact. The Editor removed its Hub bootstrap scripts again and generated a local route report. Neither change is staged.
+
+[Complete route log](images/royal/routes.txt) · [Camera positions, equipment and frame timings](images/royal/frames.txt)
+
+**12 of 12 passed** in Unity 6000.6.9f1 on Windows using the saved M1A Exploration scene. The generated report matches the baseline byte for byte. Both starts reached the opposite bank via all three crossings with fog and with QA reveal. The center still has 22 deck steps and 17 core steps. Bypasses have seven deck steps and no core steps.
+
+The first Play entry after script compilation logged an ArgumentOutOfRangeException in UnityEditor.Search.SearchDatabase. A second full Play cycle completed without new errors or warnings. The underlying Editor indexing issue remains reproducible after reload. No player build was tested in this visual pass.
+
+| Game view | Median ms | p95 ms |
+| --- | ---: | ---: |
+| West | 3.34 | 4.85 |
+| Bridge | 3.03 | 4.31 |
+| Island | 3.60 | 5.63 |
+| Overview | 4.93 | 6.62 |
+| Scout | 5.11 | 8.00 |
+| Keep | 6.81 | 9.92 |
+
+The first four views match the earlier camera setup. The detail views use size 5 with yaw −53° and 22°. Timing uses 120 unscaled frame intervals per view after 45 warmup frames at 1920 × 1080 on an RTX 3070 Laptop GPU and i7-11800H. The samples reflect Editor load and can vary substantially between runs.
+
+## Outstanding
+
+The stylized models are still faceted. Roof and wall detailing, character articulation, shadow quality, the squared rock fields and HUD remain less developed than the reference. The village, villagers, farms and economy in that reference are outside this exploration pass.
+
+The step 2 review concerns the character scale, keep silhouette, bridge readability and open meadow. Step 3 covers broader application, both starts across all 12 maps and the Windows player.
+
+---
+
+<details>
+<summary>Earlier baseline and first visual review</summary>
+
+
+# Crownmere · Milestone 1A visual review
 
 **Steps 1 and 2 complete. Waiting for Dean’s visual approval before step 3.** Review the beacon, scout contrast on the deck, bridge approaches and space around the island center. The ring of trees and worn ground are decorative. No settlement system is active.
 
@@ -40,3 +92,5 @@ Run the saved scene with the Full HD preset. In Play mode use Unity script eval 
 The overview median rose by 0.85 ms. Profile the icon drawing if this persists during wider testing.
 
 **Next action** · Wait for Dean’s decision on these views. Step 3 covers broader validation and a Windows build. Milestone 1B remains proposed.
+
+</details>
