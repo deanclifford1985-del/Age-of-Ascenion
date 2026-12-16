@@ -1,6 +1,6 @@
 # Age of Ascension • Unit concepts 01
 
-**Review only. Art integration is on hold until Dean approves specific designs.** [Systems-only coding prompt](SYSTEMS_ONLY.md)
+**Approved visual direction** · [Art guide](ART_DIRECTION.md) · [Systems prompt](SYSTEMS_ONLY.md)
 
 Read rows from left to right. I–IV propose four appearance stages within each role. Workers progress from apprentice to master, troops from recruit to elite, machines through equipment tiers. These columns do not determine gameplay thresholds, command stars or legendary eligibility.
 
@@ -23,5 +23,5 @@ Read rows from left to right. I–IV propose four appearance stages within each 
 
 - Start with Grove Siege II and III for the battle reference. Preserve the purple blossom silhouette, turquoise face, long hands and splayed roots. Reserve a layered canopy and bark beard for Ancients.
 - Grove archers are Dryads. Centaurs and Elder Centaurs fill cavalry roles with a continuous torso and four legs. Crown cavalry carry separate riders.
-- Compare Crown Swordsman III against Royal Guard III at gameplay distance. Keep the shield silhouettes distinct. Review how much gold belongs on workers before adopting stage IV. Keep faces independent from professions. Remove the idle settler's pickaxe to distinguish miners. Show cargo only while carrying it.
-- After approval, cite sheet, row and column for each approved variant. Produce isolated turnarounds before 3D work. Test one model per body type at gameplay zoom in a separate preview scene before updating gameplay prefabs. These sheets are 2D references only.
+- Compare Crown Swordsman III against Royal Guard III at gameplay distance. Keep the shield silhouettes distinct. Keep job tools readable through stage IV. Keep faces independent from professions. Remove the idle settler's pickaxe to distinguish miners. Show cargo only while carrying it.
+- For production, cite sheet, row and column for each approved variant. Produce isolated turnarounds before 3D work. Test one model per body type at gameplay zoom in a separate preview scene before updating gameplay prefabs. These sheets are 2D references only.

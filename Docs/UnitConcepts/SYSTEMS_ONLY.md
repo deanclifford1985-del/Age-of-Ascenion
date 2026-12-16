@@ -2,7 +2,7 @@
 
 Start M1B now. Fetch origin/m1b-role-based-settlers from deanclifford1985-del/Age-of-Ascenion. Read AGENTS.md, Docs/M1B/IMPLEMENTATION.md and ASCENSION_RULES.md. Preserve local changes, scenes and GUIDs. Work on m1b-systems from the development tip, continuing existing systems work if already present. Keep main and the M1A exploration sandbox intact.
 
-**Art hold overrides all previous visual upgrade instructions.** Until Dean explicitly approves the artwork, use existing in-game visuals and temporary role labels. Skip model import, the roster importer, visual prefab changes, rigging, materials, animation and portraits. Do not merge the art branch. Keep visual presentation replaceable through stable IDs and role-change events. Continue coding and testing independently.
+The visual direction in ART_DIRECTION.md is approved. The previous art hold is lifted. Continue systems work with current visuals until tested replacements exist. Coordinate art integration separately from gameplay changes. Never restore the retired preview pack.
 
 ## Implement and test in order
 
