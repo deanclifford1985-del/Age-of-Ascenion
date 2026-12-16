@@ -69,12 +69,14 @@ Shader "Ascension/Survey"
                 if(_Crownmere>.5)
                 {
                     float meadow=smoothstep(.15,.89,land.g*.5+patch*.22+.28*noise(p*.14));
-                    grass=lerp(float3(.72,.63,.36),float3(.36,.52,.31),meadow)*shade;
-                    grass+=.135*tone+.024*(noise(p*5.)-.5);
+                    grass=lerp(float3(.81,.73,.39),float3(.48,.62,.24),meadow)*shade;
+                    grass+=.17*tone+.028*(noise(p*5.)-.5);
+                    grass+=.041*(noise(floor(p*3.)*.17)-.5);
                     float2 delta=abs(p-80.);
-                    float path=(1.-smoothstep(.45,1.65,delta.y+tone))*(1.-smoothstep(13.,15.,delta.x));
+                    float bend=2.45*(1.-smoothstep(2.,11.,delta.x))+.28*sin(1.13*delta.x);
+                    float path=(1.-smoothstep(.19,.47,abs(p.y-80.+bend)+tone*.4))*(1.-smoothstep(13.,15.,delta.x));
                     float plaza=1.-smoothstep(1.52,2.36,length(delta)+tone*.4);
-                    grass=lerp(grass,float3(.76,.625,.39)+tone*.17,max(.54*path,plaza));
+                    grass=lerp(grass,float3(.76,.625,.39)+tone*.17,max(.84*path,plaza));
                     bank+=.062*(noise(p*1.1)-.5);
                 }
                 float3 fertile = lerp(float3(.72,.34,.16),float3(.94,.78,.32),smoothstep(.2,.67,land.g));
@@ -91,12 +93,21 @@ Shader "Ascension/Survey"
                 water += .34*light*saturate(1.-length(fwidth(p))*4.);
                 if(_Crownmere>.5)
                 {
-                    water=lerp(float3(.075,.23,.32),float3(.14,.57,.55),saturate(.75*land.r+bank+.35*tone));
-                    water+=.25*light*saturate(1.-length(fwidth(p))*4.);
+                    water=lerp(float3(.16,.452,.50),float3(.26,.62,.61),saturate(.75*land.r+bank+.35*tone));
+                    float2 bridge=abs(p-80.);
+                    float shadeBridge=(1.-smoothstep(1.55,2.22,bridge.y))*(1.-smoothstep(23.,25.,bridge.x));
+                    water*=1.-.37*shadeBridge;
+                    water+=.37*light*saturate(1.-length(fwidth(p))*4.);
                     float surf=bank+.033*sin(28.*bank+_Time.y*1.3+patch*7.)+.023*(ripple-.5);
                     water+=float3(.48,.37,.27)*smoothstep(.24,.38,surf);
                 }
                 else water += .21*smoothstep(.32,.385,bank);
+                if(_Crownmere>.5)
+                {
+                    float known=SAMPLE_TEXTURE2D_LOD(_FogMap,sampler_FogMap,float2(.5,.5),0).r;
+                    float2 keep=abs(p-float2(80.39,79.63))/float2(2.73,2.1);
+                    grass*=1.- .32*smoothstep(.1,.55,known)*(1.-smoothstep(.78,1.21,length(keep*.83)+.09*noise(p*1.6)));
+                }
                 float2 offset=(p-_Scout.xy)/_Scout.z;
                 float shadow=1.-smoothstep(.17,.71,length((offset-float2(.09,-.05))*float2(.92,1.3)));
                 return lerp(water,grass,smoothstep(.399,.44,bank)) * (1.-land.a*.54)*(1.-.38*shadow)*(1.-.47*contact);

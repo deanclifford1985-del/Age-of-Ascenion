@@ -65,6 +65,7 @@ namespace Ascension
             pending = leaving = null;
             all = soil = false;
             follow = true;
+            SelectScout();
             figure.rotation = Quaternion.Euler(0, east ? -126 : 148, 0);
             lastVisible = -1;
             Array.Clear(seen, 0, seen.Length);

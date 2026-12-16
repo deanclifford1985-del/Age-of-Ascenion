@@ -151,7 +151,7 @@ namespace Ascension
                         draw.Cone(V(0,-.19f,0),.14f,1.34f,0x563728,6,.57f);
                         if(i==9)
                             for(int j=0;j<4;j++)
-                                draw.Cone(V(0,.49f+j*.48f,0),.81f-j*.14f,1.24f,0x153b37+j*0x0c1009,7,.03f,1,.08f,.15f);
+                                draw.Cone(V(0,.49f+j*.48f,0),.88f-j*.145f,1.15f,0x26442b+j*0x191909,9,.035f,1,.045f,.31f);
                         else for(int j=0;j<4;j++)
                         {
                             var p=V(.44f*Mathf.Cos(2*j),.68f+j*.21f,.41f*Mathf.Sin(2*j));
@@ -198,6 +198,7 @@ namespace Ascension
             }
             sitesMesh = MakeMesh("Crossings and discoveries");
             BuildScout();
+            BuildHerald();
         }
 
         void Place(int kind, Vector3 p, float scale, float rotation)
@@ -284,8 +285,42 @@ namespace Ascension
                 float r=11.45f+.62f*Mathf.Sin(k*35);
                 int id=w.At(V(80+Mathf.Cos(a)*r,0,80+Mathf.Sin(a)*r));
                 if(w.tiles[id]!=0)continue;
-                Place(k%4==0?4:k%3==0?10:9,w.Pos(id),.61f+.21f*Mathf.Sin(k*5),k*137);
-                surface[id].a=148;
+                Place(k%4==0?4:k%3==0?10:9,w.Pos(id),.83f+.25f*Mathf.Sin(k*5),k*137);
+                surface[id].a=184;
+                for(int j=0;j<3;j++)
+                {
+                    float angle=a+(j-1)*.074f;
+                    float distance=r+.63f*j-.72f;
+                    int neighbor=w.At(V(80+Mathf.Cos(angle)*distance,0,80+Mathf.Sin(angle)*distance));
+                    if(w.tiles[neighbor]!=0 || neighbor==id)continue;
+                    Place(9,w.Pos(neighbor),.48f+.22f*Mathf.Sin(k+j),k*52+j);
+                    surface[neighbor].a=140;
+                }
+            }
+            if(map==12)
+            {
+                var detail=new System.Random(207);
+                for(int i=0;i<surface.Length;i++)
+                {
+                    if(w.tiles[i]!=0)continue;
+                    Vector3 point=w.Pos(i);
+                    bool shore=surface[i].b<224;
+                    if(shore && detail.Next(7)==0)
+                    {
+                        for(int j=0;j<3;j++)
+                            Place(11,point+V(.29f*j,-.09f,j%2*.32f),.13f+.18f*(float)detail.NextDouble(),detail.Next(360));
+                        surface[i].a=105;
+                    }
+                    else if(detail.Next(41)==0 && Mathf.Abs(point.z-80)>2)
+                    {
+                        for(int j=0;j<7;j++)
+                        {
+                            float x=(float)detail.NextDouble()-.5f;
+                            draw.Cone(point+V(x*.75f,-.08f,j%3*.11f),.077f,.2f+.19f*(float)detail.NextDouble(),
+                                j%2==0?0x7b8b39:0x56662d,4,0,1,x*.4f);
+                        }
+                    }
+                }
             }
             land.SetPixels32(surface);
             land.Apply(false);

@@ -80,7 +80,7 @@ namespace Ascension
             }
             else
             {
-                var p=ToUI(scout+Vector3.up*2.07f*Mathf.Max(1,cam.orthographicSize*.085f));
+                var p=ToUI(scout+Vector3.up*(map==12?2.94f:2.07f)*Mathf.Max(1,cam.orthographicSize*.085f));
                 Diamond(p,5,Deep);
                 Diamond(p,3.6f,Aqua);
             }

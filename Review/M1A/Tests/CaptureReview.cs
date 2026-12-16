@@ -1,4 +1,4 @@
-﻿using UnityEditor;
+using UnityEditor;
 using UnityEngine;
 using Ascension;
 using System.Linq;
@@ -25,10 +25,10 @@ tick=()=>{
  game.Repaint();
 };
 EditorApplication.update+=tick;
-var folder="docs/images/"+(File.ReadAllText("Assets/AscensionWorld/Resources/Survey.shader").Contains("_Crownmere")?"after":"before");
+var folder="docs/images/"+(File.ReadAllText("Assets/AscensionWorld/Resources/Survey.shader").Contains("_Crownmere")?"royal":"before");
 Directory.CreateDirectory(folder);
 File.Copy("Review/M1A/Crownmere.txt",folder+"/routes.txt",true);
-var names=new[]{"west","bridge","island","overview"};
+var names=new[]{"west","bridge","island","overview","herald","keep"};
 var report=new List<string>{SystemInfo.graphicsDeviceName+" / "+SystemInfo.processorType+" / "+Screen.width+"x"+Screen.height};
 int frame=-1,stage=0,last=-1;
 var samples=new List<float>();
@@ -52,6 +52,8 @@ step=()=>{
    }
    if(stage==2)Set("focus",new Vector3(80,0,80));
    if(stage==3)cam.orthographicSize=103;
+   if(stage==4){cam.orthographicSize=5; Set("focus",new Vector3(64,1,80)); Set("yaw",-53f);}
+   if(stage==5){Set("focus",new Vector3(80,2,80)); Set("yaw",22f);}
    Call("CameraPose");
  }
  if(frame>45 && frame<=165)samples.Add(Time.unscaledDeltaTime*1000);
