@@ -14,3 +14,7 @@ The project owner requests game features and reviews the result. The development
 6. Report branch, short HEAD, fetched target, local modifications, Unity project path, and observed tests. When fixes are needed, preserve them locally and summarize the diff. Publish changes or merge into main only when the owner asks.
 
 This is an instruction for requested work. It does not install a watcher or background sync. No automatic deployments.
+
+## Approved visual direction • 16 December 2026
+
+Read https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts (ART_DIRECTION.md) and inspect the relevant PNG sheets before any visual work. The owner approved these references across Age of Ascension. This supersedes the prior art hold and any instructions to use the retired preview pack. Continue gameplay work in parallel. Preserve existing scene references and unit identity. Never reintroduce the retired pack from older branches.

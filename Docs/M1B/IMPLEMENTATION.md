@@ -15,7 +15,7 @@ Players decide who does what. People decide where to go and how to do it. This o
 
 ## Art and progression
 
-Follow the art pack README. Preview Human (Crown) and Nature (Grove) separately. Integrate real Civilian, Lumberjack, Gatherer and Builder models into gameplay. Create a distinctive lightweight Scout variant from the civilian with a mantle and travel pack. No block placeholders. Check silhouettes, team colors, selection, facing, ground contact and shadows at actual and distant zoom. Preview rigs need idle, walk, carry and work animation. Report missing clips. Profile LODs before large battles.
+Follow [the approved art direction](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts). Use Crown Foundations and Crown Trades for the first five settlers and their jobs. Scout uses the Ranger reference. Keep gameplay operational with existing visuals until new models are tested in an isolated scene.
 
 Preserve each person from civilian through army service and command. Award XP for productive contributions. Lumber develops cutting speed, Strength and Agility. Gathering develops Wisdom and Intelligence. See ASCENSION_RULES.md and HeroOffers.cs for proposed tuning, deeds, potential, Luck, Development and six hero paths. Implement eligibility after the core loop and test promotion persistence. Prevent rerolls on reload.
 
@@ -31,4 +31,4 @@ Use the pinned Unity version. Verify five idle people on fresh start and reset. 
 
 
 
-Art pack location is ArtPacks/Ascension. Copy only Models and Editor into Assets/AscensionRoster. The standalone archive also provides the Blender scene, renders and comparison sheets. The rules are in Docs/M1B.
+The hero eligibility helper is stored beside this brief in Docs/M1B/HeroOffers.cs. Check for an existing implementation before integrating it.
