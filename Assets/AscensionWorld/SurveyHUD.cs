@@ -233,6 +233,7 @@ namespace Ascension
             }
             var sw=Corner(0,0); var ne=Corner(1,1); var nw=Corner(0,1); var se=Corner(1,0);
             Line(sw,se);Line(se,ne);Line(ne,nw);Line(nw,sw);
+            if (living) { SettlementMarkers(r); return; }
             Diamond(MiniPoint(scout),5,Deep);
             Diamond(MiniPoint(scout),3.6f,Aqua);
 
@@ -300,6 +301,7 @@ namespace Ascension
             }
             var old=GUI.matrix;
             GUI.matrix=Matrix4x4.Scale(V(Scale,Scale,1));
+            if (living) { SettlementHUD(); GUI.matrix=old; return; }
             if(Event.current.type==EventType.Repaint) Bearings();
             Header();
             Minimap();

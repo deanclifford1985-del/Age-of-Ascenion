@@ -1,0 +1,29 @@
+using System;
+using System.Reflection;
+using NUnit.Framework;
+
+namespace Ascension.Tests
+{
+    public sealed class SettlementTests
+    {
+        // Test assembly definitions cannot reference the predefined project
+        // assemblies directly. Keep the existing M1A assembly boundary intact.
+        [TestCase("Careers")]
+        [TestCase("Jobs")]
+        [TestCase("Harvest")]
+        [TestCase("Construction")]
+        [TestCase("Exploration")]
+        [TestCase("Integration")]
+        public void Crownmere(string group)
+        {
+            var checks = Type.GetType("Ascension.Settlers.QualityChecks, Assembly-CSharp-Editor", true);
+            try
+            {
+                string report = (string)checks.GetMethod("RunGroup").Invoke(null, new object[] { group });
+                StringAssert.Contains("passed, 0 failed", report);
+                TestContext.WriteLine(report);
+            }
+            catch (TargetInvocationException error) { Assert.Fail(error.InnerException?.ToString() ?? error.Message); }
+        }
+    }
+}

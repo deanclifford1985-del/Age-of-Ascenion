@@ -49,7 +49,8 @@ namespace Ascension
             displayed = new Color32[surface.Length];
             pixels = new Color32[surface.Length];
             PrepareModels();
-            LoadMap();
+            if (TryGetComponent(out living)) BeginSettlement();
+            else LoadMap();
         }
 
         void LoadMap()
@@ -205,6 +206,7 @@ namespace Ascension
 
         bool MoveTo(int target)
         {
+            if (living) return false;
             if(target<0 || target>=seen.Length || (!all && seen[target].r==0))
             {
                 if (pending==null) message="Choose a point inside the explored frontier.";
@@ -276,6 +278,7 @@ namespace Ascension
         void Update()
         {
             if(w==null) return;
+            if (living) { UpdateSettlement(); return; }
             var k=Keyboard.current;
             var m=Mouse.current;
             float dt=Time.deltaTime;

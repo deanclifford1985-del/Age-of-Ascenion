@@ -1,0 +1,114 @@
+using System;
+using System.Collections.Generic;
+
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Assembly-CSharp-Editor")]
+
+namespace Ascension.Settlers
+{
+    public enum CivilianOrder { AssignRole, Move, Waypoint, Harvest, Scout, Build, TargetTree }
+    public enum Work
+    {
+        Idle, Planning, Approach, Harvesting, Hauling, Building, Exploring,
+        Discovering, Returning, Waiting, Command, Unloading, SteppingAside
+    }
+
+    [Serializable]
+    public sealed partial class Person
+    {
+        public Career bio;
+        public Work work;
+        public int cell;
+        public string blocked = "";
+        public int Id => bio.id;
+        public Job Role => bio.job;
+        public string Name => bio.DisplayName;
+    }
+
+    [Serializable]
+    public sealed partial class Settlement
+    {
+        public const int Version = 1;
+        public int version = Version;
+        public Nation nation;
+        public bool east, founded;
+        public int ticks, seed;
+        public float clock => ticks * Step;
+        public List<Person> people = new List<Person>();
+        public Council council = new Council();
+        public int refugees;
+        public int Population
+        {
+            get
+            {
+                int count = refugees;
+                foreach (var p in people) if (!p.bio.dead) count++;
+                return count;
+            }
+        }
+        [field: NonSerialized] public event Action<int, Job> RoleChanged;
+        static readonly string[] Names = { "Ada", "Bram", "Cora", "Edric", "Linn" };
+        static readonly int[] Potential = { 78, 52, 65, 48, 86 };
+        static readonly int[] Intelligence = { 81, 56, 72, 62, 84 };
+
+        // The demo starts founded. A future wagon can call the same idempotent entry point.
+        public bool Found(Nation faction, bool onEastBank)
+        {
+            if (founded || people.Count != 0) return false;
+            nation = faction;
+            east = onEastBank;
+            for (int i = 0; i < Names.Length; i++)
+            {
+                var bio = new Career
+                {
+                    id = i + 1, name = Names[i], nation = faction, potential = Potential[i],
+                    strength = 51 + i * 4, agility = 60 - i * 2, intelligence = Intelligence[i],
+                    wisdom = 47 + i * 5, dexterity = 53 + i, constitution = 68 - 3 * i,
+                    willpower = 56 + 3 * i, leadership = 32 + i * 2
+                };
+                bio.names.Add(bio.name);
+                bio.history.Add(Job.Idle);
+                people.Add(new Person { bio = bio });
+            }
+            founded = true;
+            return true;
+        }
+
+        public Person Find(int id)
+        {
+            for (int i = 0; i < people.Count; i++)
+                if (people[i].Id == id) return people[i];
+            return null;
+        }
+
+        // All civilian input paths terminate here. There is deliberately no target
+        // coordinate on this API. A blueprint belongs to the settlement, not a worker.
+        public bool Issue(int id, CivilianOrder order, Job role = Job.Idle)
+        {
+            if (order != CivilianOrder.AssignRole || (uint)role > (uint)Job.Scout) return false;
+            var p = Find(id);
+            if (p == null || p.bio.dead || p.bio.commanding || p.Role == role) return false;
+            ReleaseWork(p);
+            p.bio.job = role;
+            p.bio.history.Add(role);
+            p.blocked = "";
+            p.work = role == Job.Idle ? Work.Idle : Work.Planning;
+            ResumeDuty(p);
+            RoleChanged?.Invoke(p.Id, role);
+            return true;
+        }
+
+        partial void ReleaseWork(Person p);
+        partial void ResumeDuty(Person p);
+
+        public bool ChangeCommand(int id, bool standDown, bool advance)
+        {
+            var p = Find(id);
+            if (p == null || p.bio.dead) return false;
+            if (!(standDown ? p.bio.StandDown() : advance ? p.bio.Appoint() : p.bio.Recall())) return false;
+            ReleaseWork(p);
+            p.work = p.bio.commanding ? Work.Command : Work.Planning;
+            ResumeDuty(p);
+            return true;
+        }
+    }
+}

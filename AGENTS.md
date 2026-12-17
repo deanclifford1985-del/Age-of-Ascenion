@@ -4,6 +4,14 @@
 
 The project owner requests game features and reviews the result. The development chat delivers code via GitHub branches. Local Codex integrates and tests changes on the Windows PC using Unity and, when needed, Blender. Local changes may include valuable work from a previous session.
 
+## Permanent design rule for Age of Ascension
+
+Players decide **who does what**. Each person chooses how to do the job. This applies to settlers, lumberjacks, gatherers, builders, scouts and every future civilian profession. The roster and unit inspector assign responsibilities through the same command. A player can place a settlement blueprint or resolve an encounter. A civilian independently chooses its work site, route, tools, storage and next task. Never expose direct movement, waypoint or target orders for these people, including through the minimap or the command layer.
+
+The separate M1A exploration sandbox preserves its historical direct controls for regression testing. The owner authorized M1B systems on `m1b-systems` from `m1b-role-based-settlers` with five idle people at a founded camp. Read `Docs/M1B/IMPLEMENTATION.md` and `Docs/M1B/ASCENSION_RULES.md` before changing the settlement.
+
+**Art hold.** Keep the existing in-game visuals and temporary role labels. Do not run the roster importer or bring art assets into Unity while the owner reviews concept sheets. Presentation subscribes to stable person IDs and role changes.
+
 ## Before a requested build or playtest
 
 1. Inspect the current branch, working tree including untracked files, and the remote repository identity. Never print credentials. Confirm the project remote is deanclifford1985-del/Age-of-Ascenion. Preserve this spelling for Git operations.

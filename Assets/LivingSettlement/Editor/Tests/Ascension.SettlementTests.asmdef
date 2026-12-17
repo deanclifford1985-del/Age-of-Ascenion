@@ -1,0 +1,5 @@
+{
+    "name": "Ascension.SettlementTests",
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -1,0 +1,540 @@
+using System;
+using System.Collections.Generic;
+using static System.Math;
+
+namespace Ascension.Settlers
+{
+    public enum Goods { None, Wood, Food }
+    public enum SiteType { Tree, Berries, Shed }
+
+    [Serializable]
+    public sealed class Ticket
+    {
+        public SiteType type;
+        public int id, cell, access = -1, owner, remaining, paid;
+        public bool cancelled, complete;
+        public int progress;
+        public List<Labour> contributions;
+        public bool Open => !cancelled && !complete;
+    }
+
+    [Serializable]
+    public sealed class Store
+    {
+        public int id, cell, door, nextUnloadTick;
+        public bool active = true;
+        public bool Camp => id == 0;
+        public string Name => Camp ? "Campsite" : "Lumber Shed";
+        public bool Accepts(Goods cargo) => active && (Camp || cargo == Goods.Wood);
+        [NonSerialized] internal KnownPaths paths;
+        [NonSerialized] internal int revision = -1;
+        internal KnownPaths Routes(Settlement game)
+        {
+            if (paths == null) paths = new KnownPaths(game.Map.n);
+            if (revision != game.revision)
+            {
+                paths.Search(game, door, true);
+                revision = game.revision;
+            }
+            return paths;
+        }
+    }
+
+    public sealed partial class Person
+    {
+        public int ticket = -1, store = -1, destination = -1, cursor, plans, nextDetour;
+        public float fraction, due, workDone, workNeeded;
+        public Goods cargo;
+        public bool reconsider;
+        public int load, batch, lastPaid, carriedSteps, lifetimeWood, lifetimeFood, trips;
+        public List<int> route = new List<int>();
+        public string reason = "";
+        public int Next => cursor < route.Count ? route[cursor] : -1;
+        public int Capacity => 6 + bio.strength / 25;
+        public float Speed => (load > 0 ? 17 : 25) + bio.agility * .12f;
+        public int Skill => bio.SkillNow;
+        public bool Busy => work == Work.Harvesting || work == Work.Building;
+    }
+
+    public sealed partial class Settlement
+    {
+        [NonSerialized] internal Basin map;
+        public Basin Map => map;
+        public List<Ticket> jobs = new List<Ticket>();
+        public List<Store> stores = new List<Store>();
+        public byte[] fog;
+        public int discovered, revision, wood, food, woodDelivered, foodDelivered, woodTrips,
+            haulSteps, completedProjects, nextPlanner;
+        public List<string> journal = new List<string>();
+        [NonSerialized] internal bool[] obstacles, cleared;
+        [NonSerialized] internal KnownPaths paths;
+        [NonSerialized] internal Dictionary<int, Ticket> nodeAt;
+        [NonSerialized] internal Dictionary<int, int> sitesByCell;
+        [NonSerialized] internal List<int> visible;
+        [NonSerialized] internal bool sightDirty;
+        [NonSerialized] bool plannedThisTick;
+        [NonSerialized] public int visualRevision;
+        [NonSerialized] public int fogRevision;
+        public const float Step = .1f;
+        public int Home => stores[0].cell;
+        public int HomeDoor => stores[0].door;
+
+        public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false)
+        {
+            var s = new Settlement { seed = map.seed };
+            s.Found(faction, east);
+            int camp = map.StartCell(east);
+            int[] offsets = { -4 - map.n, -2 - 3*map.n, -3*map.n, 3 - 2*map.n, 4 };
+            for (int i = 0; i < s.people.Count; i++) s.people[i].cell = camp + (east ? -1 : 1) * offsets[i];
+            s.stores.Add(new Store { cell = camp, door = camp - map.n*2 });
+            s.fog = new byte[map.cost.Length];
+            s.Bind(map);
+            s.UpdateSight();
+            return s;
+        }
+
+        public void Bind(Basin world)
+        {
+            if (world == null || fog == null || world.n != 161 || fog.Length != world.cost.Length)
+                throw new ArgumentException("Crownmere data required");
+            map = world;
+            paths = new KnownPaths(map.n);
+            nodeAt = new Dictionary<int, Ticket>();
+            sitesByCell = new Dictionary<int, int>();
+            for (int index = 0; index < map.sites.Length; index++)
+                sitesByCell[map.Site(map.sites[index])] = index;
+            visible = new List<int>(768);
+            obstacles = new bool[fog.Length];
+            cleared = new bool[fog.Length];
+            for (int i = 0; i < fog.Length; i++) if (fog[i] == 255) visible.Add(i);
+            foreach (var store in stores)
+            {
+                store.paths = null;
+                store.revision = -1;
+            }
+            int savedRevision = revision;
+            Footprint(Home, true);
+            foreach (var job in jobs)
+            {
+                if (job.type == SiteType.Shed) { if (!job.cancelled) Footprint(job.cell, true); }
+                else
+                {
+                    nodeAt.Add(job.cell, job);
+                    if (job.type == SiteType.Tree && job.complete) cleared[job.cell] = true;
+                }
+            }
+            revision = savedRevision;
+            BindWorld();
+            sightDirty = true;
+            visualRevision++;
+            fogRevision++;
+        }
+
+        partial void BindWorld();
+        partial void Learned(int cell);
+        partial void ScoutStep(Person p);
+        partial void PlanWorker(Person p);
+        partial void PlanBuilder(Person p);
+        partial void PlanScout(Person p);
+        partial void WorkNode(Person p);
+        partial void BuildProject(Person p);
+        partial void ResolveArrival(Person p);
+
+        internal void Footprint(int center, bool blocked)
+        {
+            for (int z = -1; z <= 1; z++)
+            for (int x = -1; x <= 1; x++) obstacles[center + x + z * map.n] = blocked;
+            revision++;
+        }
+
+        public int X(int cell) => cell % map.n;
+        public int Z(int cell) => cell / map.n;
+        public string Tile(int cell) => cell < 0 ? "None" : X(cell) + ", " + Z(cell);
+        public int Taxicab(int i, int j) => Abs(X(i) - X(j)) + Abs(Z(i) - Z(j));
+        public int MoveCost(int cell) => cleared[cell] ? 12 : map.cost[cell];
+        public bool KnownWalkable(int cell) => (uint)cell < (uint)fog.Length && fog[cell] > 0
+            && !obstacles[cell] && MoveCost(cell) > 0;
+        public bool Felled(int cell) => cleared[cell];
+
+        internal int Illuminate(int center, int radius, bool memory = false)
+        {
+            int added = 0;
+            for (int dz = 1 - radius; dz < radius; dz++)
+            for (int dx = 1 - radius; dx < radius; dx++)
+            {
+                if (dx*dx + dz*dz >= radius*radius) continue;
+                int x = X(center) + dx, z = Z(center) + dz;
+                if ((uint)x >= map.n || (uint)z >= map.n) continue;
+                int i = map.ID(x,z);
+                if (fog[i] == 0)
+                {
+                    added++;
+                    discovered++;
+                    fog[i] = 139;
+                    Learned(i);
+                }
+                if (!memory && fog[i] != 255) { visible.Add(i); fog[i] = 255; }
+            }
+            if (added > 0) revision++;
+            return added;
+        }
+
+        public int ScoutSight => farSight ? 18 : 11;
+        public bool farSight, swiftStep;
+
+        internal void UpdateSight()
+        {
+            foreach (var i in visible) fog[i] = 139;
+            visible.Clear();
+            foreach (var store in stores)
+                if (store.active) Illuminate(store.cell, store.Camp ? 11 : 5);
+            foreach (var p in people)
+                if (!p.bio.dead && (p.Role != Job.Scout || p.bio.commanding)) Illuminate(p.cell, 5);
+            foreach (var p in people)
+                if (!p.bio.dead && !p.bio.commanding && p.Role == Job.Scout)
+                {
+                    int gain = Illuminate(p.cell, ScoutSight);
+                    if (gain > 0) p.bio.Survey(gain, council);
+                }
+            sightDirty = false;
+            fogRevision++;
+        }
+
+        internal Ticket Enqueue(SiteType type, int cell, int quantity)
+        {
+            var t = new Ticket { type = type, id = jobs.Count, cell = cell, remaining = quantity };
+            jobs.Add(t);
+            if (type != SiteType.Shed) nodeAt.Add(cell, t);
+            return t;
+        }
+
+        internal bool Reserve(Person p, Ticket t, int access)
+        {
+            if (p.ticket != -1 || !t.Open || t.owner != 0 || !KnownWalkable(access)) return false;
+            foreach (var other in people)
+                if (other != p && other.ticket >= 0 && jobs[other.ticket].access == access) return false;
+            t.owner = p.Id;
+            p.ticket = t.id;
+            t.access = access;
+            return true;
+        }
+
+        internal void Log(Person p, string message)
+        {
+            if (journal.Count >= 64) journal.RemoveAt(0);
+            journal.Add((int)clock + "s " + p.bio.name + "  " + message);
+        }
+
+        partial void ReleaseWork(Person p)
+        {
+            if (p.ticket >= 0)
+            {
+                var job = jobs[p.ticket];
+                if (job.owner == p.Id) job.owner = 0;
+                p.ticket = -1;
+            }
+            p.route.Clear();
+            p.cursor = 0;
+            p.nextDetour = 0;
+            p.fraction = p.workDone = p.workNeeded = 0;
+            p.destination = p.store = -1;
+            p.reason = "";
+        }
+
+        partial void ResumeDuty(Person p)
+        {
+            p.due = clock;
+            p.blocked = "";
+            // A sealed consignment takes priority over every subsequent job.
+            if (p.load > 0) p.work = Work.Planning;
+            sightDirty = true;
+        }
+
+        internal void Wait(Person p, string reason, float seconds = 1.7f)
+        {
+            ReleaseWork(p);
+            p.work = Work.Waiting;
+            p.blocked = reason;
+            p.due = clock + seconds + .09f * p.Id;
+        }
+
+        // Finished builders and exhausted workers leave the unloading lane free.
+        // Only search the immediate area and never send an idle founder wandering.
+        bool ClearEntrance(Person p)
+        {
+            if (p.load > 0 || !stores.Exists(s => s.active && s.door == p.cell)) return false;
+            paths.Search(this, p.cell, false, 44);
+            int rest = -1, highest = int.MinValue;
+            foreach (int i in paths.reached)
+            {
+                if (Taxicab(i,p.cell) < 2 || sitesByCell.ContainsKey(i) || map.Water(i)) continue;
+                int score = -paths.Cost(i);
+                foreach (var s in stores)
+                    if (s.active && Taxicab(s.door,i) < 2) score -= 200;
+                foreach (var other in people)
+                    if (other != p && (other.cell == i || other.destination == i || other.Next == i)) score -= 200;
+                foreach (var job in jobs)
+                    if (job.Open && Taxicab(i,job.cell) < 3) score -= 30;
+                if (score > highest && score > -180) { rest = i; highest = score; }
+            }
+            if (rest == -1) return false;
+            Travel(p, Work.SteppingAside, rest, paths);
+            return true;
+        }
+
+        internal void Travel(Person p, Work purpose, int target, KnownPaths route, bool backward = false)
+        {
+            p.work = purpose;
+            p.blocked = "";
+            p.destination = target;
+            p.cursor = 0;
+            p.fraction = 0;
+            route.CopyRoute(backward ? p.cell : target, p.route, backward);
+            if (p.Next == -1) Arrive(p);
+        }
+
+        const int UnloadTicks = 6;
+        internal Store Nearest(int origin, Goods cargo, out int distance, Person carrier = null)
+        {
+            Store best = null;
+            distance = int.MaxValue;
+            float estimate = float.MaxValue;
+            foreach (var s in stores)
+            {
+                if (!s.Accepts(cargo)) continue;
+                int cost = s.Routes(this).Cost(origin);
+                if (cost == int.MaxValue) continue;
+                float duration = cost;
+                if (carrier != null)
+                {
+                    float known = carrier.bio.intelligence / 100f;
+                    float speed = 17 + carrier.bio.agility * .12f;
+                    float rough = Taxicab(origin, s.door) * 11;
+                    float congestion = Max(0, (s.nextUnloadTick-ticks)*Step - cost/speed);
+                    foreach (var p in people)
+                        if (p != carrier && p.load > 0 && p.store == s.id) congestion += UnloadTicks * Step;
+                    duration = rough*(1-known) + (cost + congestion*speed)*known;
+                }
+                if (duration < estimate) { best = s; distance = cost; estimate = duration; }
+            }
+            return best;
+        }
+
+        internal void SendHome(Person p, Goods cargo)
+        {
+            p.reconsider = false;
+            var store = Nearest(p.cell, cargo, out _, p);
+            if (store == null) { Wait(p, "No reachable storage"); return; }
+            p.store = store.id;
+            Travel(p, Work.Hauling, store.door, store.Routes(this), true);
+        }
+
+        internal void Seal(Person p, Goods goods, int quantity)
+        {
+            if (p.load > 0 || quantity <= 0 || goods == Goods.None)
+                throw new InvalidOperationException("Invalid pickup");
+            p.cargo = goods;
+            p.load = quantity;
+            p.carriedSteps = 0;
+            p.batch++;
+            ReleaseWork(p);
+            p.work = Work.Planning;
+            p.due = clock;
+        }
+
+        internal bool Deposit(Person p)
+        {
+            if (p.load <= 0 || p.cargo == Goods.None || p.batch <= p.lastPaid) return false;
+            var drop = stores.Find(s => s.id == p.store && s.door == p.cell && s.Accepts(p.cargo));
+            if (drop == null || !KnownWalkable(p.cell) || drop.nextUnloadTick > ticks) return false;
+            drop.nextUnloadTick = ticks + UnloadTicks;
+            p.lastPaid = p.batch;
+            if (p.cargo == Goods.Wood)
+            {
+                wood += p.load;
+                woodDelivered += p.load;
+                p.lifetimeWood += p.load;
+                haulSteps += p.carriedSteps;
+                woodTrips++;
+            }
+            else
+            {
+                food += p.load;
+                foodDelivered += p.load;
+                p.lifetimeFood += p.load;
+            }
+            p.trips++;
+            Log(p, $"Delivered {p.load} {p.cargo} to {drop.Name} after {p.carriedSteps} steps");
+            p.bio.Contribute(p.cargo == Goods.Wood ? Job.Lumber : Job.Gatherer, p.load * 2, council);
+            p.load = p.carriedSteps = 0;
+            p.cargo = Goods.None;
+            p.store = -1;
+            p.destination = -1;
+            p.work = Work.Planning;
+            p.due = clock + .3f;
+            return true;
+        }
+
+        void Arrive(Person p)
+        {
+            p.route.Clear();
+            p.cursor = 0;
+            p.fraction = 0;
+            if (p.work == Work.SteppingAside)
+            {
+                ReleaseWork(p);
+                p.work = Work.Planning;
+                p.due = clock;
+                return;
+            }
+            if (p.work == Work.Hauling || p.work == Work.Unloading)
+            {
+                var drop = stores.Find(s => s.id == p.store && s.door == p.cell && s.Accepts(p.cargo));
+                if (drop != null && drop.nextUnloadTick > ticks)
+                {
+                    p.work = Work.Unloading;
+                    p.blocked = "Storage entrance in use";
+                    p.due = drop.nextUnloadTick * Step;
+                    return;
+                }
+                if (!Deposit(p)) Wait(p, "Storage changed", .1f);
+                else p.blocked = "";
+                return;
+            }
+            if (p.work == Work.Approach)
+            {
+                if (p.ticket < 0 || jobs[p.ticket].owner != p.Id || !jobs[p.ticket].Open)
+                { Wait(p, "Work site changed"); return; }
+                p.work = jobs[p.ticket].type == SiteType.Shed ? Work.Building : Work.Harvesting;
+                return;
+            }
+            ResolveArrival(p);
+        }
+
+        // Do not walk through a stationary worker. Try one short local bypass.
+        // If the lane is narrow, wait until the work cell becomes available.
+        bool YieldToWorker(Person p, int target)
+        {
+            foreach (var other in people)
+            {
+                if (p == other || other.cell != target || !other.Busy) continue;
+                p.blocked = "Waiting for " + other.bio.name + " to clear";
+                if (p.destination == target || plannedThisTick || p.nextDetour > ticks) return true;
+                plannedThisTick = true;
+                p.nextDetour = ticks + 10;
+                paths.Search(this,p.cell,budget:240,avoid:target);
+                if (paths.Found(p.destination))
+                {
+                    p.fraction = 0;
+                    p.cursor = 0;
+                    paths.CopyRoute(p.destination,p.route);
+                    p.blocked = "";
+                }
+                return true;
+            }
+            return false;
+        }
+
+        void Move(Person p)
+        {
+            int target = p.Next;
+            if (!KnownWalkable(target) || Taxicab(p.cell, target) != 1)
+            { Wait(p, "Path blocked", .2f); return; }
+            if (YieldToWorker(p,target)) return;
+            p.blocked = "";
+            float speed = p.work == Work.Exploring || p.work == Work.Returning ? swiftStep ? 74 : 52 : p.Speed;
+            p.fraction += Step * speed / MoveCost(target);
+            if (p.fraction < 1) return;
+            float leftover = (p.fraction - 1) * MoveCost(target);
+            p.cell = target;
+            p.cursor++;
+            p.fraction = p.Next < 0 ? 0 : leftover / Max(1, MoveCost(p.Next));
+            if (p.load > 0) p.carriedSteps++;
+            sightDirty = true;
+            if (p.work == Work.Hauling && p.reconsider)
+            {
+                ReleaseWork(p);
+                p.work = Work.Planning;
+                p.due = clock;
+                return;
+            }
+            if (p.work == Work.Exploring || p.work == Work.Returning) ScoutStep(p);
+            if (p.Next == -1 && p.work != Work.Discovering && p.work != Work.Waiting) Arrive(p);
+        }
+
+        void Decide(Person p)
+        {
+            p.plans++;
+            p.blocked = "";
+            if (p.load > 0) { SendHome(p, p.cargo); return; }
+            if (p.bio.commanding) { p.work = Work.Command; return; }
+            if (p.Role == Job.Idle) { p.work = Work.Idle; return; }
+            p.work = Work.Planning;
+            switch (p.Role)
+            {
+                case Job.Lumber:
+                case Job.Gatherer: PlanWorker(p); break;
+                case Job.Builder: PlanBuilder(p); break;
+                case Job.Scout: PlanScout(p); break;
+            }
+            if (p.work == Work.Planning) Wait(p, "Looking for available work");
+        }
+
+        // One planning decision per 100 ms tick with round-robin priority. Travelling
+        // workers carry a cached route. No per-frame global searches.
+        public void Tick()
+        {
+            ticks++;
+            plannedThisTick = false;
+            council.Tick(clock);
+            foreach (var p in people)
+            {
+                if (p.bio.dead) continue;
+                if (p.Next >= 0) Move(p);
+                else if (p.work == Work.Harvesting) WorkNode(p);
+                else if (p.work == Work.Building) BuildProject(p);
+                else if (p.work == Work.Unloading && p.due <= clock) Arrive(p);
+            }
+            if (sightDirty) UpdateSight();
+            if (plannedThisTick) return;
+            for (int i = 0; i < people.Count; i++)
+            {
+                int k = (i + nextPlanner) % people.Count;
+                var p = people[k];
+                if (p.bio.dead || p.due > clock + .0001f || (p.work != Work.Waiting && p.work != Work.Planning)) continue;
+                nextPlanner = (k + 1) % people.Count;
+                Decide(p);
+                break;
+            }
+        }
+
+        public string Action(Person p) => p.work switch
+        {
+            _ when p.Next >= 0 && !string.IsNullOrEmpty(p.blocked) => p.blocked,
+            Work.Idle => "Awaiting a role",
+            Work.Planning when p.load > 0 => "Finding storage",
+            Work.Planning when p.Role == Job.Lumber => "Searching for timber",
+            Work.Planning when p.Role == Job.Gatherer => "Searching for berries",
+            Work.Planning => "Considering next task",
+            Work.Waiting => p.blocked,
+            Work.Approach when p.Role == Job.Builder => "Walking to blueprint",
+            Work.Approach => p.Role == Job.Lumber ? "Walking to timber" : "Walking to berries",
+            Work.Harvesting => p.Role == Job.Lumber ? "Cutting timber" : "Gathering berries",
+            Work.Hauling => $"Delivering {p.load} {p.cargo} to " + (p.store == 0 ? "Campsite" : "Lumber Shed"),
+            Work.Unloading => p.blocked,
+            Work.SteppingAside => "Clearing storage entrance",
+            Work.Building => "Constructing Lumber Shed",
+            Work.Exploring => "Exploring " + Direction(p.destination) + " frontier",
+            Work.Returning => "Returning to camp",
+            Work.Discovering => "Awaiting discovery choice",
+            Work.Command => "On command duty",
+            _ => "Waiting"
+        };
+
+        public string Direction(int cell)
+        {
+            int dx = X(cell) - X(Home), dz = Z(cell) - Z(Home);
+            return Abs(dx) > Abs(dz) ? dx < 0 ? "western" : "eastern" : dz < 0 ? "southern" : "northern";
+        }
+    }
+}

@@ -1,0 +1,53 @@
+# Crownmere settlement playtest
+
+This slice starts on Crownmere, the west bank of seed 12. The opening has a founded campsite, Ada, Bram, Cora, Edric and Linn. Everyone starts idle. There is no survey pawn. The historical M1A sandbox remains a separate scene with its original controls.
+
+## Open the match
+
+- In Unity **6000.6.9f1**, select **Ascension → Open living settlement**, then press Play. The saved scene is [M1B Living Settlement](../../Assets/Scenes/M1B%20Living%20Settlement.unity).
+- For Windows x64 use **Ascension → Build Windows settlement** in Edit mode. This builds the one scene into a new timestamped folder under `Builds/M1B`. The project-wide scene list stays unchanged. Keep the executable beside its data folder and Unity libraries.
+- Select **Ascension → Open exploration sandbox** in Edit mode to replay M1A.
+
+## First run
+
+1. Click **Pause** for setup. Choose a roster row or click a visible person or their role label. Both open the same selector. Assign Ada and Bram to **Lumber**, Cora to **Gatherer**, Edric to **Builder** and Linn to **Scout**.
+2. Choose **Place Lumber Shed** and point to the clearing west of camp just north of the first trees. The benchmark uses tile **(14, 81)**. Click when the preview shows nine green cells and a gold door. The door faces south. Press **Esc** to leave placement.
+3. Resume. A blueprint can wait for funds. Wood becomes spendable at a real storage entrance. When 24 wood is available a Builder can claim the funded project. The reserved amount remains separate until the shed opens. Cancel an unfinished site to release it. Removing a completed shed gives no refund.
+4. Follow a worker and check their destination, current activity, cargo batch, trade skill and XP. Change a loaded worker to Idle and watch them finish that delivery. The original profession receives the XP.
+5. **Activity log** shows the latest paths, delivered quantities, and average loaded trip length. **Career** shows the selected person's history, all four trade records and the nomination hooks.
+6. The Scout searches known reachable edges. At chests, ruins, refugees and unlocked crypts choose a response in the bottom panel. Only the discoverer waits. Informational sites are recorded automatically. Welcoming three refugees increases population, while the five-person workforce remains unchanged.
+
+| Control | Effect |
+| --- | --- |
+| Left click a person, label or roster row | Inspect and choose a role |
+| Left click the minimap | Pan without revealing terrain |
+| WASD, Q / E, mouse wheel | Pan, rotate, zoom |
+| Space or Follow | Center on and follow the selected person |
+| Home, F, P | Center on camp, toggle soil, toggle pause |
+| Pause, 1x, 2x, 4x | Set simulation speed |
+| Esc | Close a panel or cancel placement |
+| Save, Load, Reset | Save locally, confirm a load or confirm a new match |
+
+Right-click has no civilian command. There is no waypoint or targeted harvest, movement, construction or exploration mode. A blueprint supplies a site to the settlement. No worker is selected for that site.
+
+## State and simulation
+
+The fixed step is 0.1 simulation seconds. People retain stable integer IDs, names, aptitude, potential, chronological role history, XP per trade and total XP. The four active professions have independent proficiency. The view binds its existing in-game bodies by ID and subscribes to `Settlement.RoleChanged`. A replacement view can change a label or attach an approved visual without replacing a person. The art hold is active. The current camp uses the existing tent site, the open shed uses the existing chest and flag, and the founders reuse the Crownmere herald.
+
+The queue is indexed by stable ticket IDs. Trees and berries enter the queue on first sight. A claim covers the node and the adjacent work tile. A role change releases the claim and cancels the route. A sealed stack, identified by owner and monotonically increasing batch number, takes priority over the next assignment. Only an active, compatible store at the actual arrival cell can settle it. Each person has at most one outstanding stack. The last settled batch and the next available unloading tick are saved.
+
+Path costs use the shipped four-neighbor grid and known walkable terrain. Cleared timber cells become traversable. The reverse store fields charge the same tile costs as the outward search. Intelligence changes the number of reachable alternatives examined and the weight of navigable distance and congestion in place of a straight grid estimate. The decision log includes outward and loaded costs, work time and projected production. Carry speed is lower than unloaded speed. A depot serves one batch per six ticks. A short detour can avoid a working neighbor. When a route closes or storage disappears, replanning preserves the cargo. One worker may request a route plan or local detour per simulation tick. Blocked jobs back off and the planning turn rotates.
+
+Blueprints protect occupied cells, existing doors and camp access. A payment belongs to the site. Changing Builders preserves the work already done. On completion, contributors earn Builder training in proportion to work. The shared stock is available across the settlement. A Lumber Shed adds one physical wood destination, with no production multiplier. Food continues to go to camp.
+
+Scouts compare the unexplored portion of circular sight at reachable known cells. Prefix counts read the fog mask alone. Previously observed terrain, known guarded sites, travel, recent stops and other Scouts' destinations affect scoring. Intelligence and scouting proficiency broaden the comparison. The selected destination doubles as a temporary reservation. Sight reveals ground along actual routes. Unique encounter IDs prevent duplicate rewards. A ruins beacon is a deliberate exception that maps surrounding ground as memory. A key opens a crypt for either 18-tile sight or speed 74 in place of 52. An exhausted Scout returns to camp and rests.
+
+## Save policy and career hooks
+
+The Windows and Editor save location is `Application.persistentDataPath/Crownmere-M1B.json`. Consecutive saves keep the previous generation at `.json.bak`. A load constructs a separate simulation, rebuilds transient path fields and checks match identity, inventory, batches, ownership, routes, construction and choices before replacing live state. Reset leaves the disk slot intact. Saved positions and progress resume at tick precision. The camera, UI selection, temporary notifications and speed are local view state.
+
+`Career.training`, `Career.stars` and `Career.title` are independent. Command appointments, recall and standing down use `Settlement.ChangeCommand`. Active command suspends routine work. Future objective systems must supply verified, distinct deed identifiers through `Council.Record`. Nominees can pursue a qualifying title at career thresholds. Match seed, potential, Luck, Development, checks, failures, offers and decisions travel with the save. The supplied odds helper remains separate from job execution. The combat-specific paths are data and eligibility hooks. No combat training, command AI, new hero visuals or signature powers are enabled by this slice.
+
+Future founding should hand the existing identity set to the idempotent founding path. An expanded workforce needs new IDs and a versioned migration of the five-founder save checks. Food currently tracks delivered stock. Growth, consumption, starvation, farming, mining and fishing work are follow-on systems.
+
+See the [measured results, captures and replay instructions](../../Review/M1B/README.md).

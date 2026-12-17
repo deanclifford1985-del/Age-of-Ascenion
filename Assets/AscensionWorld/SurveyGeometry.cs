@@ -268,6 +268,7 @@ namespace Ascension
                     scale*=.54f+.85f*patch;
                 }
                 Place(kind, p, scale, Rand()*360);
+                if (living && tree) TrackTree(i, kind, counts[kind]-1);
             }
             for (int i = 0; i < surface.Length; i++)
             {
@@ -348,6 +349,7 @@ namespace Ascension
             BuildBridges();
             foreach (var site in w.sites)
             {
+                if (living && site.k == "Berries") continue; // Depletable sites use a separate batch.
                 draw.anchor = new Vector2(site.x,site.z);
                 BuildSite(site);
             }
