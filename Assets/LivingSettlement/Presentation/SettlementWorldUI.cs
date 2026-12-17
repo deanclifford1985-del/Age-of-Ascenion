@@ -216,11 +216,15 @@ namespace Ascension
                     float half = Mathf.Clamp(210/cam.orthographicSize,12,40);
                     occupied.Add(Rect.MinMaxRect(ground.x-half,top.y,ground.x+half,ground.y));
                 }
-                homeTag=Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),Village.wagon?"Settlement Wagon":Village.HomeName+"  ·  Storage",CrownCanvas.Amber);
+                var upgrade=Village.UpgradeSite;
+                string home=Village.wagon?"Settlement Wagon":Village.HomeName+"  ·  Storage";
+                if(upgrade?.Open==true)home+="  ·  "+upgrade.progress*100/Settlement.BuildUnits+"%";
+                float height=Village.HomeTier==1?2.84f:Village.nation==Nation.Grove?5.5f:4.96f;
+                homeTag=Tag(ToUI(w.Pos(Village.Home)+Vector3.up*height),home,CrownCanvas.Amber);
                 foreach (int i in Village.projects)
                 {
                     var t = Village.jobs[i];
-                    if (t.cancelled) continue;
+                    if (t.cancelled || t.facility==Facility.Keep) continue;
                     string caption=Village.DisplayName(t.facility);
                     if(t.clearing)caption+="  ·  "+Village.ClearingStatus(t);
                     else if(!t.complete)caption+="  "+(t.progress*100/Settlement.BuildUnits)+"%";

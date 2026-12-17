@@ -92,7 +92,7 @@ namespace Ascension
             return !string.IsNullOrEmpty(p.reason) ? p.reason : $"Delivered   {p.lifetimeWood} wood    {p.lifetimeFood} food";
         }
 
-        static string DepotName(Store store)=>store.Camp?"camp":store.facility==Facility.Granary?"granary":
+        string DepotName(Store store)=>store.Camp?(Village.HomeTier==1?"camp":Village.nation==Nation.Grove?"Grove":"Keep"):store.facility==Facility.Granary?"granary":
             store.facility==Facility.Excavation?"site":"shed";
 
         bool confirmRemoval,showSites,clearFirst;
@@ -202,6 +202,11 @@ namespace Ascension
             hud.Text(R(x,y+194,448,65),confirm?warning:Village.Progress(job),18,
                 confirm?Warning:job.complete?Sea:Pale,false,Left,false,true);
             hud.Button("ViewSite",R(x,y+273,175,48),"View site");
+            if(job.complete && job.facility==Facility.Keep)
+            {
+                hud.Button("Camp",R(x+183,y+273,267,48),"Open settlement");
+                return;
+            }
             hud.Button("CancelProject",R(x+183,y+273,267,48),confirm?job.complete?"Confirm removal":"Confirm cancellation":
                 job.complete?"Remove building":"Cancel blueprint",confirm);
         }

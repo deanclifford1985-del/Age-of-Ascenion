@@ -22,6 +22,14 @@ The top bar shows residents and beds. Hover **Food** for current demand, portion
 3. One [order](../../Assets/LivingSettlement/Core/Recruitment.cs) holds its price and one bed for the quoted 60 seconds of play. A simultaneous family offer includes the held bed and its future demand. Current meal costs change only on arrival. Cancelling before arrival returns both payments and releases the bed once. Reopening the offer keeps the same candidate.
 4. If housing, food coverage or the entrance becomes unavailable, the candidate waits. Resolve the displayed reason to resume. On admission the new resident appears idle near the camp, ready to select, train or assign. A saved game keeps the same order, progress and transaction ID. The [admission tests](../../Assets/LivingSettlement/Editor/QARecruitment.cs) cover blocked arrival, payment, deferral and recovery.
 
+## Upgrading the hub
+
+Select the camp to see the settlement’s level, remaining milestones and the next price. Founding starts level 1. Completing a Cottage earns level 2. Finish two distinct non-housing types to reach level 3. A Watchtower counts once, as does each other eligible type. The settlement remembers completed types even after demolition. Existing construction records restore this progress on older saves.
+
+Confirm **Upgrade** with an assigned Builder and 360 available wood. The Builder claims a reachable work position on the original perimeter. The camp remains the same depot with the same delivery entrance. Work takes 100 seconds of base labor, modified by Building skill. Progress pauses without an active Builder. Cancelling before completion returns the reservation once. The finished Keep or Heartwood Sanctuary cannot be removed or rebuilt.
+
+A pending recruit keeps the original quote. A fresh order at tier 2 costs 32 gold and 32 food. With six residents and one spare bed, the new order requires at least 53 food in the pantry. Castle and Citadel prices are reserved for future tuning. See [upgrade checks](../../Assets/LivingSettlement/Editor/QAUpgrades.cs) and [B38 visibility tests](../../Assets/LivingSettlement/Editor/QATowers.cs).
+
 ## Food ledger
 
 The [pantry](../../Assets/LivingSettlement/Core/Pantry.cs) starts with eight food in a new match. Every 0.1 simulated seconds after deliveries, add population × the per-minute rate to the saved remainder. Each 600 units of that accumulator owes one portion. Keep the fraction. A pause stops demand. All delivered food, including meat, berries and crops, supplies the same pantry. Crops, fruit in the field and goods in transit cannot cover meals or admissions.

@@ -104,6 +104,7 @@ namespace Ascension
         };
         string ShortActivity(Person p)
         {
+            if(p.blocked.StartsWith("Waiting for ") && p.blocked.EndsWith(" to clear"))return "Path occupied";
             if(p.work==Work.Building)return $"Building  ·  {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%";
             if(p.work==Work.Hauling && Receiver(p)==null)return "Finding storage";
             if(p.work==Work.Discovering)return "Waiting for choice";
@@ -384,7 +385,7 @@ namespace Ascension
                 Marker(a,5,Village.Guarded(i)?Alert:Amber);
             }
             DrawOrders(true);
-            hud.Button("Home",R(x+10,y+195,83,31),Village.wagon?"Wagon":"Camp",false,true,16);
+            hud.Button("Home",R(x+10,y+195,83,31),Village.wagon?"Wagon":Village.HomeTier==1?"Camp":Village.nation==Nation.Grove?"Grove":"Keep",false,true,16);
             hud.Button("Surveys",R(x+97,y+195,93,31),"Scouts",false,true,16);
             if(hudMap.Contains(hud.pointer) || hud.Find("Surveys").rect.Contains(hud.pointer) || hud.focus=="Surveys")
                 hud.tip="Left-click to pan. Right-click to mark a visit or search. Open Scouts for saved sites and orders.";

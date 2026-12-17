@@ -244,7 +244,8 @@ namespace Ascension
             if(ReportActive && (reportFrame==Time.frameCount ||
                 key!="Later" && key!="Choose/0" && key!="Choose/1" &&
                 key!="ChangeChoice/-1" && key!="ChangeChoice/1"))return;
-            if(key!="Load" && key!="Reset" && key!="CancelProject" && key!="Recruit" && key!="CancelRecruit")ClearConfirmation();
+            if(key!="Load" && key!="Reset" && key!="CancelProject" && key!="Recruit" && key!="CancelRecruit" &&
+                key!="Upgrade" && key!="CancelUpgrade")ClearConfirmation();
             switch(key)
             {
                 case "Menu":OpenSheet(Sheet.Menu);break;
@@ -271,6 +272,8 @@ namespace Ascension
                 case "Camp":InspectCamp();break;
                 case "Recruit":ChangeAdmission(false);break;
                 case "CancelRecruit":ChangeAdmission(true);break;
+                case "Upgrade":RequestUpgrade(false);break;
+                case "CancelUpgrade":RequestUpgrade(true);break;
                 case "Follow":if(follow)follow=false;else FollowSelected();break;
                 case "Deselect":ClearSelection();break;
                 case "Discovery":if(Village.choices.Count>0)ShowDecision(Village.NextReport??Village.choices[0]);break;

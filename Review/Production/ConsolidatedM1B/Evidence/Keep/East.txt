@@ -1,0 +1,44 @@
+PASS   Grove settlement loaded
+PASS   Readable camp on the starting map
+PASS   Select the camp in the world and explain the five-bed limit
+PASS   Selected, assigned and dressed 1 Lumber
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Harvester
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Set plan Cottage
+PASS   Placement mode activated for Cottage
+PASS   World placement Cottage at 132, 81 Cottage  ·  Needs 80 more wood
+PASS   Selected, assigned and dressed 5 Idle
+PASS   Selected, assigned and dressed 2 Miner
+PASS   Five founders raised the full price at the original camp
+PASS   Camp shortcut with enough stock and housing
+PASS   Price shown before confirmation
+PASS   One confirmed queue and one reserved bed
+PASS   Refund in full without reroll
+PASS   New receipt, same candidate
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Load the same quoted recruit
+PASS   Arrival joins world and roster in the same update
+PASS   Selected, assigned and dressed 6 Lumber
+PASS   One intake charge and productive work
+PASS   Cottage advanced settlement, no free Keep
+PASS   Set plan LumberShed
+PASS   Placement mode activated for LumberShed
+PASS   World placement LumberShed at 144, 81 Lumber Shed  ·  Waiting for Builder  ·  0%
+PASS   Set plan Watchtower
+PASS   Placement mode activated for Watchtower
+PASS   World placement Watchtower at 138, 87 Sentinel Tree  ·  Waiting for Builder  ·  0%
+PASS   Two distinct completed types, level 3 upgrade enabled
+PASS   Confirm before commitment
+PASS   One upgrade and one wood reservation
+PASS   Refund from the camp
+PASS   Selected, assigned and dressed 4 Idle
+PASS   Paused work, open deliveries
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Work retained on reload
+PASS   Selected, assigned and dressed 5 Builder
+PASS   One hub changes tier and price at completion
+PASS   Upgraded settlement tag opens original entrance

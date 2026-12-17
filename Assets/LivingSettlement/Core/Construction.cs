@@ -70,7 +70,7 @@ namespace Ascension.Settlers
                     if(store.active && store.door==cell)return "Keep the storage entrance clear";
                 foreach(int id in projects)
                 {
-                    if(id==ignore || jobs[id].cancelled)continue;
+                    if(id==ignore || jobs[id].cancelled || jobs[id].facility==Facility.Keep && jobs[id].complete)continue;
                     if(jobs[id].access==cell)return "Keep the blueprint entrance clear";
                     if(jobs[id].clearing && Inside(map,jobs[id].cell,cell))return "Clearing already planned";
                 }
@@ -101,7 +101,8 @@ namespace Ascension.Settlers
             foreach(var p in people)
                 if(!p.bio.dead && camp.Found(p.cell) && !paths.Found(p.cell))usable=false;
             foreach(int id in projects)
-                if(!jobs[id].cancelled && camp.Found(jobs[id].access) && !paths.Found(jobs[id].access))usable=false;
+                if(!jobs[id].cancelled && (jobs[id].facility!=Facility.Keep || !jobs[id].complete) &&
+                    camp.Found(jobs[id].access) && !paths.Found(jobs[id].access))usable=false;
             if(!usable)
             {
                 Footprint(center,false);
@@ -205,7 +206,7 @@ namespace Ascension.Settlers
         {
             if ((uint)id >= jobs.Count) return false;
             var t = jobs[id];
-            if (t.type != SiteType.Project || t.cancelled) return false;
+            if (t.type != SiteType.Project || t.cancelled || t.facility==Facility.Keep && t.complete) return false;
             if (t.complete) CloseFacility(t);
             else
             {
@@ -221,6 +222,12 @@ namespace Ascension.Settlers
                 }
             }
             t.cancelled = true;
+            if(t.facility==Facility.Keep)
+            {
+                WakeBuilders();
+                visualRevision++;
+                return true;
+            }
             if(!t.clearing)Footprint(t.cell,false);
             RecheckPlot(t.cell);
             WakeBuilders();
@@ -254,7 +261,7 @@ namespace Ascension.Settlers
             Facility.LumberShed=>Rates.shed,Facility.Farm=>Rates.farm,Facility.Cottage=>Rates.cottage,
             Facility.Excavation=>Rates.excavation,Facility.Granary=>Rates.granary,
             Facility.TrainingGrounds=>Rates.grounds,Facility.ArcheryRange=>Rates.range,
-            Facility.Watchtower=>rules.growth.towerSeconds,
+            Facility.Watchtower=>rules.growth.towerSeconds,Facility.Keep=>rules.growth.keepSeconds,
             _=>throw new ArgumentOutOfRangeException(nameof(type))
         };
 
@@ -303,7 +310,8 @@ namespace Ascension.Settlers
             ReleaseWork(p);
             p.work = Work.Planning;
             p.due = clock + .2f;
-            StorageChanged();
+            if(t.facility==Facility.Keep){WakeBuilders();visualRevision++;}
+            else StorageChanged();
         }
     }
 }

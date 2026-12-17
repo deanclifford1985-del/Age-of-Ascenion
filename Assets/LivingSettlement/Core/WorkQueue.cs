@@ -7,7 +7,7 @@ namespace Ascension.Settlers
     public enum Goods { None, Wood, Food, Stone, Gold }
     public enum SiteType { Tree, Berries, Project, Stone, Gold, Deer, Fish, Crop }
     public enum Mining { Auto, Stone, Gold }
-    public enum Facility { LumberShed, Granary, Excavation, Farm, Cottage, TrainingGrounds, ArcheryRange, Watchtower }
+    public enum Facility { LumberShed, Granary, Excavation, Farm, Cottage, TrainingGrounds, ArcheryRange, Watchtower, Keep }
 
     [Serializable]
     public sealed class Ticket
@@ -32,7 +32,8 @@ namespace Ascension.Settlers
         public bool active = true;
         public Facility facility;
         public bool Camp => id == 0;
-        public string Name => Camp ? "Campsite" : Settlement.BuildingName(facility);
+        [NonSerialized] internal string promoted;
+        public string Name => Camp ? promoted??"Campsite" : Settlement.BuildingName(facility);
         public bool Accepts(Goods cargo) => active && cargo!=Goods.None && (Camp ||
             facility==Facility.LumberShed && cargo==Goods.Wood || facility==Facility.Granary && cargo==Goods.Food ||
             facility==Facility.Excavation && cargo is Goods.Stone or Goods.Gold);
@@ -141,13 +142,14 @@ namespace Ascension.Settlers
             Footprint(Home, true);
             foreach (var job in jobs)
             {
-                if (job.type == SiteType.Project) { if (!job.cancelled && !job.clearing) Footprint(job.cell, true); }
+                if (job.type == SiteType.Project) { if (!job.cancelled && !job.clearing && job.facility!=Facility.Keep) Footprint(job.cell, true); }
                 else if(job.type!=SiteType.Crop)
                 {
                     nodeAt.Add(job.cell, job);
                     if (job.type == SiteType.Tree && job.complete) cleared[job.cell] = true;
                 }
             }
+            stores[0].promoted=HomeTier==2?UpgradeName:null;
             revision = savedRevision;
             orders??=new List<Directive>();
             BindWorld();

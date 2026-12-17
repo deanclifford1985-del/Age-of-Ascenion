@@ -23,7 +23,7 @@ namespace Ascension
             bool hot=hud.Hot("Camp",r);
             hud.Skin(r,sheet==Sheet.Camp?"Selected":hot?"Hover":"Button");
             hud.Badge(R(x+10,r.y+6,41,41),"Camp",active?Sea:Amber);
-            string caption=Village.HomeTier==1?"Camp":"Keep";
+            string caption=Village.HomeTier==1?"Camp":Village.nation==Nation.Grove?(active?"Grove":"Sanctuary"):"Keep";
             int tint=sheet==Sheet.Camp?Night:Ivory;
             if(!active)hud.Text(R(x+53,r.y,126,52),caption,19,tint,true,Center,true);
             else
@@ -96,14 +96,67 @@ namespace Ascension
             CampGrowthUI(x+489,y);
         }
 
+        string UpgradeRequest=>Village.UpgradeSite is Ticket site?"CancelUpgrade/"+site.id:"Upgrade/"+Village.HomeTier;
+        void RequestUpgrade(bool cancel)
+        {
+            var site=Village.UpgradeSite;
+            if(sheet!=Sheet.Camp || cancel!=(site!=null) || site?.complete==true || !Confirm(UpgradeRequest))return;
+            if(cancel)
+            {
+                int cost=site.paid;
+                if(Village.CancelProject(site.id))living.Notice("Upgrade cancelled  ·  "+cost+" wood returned");
+            }
+            else if(Village.StartUpgrade())
+            {
+                projectIndex=Village.projects.Count-1;
+                living.Notice(Village.UpgradeName+" upgrade reserved");
+            }
+        }
+
         void CampGrowthUI(float x,float y)
         {
+            const int wide=398;
             var terms=Village.rules.growth;
-            hud.Text(R(x,y,398,39),"Settlement",24,Amber,true,Left,true);
-            hud.Text(R(x,y+58,398,69),Village.HomeName+" · "+Village.Population+" residents",19,Ivory,true,Left,false,true);
-            hud.Text(R(x,y+153,398,77),"At the "+Village.UpgradeName+", a new settler costs "+
-                terms.gold[1]+" gold and "+terms.food[1]+" food.",18,Pale,false,Left,false,true);
-            hud.Text(R(x,y+255,398,77),"An existing order keeps the price you confirmed.",18,Pale,false,Left,false,true);
+            var site=Village.UpgradeSite;
+            bool ready=site?.complete==true,busy=site?.Open==true;
+            bool prompt=confirmation==UpgradeRequest;
+            int kinds=Village.DistinctWorks;
+            bool house=Village.Earned(Facility.Cottage);
+            string title=Village.UpgradeName;
+            hud.Text(R(x,y,wide,39),"Settlement level "+Village.SettlementLevel,24,Amber,true,Left,true);
+            hud.Text(R(x,y+44,wide,32),house?"Cottage complete":"Complete one Cottage",18,house?Sea:Ivory,true);
+            string remaining=kinds>=2?"Two distinct buildings complete":kinds==1?"Build one other non-housing type":"Build two non-housing types";
+            hud.Text(R(x,y+78,wide,32),remaining,18,kinds>=2?Sea:Ivory,true);
+            hud.Meter(R(x,y+121,wide,7),((house?1:0)+Mathf.Min(2,kinds))/3f,Sea);
+            hud.ModelBadge(R(x,y+150,76,76),Facility.Keep,Amber,Village.nation);
+            hud.Text(R(x+89,y+147,wide-90,35),title,21,Amber,true,Left,true);
+            string cost=ready?"Tier 2  ·  Storage open":terms.keepWood+" wood  ·  "+terms.keepSeconds+" s base labor";
+            hud.Text(R(x+89,y+184,wide-90,33),cost,17,Ivory,true);
+            hud.Text(R(x,y+244,wide,32),ready?"Recruitment price":"Future recruitment price",18,Pale);
+            hud.Text(R(x,y+278,wide,32),terms.gold[1]+" gold + "+terms.food[1]+" food",
+                19,Sea,true);
+            if(ready)
+            {
+                hud.Text(R(x,y+333,wide,83),Village.order.Active && Village.order.tier==1?
+                    "Your current order keeps its original price. The next settler costs less.":
+                    "Your upgraded settlement accepts every delivery at the original entrance.",18,Ivory,false,Left,false,true);
+                return;
+            }
+            string reason=Village.UpgradeLock;
+            if(busy)
+            {
+                hud.Meter(R(x,y+332,wide,9),site.progress/(float)Settlement.BuildUnits,Amber);
+                hud.Text(R(x,y+352,wide,49),Village.Progress(site),18,site.owner==0?Alert:Sea,true,Center);
+            }
+            else
+            {
+                hud.Text(R(x,y+324,wide,35),"Available wood   "+Village.wood,18,Ivory,true);
+                hud.Text(R(x,y+361,wide,40),reason!=""?reason:Village.order.Active?
+                    "Current order keeps its price":"The original entrance stays open",17,reason!=""?Alert:Sea,true);
+            }
+            string legend=busy?(prompt?"Confirm refund of "+site.paid+" wood":"Cancel upgrade"):
+                prompt?"Confirm "+terms.keepWood+" wood":"Upgrade to "+title;
+            hud.Button(busy?"CancelUpgrade":"Upgrade",R(x,y+419,wide,54),legend,prompt,busy||reason=="",18);
         }
     }
 }

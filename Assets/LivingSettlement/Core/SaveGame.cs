@@ -176,8 +176,8 @@ namespace Ascension.Settlers
                     continue;
                 }
                 Require(!t.clearing || !t.complete && t.progress==0 && t.paid==0 && t.owner==0, "clearing");
-                Require((uint)t.facility<=(uint)Facility.Watchtower && unique.Contains(i) &&
-                    t.access == Door(t.cell) && (!t.complete && t.paid==0 || t.paid==Price(t.facility))
+                Require((uint)t.facility<=(uint)Facility.Keep && unique.Contains(i) &&
+                    (t.facility==Facility.Keep || t.access==Door(t.cell)) && (!t.complete && t.paid==0 || t.paid==Price(t.facility))
                     && t.laborRemainder>=0 && t.laborRemainder<BaseBuildSeconds(t.facility)*10000
                     && (!t.complete || t.laborRemainder==0) && t.progress >= 0 && t.progress <= BuildUnits && (t.progress == BuildUnits) == t.complete, "construction");
                 if (t.complete)
@@ -190,6 +190,7 @@ namespace Ascension.Settlers
                 }
                 else if (t.Open) held += t.paid;
             }
+            CheckUpgrade();
             AuditRecruits();
             Require(rocks==stone && rocks==stoneDelivered && goldDelivered==bullion && gold>=0,"minerals");
             Require(wood >= 0 && food >= 0 && woodDelivered == timber && foodDelivered == berries && FoodBalanced &&

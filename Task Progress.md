@@ -17,21 +17,21 @@
 | --- | ---: | ---: | ---: |
 | [1. M1A exploration and Crownmere](#phase-1) | 7 | 1 | 5 |
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
-| [3. M1B step 2 · Jobs and movement](#phase-3) | 6 | 0 | 2 |
+| [3. M1B step 2 · Jobs and movement](#phase-3) | 6 | 1 | 1 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
 | [5. M1B step 4 · Construction and storage](#phase-5) | 6 | 0 | 0 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
-| [7. M1B step 6 · Roster and saves](#phase-7) | 9 | 0 | 1 |
+| [7. M1B step 6 · Roster and saves](#phase-7) | 9 | 1 | 0 |
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 6 |
-| [10. Population and settlement expansion](#phase-10) | 12 | 2 | 1 |
+| [10. Population and settlement expansion](#phase-10) | 13 | 1 | 1 |
 | [11. Art and presentation](#phase-11) | 29 | 0 | 1 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **156 tasks** | **121** | **5** | **30** |
+| **156 tasks** | **122** | **6** | **28** |
 
-**Of the 30 tasks yet to start, 21 are waiting on earlier work and 9 have no open prerequisite.**
+**Of the 28 tasks yet to start, 20 are waiting on earlier work and 8 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -84,7 +84,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 3.4 | <a name="task-3-4"></a>Release reservations on cancellation or reassignment. Deliver outstanding cargo once for the original trade. | Completed | — |
 | 3.5 | <a name="task-3-5"></a>Expose the worker’s action, destination, cargo and reason for waiting. | Completed | — |
 | 3.6 | <a name="task-3-6"></a>Calculate effective skills from attributes and practice. Verify work, carrying, sight, movement and saved labor. [48 matched deliveries and 12 fog trials](Review/Production/ConsolidatedM1B/Evidence/Skills/README.md) passed on two banks. | Completed | — |
-| 3.7 | <a name="task-3-7"></a>Keep civilian attributes fixed. Measure earned practice by trade against [3.6](#task-3-6) and retest roster ranking and the portrait HUD. | Not started | — |
+| 3.7 | <a name="task-3-7"></a>Keep civilian attributes fixed. Measure earned practice by trade against [3.6](#task-3-6) and retest roster ranking and the portrait HUD. | In progress | — |
 | 3.8 | <a name="task-3-8"></a>Assign the first work target by right-click. Keep automatic work after it. Enforce 300 seconds per profession across all controls and verify the exact boundary. | Not started | — |
 
 <a name="phase-4"></a>
@@ -110,7 +110,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 5.3 | <a name="task-5-3"></a>Keep partial work through Builder changes. Return reserved wood once if construction is cancelled. | Completed | — |
 | 5.4 | <a name="task-5-4"></a>A finished Lumber Shed accepts wood. [10.7](#task-10-7) adds other stores. Camp remains the shared fallback. | Completed | — |
 | 5.5 | <a name="task-5-5"></a>Reroute loaded workers after shed loss. Prevent duplicate payment, refunds or lost cargo. | Completed | — |
-| 5.6 | <a name="task-5-6"></a>Build [B38](Review/Production/ConsolidatedM1B/Evidence/Towers/Catalog.png) with a Builder. [Crown](Review/Production/ConsolidatedM1B/Evidence/Towers/Crown.png) and [Grove fixture](Review/Production/ConsolidatedM1B/Evidence/Towers/Grove.png) passed the [west](Review/Production/ConsolidatedM1B/Evidence/Towers/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Towers/East.txt) Windows runs. [25 checks](Review/Production/ConsolidatedM1B/Evidence/Towers/Towers.txt) cover terrain, overlapping vision, fog memory and rebuilds. | Completed | — |
+| 5.6 | <a name="task-5-6"></a>Build [B38](Review/Production/ConsolidatedM1B/Evidence/Towers/Catalog.png) with a Builder. [Watchtower](Review/Production/ConsolidatedM1B/Evidence/Keep/Watchtower.png) and [Sentinel Tree](Review/Production/ConsolidatedM1B/Evidence/Keep/Sentinel.png) passed the [west](Review/Production/ConsolidatedM1B/Evidence/Towers/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Towers/East.txt) Windows runs. [25 checks](Review/Production/ConsolidatedM1B/Evidence/Towers/Towers.txt) cover terrain, overlapping vision, fog memory and rebuilds. | Completed | — |
 
 <a name="phase-6"></a>
 
@@ -142,7 +142,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 7.7 | <a name="task-7-7"></a>Document future promotion, title, role-change and save migration hooks. | Completed | — |
 | 7.8 | <a name="task-7-8"></a>Protect original saves and backups. [Pack and validate fog and jobs](Review/Production/PlayReview/README.md#saved-games) without changing queue order, storage or credit. | Completed | — |
 | 7.9 | <a name="task-7-9"></a>Rank all residents before paging by five jobs or four methods. Ties use person ID. Verify [keyboard, pointer, selection and Compare](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-720.txt) with twelve residents and a page-two expert. | Completed | — |
-| 7.10 | <a name="task-7-10"></a>Migrate saved commitments, practice, attributes and service receipts. Test legacy civilians, veterans, interrupted training, graduation and replay. | Not started | [3.7](#task-3-7), [3.8](#task-3-8), [12.10](#task-12-10) |
+| 7.10 | <a name="task-7-10"></a>V4 control saves captured at five points on each bank. Migrate commitments, practice, attributes and permanent service receipts. Test interrupted training and replays. | In progress | [3.7](#task-3-7), [3.8](#task-3-8), [12.10](#task-12-10) |
 
 <a name="phase-8"></a>
 
@@ -197,13 +197,13 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 10.3 | <a name="task-10-3"></a>Consume delivered food at the [live trial rate](Docs/M1B/POPULATION.md). Preserve fractional demand, missed portions and recovery. | Completed | — |
 | 10.4 | <a name="task-10-4"></a>[Families](#task-14-9) cost food. [Paid residents](Docs/M1B/POPULATION.md) reserve gold, food and a bed. [West](Review/Production/ConsolidatedM1B/Evidence/Recruitment/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Recruitment/East.txt) passed 24 Windows checks each, including [quote](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Quote.png), [reservation](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Reserved.png), refund, reload and [first job](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Greta.png). | Completed | — |
 | 10.5 | <a name="task-10-5"></a>[Deploy the Crown wagon](Review/Production/Founding/README.md) with one workforce, stock and entrance. Preserve the campsite quick start. | Completed | — |
-| 10.6 | <a name="task-10-6"></a>Upgrade B02 to B03 in place at settlement level 3. Keep the depot open, preserve existing recruitment quotes and apply the lower price to future orders. Require Builder labor. | In progress | — |
+| 10.6 | <a name="task-10-6"></a>[Level 3](Review/Production/ConsolidatedM1B/Evidence/Keep/Level3.png) unlocks the [Keep](Review/Production/ConsolidatedM1B/Evidence/Keep/Keep.png) or [Heartwood Sanctuary](Review/Production/ConsolidatedM1B/Evidence/Keep/Sanctuary.png). [39 checks](Review/Production/ConsolidatedM1B/Evidence/Keep/Upgrades.txt) verified continuous hauling, saved Builder labor and a [discount](Review/Production/ConsolidatedM1B/Evidence/Keep/Discount.png) only on new orders. [43 Crown](Review/Production/ConsolidatedM1B/Evidence/Keep/West.txt) and [44 Grove fixture](Review/Production/ConsolidatedM1B/Evidence/Keep/East.txt) Windows checks passed. | Completed | — |
 | 10.7 | <a name="task-10-7"></a>Accept compatible loads at camp, Lumber Shed, Granary or Excavation Site. Check storage opening, removal, loaded rerouting and a single credit. | Completed | — |
 | 10.8 | <a name="task-10-8"></a>Plant a fertile Farm, work elsewhere while crops grow, return for harvest and physically deliver grain. Preserve the field timer and carried grain through reload or Farm loss. | Completed | — |
 | 10.9 | <a name="task-10-9"></a>Reserve a discovered shore and bring catches to food storage. Verify missing tackle, route loss, competition, exhaustion and partial final catches on both banks. | Completed | — |
 | 10.10 | <a name="task-10-10"></a>Assign a Miner to Auto, Stone or Gold. Exhaust finite deposits and account for delivered stone and treasury gold. | Completed | — |
 | 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
-| 10.12 | <a name="task-10-12"></a>Repeat cross-bank tests for job skills, commitment, resource recovery, housing, payment, vision, Keep, training, migration and player feedback. Retain the initial [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt) as a control. | In progress | [10.6](#task-10-6), [12.8](#task-12-8), [12.9](#task-12-9), [7.10](#task-7-10), [11.30](#task-11-30) |
+| 10.12 | <a name="task-10-12"></a>Repeat cross-bank tests for job skills, commitment, resource recovery, housing, payment, vision, Keep, training, migration and player feedback. Retain the initial [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt) as a control. | In progress | [12.8](#task-12-8), [12.9](#task-12-9), [7.10](#task-7-10), [11.30](#task-11-30) |
 | 10.13 | <a name="task-10-13"></a>Future military hiring is separate from rescued families and paid camp settlers. The earlier [606775b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/606775b) forecast is historical. Its automatic purchases and outside hiring rules are retired. | Not started | — |
 | 10.14 | <a name="task-10-14"></a>Verify five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
 | 10.15 | <a name="task-10-15"></a>Use one [Harvester](Docs/M1B/JOB_SKILLS.md) assignment for berries, crops, deer and fish. Preserve method history, XP, routes, claims and load identity under [migration](#food-migration). | Completed | — |

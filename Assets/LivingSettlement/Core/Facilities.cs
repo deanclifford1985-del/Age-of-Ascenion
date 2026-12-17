@@ -11,6 +11,7 @@ namespace Ascension.Settlers
             Facility.Excavation=>rules.excavationWood, Facility.Farm=>rules.farmWood,
             Facility.Cottage=>rules.cottageWood, Facility.TrainingGrounds=>rules.groundsWood,
             Facility.ArcheryRange=>rules.rangeWood,Facility.Watchtower=>rules.growth.towerWood,
+            Facility.Keep=>rules.growth.keepWood,
             _=>throw new ArgumentOutOfRangeException(nameof(type))
         };
 
@@ -26,7 +27,8 @@ namespace Ascension.Settlers
         }
 
         public bool HasBuilder=>people.Exists(p=>!p.bio.dead && !p.bio.commanding && p.Role==Job.Builder && !p.Enrolled);
-        public string DisplayName(Facility type)=>nation==Nation.Grove && type==Facility.Watchtower?"Sentinel Tree":BuildingName(type);
+        public string DisplayName(Facility type)=>nation==Nation.Grove && type==Facility.Watchtower?"Sentinel Tree":
+            type==Facility.Keep?UpgradeName:BuildingName(type);
 
         // Completed receipts survive demolition and reload. Multiple copies
         // (including a rebuild) are one milestone per type, never one per site.
@@ -40,6 +42,7 @@ namespace Ascension.Settlers
         public string Locked(Facility type)
         {
             if(!founded)return "Found the campsite first";
+            if(type==Facility.Keep)return "Upgrade at the camp";
             if((uint)type>(uint)Facility.Watchtower)return "Unknown building";
             if(type==Facility.Watchtower && !HasBuilder)return "Assign a Builder first";
             if(type!=Facility.TrainingGrounds && type!=Facility.ArcheryRange)return "";
@@ -59,6 +62,7 @@ namespace Ascension.Settlers
             Facility.Cottage=>"Room for "+rules.cottageCapacity+" residents",
             Facility.TrainingGrounds=>"Trains melee soldiers",
             Facility.ArcheryRange=>"Trains archers",
+            Facility.Keep=>"Settlement hub  ·  All deliveries welcome",
             Facility.Watchtower=>"Watches up to "+rules.growth.towerSight+" tiles  ·  Terrain blocks sight",
             _=>""
         };
@@ -104,7 +108,8 @@ namespace Ascension.Settlers
         static bool Depot(Facility type)=>type is Facility.LumberShed or Facility.Granary or Facility.Excavation;
         void OpenFacility(Ticket t)
         {
-            if(Depot(t.facility))
+            if(t.facility==Facility.Keep)stores[0].promoted=UpgradeName;
+            else if(Depot(t.facility))
                 stores.Add(new Store{id=t.id+1,cell=t.cell,door=t.access,facility=t.facility});
             else if(t.facility==Facility.Farm)
             {

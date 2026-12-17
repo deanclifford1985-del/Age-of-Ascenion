@@ -128,7 +128,14 @@ namespace Ascension
                 for(int j=0;j<limit && !done();j++)
                 {
                     living.Advance(Settlement.Step);
-                    if(resolve)Answer();
+                    if(resolve)
+                    {
+                        if(ShowcasePlayer.Option("-campProbe"))
+                        {
+                            while(Village.NextReport is Decision pending)Village.Later(pending.site);
+                        }
+                        else Answer();
+                    }
                 }
                 living.SetRate(0);
                 if(!done())
@@ -275,6 +282,12 @@ namespace Ascension
             }
             if(ShowcasePlayer.Option("-campProbe"))
             {
+                if(ShowcasePlayer.Option("-groveFixture"))
+                {
+                    Settlement.Start(w,Nation.Grove,Village.east).Save(living.testSlot);
+                    Check(living.LoadGame() && Village.nation==Nation.Grove,"Grove settlement loaded");
+                    living.SetRate(0);
+                }
                 yield return DrawFrame(4);
                 Check(homeTag.width>0,"Readable camp on the starting map");
                 yield return TapAt(homeTag.center*Scale);
@@ -295,7 +308,7 @@ namespace Ascension
                 yield return TapAt(MapAt(Site(1,78)),MouseButton.Right);
                 yield return Tap("Visit");
                 int deposit=Site(0,78);
-                AdvanceTo(()=>Village.Node(deposit)!=null,2000,false);
+                AdvanceTo(()=>Village.Node(deposit)!=null && Village.ticks>=3000,4000);
                 yield return Role(5,Job.Idle);
                 yield return Role(2,Job.Miner);
                 yield return Tap("Mining/2");
@@ -341,6 +354,68 @@ namespace Ascension
                 Capture("Camp-NewWorker");
                 Check(Village.recruitmentGold==40 && Village.recruitmentFood==40 && Village.GoldBalanced &&
                     Village.FoodBalanced && Village.Find(6).bio.xp>0,"One intake charge and productive work");
+                if(ShowcasePlayer.Option("-upgradeProbe"))
+                {
+                    int anchor=Village.Home;
+                    int depot=Village.HomeDoor;
+                    Check(Village.SettlementLevel==2 && Village.UpgradeSite==null,
+                        "Cottage advanced settlement, no free Keep");
+                    yield return Tap("Deselect");
+                    yield return Build(Facility.LumberShed,PlotNear(Facility.LumberShed,anchor-6*d));
+                    AdvanceTo(()=>Village.Built(Facility.LumberShed)==1,3300);
+                    yield return Build(Facility.Watchtower,PlotNear(Facility.Watchtower,anchor+6*w.n));
+                    AdvanceTo(()=>Village.SettlementLevel==3 && Village.wood>=360,15000);
+                    yield return Tap("Camp");
+                    Check(hud.Find("Upgrade").key!=null && Village.UpgradeLock=="" && Village.HomeTier==1,
+                        "Two distinct completed types, level 3 upgrade enabled");
+                    NonOverlapping();
+                    Capture("Keep-Ready");
+                    int available=Village.wood;
+                    yield return Tap("Upgrade");
+                    Check(Village.wood==available && Village.UpgradeSite==null,"Confirm before commitment");
+                    yield return Tap("Upgrade");
+                    Check(Village.UpgradeSite!=null && Village.heldWood==360 && Village.wood==available-360 &&
+                        hud.Find("Upgrade").key==null,"One upgrade and one wood reservation");
+                    yield return Tap("CancelUpgrade");
+                    yield return Tap("CancelUpgrade");
+                    Check(Village.UpgradeSite==null && Village.heldWood==0 && Village.wood==available,"Refund from the camp");
+                    yield return Tap("Upgrade");
+                    yield return Tap("Upgrade");
+                    AdvanceTo(()=>Village.UpgradeSite.progress>=180);
+                    yield return Tap("Close");
+                    yield return Role(4,Job.Idle);
+                    int labor=Village.UpgradeSite.progress;
+                    int trade=Village.woodDelivered;
+                    AdvanceTo(()=>Village.woodDelivered>trade,2400);
+                    Check(labor==Village.UpgradeSite.progress && Village.HomeDoor==depot,"Paused work, open deliveries");
+                    yield return SaveAndLoad();
+                    yield return Tap("Camp");
+                    Check(Village.UpgradeSite.progress==labor && Village.UpgradeSite.owner==0,"Work retained on reload");
+                    Capture("Keep-Waiting");
+                    yield return Tap("Close");
+                    yield return Role(5,Job.Builder);
+                    AdvanceTo(()=>Village.UpgradeSite.progress>=650);
+                    yield return Tap("Camp");
+                    yield return DrawFrame();
+                    Capture("Keep-Working");
+                    AdvanceTo(()=>Village.HomeTier==2);
+                    yield return DrawFrame(6);
+                    Check(Village.Home==anchor && Village.HomeDoor==depot && Village.heldWood==0 &&
+                        Village.Quote.priceFood==32 && Village.Quote.priceGold==32 &&
+                        hud.Find("Upgrade").key==null && hud.Find("CancelUpgrade").key==null && yards.Count==3,
+                        "One hub changes tier and price at completion");
+                    Capture("Keep-Discount");
+                    yield return Tap("Close");
+                    yield return Tap("Home");
+                    focus=w.Pos(anchor);
+                    cam.orthographicSize=7;
+                    yield return DrawFrame(12);
+                    Capture("Keep-Finished");
+                    yield return TapAt(homeTag.center*Scale);
+                    Check(sheet==Sheet.Camp && Village.UpgradeSite.complete && Village.GoldBalanced && Village.FoodBalanced,
+                        "Upgraded settlement tag opens original entrance");
+                    Village.Validate();
+                }
                 Debug.Log("TRIAL CAMP PASS "+checks+" checks, "+Screen.width+" x "+Screen.height);
                 yield break;
             }

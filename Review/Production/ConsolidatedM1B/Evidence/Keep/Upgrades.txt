@@ -1,0 +1,42 @@
+39 passed, 0 failed
+PASS Wagon cannot upgrade
+PASS West original camp, independent level, no second hub
+PASS Rebuilding one type cannot advance a level
+PASS First Cottage plus repeated sheds is level 2
+PASS Cottage plus tower plus shed unlocks the upgrade without applying the discount
+PASS Demolition removes current benefits but preserves settlement level
+PASS Legacy completion receipts restore milestones, no upgrade before affordability
+PASS Inaccessible upgrade rejects before payment
+PASS One reservation and a separate reachable workplace, no expanded footprint
+PASS No timer completion while Builder is absent, loaded trips continue
+PASS Cancelled upgrade refunds once and cannot remove the original camp
+PASS Assigning a Builder permits a new upgrade
+PASS Physical labor persists
+PASS Begin a full-price admission before upgrading
+PASS Upgrade preserves the in-flight quote, route and depot while future prices change
+PASS Completed upgrade cannot be repeated, removed or placed in the field
+PASS West original terms True tier 1, 40 and 40, deliveries +59 wood and +40 food, quote 53, store Keep, food worker Gathering berries
+PASS Next confirmation pays the lower price
+PASS Both receipts balance with distinct quoted tiers, one completed upgrade
+PASS Reject a saved upgrade occupying the hauling door
+MEASURE West Keep, settlement level 3, tier 2, 360 wood, receipts 40 and 32, 7 residents
+PASS East original camp, independent level, no second hub
+PASS Rebuilding one type cannot advance a level
+PASS First Cottage plus repeated sheds is level 2
+PASS Cottage plus tower plus shed unlocks the upgrade without applying the discount
+PASS Demolition removes current benefits but preserves settlement level
+PASS Legacy completion receipts restore milestones, no upgrade before affordability
+PASS Inaccessible upgrade rejects before payment
+PASS One reservation and a separate reachable workplace, no expanded footprint
+PASS No timer completion while Builder is absent, loaded trips continue
+PASS Cancelled upgrade refunds once and cannot remove the original camp
+PASS Assigning a Builder permits a new upgrade
+PASS Physical labor persists
+PASS Begin a full-price admission before upgrading
+PASS Upgrade preserves the in-flight quote, route and depot while future prices change
+PASS Completed upgrade cannot be repeated, removed or placed in the field
+PASS East original terms True tier 1, 40 and 40, deliveries +53 wood and +32 food, quote 53, store Heartwood Sanctuary, food worker Walking to berries
+PASS Next confirmation pays the lower price
+PASS Both receipts balance with distinct quoted tiers, one completed upgrade
+PASS Reject a saved upgrade occupying the hauling door
+MEASURE East Heartwood Sanctuary, settlement level 3, tier 2, 360 wood, receipts 40 and 32, 7 residents

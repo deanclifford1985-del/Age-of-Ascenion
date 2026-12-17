@@ -118,11 +118,21 @@ namespace Ascension.Workshop
 
             // Sink a shallow foundation into the slopes. No colliders or NavMesh
             // components are created here. The simulation owns all occupancy.
-            Box(V(0,-.137f,0),V(2.73f,.466f,2.64f),farm?Loam:use==Facility.Excavation?Slate:0x906241);
+            if(use==Facility.Watchtower || use==Facility.Keep)
+                Terrace(s,nation==Nation.Grove,use==Facility.Keep);
+            else Box(V(0,-.137f,0),V(2.73f,.466f,2.64f),farm?Loam:use==Facility.Excavation?Slate:0x906241);
             switch(use)
             {
+                case Facility.Keep:
+                    if(nation==Nation.Grove)Sanctuary(s);
+                    else
+                    {
+                        Fort(s);
+                        Flag(V(0,3.532f,.39f),1.012f);
+                    }
+                    break;
                 case Facility.Watchtower:
-                    if(nation==Nation.Grove)Sentinel(s,false);
+                    if(nation==Nation.Grove)Sentinel(s);
                     else
                     {
                         Watch(s);

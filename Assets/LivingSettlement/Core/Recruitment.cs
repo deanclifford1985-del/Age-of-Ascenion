@@ -49,9 +49,6 @@ namespace Ascension.Settlers
 
     public sealed partial class Settlement
     {
-        public int HomeTier=>1;
-        public string HomeName=>nation==Nation.Grove?"Sacred Clearing":"Encampment";
-        public string UpgradeName=>nation==Nation.Grove?"Heartwood Sanctuary":"Keep";
         const int RecruitmentKey=3000000;
         public int growthSchema, admissionSerial, paidArrivals, recruitmentFood, recruitmentGold, otherGold;
         public RecruitOrder order;
