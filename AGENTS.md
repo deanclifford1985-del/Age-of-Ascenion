@@ -26,3 +26,5 @@ This is an instruction for requested work. It does not install a watcher or back
 ## Approved visual direction • 16 December 2026
 
 The development branch records [these references](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts) as approved. The twelve sheets at the linked commit are the permanent visual foundation. Read ART_DIRECTION.md and inspect the relevant PNG sheets first. Grove cavalry are Centaurs and ranged infantry are Dryads. Preserve existing scene references and unit identity. Never reintroduce the retired pack from older branches.
+
+For settlement and building work, read the [Crown and Grove architecture brief](Docs/Production/BUILDINGS.md) before tasks 10.5, 10.6, 11.7 and 11.8. Use the paired building IDs when recording new art references.

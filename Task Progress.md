@@ -258,6 +258,6 @@ The current build supports nominations and saved offers. Playable hero abilities
 | Inventory and XP | The 20-minute simulation reconciled 856 wood and 128 food with node depletion, cargo and trade XP. |
 | Windows | Build and Editor Console showed zero errors and warnings. Both Windows tests exited successfully. Direct3D 12 logged an info-queue diagnostic. Direct3D 11 ran without it. Both ran in hidden windows. |
 
-**Repository references** · [M1A review](docs/PROJECT_STATUS.md) · [Exploration tests](Review/M1A/Tests/README.md) · [M1B brief](Docs/M1B/IMPLEMENTATION.md) · [Career and hero rules](Docs/M1B/ASCENSION_RULES.md) · [Art references](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/ART_DIRECTION.md)
+**Repository references** · [Building catalog](Docs/Production/BUILDINGS.md) · [M1A review](docs/PROJECT_STATUS.md) · [Exploration tests](Review/M1A/Tests/README.md) · [M1B brief](Docs/M1B/IMPLEMENTATION.md) · [Career and hero rules](Docs/M1B/ASCENSION_RULES.md) · [Art references](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/ART_DIRECTION.md)
 
 **Updating the tracker** · Keep existing IDs stable. When a task finishes, update its status, remove its ID from dependent rows, refresh the counts and record the supporting build or test.
