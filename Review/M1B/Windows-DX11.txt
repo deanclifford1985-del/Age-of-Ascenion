@@ -1,0 +1,9 @@
+Extracted Windows archive, hidden window with explicit camera output
+Command   "Age of Ascension.exe" -verifySettlement -force-d3d11 -screen-fullscreen 0 -screen-width 1920 -screen-height 1080
+Forcing GfxDevice: Direct3D 11
+    Version:  Direct3D 11.0 [level 11.1]
+M1B START  Unity 6000.6.9f1, 1920 x 1080, NVIDIA GeForce RTX 3070 Laptop GPU, five idle founders
+M1B FOREST  222/361 canopy samples near 13,76
+M1B GAMEPLAY PASS  100.0s at 4x, 192 wood delivered, 168 free, 80 food, 1 shed, 6739 new tiles, 3 decisions, snapshot restored
+M1B RENDER PASS  Player-20261217-000524.png
+Process exit 0

@@ -1,0 +1,7 @@
+PASS  Minimap center pans without revealing
+PASS  QA reveal
+PASS  Route in motion
+PASS  Next map cancels movement and reveal
+PASS  Island #12
+PASS  Swap & reset
+PASS  Restart preserves side and clears QA

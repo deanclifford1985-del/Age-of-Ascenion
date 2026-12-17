@@ -1,0 +1,44 @@
+[
+  {
+    "fullName": "Ascension.Tests.SettlementTests.Crownmere(\"Careers\")",
+    "status": "Passed",
+    "duration": 0.0203109,
+    "message": null,
+    "stackTrace": null
+  },
+  {
+    "fullName": "Ascension.Tests.SettlementTests.Crownmere(\"Jobs\")",
+    "status": "Passed",
+    "duration": 0.02921,
+    "message": null,
+    "stackTrace": null
+  },
+  {
+    "fullName": "Ascension.Tests.SettlementTests.Crownmere(\"Harvest\")",
+    "status": "Passed",
+    "duration": 0.1998105,
+    "message": null,
+    "stackTrace": null
+  },
+  {
+    "fullName": "Ascension.Tests.SettlementTests.Crownmere(\"Construction\")",
+    "status": "Passed",
+    "duration": 0.0769371,
+    "message": null,
+    "stackTrace": null
+  },
+  {
+    "fullName": "Ascension.Tests.SettlementTests.Crownmere(\"Exploration\")",
+    "status": "Passed",
+    "duration": 0.219218,
+    "message": null,
+    "stackTrace": null
+  },
+  {
+    "fullName": "Ascension.Tests.SettlementTests.Crownmere(\"Integration\")",
+    "status": "Passed",
+    "duration": 0.9282546,
+    "message": null,
+    "stackTrace": null
+  }
+]
