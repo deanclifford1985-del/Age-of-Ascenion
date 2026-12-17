@@ -21,13 +21,13 @@
 | [7. M1B step 6 · Roster and saves](#phase-7) | 7 | 0 | 0 |
 | [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 3 | 0 | 5 |
-| [10. Population and settlement expansion](#phase-10) | 0 | 0 | 12 |
-| [11. Art and presentation](#phase-11) | 9 | 5 | 2 |
+| [10. Population and settlement expansion](#phase-10) | 1 | 1 | 10 |
+| [11. Art and presentation](#phase-11) | 10 | 4 | 2 |
 | [12. Military careers and Field Generals](#phase-12) | 1 | 0 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **108 tasks** | **63** | **6** | **39** |
+| **108 tasks** | **65** | **6** | **37** |
 
-**Of the 39 tasks yet to start, 27 are waiting on earlier work and 12 have no open prerequisite.**
+**Of the 37 tasks yet to start, 24 are waiting on earlier work and 13 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -174,11 +174,11 @@ The current build tracks delivered food and population. Food consumption, popula
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 10.1 | <a name="task-10-1"></a>Define food demand, shortages, recruitment, refugee roles and the rules for population growth. | Not started | — |
-| 10.2 | <a name="task-10-2"></a>Migrate five-founder saves so new people can join without changing existing IDs or careers. | Not started | [10.1](#task-10-1) |
-| 10.3 | <a name="task-10-3"></a>Consume stored food over time and show demand, reserves and shortage effects. | Not started | [10.1](#task-10-1) |
+| 10.1 | <a name="task-10-1"></a>Define [food demand, shortages and growth](Docs/M1B/POPULATION.md). Test recruitment coverage and refugee counting without changing live rates. | Completed | — |
+| 10.2 | <a name="task-10-2"></a>Migrate five-founder saves so new people can join without changing existing IDs or careers. | Not started | — |
+| 10.3 | <a name="task-10-3"></a>Consume stored food over time and show demand, reserves and shortage effects. | Not started | — |
 | 10.4 | <a name="task-10-4"></a>Add recruitment and population growth. Test new workers and older saves together. | Not started | [10.2](#task-10-2), [10.3](#task-10-3) |
-| 10.5 | <a name="task-10-5"></a>Add wagon-to-camp founding for the wider scenario without duplicating settlers or replacing the quick start. | Not started | — |
+| 10.5 | <a name="task-10-5"></a>Add wagon-to-camp founding for the wider scenario without duplicating settlers or replacing the quick start. | In progress | — |
 | 10.6 | <a name="task-10-6"></a>Let the camp develop into a functional Keep and preserve storage access through the upgrade. | Not started | [10.5](#task-10-5) |
 | 10.7 | <a name="task-10-7"></a>Define storage rules for additional resources and test delivery when a store closes. | Not started | — |
 | 10.8 | <a name="task-10-8"></a>Use soil fertility for farming and connect yields to food storage. | Not started | [10.7](#task-10-7) |
@@ -201,8 +201,8 @@ The current build tracks delivered food and population. Food consumption, popula
 | 11.4 | <a name="task-11-4"></a>Check Grove silhouettes and team recognition alongside the Crown roles. | Completed | — |
 | 11.5 | <a name="task-11-5"></a>Test idle, walk, run, carry, chop, gather, lift, deposit, build, scout, turn and wait poses. | Completed | — |
 | 11.6 | <a name="task-11-6"></a>Replace temporary unit visuals through the existing ID and role events. Verify careers and routes survive swaps. | Completed | — |
-| 11.7 | <a name="task-11-7"></a>Replace the temporary shed marker and review building, portrait and interface consistency. | In progress | — |
-| 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | In progress | [11.7](#task-11-7) |
+| 11.7 | <a name="task-11-7"></a>Replace the shed marker with a working building and review [founder portraits, camp and UI](Review/Production/Founders/README.md). | Completed | — |
+| 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | In progress | — |
 | 11.9 | <a name="task-11-9"></a>Review Rank I body silhouettes, gear sockets and all 15 body LOD imports in the isolated Unity scene. | Completed | — |
 | 11.10 | <a name="task-11-10"></a>Model and check the five Crown civilian professions at visual ranks II to IV. | Completed | — |
 | 11.11 | <a name="task-11-11"></a>Check the seven priority Grove designs, including four-legged Centaurs and the Ancient Treewalker IV. | Completed | — |
@@ -210,7 +210,7 @@ The current build tracks delivered food and population. Food consumption, popula
 | 11.13 | <a name="task-11-13"></a>Produce remaining Grove command, infantry and worker variants for the full showcase. | In progress | — |
 | 11.14 | <a name="task-11-14"></a>Create a navigable gallery with all 144 entries, label toggle, action playback and LOD controls. | In progress | — |
 | 11.15 | <a name="task-11-15"></a>Measure 50, 100, 250 and 500 visible models, including mixed armies. | Not started | [11.14](#task-11-14) |
-| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | Not started | [11.7](#task-11-7) |
+| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | Not started | — |
 
 <a name="phase-12"></a>
 

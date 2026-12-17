@@ -6,6 +6,7 @@ Shader "Ascension/Workshop"
         _NormalMap ("Relief", 2D) = "bump" {}
         _Surface ("Occlusion Roughness Metal", 2D) = "white" {}
         _Profile ("Outfit, rank, variant, trim", Vector) = (0,1,0,0)
+        _Founder ("Founding household", Float) = 0
         _Hair ("Hair", Color) = (1,1,1,1)
         _Skin ("Skin", Color) = (1,1,1,1)
         _Paint ("Sculpted accessories", Float) = 0
@@ -29,7 +30,7 @@ Shader "Ascension/Workshop"
             TEXTURE2D(_Surface); SAMPLER(sampler_Surface);
             CBUFFER_START(UnityPerMaterial)
                 float4 _Profile, _Hair, _Skin;
-                float _Paint, _DepthLift;
+                float _Paint, _DepthLift, _Founder;
             CBUFFER_END
             struct In
             {
@@ -102,6 +103,40 @@ Shader "Ascension/Workshop"
                     float luminance=max(max(c.r,c.g),c.b);
                     float3 thread=rank==3 && _Profile.z==1 ? cream*.86 : royal;
                     c=lerp(c,thread*(.25+luminance),coat);
+                }
+                // Dye in bind space, so the folds, trim and weave follow the cloth.
+                // The same personal headscarf remains recognisable across assignments.
+                if (_Founder>0)
+                {
+                    float edge=step(.8,y);
+                    float cloth=blue;
+                    if (_Founder==1 || _Founder==3)
+                    {
+                        float3 accent=_Founder==1?float3(.029,.13,.43):float3(1.18,1.03,.86);
+                        float3 lace=_Founder==1?float3(1.15,.71,.18):float3(.042,.17,.63);
+                        float border=1.-smoothstep(.003,.009,abs(p.z-.047-.044*(y-.8)));
+                        float3 scarf=lerp(accent,lace,border)*(.26+.94*c.b);
+                        c=lerp(c,scarf,cloth*smoothstep(.766,.806,y));
+                        if(cut==2)
+                        {
+                            float skirt=step(.198,y)*step(y,.536);
+                            c=lerp(c,float3(.246,.094,.042)*(.42+c.b),skirt*max(blue,linen));
+                            float weave=sin(p.x*126)*sin(y*152);
+                            float3 apron=lerp(float3(.103,.165,.293),float3(.42,.61,.96),.46+.43*weave);
+                            c=lerp(c,apron,skirt*linen*step(abs(p.x),.112));
+                        }
+                        if(cut==3)c=lerp(c,float3(.53,.182,.07)*(.3+c.b),step(.17,y)*step(y,.48)*blue);
+                        if(_Founder==3 && cut==1)c=lerp(c,royal*(.18+c.b*.94),blue*step(y,.371));
+                    }
+                    else
+                    {
+                        float3 cap=_Founder==2?float3(.088,.235,.665):_Founder==4?float3(.392,.15,.062):float3(.54,.69,.78);
+                        float above=smoothstep(.905,.922,y);
+                        float ribbon=1.-smoothstep(.002,.007,abs(y-.934-p.x*.1));
+                        float3 newHue=lerp(cap,_Founder==5?royal:float3(1.13,.818,.285),ribbon);
+                        float weave=lerp(.3+.72*c.b,.14+c.g*.97,linen);
+                        c=lerp(c,newHue*weave,max(blue,linen)*above);
+                    }
                 }
                 return c;
             }

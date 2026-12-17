@@ -51,6 +51,7 @@ namespace Ascension.Workshop
                 1=>new Color(.81f,.73f,.67f), 2=>new Color(.95f,.87f,.82f),4=>new Color(.71f,.62f,.54f),
                 _=>Color.white
             };
+            properties.SetFloat("_Founder",person);
             properties.SetColor("_Hair",hair);
             properties.SetColor("_Skin",skin);
             properties.SetVector("_Profile",new Vector4(dye,rank,trim,grove?1:0));

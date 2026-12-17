@@ -106,6 +106,14 @@ namespace Ascension
             return Village.Action(p);
         }
 
+        void Portrait(int id,Rect bounds,int border)
+        {
+            if (Event.current.type!=EventType.Repaint || !residents.TryGetValue(id,out var view) || !view.portrait) return;
+            Bar(bounds,border);
+            var inside=new Rect(bounds.x+1,bounds.y+1,bounds.width-2,bounds.height-2);
+            GUI.DrawTexture(inside,view.portrait,ScaleMode.ScaleAndCrop,false);
+        }
+
         void RosterUI()
         {
             var r = RosterPanel;
@@ -122,10 +130,11 @@ namespace Ascension
                 bool hover = row.Contains(Event.current.mousePosition);
                 Bar(row,selected ? 0x214759 : hover ? Slate : Quiet);
                 if (selected) Bar(new Rect(row.x,row.y,3,row.height),Aqua);
-                TextAt(row.x+10,row.y+4,101,p.Name,16,selected ? Aqua : Cream,true);
-                TextAt(row.x+106,row.y+5,89,residents[p.Id].role,14,Gold,true);
+                Portrait(p.Id,new Rect(row.x+7,row.y+7,44,44),selected?Gold:Rule);
+                TextAt(row.x+58,row.y+4,71,p.Name,p.Name.Length>7?13:16,selected ? Aqua : Cream,true);
+                TextAt(row.x+129,row.y+5,79,residents[p.Id].role,13,Gold,true);
                 Label(new Rect(row.xMax-56,row.y+4,48,24),"Lv "+p.bio.Level,13,Muted,false,TextAnchor.MiddleRight);
-                TextAt(row.x+10,row.y+28,row.width-15,Compact(p),13,p.work == Work.Waiting ? Alert : Muted);
+                TextAt(row.x+58,row.y+28,row.width-61,Compact(p),12,p.work == Work.Waiting ? Alert : Muted);
                 if (GUI.Button(row,GUIContent.none,GUIStyle.none)) InspectPerson(p.Id);
             }
             if (Button(new Rect(r.x+9,r.yMax-38,120,29),"Follow",follow)) FollowSelected();
@@ -156,8 +165,9 @@ namespace Ascension
             var p = living.Selected;
             var b = p.bio;
             float x = r.x+14, y = r.y+10;
-            TextAt(x,y,204,p.Name,20,Cream,true);
-            TextAt(x,y+24,224,$"#{p.Id:00}   /   {p.Role}   /   Lv {b.Level}",14,Gold,true);
+            Portrait(p.Id,new Rect(x,y+1,46,46),Gold);
+            TextAt(x+56,y,177,p.Name,20,Cream,true);
+            TextAt(x+56,y+24,174,$"#{p.Id:00}   /   {p.Role}   /   Lv {b.Level}",14,Gold,true);
             if (Button(new Rect(r.xMax-101,y+5,87,31),"Career",sheet == Sheet.Career))
             {
                 sheet = sheet == Sheet.Career ? Sheet.Closed : Sheet.Career;

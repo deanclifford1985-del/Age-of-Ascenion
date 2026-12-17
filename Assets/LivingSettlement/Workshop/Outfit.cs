@@ -119,6 +119,7 @@ namespace Ascension.Workshop
                     fruit.localPosition=.229f*Y;
                 }
             }
+            PersonalPin();
             GroveKit();
             MilitaryKit();
             if(outfit.role is "Ranger" or "Field General" or "Grove Warden" ||
@@ -187,6 +188,7 @@ namespace Ascension.Workshop
                 p=Vector3.Lerp(p,V(.053f,.399f,.426f),letGo)+Y*Sin(letGo*PI)*.288f-X*Sin(letGo*PI)*.286f;
                 Place(bundle,p,Quaternion.Slerp(chest*Q(0,4,36),Q(24,1,0),letGo));
             }
+            FitPin();
             FitHonors();
             GroveFit(m.time);
             Regalia();

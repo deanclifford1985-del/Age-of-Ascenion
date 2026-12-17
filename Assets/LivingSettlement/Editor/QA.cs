@@ -51,7 +51,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Harvest") Harvest();
             if (name == "All" || name == "Construction") Construction();
             if (name == "All" || name == "Exploration") Exploration();
-            if (name == "All" || name == "Integration") Integration();
+            if (name == "All" || name == "Integration") { Integration(); Rations(); }
             if (log.Count == 0) throw new ArgumentException("No checks found for " + name);
             return log.Count(s => s.StartsWith("PASS", StringComparison.Ordinal)) + " passed, 0 failed\n" + string.Join("\n", log);
         }

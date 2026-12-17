@@ -26,6 +26,7 @@ namespace Ascension
         sealed class PersonView
         {
             public Transform body;
+            public Texture2D portrait;
             public string role;
             public Rect label;
             public Performer actor;
@@ -63,6 +64,7 @@ namespace Ascension
             view.shownRank=tier;
             if(view.actor==null)
             {
+                view.portrait=Resources.Load<Texture2D>("Founders/"+p.Id);
                 view.height=p.Id switch { 1=>1.65f, 2=>1.77f, 3=>1.68f, 4=>1.83f, _=>1.73f };
                 Transform figure=WorkshopLibrary.Child(view.body,"Appearance");
                 figure.localScale=Vector3.one*view.height;
