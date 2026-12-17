@@ -95,6 +95,24 @@ namespace Ascension.Settlers
                 int fid=farm.id;
                 Check(s.foodDelivered==0 && field.owner==0 && field.ripeTick>s.ticks &&
                       s.Map.soil[farm.cell]>=s.rules.farmFertility,"A real planting starts the clock without paying food");
+                var timer=Settlement.Restore(s.Map,s.DiskSnapshot());
+                var crop=timer.Field(timer.jobs[fid]);
+                var planter=timer.Find(3);
+                Until(timer,()=>planter.work==Work.Waiting);
+                int samples=0;
+                while(timer.ticks<crop.ripeTick)
+                {
+                    if(planter.work==Work.Waiting)
+                    {
+                        if(timer.Action(planter)!=timer.FieldReport(crop))
+                            throw new InvalidOperationException("Stale Farmer countdown at "+timer.ticks+": "+
+                                timer.Action(planter)+" instead of "+timer.FieldReport(crop));
+                        samples++;
+                    }
+                    timer.Tick();
+                }
+                Check(samples>100 && !timer.Action(planter).StartsWith("Growing") && timer.foodDelivered==0,
+                    Bank(east)+" waiting Farmer shows the field countdown each tick through ripening without prepayment");
                 Assign(s,3,Job.Idle);
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());
                 Run(s,320);

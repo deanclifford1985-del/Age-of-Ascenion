@@ -319,6 +319,12 @@ namespace Ascension
                         detailed!=distant && detailed==(size<14) && !Village.KnownWalkable(tree),"All visual paths "+phase+" "+size);
                     if(size==4.5f || size==20f)Capture("Tree-"+phase+(size>10?"-Far":"-Near"));
                 }
+                if(expected==0)
+                {
+                    string readout=Village.Action(Village.Find(4));
+                    Check(!readout.Contains("tree left") && !readout.Contains("trees left"),
+                        phase+" Builder shows zero blockers at tick "+Village.ticks+"  "+readout);
+                }
                 Check(true,phase+" tree #"+treeId+" at seven zoom levels");
             }
             yield return Observe("Standing",24);
@@ -454,6 +460,8 @@ namespace Ascension
             var f=Village.jobs.Single(t=>t.type==SiteType.Crop);
             AdvanceTo(()=>f.ripeTick>0 && f.ripeTick<=Village.ticks && f.remaining>0,4000);
             yield return DrawFrame();
+            Check(!Village.Action(Village.Find(7)).StartsWith("Growing"),
+                "Farmer reports ripeness on the harvest tick  "+Village.Action(Village.Find(7)));
             Capture("Ripe");
             AdvanceTo(()=>Village.Find(7).lifetimeFood>0);
             yield return Finish(Facility.Granary,f.access);

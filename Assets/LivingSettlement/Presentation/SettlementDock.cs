@@ -93,6 +93,7 @@ namespace Ascension
             {
                 string reason=Village.WaitReason(p);
                 return reason=="Waiting for a blueprint" || reason=="Checking the building site" ||
+                    reason=="Rechecking access" || reason=="Checking fields" || reason=="Harvest ready" ||
                     reason.StartsWith("Waiting for a ") || reason.StartsWith("Clearing  ·") || reason.StartsWith("Growing") || reason.StartsWith("All ") ? WorkerState.Waiting : WorkerState.Blocked;
             }
             return p.work==Work.Waiting?WorkerState.Waiting:WorkerState.Working;

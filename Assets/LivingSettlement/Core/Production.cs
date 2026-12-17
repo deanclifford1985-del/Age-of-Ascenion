@@ -50,6 +50,24 @@ namespace Ascension.Settlers
             t.ripeTick>ticks?"Growing  ·  "+((t.ripeTick-ticks+9)/10)+"s":
             "Harvest ready  ·  "+t.remaining+" food";
 
+        string FieldWait()
+        {
+            Ticket next=null;
+            bool hasFarm=false;
+            foreach(int id in projects)
+            {
+                var farm=jobs[id];
+                if(farm.cancelled || Field(farm) is not Ticket crop)continue;
+                hasFarm=true;
+                if(crop.owner!=0)continue;
+                if(crop.ripeTick==0)return "Checking fields";
+                if(crop.ripeTick<=ticks)return "Harvest ready";
+                if(next==null || crop.ripeTick<next.ripeTick)next=crop;
+            }
+            if(next!=null)return FieldReport(next);
+            return hasFarm?"All fields in use":"Needs a completed Farm";
+        }
+
         void AdvanceCrops()
         {
             foreach(int id in projects)

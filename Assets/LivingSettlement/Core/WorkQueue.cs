@@ -589,22 +589,32 @@ namespace Ascension.Settlers
             }
         }
 
-        // A Builder can be asleep between bounded retries as a load arrives.
-        // Keep the historical planning result, but show today's stock at once.
+        // A planning result may be older than the current stock, clearing or crop.
+        // Read live counters without running a path search or advancing a paused game.
         public string WaitReason(Person p)
         {
-            if (p.Role != Job.Builder || p.work != Work.Waiting || string.IsNullOrEmpty(p.blocked)
-                || !p.blocked.StartsWith("Need ",StringComparison.Ordinal)) return p.blocked;
+            string reason=p.blocked;
+            if (p.work!=Work.Waiting || p.Enrolled || p.load>0 || string.IsNullOrEmpty(reason)) return reason;
+            if (p.Role==Job.Farmer && (reason.StartsWith("Growing",StringComparison.Ordinal) ||
+                reason=="All fields in use" || reason=="Needs a completed Farm")) return FieldWait();
+            if (p.Role!=Job.Builder || !(reason.StartsWith("Need ",StringComparison.Ordinal) ||
+                reason.StartsWith("Clearing  ·",StringComparison.Ordinal) ||
+                reason.StartsWith("Needs Lumber  ·",StringComparison.Ordinal) ||
+                reason=="Rechecking access" || reason=="Waiting for a blueprint")) return reason;
+
+            Ticket unfunded=null, clearing=null;
             foreach (int id in projects)
             {
-                var t = jobs[id];
-                if (!t.Open || t.owner != 0) continue;
-                if(t.clearing)continue;
-                int cost=Price(t.facility);
-                if (t.paid == 0 && wood < cost) return $"Need {cost-wood} more wood";
-                return "Checking the building site";
+                var t=jobs[id];
+                if (!t.Open || t.owner!=0) continue;
+                if (t.clearing) { clearing=t; continue; }
+                if (t.paid!=0 || wood>=Price(t.facility)) return "Checking the building site";
+                unfunded=t;
             }
-            return "Waiting for a blueprint";
+            // When multiple projects are waiting, follow the last one examined by
+            // PlanBuilder. No wood is reserved until the planner actually runs.
+            if (clearing!=null && (unfunded==null || clearing.id>unfunded.id)) return ClearingStatus(clearing);
+            return unfunded==null ? "Waiting for a blueprint" : $"Need {Price(unfunded.facility)-wood} more wood";
         }
 
         public string Action(Person p) => p.work switch

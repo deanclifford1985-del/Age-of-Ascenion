@@ -27,7 +27,11 @@ namespace Ascension.Settlers
                     tree.remaining==supply && !s.KnownWalkable(tree.cell) && s.CancelProject(index) &&
                     !s.CancelProject(index) && s.Place(site,out _,true),"Builder alone cannot clear or charge the plot");
                 index=s.projects.Last();
+                var builder=s.Find(4);
+                int plans=builder.plans;
                 Assign(s,1,Job.Lumber);Assign(s,2,Job.Lumber);
+                Check(s.Action(builder)==s.ClearingStatus(s.jobs[index]) && builder.plans==plans,
+                    Bank(east)+" clearing activity reflects the new Lumber crew even while paused");
                 Until(s,()=>tree.remaining<supply);
                 int intermediate=tree.remaining;
                 Check(intermediate>0 && !tree.complete && !s.Felled(tree.cell) && (tree.owner!=0)==s.people.Any(p=>p.ticket==id),
@@ -36,6 +40,8 @@ namespace Ascension.Settlers
                 tree=s.jobs[id];
                 Check(tree.remaining==intermediate && s.jobs[index].clearing,"Partial cut and plan restored");
                 Until(s,()=>tree.complete);
+                Check(!s.Action(s.Find(4)).Contains("tree left") && !s.Action(s.Find(4)).Contains("trees left"),
+                    Bank(east)+" the final cut removes the last blocker from the Builder's readout immediately");
                 Check(s.Felled(tree.cell) && tree.owner==0 && tree.access<0 && s.MoveCost(tree.cell)>0 &&
                     s.people.All(p=>p.ticket!=id) && s.people.Any(p=>p.load>0),"Felling unblocks the terrain before cargo reaches storage");
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());
