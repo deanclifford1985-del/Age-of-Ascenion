@@ -10,7 +10,7 @@ Players decide **who does what**. Each person chooses how to do the job. This ap
 
 The separate M1A exploration sandbox preserves its historical direct controls for regression testing. The owner authorized M1B systems on `m1b-systems` from `m1b-role-based-settlers` with five idle people at a founded camp. Read `Docs/M1B/IMPLEMENTATION.md` and `Docs/M1B/ASCENSION_RULES.md` before changing the settlement.
 
-**Art hold.** Keep the existing in-game visuals and temporary role labels. Do not run the roster importer or bring art assets into Unity while the owner reviews concept sheets. Presentation subscribes to stable person IDs and role changes.
+**Art hold on `m1b-systems`.** The owner's systems-only instruction governs this branch. Keep the existing in-game visuals and temporary role labels. Do not run the roster importer or bring art assets into Unity. Presentation subscribes to stable person IDs and role changes.
 
 ## Before a requested build or playtest
 
@@ -22,3 +22,7 @@ The separate M1A exploration sandbox preserves its historical direct controls fo
 6. Report branch, short HEAD, fetched target, local modifications, Unity project path, and observed tests. When fixes are needed, preserve them locally and summarize the diff. Publish changes or merge into main only when the owner asks.
 
 This is an instruction for requested work. It does not install a watcher or background sync. No automatic deployments.
+
+## Approved visual direction • 16 December 2026
+
+The development branch records [these references](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts) as approved. When the owner authorizes visual work here, read ART_DIRECTION.md and inspect the relevant PNG sheets first. Preserve existing scene references and unit identity. Never reintroduce the retired pack from older branches.
