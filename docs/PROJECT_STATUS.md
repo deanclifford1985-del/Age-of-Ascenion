@@ -1,15 +1,32 @@
-﻿# Crownmere M1B · Systems playtest
+﻿# Age of Ascension · Crownmere production review
+
+**17 December 2026 UTC** · [m1b-role-based-settlers](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/m1b-role-based-settlers) · [Windows player source 8834698](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/8834698f7414332d61b7772c389bf499661ee032) · Unity 6000.6.9f1
+
+The desktop project is `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension`. Open **Ascension → Open living settlement** and press Play. The Windows package and editable source archives are under `Builds/Crownmere-Phase-11` on this machine. The [launch guide](../Review/Production/Acceptance/README.md) links gameplay, progression, movies and raw tests. Player saves, build output and editor caches stay local.
+
+- Five idle people start beside a functioning camp. Assign jobs, place the Lumber Shed, then follow the workers. Careers, tools, loads and outfits follow stable person IDs. The optional wagon and military training openings have separate saves.
+- The [Unit Showcase](../Review/Production/Gallery/README.md) groups 36 roles into 144 rank variants. The [asset ledger](../UNIT_ASSET_STATUS.md) distinguishes live jobs from training and gallery demonstrations. The [12 approved sheets](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts) remain the visual reference. The retired pack is excluded.
+- Six Edit Mode cases, 98 underlying simulation checks and 110 Game view checks passed. See [performance](../Review/Production/Performance/README.md), [recognition](../Review/Production/Readability/README.md) and [paired economy and Scout tests](../Review/Production/Balance/README.md). The Windows build reported zero warnings and errors.
+- [Task Progress](../Task%20Progress.md) records approval of 1.8. The separate environment decision under 1.6 remains open. Maximum zoom, independent player feedback and hardware response are the next review priorities. [Review order](NEXT_PHASE.md)
+
+The [Editor recovery check](../Review/Production/Acceptance/Reload/README.md) covers six in-play assembly reloads. The old indexing failure did not recur. The Editor-only fix reconnects transient state in the settlement, M1A and the showcase. It does not change the Windows player source.
+
+The development branch includes the earlier systems checkpoint. Main, the separate M1A sandbox and the other local project worktrees are preserved. The older builds and counts below describe earlier milestones.
+
+---
+
+## M1B systems archive
 
 **16 December 2026 · Windows x64 and Unity 6000.6.9f1**
 
-The active desktop project is `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension` on **m1b-systems**. The Windows player was built from the systems sources at `ee19cd7`. Work started from `93b5bf5`. The development branch advanced while the build ran. Merge `4ce62f0` includes `origin/m1b-role-based-settlers` at `11c1217`, which retired the preview pack and moved the reference hero helper. Assets, Packages, ProjectSettings and Tools match the tested commit. The evidence commit changes only reports, captures and handoff notes. The systems source and evidence are integrated on the development branch. Main, the M1A scene, the other working copies and their local changes are preserved.
+The systems project was `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension` on **m1b-systems**. The Windows player was built from the systems sources at `ee19cd7`. Work started from `93b5bf5`. The development branch advanced while the build ran. Merge `4ce62f0` includes `origin/m1b-role-based-settlers` at `11c1217`, which retired the preview pack and moved the reference hero helper. Assets, Packages, ProjectSettings and Tools match the tested commit. The evidence commit changes only reports, captures and handoff notes. The systems source and evidence are integrated on the development branch. Main, the M1A scene, the other working copies and their local changes are preserved.
 
 Use **Ascension → Open living settlement** and press Play. The Windows package is in `Builds/M1B/Age-of-Ascension-M1B-Windows-x64.zip` on this machine. Extract the entire folder. Run **Age of Ascension.exe**. See [controls and system details](../Docs/M1B/SYSTEMS.md) and [measured results, logs and seven captures](../Review/M1B/README.md).
 
 - Crownmere opens with a campsite and five idle people. Roles assigned from the roster or an individual inspection run autonomously. The settlement accepts blueprints. Civilian movement and direct work orders are disabled.
 - Stable identities, progression, reservations, finite resources, deliveries, building sites, exploration, decisions and saves are working. A completed Lumber Shed at (14, 81) raised delivery from 72 to 144 wood/min in a controlled three-minute comparison. Mean loaded distance fell from 9.74 to 2.54 tiles.
 - All six Edit Mode cases covering 65 checks, 30 Play mode checks, a 20-minute simulated stress run and the M1A regression fixtures passed. The Windows build reported zero warnings and errors. Both graphics backends passed. Direct3D 12 logged an info queue diagnostic. Direct3D 11 ran without it.
-- The owner approved Task 1.8. [Phase 11](../Task%20Progress.md#phase-11) is under way. Previous local art experiments are isolated outside Assets and excluded from the branch. Use the 12 approved sheets as the permanent visual foundation. Food consumption, expanding the workforce and advanced combat remain open. See [next steps](NEXT_PHASE.md).
+- The owner approved Task 1.8. [Phase 11](../Task%20Progress.md#phase-11) was beginning. Previous local art experiments are isolated outside Assets and excluded from the branch. Use the 12 approved sheets as the permanent visual foundation. Food consumption, expanding the workforce and advanced combat remain open. See [next steps](NEXT_PHASE.md).
 
 ---
 

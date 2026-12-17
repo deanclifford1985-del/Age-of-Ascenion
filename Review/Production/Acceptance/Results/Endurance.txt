@@ -1,0 +1,1 @@
+PASS  1200 simulated seconds, 200 inventory audits, 108 role changes, 24 blueprints, 8 built, 20 cancellations or removals, 15 reloads, 6 choices, 24221 explored, 856 wood, 128 food

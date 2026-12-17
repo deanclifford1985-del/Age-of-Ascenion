@@ -1,0 +1,43 @@
+Unity 6000.6.9f1    NVIDIA GeForce RTX 3070 Laptop GPU    1920 x 1080
+PASS  Five idle people, five unit bodies and one campsite
+VIEW  01-Founders at 0.1 seconds  0 wood  0 food
+PASS  Game view pause button
+PASS  Roster selects Bram
+PASS  Roster assignment to Lumber
+PASS  Clicking Ada in the world opens her inspector
+PASS  Inspector uses the same selector for Lumber
+PASS  Direct inspection of Edric
+PASS  Two Lumber, one Gatherer, one Builder and one Scout assigned by clicks
+PASS  Five independent inspection targets at maximum strategic zoom
+VIEW  01b-Map at 1.1 seconds  0 wood  0 food
+PASS  The berry pin inspects Cora with no order
+PASS  No invisible tag hits with labels hidden
+PASS  Zoom and inspection leave every assignment and path intact
+PASS  Right-click on terrain issues no orders to the Scout
+PASS  Right-click on a tree issues no harvest or movement order
+PASS  Right-click on the minimap issues no orders
+PASS  Legacy survey order entry point is closed
+PASS  Settlement placement mode activated
+PASS  Blueprint placed by left-click at (14, 81)
+PASS  Resume button starts real-time simulation
+PASS  Speed control switches to 4x
+PASS  Live Play mode advanced autonomously between frames
+PASS  Builder claimed a funded blueprint while others worked
+VIEW  02-Construction at 34.9 seconds  8 wood  24 food
+PASS  Save button recorded a mid-haul, mid-construction match in the test slot
+PASS  Reassignment preserves in-flight cargo
+PASS  Reassigned worker delivered the stack once
+PASS  Load button restores escrow and previous occupations
+PASS  Five autonomous jobs, real stock, finished shed and loaded delivery to its door
+VIEW  03-Delivery at 64.7 seconds  72 wood  48 food
+VIEW  04-Career at 64.7 seconds  72 wood  48 food
+PASS  Real Scout reached a decision without a movement order
+VIEW  05-Discovery at 86.3 seconds  136 wood  64 food
+PASS  Discovery UI pays once
+PASS  Scout resumes automatically
+PASS  Minimap pans the camera without directing the scout
+PASS  Second Scout reserves a different region
+PASS  Builder skill survives the switch to Scout
+VIEW  06-Exploration at 110.5 seconds  192 wood  88 food
+PASS  Reset button returns to five fresh people, no stale units, assignments or stock
+COMPLETE  34 passed, 0 failed

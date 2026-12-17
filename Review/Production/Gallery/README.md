@@ -20,6 +20,16 @@ Launch the Windows player with `-showcase` or open **Ascension → Art → Open 
 | H and Space | Hide labels and pause motion respectively |
 | Home or Escape | Frame the gallery |
 
+## Compare the illustrations and meshes
+
+Open `Crownmere-Comparison.html` in the local handoff folder. Pick a faction, role and rank for an enlarged pair, or switch to the full sheet. The viewer embeds all twelve original PNGs and twelve [Unity captures](../../../Tools/SettlementChecks/ContactSheets.cs). It works offline.
+
+To rebuild the viewer from the Git repository, fetch `art/roster-review-01` and pull the development branch’s Git LFS assets. Run [the comparison script](../../../Tools/SettlementChecks/compare_sheets.py) from the project root with a new output path.
+
+```powershell
+python -B Tools/SettlementChecks/compare_sheets.py Builds/Comparison.html
+```
+
 ## Unity checks
 
 - [18,000 samples](Poses.csv) across 144 variants with three mesh levels and five swaps while carrying wood. The five live civilian roles and the Grove trades use twelve poses each. Other models use three general pose samples or mechanical travel checks. The triangle counts in this table cover the body alone.

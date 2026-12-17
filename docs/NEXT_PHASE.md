@@ -1,13 +1,12 @@
-# Age of Ascension | Current M1B handoff
+# Crownmere · Next review
 
-The owner authorized the five-founder systems slice on `m1b-systems`. The [current status](PROJECT_STATUS.md), [playtest guide](../Docs/M1B/SYSTEMS.md) and [verification record](../Review/M1B/README.md) cover the Windows and Editor runs. Keep the separate M1A sandbox available for regression testing. Task 1.8 is approved. Follow [Phase 11](../Task%20Progress.md#phase-11) and [unit production](../UNIT_ASSET_STATUS.md). Keep the retired art pack out of Unity.
+Use [Task Progress](../Task%20Progress.md) for dependencies. The owner approved 1.8 and the Phase 11 technical pass is available on `m1b-role-based-settlers`. Keep the [M1A sandbox](../Tools/AscensionWorld/README.md) separate. Preserve the twelve approved references and exclude the retired preview assets.
 
-## Recommended next review
-
-1. Play the five-person opening on the west bank. Compare assigning roles through the roster and clicking a person. Check whether a player can explain blocked actions, the difference between reserved and available wood, and the reason a worker chose a store.
-2. Before tuning the 24-wood cost, repeat timed runs on both banks with several shed positions. Measure construction payback, unloading queues and depletion across longer matches. The current benchmark isolates haul distance at one location.
-3. Check coverage and time to discovery with different Scout pairs. Review how early Scout XP compares with economic roles. Keep revisits and duplicate choices unrewarded.
-4. Under a future population brief, define food demand, recruitment and save migration before expanding the five-person workforce. Keep professional progression, appointments and hero eligibility separate. Advanced combat remains deferred.
+1. **1.6 · Owner environment review.** Judge the keep, bridge approaches, clearing and Scout scale in the original [M1A views](PROJECT_STATUS.md). Record the decision before changing those landmarks or applying them to the other maps.
+2. **8.10 and 9.1 · First play.** Use a foreground Windows session. Give a new player the [settlement](../Review/Production/Acceptance/README.md) without coaching. Record whether they can assign from either view, explain a blocked worker, find cargo in transit, account for reserved wood and predict the next store. Check keyboard and mouse response on the real display. Compare names and shields on and off with **H**, especially at maximum zoom. Check the Direct3D 12 diagnostic on a second machine under 8.9.
+3. **Visual review.** Inspect the [four stages of each role](../Review/Production/Gallery/README.md) alongside the approved illustrations. Review the Ancient Treewalker IV, similar silhouettes, mounted poses, founder variation and close turns. Record feedback against [individual ranks](../UNIT_ASSET_STATUS.md). Technical testing leaves final visual approval with the owner.
+4. **9.5–9.8 · Competitive decisions.** Observe real island and bypass choices from both banks. Use the [completed tests for 9.2–9.4](../Review/Production/Balance/README.md) alongside player evidence before deciding on the shed price or Scout incentives. Retest approved changes only.
+5. **Next systems brief.** [Food requirements](../Docs/M1B/POPULATION.md), [wagon founding](../Review/Production/Founding/README.md) and [reserve training](../Docs/M1B/SERVICE.md) cover 10.1, 10.5 and 12.2. Plan save migration under 10.2 before adding recruits. Live food consumption, growth, military command and combat remain separate work.
 
 ---
 

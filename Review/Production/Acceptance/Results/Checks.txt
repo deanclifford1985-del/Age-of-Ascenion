@@ -1,0 +1,107 @@
+98 passed, 0 failed
+PASS Five unique idle founders, no duplicate start
+PASS Same potential distribution for both factions and banks
+PASS Role events, attributes, XP and retained career skills
+PASS Direct move, waypoint, harvest, scout, build and target-tree orders denied
+PASS Three nomination slots
+PASS Distinct deeds, Orin odds, ranked credit and level 20 guarantee
+PASS Crossed thresholds processed in order until offer
+PASS Saved offer accepted once, person retained independently of rank
+PASS Decline consumes one window with no failure bonus
+PASS Field command suspends work and retains profession and title
+PASS A valid course reserves one place in the career, rejects duplicate or cross-faction requests and keeps cargo
+PASS A trainee delivers once, receives only the Lumber XP and clears the unloading lane
+PASS Current profession remains active in the record until completion
+PASS A saved melee course qualifies Bram exactly once without a star, title or XP gain
+PASS Enroll veteran in Archer
+PASS Enroll veteran in Caster
+PASS Ranged and caster courses retain one career with no command or direct order bypass
+PASS Stand down into reserve before changing career
+PASS Cancellation preserves previous service, history and presentation
+PASS Return to work preserves prior trade, hero identity and earned command rank
+PASS Five simultaneous trainees find five distinct reachable places on the opposite bank
+PASS A save cannot credit an overrun course twice
+PASS Grove cavalry require the spirit bond, with no civilian movement orders
+PASS Centaur ceremony preserves the Grove person's history
+PASS Blocked training backs off and restoring the same civilian role cancels the course
+PASS Paths use known walkable cells and avoid campsite
+PASS Return cost matches the physical route
+PASS Exclusive queue reservation
+PASS Reassignment releases the work site
+PASS Goods in transit unavailable and remote deposit denied
+PASS Blocked path retains cargo and reports why
+PASS Missing storage backs off without losing stock or searching every frame
+PASS Reassigned idle settler finishes the original consignment once
+PASS Duplicate batch ID rejected at the correct store
+PASS Simultaneous arrivals queue before unloading and receiving credit
+PASS A saved unloading queue pays each delivered batch once
+PASS Loaded worker takes a local detour around an occupied work tile
+PASS Detour keeps the destination, contributor and cargo intact
+PASS Distinct real timber reservations and known berry node
+PASS Walk to an adjacent cell before cutting
+PASS Cutting debits a real node but pays no XP or wood
+PASS Actual mid-haul role changes pay the contributing trade once
+PASS Stock reconciles with physical deliveries of wood and berries
+PASS Finite harvest, exhausted jobs, felled paths and attribute gains
+PASS Inaccessible resources do not attract reservations or busy loops
+MEASURE barrier INT 10 tree 16, 80, path cost 190, first 8 wood by 12.2s
+MEASURE barrier INT 95 tree 24, 78, path cost 90, first 8 wood by 8.1s
+PASS Intelligence favors a faster complete route over a deceptively close tree
+PASS Intelligence also selects a faster store across a misleading barrier
+PASS Reject overlap, landmarks, fog, people and off-map placement
+PASS Unfunded blueprint explains shortage and cannot accept wood
+PASS Inaccessible blueprint retries with no charge
+PASS One Builder holds one reservation until completion
+PASS Cancel mid-build returns escrow once and releases worker and space
+PASS Replacement builder continues the original job and payment
+PASS A finished shed accepts only wood, work credit follows both contributors
+PASS Lost storage removed mid-haul with no construction refund
+PASS Same consignment reroutes to campsite after shed loss
+PASS Delivered wood funds a full automatic construction exactly once
+MEASURE seed 12 camp 180s, 216 wood, 27 trips, 263 loaded tiles, 72.00 wood/min, 9.74 tiles/trip
+MEASURE seed 12 shed 180s, 432 wood, 54 trips, 137 loaded tiles, 144.00 wood/min, 2.54 tiles/trip
+PASS Matched run produces more wood with shorter real loaded trips
+PASS Frontier uses only known paths, repeated sight gives no credit
+PASS Unseen rewards and impassable hidden terrain cannot influence route selection
+PASS Two scouts reserve separate reachable frontier regions
+MEASURE two scouts, 60s gained 7376 tiles, plans 21 and 23
+PASS Concurrent scouts keep moving without sharing a reserved frontier
+PASS Released scout keeps discoveries and training
+PASS Saved chest choice spends one decision and pays one discovery
+PASS Scout automatically resumes after a decision
+PASS Role change preserves unresolved discoveries and credits their author
+PASS Guarded crypt offers no reward without a key
+PASS One crypt key buys one of the two relics
+PASS Refugees increase population without creating an extra worker
+PASS Beacon maps surrounding terrain as memory
+PASS Exhausted scout returns home and rests
+MEASURE Scout 5 INT 84, skill 0, 48 initial options, 7777 new tiles in 120s, 42 plans, 8 encounters
+MEASURE Scout 5 INT 84, skill 75, 123 initial options, 8140 new tiles in 120s, 41 plans, 7 encounters
+PASS Experienced scout covers more ground in the matched survey
+PASS Disk save restores partial movement, sealed cargo, fog, job owner and construction escrow
+PASS Reloaded and uninterrupted settlements agree after 120 more seconds
+PASS Two Lumber, Gatherer, Builder and Scout all contribute autonomously
+MEASURE five roles at 153.0s, 320 wood delivered, 296 spendable, 120 food, 1 shed, 10813 new tiles
+PASS New save atomically replaces the slot and retains the previous generation
+PASS Previously paid cargo in a save is rejected before replacing live state
+PASS Reset yields one founded camp, exactly five idle people and fresh sight, resources and reservations
+PASS The opposite bank uses a valid matched opening
+PASS Production snapshot retains pending decisions
+PASS Five mouths accrue integer demand independently of frame grouping
+PASS Pause and forecast leave stock, clock, people and the save unchanged
+PASS A full basket cannot fund growth in transit
+PASS Coverage, arrival reservations, food escrow and capacity bound outside recruitment
+PASS Welcomed households count once through enrollment and the death of one resident
+PASS A malformed person-tick remainder cannot create demand
+PASS West packed wagon reserves one clearing without work orders
+PASS West repeated founding input cannot duplicate settlers
+PASS West partial deployment resumes once at the saved tick
+PASS West deployment opens the original door, inventory and careers intact
+PASS West saved camp accepts physical deliveries through the same door
+PASS East packed wagon reserves one clearing without work orders
+PASS East repeated founding input cannot duplicate settlers
+PASS East partial deployment resumes once at the saved tick
+PASS East deployment opens the original door, inventory and careers intact
+PASS East saved camp accepts physical deliveries through the same door
+PASS A v1 quick-start save without wagon fields remains founded
+PASS Corrupt founding timer cannot replace a live session

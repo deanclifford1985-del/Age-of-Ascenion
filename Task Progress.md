@@ -1,10 +1,11 @@
 # Task Progress
 
-**Age of Ascension** · Legacy Defined Games · Updated 16 December 2026 · Unity 6000.6.9f1
+**Age of Ascension** · Legacy Defined Games · Updated 17 December 2026 UTC · Unity 6000.6.9f1
 
 **Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
-- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Infantry, command and cavalry](Review/Production/Command/README.md), [siege engines](Review/Production/Siege/README.md) and the resource trades now appear in the [144-figure gallery](Review/Production/Gallery/README.md). The [production tracker](UNIT_ASSET_STATUS.md) records evidence and open work for each rank.
+- **Windows playtest** · [Start here](Review/Production/Acceptance/README.md) for launch steps, screenshots, two videos, results and outstanding issues. The standard opening has five idle people and one campsite.
+- **Phase 11** · Approved under [1.8](#task-1-8). The five civilian roles work in Crownmere. The [gallery](Review/Production/Gallery/README.md) contains all 144 visual variants. The [asset tracker](UNIT_ASSET_STATUS.md) records production, testing and remaining issues for each rank. Technical checks are complete. Final visual acceptance remains with the owner.
 - **Training** · [Three founders train and return to service](Review/Production/Training/README.md) in the optional `-training` scenario. The standard camp still opens with five idle people.
 - **Measured** · [Lumber and Scout results](Review/Production/Balance/README.md) cover eight sites and both banks. The price and progression rates remain unchanged.
 - **Review** · [1.6](#task-1-6) still needs the owner’s environment decision. [9.1](#task-9-1) needs independent player feedback.
@@ -13,22 +14,22 @@
 
 | Phase | Completed | In progress | Not started |
 | --- | ---: | ---: | ---: |
-| [1. M1A exploration and Crownmere](#phase-1) | 6 | 1 | 6 |
+| [1. M1A exploration and Crownmere](#phase-1) | 7 | 1 | 5 |
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
 | [3. M1B step 2 · Jobs and movement](#phase-3) | 5 | 0 | 0 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
 | [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 0 | 0 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 5 | 0 | 0 |
 | [7. M1B step 6 · Roster and saves](#phase-7) | 7 | 0 | 0 |
-| [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
+| [8. M1B playtests and Windows build](#phase-8) | 8 | 1 | 1 |
 | [9. Crownmere balance and player review](#phase-9) | 3 | 0 | 5 |
 | [10. Population and settlement expansion](#phase-10) | 2 | 0 | 10 |
-| [11. Art and presentation](#phase-11) | 13 | 3 | 0 |
+| [11. Art and presentation](#phase-11) | 18 | 0 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **108 tasks** | **70** | **4** | **34** |
+| **110 tasks** | **76** | **2** | **32** |
 
-**Of the 34 tasks yet to start, 21 are waiting on earlier work and 13 have no open prerequisite.**
+**Of the 32 tasks yet to start, 21 are waiting on earlier work and 11 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -48,13 +49,13 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 1.4 | <a name="task-1-4"></a>Build the Crownmere benchmark with its island keep, three crossings, meadow and herald. | Completed | — |
 | 1.5 | <a name="task-1-5"></a>Capture matched views and Editor timings. Verify all 12 crossing cases under fog and full reveal. | Completed | — |
 | 1.6 | <a name="task-1-6"></a>Review the keep, Scout scale, bridges and clearing. The comparison views are ready for the owner’s decision on changes. | In progress | — |
-| 1.7 | <a name="task-1-7"></a>Reproduce the historical Editor reload and indexing errors. Record a fix or a clean repeat test. | Not started | — |
+| 1.7 | <a name="task-1-7"></a>[Rebuild transient data on script reload](Review/Production/Acceptance/Reload/README.md). Six reloads passed. The historical indexing error did not recur. | Completed | — |
 | 1.8 | <a name="task-1-8"></a>Owner authorized visual production and unit integration on 16 December 2026. | Completed | — |
 | 1.9 | <a name="task-1-9"></a>Resolve the Scout’s visual overlap with the keep and check fog edges without changing crossing costs. | Not started | [1.6](#task-1-6) |
 | 1.10 | <a name="task-1-10"></a>Apply approved terrain and landmark changes across the map set. | Not started | [1.9](#task-1-9) |
 | 1.11 | <a name="task-1-11"></a>Replay every map from both starts after the visual pass and record all 24 results. | Not started | [1.10](#task-1-10) |
 | 1.12 | <a name="task-1-12"></a>Build the standalone M1A exploration player and measure frame times and map transitions. | Not started | [1.10](#task-1-10) |
-| 1.13 | <a name="task-1-13"></a>Record final M1A acceptance against the exploration checklist. | Not started | [1.7](#task-1-7), [1.11](#task-1-11), [1.12](#task-1-12) |
+| 1.13 | <a name="task-1-13"></a>Record final M1A acceptance against the exploration checklist. | Not started | [1.11](#task-1-11), [1.12](#task-1-12) |
 
 <a name="phase-2"></a>
 
@@ -148,7 +149,7 @@ The Windows package opens directly into the settlement. The M1A standalone explo
 | 8.7 | <a name="task-8-7"></a>Fix missing forest rendering in the Windows build. Verify gameplay, camera output and snapshot restoration on Direct3D 12 and 11. | Completed | — |
 | 8.8 | <a name="task-8-8"></a>Package the Windows player and source locally. Verify both extractions, seven captures and the test logs. | Completed | — |
 | 8.9 | <a name="task-8-9"></a>Check the Direct3D 12 info-queue diagnostic on another machine. Record whether it affects play. | Not started | — |
-| 8.10 | <a name="task-8-10"></a>Measure interactive Windows frame times, input and readability at normal play speed. | Not started | — |
+| 8.10 | <a name="task-8-10"></a>Measure [Windows frame times and input at 1×](Review/Production/Performance/README.md). Confirm human interaction and readability in the foreground. | In progress | — |
 
 <a name="phase-9"></a>
 
@@ -203,15 +204,17 @@ The current build tracks delivered food and population. Food consumption, popula
 | 11.5 | <a name="task-11-5"></a>Test idle, walk, run, carry, chop, gather, lift, deposit, build, scout, turn and wait poses. | Completed | — |
 | 11.6 | <a name="task-11-6"></a>Replace temporary unit visuals through the existing ID and role events. Verify careers and routes survive swaps. | Completed | — |
 | 11.7 | <a name="task-11-7"></a>Replace the shed marker with a working building and review [founder portraits, camp and UI](Review/Production/Founders/README.md). | Completed | — |
-| 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | In progress | — |
+| 11.8 | <a name="task-11-8"></a>Test [three distances without labels](Review/Production/Readability/README.md), shadows, ground contact, clipping and mixed formations. Record failures and verify strategic inspection shields. | Completed | — |
 | 11.9 | <a name="task-11-9"></a>Review Rank I body silhouettes, gear sockets and all 15 body LOD imports in the isolated Unity scene. | Completed | — |
 | 11.10 | <a name="task-11-10"></a>Model and check the five Crown civilian professions at visual ranks II to IV. | Completed | — |
 | 11.11 | <a name="task-11-11"></a>Check the seven priority Grove designs, including four-legged Centaurs and the Ancient Treewalker IV. | Completed | — |
 | 11.12 | <a name="task-11-12"></a>Produce Crown military, command, siege and resource variants for the full showcase. | Completed | — |
 | 11.13 | <a name="task-11-13"></a>Produce remaining Grove command, infantry and worker variants for the full showcase. | Completed | — |
 | 11.14 | <a name="task-11-14"></a>Navigate [all 144 gallery entries](Review/Production/Gallery/README.md) with rank comparison, a label toggle, action playback and LOD controls. | Completed | — |
-| 11.15 | <a name="task-11-15"></a>Measure 50, 100, 250 and 500 visible models, including mixed armies. | In progress | — |
-| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | In progress | — |
+| 11.15 | <a name="task-11-15"></a>[Profile visible formations](Review/Production/Performance/README.md) of 50, 100, 250 and 500 units. Measure frame times, culling and memory. | Completed | — |
+| 11.16 | <a name="task-11-16"></a>Verify the Windows player and [publish gameplay captures and both recordings](Review/Production/Acceptance/README.md). | Completed | — |
+| 11.17 | <a name="task-11-17"></a>Measure worker foot contact, impact and two-handed cargo grips through role and mesh changes. [Results](Review/Production/Acceptance/README.md#motion-and-contact) | Completed | — |
+| 11.18 | <a name="task-11-18"></a>[Earn all four stages](Review/Production/Acceptance/Progression/Results.txt) in play, reassign with cargo, save and return with one delivery credit. | Completed | — |
 
 <a name="phase-12"></a>
 
@@ -248,6 +251,10 @@ The current build supports nominations and saved offers. Playable hero abilities
 | 13.9 | <a name="task-13-9"></a>Compare first hero timing, encounter outcomes and missed cues in mirrored playtests. | Not started | [12.7](#task-12-7), [13.6](#task-13-6), [13.7](#task-13-7), [13.8](#task-13-8) |
 
 ## Verification notes
+
+**Phase 11** · [Windows and Unity evidence](Review/Production/Acceptance/README.md) · [Measured performance](Review/Production/Performance/README.md) · [Three recognition passes](Review/Production/Readability/README.md).
+
+**Editor recovery** · [Reload reports](Review/Production/Acceptance/Reload/README.md) cover an in-flight delivery, a job change, an outstanding discovery and Ancient Treewalker inspection. The M1A regression reports matched the archived results.
 
 **M1B baseline** · Systems `ee19cd7` · [measurements and seven captures](Review/M1B/README.md) · [launch guide](Docs/M1B/SYSTEMS.md).
 

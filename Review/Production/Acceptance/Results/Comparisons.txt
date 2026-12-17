@@ -1,0 +1,1 @@
+PASS 32 throughput, 16 investment and 24 exploration observations.

@@ -2,6 +2,8 @@
 
 This slice starts on Crownmere, the west bank of seed 12. The opening has a founded campsite, Ada, Bram, Cora, Edric and Linn. Everyone starts idle. There is no survey pawn. The historical M1A sandbox remains a separate scene with its original controls.
 
+[Current gameplay and tests](../../Review/Production/Acceptance/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md) · [Windows performance](../../Review/Production/Performance/README.md)
+
 ## Open the match
 
 - In Unity **6000.6.9f1**, select **Ascension → Open living settlement**, then press Play. The saved scene is [M1B Living Settlement](../../Assets/Scenes/M1B%20Living%20Settlement.unity).
@@ -20,15 +22,17 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 
 | Control | Effect |
 | --- | --- |
-| Left click a person, label or roster row | Inspect and choose a role |
+| Left click a person, label, distant shield or roster row | Inspect and choose a role |
 | Left click the minimap | Pan without revealing terrain |
 | WASD, Q / E, mouse wheel | Pan, rotate, zoom |
 | Space or Follow | Center on and follow the selected person |
 | Home, F, P | Center on camp, toggle soil, toggle pause |
-| H, F2 | Toggle unit labels and the HUD respectively |
+| H, F2 | Toggle names and profession shields, or toggle the panels |
 | Pause, 1x, 2x, 4x | Set simulation speed |
 | Esc | Close a panel or cancel placement |
 | Save, Load, Reset | Save locally, confirm a load or confirm a new match |
+
+Beyond orthographic size 18, the shield symbols show the worker’s job. Look for an axe, berries, a mallet or a compass. Select a shield to open that person’s usual inspector. **H** hides them with the labels.
 
 Right-click has no civilian command. There is no waypoint or targeted harvest, movement, construction or exploration mode. A blueprint supplies a site to the settlement. No worker is selected for that site.
 

@@ -1,0 +1,16 @@
+PASS  Packed wagon holds the founding party
+PASS  Only B01 is visible
+VIEW  01-Arrival at 0.0 seconds  0 wood  0 food
+PASS  Found campsite button starts deployment
+PASS  Saved the travelling party to a disposable slot
+VIEW  02-Wagon at 0.8 seconds  0 wood  0 food
+PASS  Repeated input does not duplicate campsite
+PASS  Loaded the travelling party
+PASS  Resumed one deployment at the saved frame
+VIEW  03-Unpacking at 1.9 seconds  0 wood  0 food
+VIEW  04-Encampment at 2.4 seconds  0 wood  0 food
+PASS  B02 replaces the wagon and opens storage
+PASS  Campsite unlocks roles
+PASS  Delivered wood once at the same entrance
+PASS  Reset reopens the wagon scenario
+COMPLETE

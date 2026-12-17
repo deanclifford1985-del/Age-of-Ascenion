@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Age of Ascension • Unit comparisons</title>
+<style>
+:root{color-scheme:dark;--bg:#0c171f;--ink:#fcf5e1;--muted:#a3b6be;--gold:#efca83;--edge:#2d434e;--panel:#162832;--tint:#9cd6e0;--accent:#225484}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#142933,transparent 80%),var(--bg);color:var(--ink);min-height:100vh}
+body.grove{--accent:#75428f;--tint:#dfb4fc}
+main{width:min(96%,1670px);margin:0 auto;padding:21px 8px 28px}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500}
+h1{font-size:clamp(26px,3.1vw,42px);line-height:1.16}h2{font-size:24px}
+b{font-weight:560}
+button,select{font:inherit;color:var(--ink);cursor:pointer;background:var(--panel);border:1px solid var(--edge);border-radius:5px;padding:7px 13px;min-height:36px}
+button:hover,select:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[aria-pressed=true]{background:var(--accent);border-color:var(--tint)}
+.top,.cluster,.filter,figcaption,.ranks,.row,footer,.summary{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.top,.filter,figcaption,footer,.summary{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:15px}
+.mark{width:51px;height:58px;fill:none;stroke:var(--gold);stroke-width:1.6}
+.mark path:first-child{fill:var(--accent)}
+.small{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:680}
+.muted,footer{color:var(--muted);font-size:13px}
+#number{font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.top{padding-bottom:19px;border-bottom:1px solid var(--edge)}
+.filter{padding:15px 0;font-size:14px;gap:14px}
+#roles,#ranks{display:flex;flex-wrap:wrap;gap:4px}
+#ranks button{min-width:39px}
+#ranks button:not(:first-child){font-family:Georgia,serif;font-weight:bold}
+#clear{color:var(--gold);background:none}
+#groups{font-size:16px;padding-right:18px;font-weight:620}
+#crown[aria-pressed=true]{background:#214f85}#grove[aria-pressed=true]{background:#74408a}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+figure{background:#12212a;border:1px solid var(--edge);border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
+figcaption{padding:10px 15px;background:#182c37;border-bottom:1px solid var(--edge)}
+figcaption b{display:inline-block;margin-right:8px}
+figcaption .small{color:var(--tint)}
+.board{min-height:175px;height:clamp(340px,60vh,990px);display:flex;align-items:center;justify-content:center;background:#0a141b}
+.board div{position:relative;overflow:hidden;flex-shrink:0}
+.board img{display:block;position:absolute;max-width:none;user-select:none}
+.summary{padding:15px 0;gap:12px;border-bottom:1px solid var(--edge)}
+#description{color:var(--tint);font-size:14px;max-width:77ch}
+#info{color:var(--muted);font-size:14px}
+footer{padding:12px 0;gap:10px}
+kbd{background:var(--panel);padding:1px 5px;border-radius:3px;border:1px solid var(--edge)}
+#missing{padding:18px 0;color:var(--gold)}[hidden]{display:none !important}
+@media(max-width:980px){.top{gap:13px}.board{height:48vh}main{width:98%}figcaption{padding:8px 10px}}
+@media(max-width:720px){#pair{grid-template-columns:1fr}.board{height:45vh;max-height:92vw}.filter,.top{gap:10px}.mark{width:40px}.brand{gap:9px}button,select{padding:6px 10px}.cluster{gap:5px}.small{font-size:10px}#number{min-width:48px}footer span:last-child{display:none}}
+</style>
+</head>
+<body>
+<main>
+ <header class="top">
+  <div class="brand">
+   <svg class="mark" viewBox="0 0 50 58" aria-hidden="true">
+    <path d="M25 2C18 7 9 8 3 7L4 29Q6 44 25 56Q44 44 46 29L47 7C40 8 32 7 25 2Z"/>
+    <path d="M11 18L18 23L25 13L32 23L39 18L35 31H15Z M16 35H34 M22 40L25 37L28 40L25 44Z"/>
+   </svg>
+   <div><p class="small">Legacy Defined Games &nbsp;·&nbsp; Crownmere</p><h1>Age of Ascension</h1></div>
+  </div>
+  <div class="cluster" aria-label="Select a sheet">
+   <button id="prev" aria-label="Previous sheet">‹</button><span class="muted" id="number"></span><button id="next" aria-label="Next sheet">›</button>
+   <button id="crown">Crown</button><button id="grove">Grove</button>
+   <select id="groups" aria-label="Unit group"></select>
+  </div>
+ </header>
+ <p id="missing">Build this standalone comparison with Tools/SettlementChecks/compare_sheets.py from the Unity checkout.</p>
+ <div class="filter">
+  <div id="roles" role="group" aria-label="Choose a role"></div>
+  <div class="ranks"><span class="small">Rank</span><div id="ranks" role="group" aria-label="Visual rank"></div><button id="clear">Full sheet</button></div>
+ </div>
+ <section id="pair" aria-label="Concept and model comparison">
+  <figure><figcaption><b>Approved concept</b><span id="concept" class="muted"></span></figcaption>
+   <div class="board"><div><img id="art" draggable="false" alt=""></div></div></figure>
+  <figure><figcaption><b>Unity model</b><span class="small">In-engine capture</span></figcaption>
+   <div class="board"><div><img id="unity" draggable="false" alt=""></div></div></figure>
+ </section>
+ <div class="summary" aria-live="polite">
+  <div><h2 id="subject"></h2><p id="info"></p></div>
+  <p id="description"></p>
+ </div>
+ <footer><span>12 sheets &nbsp;·&nbsp; 36 roles &nbsp;·&nbsp; 144 variants &nbsp;·&nbsp; Reference 53c08e0</span><span><kbd>←</kbd> <kbd>→</kbd> sheet &nbsp; <kbd>↑</kbd> <kbd>↓</kbd> role &nbsp; <kbd>1</kbd>–<kbd>4</kbd> rank &nbsp; <kbd>Esc</kbd> full sheet</span></footer>
+</main>
+<script>
+'use strict'
+const sheets=/*SHEET_DATA*/[]
+const el=id=>document.getElementById(id)
+let current=0,row=-1,rank=-1
+const numerals=['I','II','III','IV']
+const group=s=>s.key.split('-')[1]
+const team=s=>s.key.split('-')[0]
+const show=(arr,box,index,action)=>{
+ box.replaceChildren()
+ arr.forEach((text,i)=>{
+  const b=document.createElement('button')
+  b.textContent=text
+  b.setAttribute('aria-pressed',i-1===index)
+  b.onclick=()=>{action(i-1); box.children[i].focus({preventScroll:true})}
+  box.appendChild(b)
+ })
+}
+function place(name){
+ const s=sheets[current], concept=name==='art',src=s[name]
+ const img=el(name),box=img.parentElement,container=box.parentElement
+ let left=0,top=0,right=src.w,bottom=src.h
+ if(row>=0){
+  const step=src.h/s.roles.length
+  top=concept?s.rows[row]-6:Math.floor(step*row)
+  bottom=concept?s.rows[row+1]+4:Math.ceil(step*(row+1))
+  if(rank>=0){
+   left=concept?s.cols[rank]-8:rank*src.w/4
+   right=concept?s.cols[rank+1]+8:(rank+1)*src.w/4
+  }
+ }
+ const w=right-left,h=bottom-top
+ const scale=Math.min(container.clientWidth/w,container.clientHeight/h)
+ box.style.width=w*scale+'px'
+ box.style.height=h*scale+'px'
+ img.style.width=src.w*scale+'px'
+ img.style.height=src.h*scale+'px'
+ img.style.top=-top*scale+'px'
+ img.style.left=-left*scale+'px'
+ if(img.dataset.sheet!==s.key){
+  img.src=src.image
+  img.dataset.sheet=s.key
+ }
+ const rankName=rank<0?'all ranks':'rank '+numerals[rank]
+ img.alt=(concept?'Concept':'Unity render')+' of '+team(s)+' '+(s.roles[row]||group(s))+', '+rankName
+}
+function size(){if(sheets.length){place('art'); place('unity')}}
+function render(){
+ const s=sheets[current],t=team(s),r=s.roles[row]
+ el('missing').hidden=true
+ el('number').textContent=String(current+1).padStart(2,'0')+' / 12'
+ el('concept').textContent=s.key+'.png'
+ document.body.classList.toggle('grove',t==='Grove')
+ for(const name of ['crown','grove'])el(name).setAttribute('aria-pressed',name===t.toLowerCase())
+ el('groups').value=group(s)
+ show(['All roles',...s.roles],el('roles'),row,chooseRole)
+ show(['All',...numerals],el('ranks'),rank,chooseRank)
+ el('subject').textContent=t+' · '+(r||group(s))+(rank>=0?'   '+numerals[rank]:'')
+ const info=el('info'),desc=el('description')
+ if(row<0){
+  info.textContent=s.roles.join('   ·   ')
+  desc.textContent='Read the four visual ranks from left to right. Select a role to isolate its row or choose a rank to see a single pair.'
+ }else if(rank<0){
+  info.textContent='Row '+(row+1)+'   ·   Ranks I to IV'
+  desc.textContent='Select a rank to compare the costume, proportions and equipment at a larger scale.'
+ }else{
+  const details=s.facts[row*4+rank]
+  info.textContent='Row '+(row+1)+'   ·   Rank '+numerals[rank]+'   ·   '+details.join('   ·   ')
+  desc.textContent='The gallery shows one pose. Use Unit Showcase in the game to rotate the model and change its motion.'
+ }
+ if(t==='Crown'&&r==='Settler')desc.textContent='Idle settlers have free hands. The pickaxe belongs to the Miner. The founded camp has five named settlers.'
+ if(t==='Crown'&&r==='Ranger')desc.textContent='The Ranger is the playable Scout. They explore independently and pause for your decisions.'
+ if(t==='Crown'&&group(s)==='Trades'&&r)desc.textContent='Each founder can take this job. The idle view keeps the tools visible. Cargo appears during hauling and disappears on delivery.'
+ if(t==='Grove'&&group(s)==='Siege'&&r)desc.textContent='Look for the branching silhouette, bark and turquoise eyes. The Ancient has a heavier beard and hanging blooms.'
+ if(t==='Grove'&&group(s)==='Cavalry'&&r)desc.textContent='Dryads are ranged infantry. Centaurs and Elder Centaurs are the cavalry of the Grove.'
+ size()
+}
+function full(){row=rank=-1;render()}
+function select(i){current=(i+sheets.length)%sheets.length;full()}
+function changeTeam(t,g){select(sheets.findIndex(s=>team(s)===t&&group(s)===g))}
+function chooseRole(i){row=i;if(i<0)rank=-1;render()}
+function chooseRank(i){rank=i;if(i>=0&&row<0)row=0;render()}
+if(sheets.length){
+ for(const key of [...new Set(sheets.map(group))])el('groups').add(new Option(key,key))
+ el('groups').onchange=e=>changeTeam(team(sheets[current]),e.target.value)
+ el('prev').onclick=()=>select(current-1)
+ el('next').onclick=()=>select(current+1)
+ el('clear').onclick=full
+ el('crown').onclick=()=>changeTeam('Crown',group(sheets[current]))
+ el('grove').onclick=()=>changeTeam('Grove',group(sheets[current]))
+ window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT')return
+  const n=sheets[current].roles.length
+  switch(e.key){
+   case 'ArrowLeft': select(current-1);break
+   case 'ArrowRight':select(current+1);break
+   case 'ArrowUp':chooseRole(row<=0?n-1:row-1);break
+   case 'ArrowDown':chooseRole((row+1)%n);break
+   case 'Escape':full();break
+   default:if(!/^[1-4]$/.test(e.key))return;chooseRank(Number(e.key)-1)
+  }
+  e.preventDefault()
+ })
+ window.addEventListener('resize',size)
+ render()
+}
+</script>
+</body>
+</html>
