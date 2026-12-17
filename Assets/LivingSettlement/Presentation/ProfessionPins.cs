@@ -16,7 +16,7 @@ namespace Ascension
 
         Rect RolePin(Vector2 point,Job trade,bool selected)
         {
-            if(point.x<0||point.x>Wide||point.y<74||point.y>High)return Rect.zero;
+            if(point.x<0||point.x>Wide||point.y<2||point.y>High)return Rect.zero;
             for(int ring=0;ring<4;ring++)
             foreach(var direction in PinDirections)
             {
@@ -25,16 +25,11 @@ namespace Ascension
                 var padding=new Rect(r.x-1,r.y-1,r.width+2,r.height+2);
                 if(!ClearForLabel(padding)) continue;
                 occupied.Add(r);
-                if(Event.current.type==EventType.Repaint)
-                {
-                    var matrix=GUI.matrix;
-                    float angle=Atan2(direction.y,direction.x)*Rad2Deg;
-                    GUI.matrix=matrix*Matrix4x4.TRS(point,Quaternion.Euler(0,0,angle),Vector3.one);
-                    Bar(new Rect(3,-1.5f,17+ring*24,3),Deep,.78f);
-                    Bar(new Rect(3,-.5f,17+ring*24,1),selected?Aqua:Gold);
-                    GUI.matrix=matrix;
-                    GUI.DrawTexture(r,living.Pins.Get(trade,selected));
-                }
+                var a=(point+direction*3)*ProjectUnits;
+                var b=(target-direction*7)*ProjectUnits;
+                hud.Line(a,b,3,Deep,.78f);
+                hud.Line(a,b,1,selected?Aqua:Gold);
+                hud.Map(NameRect(r),living.Pins.Get(trade,selected));
                 return r;
             }
             return Rect.zero;
@@ -44,7 +39,7 @@ namespace Ascension
         // roster row still lights up without covering a second selectable pin.
         void PinCard(Person p,Rect badge)
         {
-            const float width=238, height=62;
+            float width=Max(248,211/hud.U)/ProjectUnits, height=Max(66,53/hud.U)/ProjectUnits;
             for(int ring=0;ring<3;ring++)
             for(int side=0;side<8;side++)
             {
@@ -55,9 +50,11 @@ namespace Ascension
                     (side&1)==0 ? badge.y-height-gap : badge.yMax+gap;
                 var r=new Rect(x,y,width,height);
                 if(!ClearForLabel(r))continue;
-                Frame(r,Rule);
-                TextAt(x+12,y+6,width-20,p.Name+"   /   "+residents[p.Id].role,15,Gold,true);
-                TextAt(x+12,y+30,width-20,Compact(p),13,IsBlocked(p)?Alert:Cream);
+                var box=NameRect(r);
+                hud.Fill(box,CrownCanvas.Night,.97f);
+                hud.Outline(box,CrownCanvas.Brass,1.4f);
+                hud.Text(R(box.x+11,box.y+4,box.width-22,box.height*.44f),p.Name+"   ·   "+residents[p.Id].role,17,CrownCanvas.Amber,true);
+                hud.Text(R(box.x+11,box.center.y,box.width-22,box.height*.44f),ShortActivity(p),16,ShadeOf(StatusOf(p)));
                 return;
             }
         }

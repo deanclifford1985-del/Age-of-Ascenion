@@ -55,6 +55,7 @@ namespace Ascension.Settlers
         void OnDestroy()
         {
             if (Game != null) Game.RoleChanged -= Forward;
+            GetComponent<Survey>()?.DisposeHud();
             Pins.Clear();
             Workshop.WorkshopLibrary.Clear();
         }
@@ -106,8 +107,14 @@ namespace Ascension.Settlers
 
         public void Select(int id)
         {
-            if (Game.Find(id) == null) return;
+            if (Game.Find(id) is not {bio:{dead:false}}) return;
             SelectedId = id;
+            Placing = false;
+        }
+
+        internal void ClearSelection()
+        {
+            SelectedId = 0;
             Placing = false;
         }
 

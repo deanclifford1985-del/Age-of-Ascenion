@@ -1,5 +1,7 @@
 # Founder identity in Crownmere
 
+The [Crownmere interface](../CrownmereUI/README.md) opens with illustrated portraits. Choose **Menu → Portraits** to use the original renders shown here. Both sets follow the same persistent IDs.
+
 The five portraits are 192 × 192 Unity camera renders of the actual civilian rigs. Each follows a persistent person ID. A change of job swaps the model or dyed clothing, tools, animation state and cargo sockets under the same actor. The roster and inspector retain the same portrait and command path.
 
 | Ada | Bram | Cora | Edric | Linn |

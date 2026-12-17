@@ -2,7 +2,7 @@
 
 This slice starts on Crownmere, the west bank of seed 12. The opening has a founded campsite, Ada, Bram, Cora, Edric and Linn. Everyone starts idle. There is no survey pawn. The historical M1A sandbox remains a separate scene with its original controls.
 
-[Current gameplay and tests](../../Review/Production/Acceptance/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md) · [Windows performance](../../Review/Production/Performance/README.md)
+[Crownmere interface and tests](../../Review/Production/CrownmereUI/README.md) · [Earlier gameplay checks](../../Review/Production/Acceptance/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md) · [Windows performance](../../Review/Production/Performance/README.md)
 
 ## Open the match
 
@@ -13,28 +13,35 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 
 ## First run
 
-1. Click **Pause** for setup. Choose a roster row or click a visible person or their role label. Both open the same selector. Assign Ada and Bram to **Lumber**, Cora to **Gatherer**, Edric to **Builder** and Linn to **Scout**.
-2. Choose **Place Lumber Shed** and point to the clearing west of camp just north of the first trees. The benchmark uses tile **(14, 81)**. Click when the preview shows nine green cells and a gold door. The door faces south. Press **Esc** to leave placement.
-3. Resume. A blueprint can wait for funds. Wood becomes spendable at a real storage entrance. When 24 wood is available a Builder can claim the funded project. The reserved amount remains separate until the shed opens. Cancel an unfinished site to release it. Removing a completed shed gives no refund.
-4. Follow a worker and check their destination, current activity, cargo batch, trade skill and XP. Change a loaded worker to Idle and watch them finish that delivery. The original profession receives the XP.
-5. **Activity log** shows the latest paths, delivered quantities, and average loaded trip length. **Career** shows the selected person's history, all four trade records and the nomination hooks.
-6. The Scout searches known reachable edges. At chests, ruins, refugees and unlocked crypts choose a response in the bottom panel. Only the discoverer waits. Informational sites are recorded automatically. Welcoming three refugees increases population, while the five-person workforce remains unchanged.
+1. Click **Pause** for setup. Choose a roster row or click a visible person or their role label. Both open the same bottom-center profession selector. Click empty terrain or the close button to clear selection. Assign Ada and Bram to **Lumber**, Cora to **Gatherer**, Edric to **Builder** and Linn to **Scout**.
+2. Open **Build** at the lower right and choose **Place Lumber Shed** and point to the clearing west of camp just north of the first trees. The benchmark uses tile **(14, 81)**. Click when the preview shows nine green cells and a gold door. The door faces south. Press **Esc** to leave placement.
+3. Resume. A blueprint can wait for funds. Wood becomes spendable at a real storage entrance. When 24 wood is available a Builder can claim the funded project. The reserved amount remains separate until the shed opens. Reopen Build to check progress, view a site, switch projects or confirm cancellation. Cancel an unfinished site to release its reserve. Removing a completed shed gives no refund.
+4. Follow a worker and open **Career record** to check destination, activity, cargo, attributes, trade proficiency and XP. Change a loaded worker to Idle and watch them finish that delivery. The original profession receives the XP.
+5. **Activity log** shows recent events, deliveries and average loaded trip length. **Career history** includes lifetime accomplishments. In **Hero eligibility**, use **Next path** to change the preferred title and view its requirements before nomination.
+6. The Scout searches known reachable edges. At chests, ruins, refugees and unlocked crypts choose **Review choice** and select a response. Escape leaves the decision available. Only the discoverer waits. Informational sites are recorded automatically. Welcoming three refugees increases population, while the five-person workforce remains unchanged.
 
 | Control | Effect |
 | --- | --- |
 | Left click a person, label, distant shield or roster row | Inspect and choose a role |
-| Left click the minimap | Pan without revealing terrain |
+| Click or drag the minimap | Pan without revealing terrain |
 | WASD, Q / E, mouse wheel | Pan, rotate, zoom |
 | Space or Follow | Center on and follow the selected person |
 | Home, F, P | Center on camp, toggle soil, toggle pause |
 | H, F2 | Toggle names and profession shields, or toggle the panels |
 | Pause, 1x, 2x, 4x | Set simulation speed |
-| Esc | Close a panel or cancel placement |
-| Save, Load, Reset | Save locally, confirm a load or confirm a new match |
+| Esc | Dismiss the top confirmation, filter or panel, cancel placement, then clear focus or selection |
+| Hide, Show, wheel, Page Up and Page Down | Collapse, expand or scroll the roster |
+| Tab, Shift + Tab or arrows, Enter or Space | Move keyboard focus and activate the focused control |
+| F3 | Developer details and planning log, including batch IDs, cells and internal routing costs |
+| Menu → Save, Load, Reset | Save locally. Click twice within six seconds to load or reset |
+| Menu → Interface scale | 85%, 90% by default, 100% or 110%. The camera zoom stays fixed |
+| Menu → Portraits | Switch between illustrated and original founders. Faces follow persistent IDs |
+
+The interface preferences stay local across sessions and resets. Menus leave time running. Press **P** to pause and press it again to resume the previous speed.
 
 Beyond orthographic size 18, the shield symbols show the worker’s job. Look for an axe, berries, a mallet or a compass. Select a shield to open that person’s usual inspector. **H** hides them with the labels.
 
-Hover a shield to link its action with the roster. The top bar shows free and reserved timber separately. **In transit** counts goods on people and excludes them from both balances. A Builder’s wait message follows available wood even between job searches.
+Hover a shield to link its action with the roster. The top bar shows **Available wood** after reservations. **Reserved wood** is the portion already held for construction. The activity log counts goods in transit separately from both balances. A Builder’s wait message follows available wood even between job searches.
 
 Choose **Compare** in the roster. A column heading sorts in either direction. The row below the headings sets minimum values. **Role** means the current profession. **Skill** can show a previous profession. For example, select Gatherer under Role, Lumber under Skill and a minimum skill of 1 to find former woodcutters currently gathering. **Clear filters** restores all living named residents. Clicking a result selects that person in the same inspector. The simulation and planner keep their original order.
 

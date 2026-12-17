@@ -42,6 +42,8 @@ namespace Ascension
             leavingIndex = Array.IndexOf(w.sites, leaving);
             if (!living) return;
 
+            hud?.Dispose();
+            hud=null;
             savedGame = Village.Snapshot();
             savedTestSlot = living.testSlot;
             // The playable rigs and their cloth, props and shadows depend on managed
@@ -81,9 +83,12 @@ namespace Ascension
                     living.Changed += RoleLabel;
                     var cameraState = (focus, yaw, follow, soil, cam.orthographicSize);
                     var panels = (hidePanels, hideTags, sheet, projectIndex);
+                    var dock = (rosterFolded,buildOpen,listStart,careerTab,historyPage,journalPage,returnSpeed);
                     ResetView();
                     (focus, yaw, follow, soil, cam.orthographicSize) = cameraState;
                     (hidePanels, hideTags, sheet, projectIndex) = panels;
+                    (rosterFolded,buildOpen,listStart,careerTab,historyPage,journalPage,returnSpeed) = dock;
+                    if(sheet==Sheet.Discovery && Village.choices.Count>0)shownDecision=Village.choices[0];
                 }
                 else
                 {

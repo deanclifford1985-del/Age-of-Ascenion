@@ -1,5 +1,6 @@
 using Ascension.Settlers;
 using UnityEngine;
+using static Ascension.CrownCanvas;
 
 namespace Ascension
 {
@@ -34,209 +35,209 @@ namespace Ascension
             return (logs,berries,carriers);
         }
 
-        void SupplyUI()
+        string Compact(Person p)
         {
-            var r=SupplyPanel;
-            var cargo=CargoTotals();
-            float x=r.x+14,y=r.y+6;
-            Frame(r,Rule);
-            TextAt(x,y,165,"IN TRANSIT",14,Aqua,true);
-            Label(new Rect(x+154,y,169,24),cargo.carriers==1 ? "1 carrier" : cargo.carriers+" carriers",
-                13,Muted,false,TextAnchor.MiddleRight);
-            Bar(new Rect(x,y+27,324,1),Rule);
-            TextAt(x,y+31,160,$"Wood    {cargo.wood}",16,Gold,true);
-            Bar(new Rect(x+153,y+34,1,19),Rule);
-            TextAt(x+170,y+31,150,$"Food    {cargo.food}",16,Jade,true);
-            string note=Village.heldWood==0 ? "Stock increases only at drop-off." :
-                $"{Village.heldWood} wood set aside for construction.";
-            TextAt(x,y+57,324,note,14,Muted);
+            if (IsBlocked(p)) return Village.WaitReason(p);
+            if (p.work == Work.Hauling)
+            {
+                var receiver = Receiver(p);
+                return receiver == null ? "Finding storage" : $"{p.load} {p.cargo} to " + (receiver.Camp ? "camp" : "shed");
+            }
+            if (p.work == Work.Exploring) return "Surveying " + Village.Direction(p.destination) + " edge";
+            return Village.Action(p);
         }
 
+        static bool IsBlocked(Person p) => !string.IsNullOrEmpty(p.blocked)
+            && (p.Next >= 0 || p.work == Work.Waiting || p.work == Work.Unloading);
+
+        // A predicted receiver can close before the worker finishes cutting.
+        // A loaded worker may also still be finishing a step to a closed store.
+        Store Receiver(Person p)
+        {
+            if (p.store < 0 || p.reconsider) return null;
+            Goods goods = p.load > 0 ? p.cargo : p.Role == Job.Lumber ? Goods.Wood :
+                p.Role == Job.Gatherer ? Goods.Food : Goods.None;
+            if (goods != Goods.None)
+                foreach (var store in Village.stores)
+                    if (store.id == p.store && store.Accepts(goods)) return store;
+            return null;
+        }
+
+        string WorkDetail(Person p)
+        {
+            if (p.load > 0)
+            {
+                var store = Receiver(p);
+                if (store == null) return $"Batch {p.batch} held until storage is reachable";
+                return $"{store.Name} {Village.Tile(store.cell)}   /   {p.carriedSteps} loaded " + (p.carriedSteps==1?"tile":"tiles");
+            }
+            if (p.Enrolled) return $"Course   {p.course}    /    {p.drillTicks*100/Settlement.CourseTicks}%";
+            if (p.work == Work.Building) return $"Built {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%";
+            if (p.work == Work.Harvesting)
+            {
+                var store = Receiver(p);
+                var forecast = store == null ? "Recheck storage" : "Plan for " + store.Name;
+                return $"{p.workDone:F1} / {p.workNeeded:F1} s   /   {forecast}";
+            }
+            if (IsBlocked(p))
+            {
+                var reason=Village.WaitReason(p);
+                if (p.Role == Job.Builder && reason == "Waiting for a blueprint")
+                    return "Choose a site under Construction.";
+                if (p.Role == Job.Builder && reason.StartsWith("Need "))
+                    return "Only delivered wood can be reserved.";
+                return "Will retry automatically.";
+            }
+            return !string.IsNullOrEmpty(p.reason) ? p.reason : $"Delivered   {p.lifetimeWood} wood    {p.lifetimeFood} food";
+        }
+
+        bool confirmRemoval;
         void ProjectUI()
         {
-            var r = ProjectsPanel;
-            float x = r.x + 14, y = r.y + 9;
-            Frame(r);
-            if(Village.wagon)
+            float x=HudW-203,y=HudH-87;
+            var job=ActiveProject(0);
+            bool wagon=Village.wagon;
+            string title=wagon?"Camp":living.Placing?"Cancel":"Build";
+            int progress=job==null?0:Mathf.Clamp(job.progress*100/Settlement.BuildUnits,0,100);
+            bool building=job!=null && !job.complete && !living.Placing;
+            var r=R(x,y,189,73);
+            hud.panels.Add(new Target("Build",r));
+            bool over=hud.Hot("Build",r);
+            hud.Skin(r,buildOpen?"Selected":over?"Hover":"Button");
+            hud.Badge(R(x+11,y+8,57,57),wagon?"Camp":"Shed",buildOpen?Night:Amber);
+            hud.Text(R(x+73,y+8,106,building?29:55),title,21,buildOpen?Night:Ivory,true,Center,true);
+            if(building)
             {
-                TextAt(x,y,310,"SETTLEMENT WAGON",15,Gold,true);
-                if(Village.deploymentTicks==0)
+                hud.Text(R(x+73,y+34,106,25),progress+"%",16,buildOpen?Night:Sea,true,Center);
+                hud.Meter(R(x+81,y+59,90,5),progress*.01f,buildOpen?Ivory:Sea);
+            }
+            hud.Focus("Build",r);
+            if(!buildOpen || living.Placing)return;
+
+            int active=0,index=0;
+            foreach(int id in Village.projects)
+                if(!Village.jobs[id].cancelled){active++;if(job!=null && job.id==id)index=active;}
+            float wide=382,height=wagon?234:job==null?282:472;
+            x=HudW-Margin-wide;
+            y=(HasPerson && x<(HudW+(hud.U<.80f?923:868))*.5f+9?HudH-182:HudH-97)-height;
+            var panel=R(x,y,wide,height);
+            hud.Panel("Projects",panel);
+            x+=17;y+=12;
+            hud.Text(R(x,y,283,37),wagon?"Settlement wagon":"Construction",24,Amber,true,Left,true);
+            hud.Button("CloseBuild",R(x+308,y,40,36),"×",false,true,23);
+            hud.Badge(R(x,y+49,79,79),wagon?"Camp":"Shed",Amber);
+            if(wagon)
+            {
+                bool unpacking=Village.deploymentTicks!=0;
+                hud.Text(R(x+91,y+50,255,33),unpacking?"Making camp":"Campsite",22,Ivory,true,Left,true);
+                hud.Text(R(x+91,y+81,252,47),unpacking?"Storage opens when the wagon is unpacked.":"Found the camp here to start assigning professions.",17,Pale,false,Left,false,true);
+                if(unpacking)
                 {
-                    if(Button(new Rect(x,y+35,324,35),"Found campsite"))
+                    hud.Meter(R(x,y+148,348,10),1-Village.deploymentTicks/(float)Settlement.DeployDuration,Amber);
+                    hud.Text(R(x,y+165,348,34),living.Rate==0?"Resume to finish making camp":"Your people are unpacking",17,Sea,true,Center);
+                }
+                else hud.Button("Found",R(x,y+151,348,48),"Found campsite",true);
+                return;
+            }
+
+            hud.Text(R(x+91,y+48,255,32),job==null?"Lumber Shed":"New Lumber Shed",22,Ivory,true,Left,true);
+            hud.Badge(R(x+92,y+86,37,37),"Wood");
+            bool funded=Village.wood>=Settlement.ShedCost;
+            hud.Text(R(x+136,y+86,214,37),Settlement.ShedCost+" wood  ·  "+(funded?"In stock":"Plan now"),16,funded?Sea:Amber,true);
+            hud.Text(R(x,y+131,349,28),"Clear 3 × 3 plot  ·  South entrance",17,Pale);
+            bool builder=Village.people.Exists(p=>!p.bio.dead && p.Role==Job.Builder && !p.Enrolled);
+            string need=!funded?$"Needs {Settlement.ShedCost-Village.wood} more delivered wood.":
+                !builder?"Assign a Builder to start construction.":"Ready for a Builder to claim.";
+            hud.Text(R(x,y+159,349,28),need,17,builder&&funded?Sea:Amber);
+            hud.Button("Place",R(x,y+197,348,45),job==null?"Place Lumber Shed":"Place another shed",true);
+            if(job==null)return;
+
+            hud.Fill(R(x,y+259,348,1),Brass,.8f);
+            hud.Text(R(x,y+269,245,35),$"Shed  {index} of {active}    ·    {progress}%",19,Ivory,true);
+            if(active>1)
+            {
+                hud.Button("PreviousSite",R(x+258,y+269,42,34),"‹",false,true,24);
+                hud.Button("NextSite",R(x+306,y+269,42,34),"›",false,true,24);
+            }
+            hud.Meter(R(x,y+314,348,10),progress*.01f,job.complete?Sea:Amber);
+            string status=job.complete?"Open for wood deliveries":job.paid==0?
+                Village.wood<Settlement.ShedCost?$"Needs {Settlement.ShedCost-Village.wood} more wood in storage":"Awaiting a Builder":
+                job.owner==0?$"{job.paid} wood reserved  ·  Needs a Builder":
+                $"{Village.Find(job.owner).Name}  ·  {job.paid} wood reserved";
+            bool confirm=confirmProject==job.id && confirmRemoval==job.complete;
+            hud.Text(R(x,y+333,348,46),confirm?job.complete?"Remove storage and reroute deliveries?":
+                job.paid>0?$"Return {job.paid} reserved wood?":"Cancel this unfunded blueprint?":status,
+                17,confirm?Warning:job.complete?Sea:Pale,false,Left,false,true);
+            hud.Button("ViewSite",R(x,y+389,113,44),"View site");
+            hud.Button("CancelProject",R(x+119,y+389,229,44),confirm?job.complete?"Confirm removal":"Confirm cancellation":
+                job.complete?"Remove shed":"Cancel blueprint",confirm);
+        }
+
+        void PanelCommand(string key,int value)
+        {
+            if(sheet==Sheet.OrdersLog)
+            {
+                if(key=="Journal")journalPage=value;
+                return;
+            }
+            if(sheet==Sheet.Discovery)
+            {
+                if(shownDecision==null || Village.choices.Count==0 || Village.choices[0]!=shownDecision)return;
+                var c=shownDecision;
+                if(key=="ViewChoice")
+                {
+                    follow=false;
+                    focus=w.Pos(w.Site(w.sites[c.site]));
+                    OpenSheet(Sheet.Closed);
+                }
+                else if(key=="Choose" && Village.Resolve(c.site,value))
+                {
+                    living.Review?.Note(Village,c.kind+"   "+(value==0?c.Left:c.Right));
+                    OpenSheet(Sheet.Closed);
+                    living.Notice(Village.discoveryNote);
+                }
+                return;
+            }
+            if(Modal)return;
+            switch(key)
+            {
+                case "Build":
+                    if(living.Placing)living.TogglePlacement();
+                    else buildOpen=!buildOpen;
+                    break;
+                case "CloseBuild":buildOpen=false;break;
+                case "Found":if(Village.DeployWagon())FocusHome();break;
+                case "Place":
+                    if(!Village.founded)break;
+                    buildOpen=follow=false;
+                    living.TogglePlacement();
+                    break;
+                case "PreviousSite":ActiveProject(-1);break;
+                case "NextSite":ActiveProject(1);break;
+                case "ViewSite":
+                    var job=ActiveProject(0);
+                    if(job!=null){focus=w.Pos(job.cell);follow=false;buildOpen=false;}
+                    break;
+                case "CancelProject":
+                    var target=ActiveProject(0);
+                    if(target==null)return;
+                    if(confirmProject!=target.id || confirmRemoval!=target.complete || Time.unscaledTime>=confirmUntil)
                     {
-                        Village.DeployWagon();
-                        FocusHome();
+                        confirmProject=target.id;
+                        confirmRemoval=target.complete;
+                        confirmUntil=Time.unscaledTime+6;
+                        break;
                     }
-                }
-                else
-                {
-                    TextAt(x,y+33,324,living.Rate==0 ? "Resume to finish making camp" : "Making camp",16,Cream,true);
-                    Meter(x,y+62,324,1-Village.deploymentTicks/(float)Settlement.DeployDuration);
-                }
-                TextAt(x,y+85,324,"Five founders at " + Village.Tile(Village.Home),16,Cream,true);
-                TextAt(x,y+112,324,"Unpack here to open camp storage.",14,Muted);
-                TextAt(x,y+140,324,"Your people and supplies stay with you.",14,Jade);
-                return;
+                    int refunded=target.paid;
+                    if(Village.CancelProject(target.id))
+                    {
+                        living.Review?.Note(Village,(target.complete?"Removed shed ":"Cancelled blueprint ")+Village.Tile(target.cell));
+                        living.Notice(target.complete?"Shed removed. Deliveries rerouted.":
+                            refunded>0?$"Blueprint cancelled. {refunded} wood returned.":"Unfunded blueprint cancelled.");
+                    }
+                    ClearConfirmation();
+                    break;
             }
-            TextAt(x,y,225,"CONSTRUCTION",15,Gold,true);
-            int active = 0;
-            foreach (int index in Village.projects) if (!Village.jobs[index].cancelled) active++;
-            if (active > 1)
-            {
-                if (Button(new Rect(r.xMax-87,y,33,25),"<")) ActiveProject(-1);
-                if (Button(new Rect(r.xMax-47,y,33,25),">")) ActiveProject(1);
-            }
-            string place = living.Placing ? "Cancel placement" : $"Place Lumber Shed    /    {Settlement.ShedCost} wood";
-            if (Button(new Rect(x,y+34,324,35),place,living.Placing))
-            {
-                sheet = Sheet.Closed;
-                follow = false;
-                confirmProject = -1;
-                living.TogglePlacement();
-            }
-            var t = ActiveProject(0);
-            if (t == null || living.Placing)
-            {
-                TextAt(x,y+80,328,living.Placing ? "Choose clear land near a forest." : "No active construction",16,Cream,true);
-                TextAt(x,y+108,328,"Needs a clear 3 x 3 plot and south entrance.",14,Muted);
-                TextAt(x,y+132,328,"Builders claim projects automatically.",14,Muted);
-                TextAt(x,y+156,328,living.Placing ? "Green marks the plot. Gold marks the door." : "Sheds accept wood closer to the trees.",14,Jade);
-                return;
-            }
-            string status = t.complete ? "Open for wood deliveries" : t.paid == 0
-                ? Village.wood < Settlement.ShedCost ? $"Needs {Settlement.ShedCost-Village.wood} more wood in storage" : "Wood available   /   Awaiting Builder"
-                : t.owner == 0 ? $"{t.paid} wood reserved   /   Needs Builder" :
-                    $"{Village.Find(t.owner).Name}   /   {t.paid} wood reserved";
-            TextAt(x,y+76,324,"Lumber Shed   /   " + Village.Tile(t.cell),15,Cream,true);
-            TextAt(x,y+101,324,status,14,t.complete ? Jade : Muted);
-            Meter(x,y+130,324,(float)t.progress/Settlement.BuildUnits);
-            if (Button(new Rect(x,y+146,112,31),"View site"))
-            {
-                focus = w.Pos(t.cell);
-                follow = false;
-            }
-            var danger = confirmProject == t.id;
-            string verb = t.complete ? "Remove shed" : "Cancel blueprint";
-            if (Button(new Rect(x+121,y+146,203,31),danger ? "Confirm " + verb.ToLowerInvariant() : verb,danger))
-            {
-                if (danger)
-                {
-                    if (Village.CancelProject(t.id))
-                        living.Review?.Note(Village,(t.complete ? "Removed shed " : "Cancelled blueprint ")+Village.Tile(t.cell));
-                    living.Notice(t.complete ? "Shed removed. Deliveries rerouted." : "Blueprint cancelled. Reserved wood released.");
-                    confirmProject = -1;
-                }
-                else { confirmProject = t.id; confirmUntil = Time.unscaledTime+4; }
-            }
-        }
-
-        void NotesUI()
-        {
-            var r = NotesPanel;
-            Frame(r);
-            float mid = r.center.x;
-            if (Village.choices.Count != 0)
-            {
-                var c = Village.choices[0];
-                Label(new Rect(r.x+7,r.y+6,r.width-14,28),$"{Village.Find(c.person).bio.name} found {c.kind}   /   {Village.choices.Count} pending",17,Gold,true);
-                Label(new Rect(r.x+7,r.y+33,r.width-14,22),c.Explanation,14,Cream);
-                if (Button(new Rect(mid-235,r.y+61,126,31),"View site"))
-                {
-                    follow = false;
-                    focus = w.Pos(w.Site(w.sites[c.site]));
-                }
-                if (Button(new Rect(mid-102,r.y+61,163,31),c.Left) && Village.Resolve(c.site,0))
-                    living.Review?.Note(Village,c.kind+"   "+c.Left);
-                if (c.Right != "" && Button(new Rect(mid+68,r.y+61,163,31),c.Right) && Village.Resolve(c.site,1))
-                    living.Review?.Note(Village,c.kind+"   "+c.Right);
-                Label(new Rect(r.x+5,r.y+94,r.width-10,22),living.Feedback != "" ? living.Feedback :
-                    living.Rate==0 ? "Paused. Press P to resume." : "Work continues while you decide.",13,Muted);
-                return;
-            }
-            string status = living.Feedback != "" ? living.Feedback
-                : Village.wagon ? Village.deploymentTicks==0 ? "Found your campsite in the clearing to begin." : "The founders are setting up camp."
-                : living.Placing ? "Click a legal site to queue a shed. Esc cancels placement."
-                : living.Selected.bio.offer != Hero.None ? "A hero offer is waiting in Career."
-                : living.Rate==0 ? "Paused. Choose roles or a building site, then press P to resume."
-                : living.Selected.work==Work.Idle ? "Select a person or roster row, then assign a role."
-                : cam.orthographicSize>18 && !hideTags ? "Point to a shield to identify a worker. Click to inspect."
-                : Village.discoveryNote != "" ? Village.discoveryNote
-                : "Workers choose their own routes. Select a person to see their next stop.";
-            Label(new Rect(r.x+8,r.y+6,r.width-16,27),status,15,Gold,true);
-            Label(new Rect(r.x+8,r.y+31,r.width-16,25),
-                "WASD  Pan      Q / E  Rotate      Wheel  Zoom      Space  Follow      H  Labels      F2  HUD      F  Soil      P  Pause",13,Muted);
-        }
-
-        void MiddleUI()
-        {
-            var r = MiddlePanel;
-            float x = r.x+18, y = r.y+13;
-            Frame(r);
-            if (Button(new Rect(r.xMax-92,y,73,28),"Close")) { sheet = Sheet.Closed; return; }
-            if (sheet == Sheet.Roster) { RosterComparison(x,y);return; }
-            if (sheet == Sheet.Training) { TrainingUI(x,y); return; }
-            if (sheet == Sheet.OrdersLog)
-            {
-                TextAt(x,y,410,"SETTLEMENT ACTIVITY",17,Gold,true);
-                TextAt(x,y+32,510,$"{Village.discovered:N0} tiles explored   /   {Village.discoveries.Count} sites recorded   /   {Village.refugees} refugees",14,Jade);
-                double haul = Village.woodTrips == 0 ? 0 : (double)Village.haulSteps/Village.woodTrips;
-                TextAt(x,y+58,530,$"{Village.woodDelivered} wood delivered   /   {Village.woodTrips} trips   /   {haul:F2} loaded tiles per trip",14,Cream);
-                Bar(new Rect(x,y+94,550,1),Rule);
-                for (int n = 0; n < Mathf.Min(10,Village.journal.Count); n++)
-                {
-                    float top = y+103+40*n;
-                    TextAt(x,top,550,Village.journal[Village.journal.Count-1-n],13,n==0 ? Aqua : Muted,false,38);
-                }
-                if (Village.journal.Count == 0) TextAt(x,y+113,525,"Assignments and deliveries will appear here.",14,Muted);
-                return;
-            }
-            var p = living.Selected;
-            var b = p.bio;
-            TextAt(x,y,430,$"{b.name}    /    Career record",18,Gold,true);
-            TextAt(x,y+35,535,$"ID {p.Id:00}     Level {b.Level}     {b.xp} XP     Potential {b.potential}     Command stars {b.stars}",15,Cream,true);
-            TextAt(x,y+64,542,$"Constitution {b.constitution}    Dexterity {b.dexterity}    Will {b.willpower}    Loyalty {b.loyalty}",14,Muted);
-            Bar(new Rect(x,y+98,550,1),Rule);
-            for (int i = 1; i <= 4; i++)
-            {
-                float top = y+78+31*i;
-                TextAt(x,top,116,((Job)i).ToString(),14,Cream,true);
-                TextAt(x+121,top,100,b.training[i]+" XP",14,Muted);
-                Meter(x+229,top+10,212,b.Skill((Job)i)/100f);
-                TextAt(x+455,top,95,b.Skill((Job)i)+" / 100",14,Aqua);
-            }
-            int start = Mathf.Max(0,b.history.Count-6);
-            TextAt(x,y+238,547,"Recent roles    " + string.Join("  >  ",b.history.GetRange(start,b.history.Count-start)),14,Muted);
-            TextAt(x,y+268,540,$"Lifetime    {p.trips} trips    {p.lifetimeWood} wood    {p.lifetimeFood} food    {b.Count(Deed.Discovery)} discovery types",14,Muted);
-            Bar(new Rect(x,y+308,550,1),Rule);
-            var c = Village.council;
-            var h = b.preference;
-            TextAt(x,y+320,525,b.title != Hero.None ? "TITLE     " + Council.Name(b.title) : "NOMINATION     " + Council.Name(h),15,Gold,true);
-            if (b.title != Hero.None)
-            {
-                TextAt(x,y+354,525,"Formerly " + b.name + "    /    Career retained",15,Jade);
-                return;
-            }
-            if (b.offer != Hero.None)
-            {
-                TextAt(x,y+354,525,"Offer earned    /    " + Council.Name(b.offer),16,Aqua,true);
-                if (Button(new Rect(x,y+403,175,33),"Accept title")) c.Resolve(b,true);
-                if (Button(new Rect(x+185,y+403,175,33),"Decline")) c.Resolve(b,false);
-                return;
-            }
-            string reason = c.Requirement(b,h);
-            int threshold = (b.Level / 5 + 1) * 5;
-            string window = threshold <= 20 ? "Next check at level " + threshold : "All checks spent";
-            TextAt(x,y+350,540,reason == "" ? "Eligible at the next threshold" : reason,14,Muted);
-            string odds = reason == "" && threshold <= 20 ? $"{c.Chance(b,h)/100f:F2}%" : "Ineligible";
-            TextAt(x,y+378,540,$"{window}    /    {odds}    /    Luck {c.luck}    Development {c.development}",14,Cream);
-            if (Button(new Rect(x,y+418,175,34),b.nominated ? "Withdraw" : "Nominate",b.nominated))
-                if (!c.Nominate(b,!b.nominated,Village.people)) living.Notice("Up to three nominees per settlement.");
-            if (Button(new Rect(x+185,y+418,175,34),"Next career path"))
-            {
-                var paths = Council.Paths(Village.nation);
-                b.preference = paths[(System.Array.IndexOf(paths,b.preference)+1)%paths.Length];
-            }
-            TextAt(x,y+465,542,"Titles preserve the person. Military abilities are deferred.",14,Muted);
         }
     }
 }

@@ -1,320 +1,285 @@
 using Ascension.Settlers;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static Ascension.CrownCanvas;
 
 namespace Ascension
 {
     public partial class Survey
     {
         const int Jade = 0x96e9bd, Quiet = 0x183344, Rule = 0x395262, Alert = 0xffbc87;
-        const float PanelWidth = 352;
-        enum Sheet { Closed, Career, OrdersLog, Training, Roster }
+        // The disposable input trial supplies its own local preference namespace.
+        string preferencePrefix="Crownmere.HUD.";
+        string ScaleKey=>preferencePrefix+"Scale";
+        string FacesKey=>preferencePrefix+"OriginalPortraits";
+        static readonly int[] Sizes={85,90,100,110};
+        static readonly string[] Faces={"Ada","Bram","Cora","Edric","Linn"};
+        static readonly string[] Tools={"Camp","Lumber","Food","Builder","Scout"};
+        static readonly string[] JobNames={"Idle","Lumber","Gatherer","Builder","Scout"};
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery }
         Sheet sheet;
-        int projectIndex, confirmProject = -1;
-        string confirmation = "";
+        CrownCanvas hud;
+        int projectIndex, confirmProject=-1, scalePercent, listStart, visibleRows, careerTab, historyPage;
+        int returnSpeed=1, journalPage;
+        string confirmation="";
         float confirmUntil;
-        Rect RosterPanel => new Rect(14,82,270,388);
-        Rect InspectorPanel => new Rect(Wide - PanelWidth - 14,82,PanelWidth,391);
-        Rect ProjectsPanel => new Rect(InspectorPanel.x,High - 216,PanelWidth,202);
-        Rect SupplyPanel => new Rect(ProjectsPanel.x,ProjectsPanel.y - 109,PanelWidth,97);
-        Rect ChartFrame => new Rect(Chart.x-9,Chart.y-9,Chart.width+18,Chart.height+18);
-        Rect NotesPanel => new Rect(235,High - (Village.choices.Count > 0 ? 136 : 79),
-            ProjectsPanel.x-249,Village.choices.Count > 0 ? 122 : 65);
-        Rect MiddlePanel => sheet==Sheet.Roster
-            ? new Rect((RosterPanel.xMax+InspectorPanel.x-740)*.5f,86,740,568)
-            : new Rect((RosterPanel.xMax + InspectorPanel.x - 586)*.5f,100,586,533);
-        Rect HomePanel => new Rect(14,High-264,207,45);
+        bool rosterFolded, buildOpen, originalFaces, mapDrag, scrollDrag;
+        Rect hudMap, hudList, hudScroll;
+        int listLimit;
+        Decision shownDecision;
+        float HudW=>hud.W;
+        float HudH=>hud.H;
+        bool Modal => sheet!=Sheet.Closed;
+        bool HasPerson => living.Selected is { bio: { dead:false } };
+        static Rect R(float x,float y,float w,float h)=>new Rect(x,y,w,h);
 
         void ResetPanels()
         {
-            projectIndex = Village.projects.Count - 1;
+            projectIndex=Village.projects.Count-1;
             roster.Clear();
-            rosterPage=sidePage=0;
+            listStart=rosterPage=historyPage=journalPage=careerTab=0;
             picker=-1;
-            sheet = Sheet.Closed;
-            confirmation = "";
-            confirmProject = -1;
+            sheet=Sheet.Closed;
+            buildOpen=Village.wagon;
+            rosterFolded=mapDrag=scrollDrag=false;
+            shownDecision=null;
+            returnSpeed=1;
+            ClearConfirmation();
+            hud?.Hide();
+        }
+
+        void ClearConfirmation(){confirmation="";confirmProject=-1;confirmUntil=0;}
+        bool Confirm(string name)
+        {
+            bool ready=confirmation==name && Time.unscaledTime<confirmUntil;
+            ClearConfirmation();
+            if(!ready){confirmation=name;confirmUntil=Time.unscaledTime+6;}
+            return ready;
+        }
+
+        void OpenSheet(Sheet value)
+        {
+            sheet=value;
+            picker=-1;
+            journalPage=historyPage=careerTab=0;
+            buildOpen=mapDrag=scrollDrag=false;
+            if(living.Placing)living.TogglePlacement();
+            shownDecision=value==Sheet.Discovery && Village.choices.Count>0 ? Village.choices[0] : null;
+            ClearConfirmation();
+            hud?.ClearInput();
         }
 
         void CancelPanel()
         {
-            if (living.Placing) living.TogglePlacement();
-            sheet = Sheet.Closed;
-            confirmation = "";
-            confirmProject = -1;
+            if(confirmation!="" || confirmProject>=0){ClearConfirmation();return;}
+            if(picker>=0){picker=-1;hud?.ClearInput();return;}
+            if(Modal){OpenSheet(Sheet.Closed);return;}
+            if(living.Placing){living.TogglePlacement();return;}
+            if(buildOpen){buildOpen=false;return;}
+            if(hud!=null && hud.focus!=""){hud.ClearInput();return;}
+            ClearSelection();
+        }
+        void ClearSelection()
+        {
+            follow=false;
+            living.ClearSelection();
+            hud?.ClearInput();
         }
 
-        void InspectPerson(int id, string via)
+        void InspectPerson(int id,string via)
         {
+            if(Village.Find(id) is not {bio:{dead:false}})return;
             living.Select(id);
             int index=0;
             foreach(var record in Village.people)
             {
-                if (record.Id==id) { sidePage=index/RowsPerPage;break; }
-                if (!record.bio.dead) index++;
+                if(record.Id==id)break;
+                if(!record.bio.dead)index++;
             }
+            int count=Mathf.Max(1,visibleRows);
+            listStart=Mathf.Clamp(listStart,index-count+1,index);
             living.Review?.Inspect(Village,id,via);
-            confirmation = "";
-            confirmProject = -1;
-            sheet = Sheet.Closed;
+            OpenSheet(Sheet.Closed);
         }
 
-        bool Confirm(string name)
+        void Preferences()
         {
-            bool ready = confirmation == name && Time.unscaledTime < confirmUntil;
-            confirmation = ready ? "" : name;
-            confirmUntil = Time.unscaledTime + 4;
-            return ready;
+            if(scalePercent!=0)return;
+            int value=PlayerPrefs.GetInt(ScaleKey,90);
+            scalePercent=System.Array.IndexOf(Sizes,value)>=0?value:90;
+            originalFaces=PlayerPrefs.GetInt(FacesKey)==1;
+        }
+        void ApplySetting(string key,int value)
+        {
+            PlayerPrefs.SetInt(key,value);
+            PlayerPrefs.Save();
+        }
+        void PauseGame()
+        {
+            if(living.Rate==0)living.SetRate(returnSpeed);
+            else {returnSpeed=living.Rate;living.SetRate(0);}
         }
 
-        void TextAt(float x, float y, float width, string text, int font = 14, int color = Cream, bool heavy = false, float height = 24)
-            => Label(new Rect(x,y,width,height),text,font,color,heavy,TextAnchor.MiddleLeft);
-
-        void Meter(float x, float y, float width, float value, int shade = Jade)
+        // One input router owns the click from press to release. Capturing the
+        // semantic ID protects re-sorting rows, closing panels and people moving
+        // beneath a button. No UI command takes a civilian target or waypoint.
+        static Vector2 TopLeft(Mouse m)
         {
-            Bar(new Rect(x,y,width,5),Deep);
-            Bar(new Rect(x,y,width*Mathf.Clamp01(value),5),shade);
+            if(m==null)return new Vector2(-200,-200);
+            var p=m.position.ReadValue();
+            return new Vector2(p.x,Screen.height-p.y);
+        }
+        bool HudInput(Keyboard k,Mouse mouse)
+        {
+            if(hud==null || !hud.Visible || hidePanels)
+            {
+                if(living.Placing && k!=null && k.escapeKey.wasPressedThisFrame)living.TogglePlacement();
+                return false;
+            }
+            var point=TopLeft(mouse);
+            var q=point/hud.U;
+            bool blocked=hud.Blocks(point)||Modal;
+            if(k!=null)
+            {
+                if(k.escapeKey.wasPressedThisFrame){CancelPanel();return true;}
+                if(k.f3Key.wasPressedThisFrame)
+                {
+                    OpenSheet(sheet==Sheet.Details ? Sheet.Closed : Sheet.Details);
+                    return true;
+                }
+                if(k.tabKey.wasPressedThisFrame || k.downArrowKey.wasPressedThisFrame ||
+                    k.rightArrowKey.wasPressedThisFrame || k.upArrowKey.wasPressedThisFrame || k.leftArrowKey.wasPressedThisFrame)
+                {
+                    hud.Cycle(k.shiftKey.isPressed || k.upArrowKey.wasPressedThisFrame || k.leftArrowKey.wasPressedThisFrame ? -1 : 1);
+                    return true;
+                }
+                if(hud.focus!="" && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame))
+                {
+                    string key=hud.focus;
+                    if(hud.Find(key).key!=null)HudCommand(key);
+                    return true;
+                }
+                if(!Modal && !rosterFolded && listLimit>0)
+                {
+                    if(k.pageDownKey.wasPressedThisFrame)listStart=Mathf.Min(listStart+visibleRows,listLimit);
+                    if(k.pageUpKey.wasPressedThisFrame)listStart=Mathf.Max(0,listStart-visibleRows);
+                }
+            }
+            if(mouse==null)return blocked;
+            float wheel=mouse.scroll.ReadValue().y;
+            if(wheel!=0 && !Modal && !rosterFolded && hudList.Contains(q))
+                listStart=Mathf.Clamp(listStart+(wheel>0?-1:1),0,listLimit);
+            if(mouse.leftButton.wasPressedThisFrame)
+            {
+                hud.focus="";
+                hud.pressed=hud.At(point);
+                mapDrag=!Modal && hudMap.Contains(q);
+                scrollDrag=!Modal && !rosterFolded && listLimit>0 && hudScroll.Contains(q);
+                if(!blocked)
+                {
+                    if(buildOpen){buildOpen=false;ClearConfirmation();}
+                    else WorldPress(point);
+                }
+                else if(Modal && !dialogBounds.Contains(q))CancelPanel();
+            }
+            if((mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame) && !Modal)
+            {
+                if(mapDrag && hudMap.Contains(q))PanChart((q-hudMap.position)/hudMap.width);
+                if(scrollDrag)listStart=Mathf.RoundToInt(Mathf.InverseLerp(hudScroll.y,hudScroll.yMax,q.y)*listLimit);
+            }
+            if(mouse.leftButton.wasReleasedThisFrame || !mouse.leftButton.isPressed)
+            {
+                string pressed=hud.pressed;
+                hud.pressed="";
+                mapDrag=scrollDrag=false;
+                if(pressed!="" && mouse.leftButton.wasReleasedThisFrame && hud.At(point)==pressed)
+                    HudCommand(pressed);
+            }
+            return blocked || mapDrag || scrollDrag || hud.pressed!="";
         }
 
-        void TopBar()
+        void HudCommand(string key)
         {
-            Frame(new Rect(14,13,Wide-28,57));
-            Diamond(new Vector2(44,41),13,Gold);
-            Diamond(new Vector2(44,41),11,Blue);
-            Label(new Rect(29,26,30,30),"12",13,Cream,true);
-            TextAt(71,20,165,"CROWNMERE",18,Cream,true);
-            TextAt(72,39,156,living.Review==null ? "Living settlement" : living.Review.Bank+" trial  /  F8 report",13,Gold);
-            void Count(float x, string key, int n, int tint)
+            if(key!="Load" && key!="Reset" && key!="CancelProject")ClearConfirmation();
+            switch(key)
             {
-                Bar(new Rect(x-12,24,1,35),Rule);
-                TextAt(x,18,90,key,12,Muted,true);
-                TextAt(x,36,90,n.ToString(),18,tint,true);
-            }
-            Count(235,"POPULATION",Village.Population,Cream);
-            Count(346,"FOOD",Village.food,Jade);
-            Count(424,"FREE WOOD",Village.wood,Gold);
-            Count(516,"RESERVED",Village.heldWood,Village.heldWood>0 ? Gold : Muted);
-            Count(610,"GOLD",Village.gold,Gold);
-            Count(690,"KEYS",Village.keys,Muted);
-            int time = (int)Village.clock;
-            float left = Wide - 628;
-            TextAt(left,20,98,$"{time/60:00}:{time%60:00}",18,Cream,true);
-            TextAt(left,40,100,living.Rate == 0 ? "PAUSED" : "DAYLIGHT",11,Gold,true);
-            if (Button(new Rect(left+82,25,73,32),living.Rate == 0 ? "Resume" : "Pause",living.Rate == 0))
-                living.SetRate(living.Rate == 0 ? 1 : 0);
-            for (int i = 0; i < 3; i++)
-            {
-                int rate = 1<<i;
-                if (Button(new Rect(left+161+46*i,25,41,32),rate+"x",living.Rate == rate)) living.SetRate(rate);
-            }
-            if (Time.unscaledTime >= confirmUntil) { confirmation = ""; confirmProject = -1; }
-            if (Button(new Rect(left+320,25,82,32),"Save")) { confirmation = ""; living.SaveGame(); }
-            bool load = confirmation == "Load", reset = confirmation == "Reset";
-            if (Button(new Rect(left+409,25,93,32),load ? "Load now?" : "Load",load) && Confirm("Load")) living.LoadGame();
-            if (Button(new Rect(left+509,25,92,32),reset ? "Reset now?" : "Reset",reset) && Confirm("Reset")) living.ResetSettlement();
-        }
-
-        string Compact(Person p)
-        {
-            if (IsBlocked(p)) return Village.WaitReason(p);
-            if (p.work == Work.Hauling)
-            {
-                var receiver = Receiver(p);
-                return receiver == null ? "Finding storage" : $"{p.load} {p.cargo} to " + (receiver.Camp ? "camp" : "shed");
-            }
-            if (p.work == Work.Exploring) return "Surveying " + Village.Direction(p.destination) + " edge";
-            return Village.Action(p);
-        }
-
-        static bool IsBlocked(Person p) => !string.IsNullOrEmpty(p.blocked)
-            && (p.Next >= 0 || p.work == Work.Waiting || p.work == Work.Unloading);
-
-        // A predicted receiver can close before the worker finishes cutting.
-        // A loaded worker may also still be finishing a step to a closed store.
-        Store Receiver(Person p)
-        {
-            if (p.store < 0 || p.reconsider) return null;
-            Goods goods = p.load > 0 ? p.cargo : p.Role == Job.Lumber ? Goods.Wood :
-                p.Role == Job.Gatherer ? Goods.Food : Goods.None;
-            if (goods != Goods.None)
-                foreach (var store in Village.stores)
-                    if (store.id == p.store && store.Accepts(goods)) return store;
-            return null;
-        }
-
-        string WorkDetail(Person p)
-        {
-            if (p.load > 0)
-            {
-                var store = Receiver(p);
-                if (store == null) return $"Batch {p.batch} held until storage is reachable";
-                return $"{store.Name} {Village.Tile(store.cell)}   /   {p.carriedSteps} loaded " + (p.carriedSteps==1?"tile":"tiles");
-            }
-            if (p.Enrolled) return $"Course   {p.course}    /    {p.drillTicks*100/Settlement.CourseTicks}%";
-            if (p.work == Work.Building) return $"Built {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%";
-            if (p.work == Work.Harvesting)
-            {
-                var store = Receiver(p);
-                var forecast = store == null ? "Recheck storage" : "Plan for " + store.Name;
-                return $"{p.workDone:F1} / {p.workNeeded:F1} s   /   {forecast}";
-            }
-            if (IsBlocked(p))
-            {
-                var reason=Village.WaitReason(p);
-                if (p.Role == Job.Builder && reason == "Waiting for a blueprint")
-                    return "Choose a site under Construction.";
-                if (p.Role == Job.Builder && reason.StartsWith("Need "))
-                    return "Only delivered wood can be reserved.";
-                return "Will retry automatically.";
-            }
-            return !string.IsNullOrEmpty(p.reason) ? p.reason : $"Delivered   {p.lifetimeWood} wood    {p.lifetimeFood} food";
-        }
-
-        void Portrait(int id,Rect bounds,int border)
-        {
-            if (Event.current.type!=EventType.Repaint || !residents.TryGetValue(id,out var view) || !view.portrait) return;
-            Bar(bounds,border);
-            var inside=new Rect(bounds.x+1,bounds.y+1,bounds.width-2,bounds.height-2);
-            GUI.DrawTexture(inside,view.portrait,ScaleMode.ScaleAndCrop,false);
-        }
-
-        void RosterUI()
-        {
-            var r = RosterPanel;
-            Frame(r);
-            int idle = 0, live=0;
-            foreach (var p in Village.people)
-            {
-                if(p.bio.dead)continue;
-                live++;
-                if (p.Role == Job.Idle) idle++;
-            }
-            int pages=Mathf.Max(1,(live+RowsPerPage-1)/RowsPerPage);
-            sidePage=Mathf.Clamp(sidePage,0,pages-1);
-            if(pages==1)
-            {
-                TextAt(r.x+15,r.y+10,94,"SETTLERS",16,Gold,true);
-                TextAt(r.x+116,r.y+10,52,idle+" idle",14,Muted);
-            }
-            else
-            {
-                if (Button(new Rect(r.x+8,r.y+7,30,28),"<"))sidePage=(sidePage+pages-1)%pages;
-                Label(new Rect(r.x+38,r.y+9,88,24),$"{sidePage+1} / {pages}",14,Gold,true);
-                if (Button(new Rect(r.x+126,r.y+7,30,28),">"))sidePage=(sidePage+1)%pages;
-            }
-            if (Button(new Rect(r.xMax-98,r.y+7,90,28),"Compare",sheet==Sheet.Roster))
-            {
-                sheet=sheet==Sheet.Roster ? Sheet.Closed : Sheet.Roster;
-                picker=-1;
-                if(living.Placing)living.TogglePlacement();
-            }
-            int rowNumber=0;
-            foreach(var p in Village.people)
-            {
-                if(p.bio.dead)continue;
-                int i=rowNumber++ - sidePage*RowsPerPage;
-                if (i<0) continue;
-                if (i>=RowsPerPage) break;
-                var row = new Rect(r.x+8,r.y+43+i*61,r.width-16,58);
-                bool selected = p.Id == living.SelectedId;
-                bool hover = row.Contains(Event.current.mousePosition);
-                bool linked = hoveredWorker == p.Id;
-                Bar(row,linked ? 0x315564 : selected ? 0x214759 : hover ? Slate : Quiet);
-                if (selected) Bar(new Rect(row.x,row.y,3,row.height),Aqua);
-                if (linked) Bar(new Rect(row.xMax-3,row.y,3,row.height),Gold);
-                Portrait(p.Id,new Rect(row.x+7,row.y+7,44,44),selected?Gold:Rule);
-                if (!hideTags && cam.orthographicSize > 18 && Event.current.type == EventType.Repaint)
-                    GUI.DrawTexture(new Rect(row.x+32,row.y+32,23,23),living.Pins.Get(residents[p.Id].dressed,selected));
-                TextAt(row.x+58,row.y+4,71,p.Name,p.Name.Length>7?13:16,selected ? Aqua : Cream,true);
-                TextAt(row.x+129,row.y+5,79,residents[p.Id].role,13,Gold,true);
-                Label(new Rect(row.xMax-56,row.y+4,48,24),"Lv "+p.bio.Level,13,Muted,false,TextAnchor.MiddleRight);
-                TextAt(row.x+58,row.y+28,row.width-61,Compact(p),13,IsBlocked(p) ? Alert : Muted);
-                if (GUI.Button(row,GUIContent.none,GUIStyle.none)) InspectPerson(p.Id,"roster");
-            }
-            if (Button(new Rect(r.x+9,r.yMax-38,120,29),"Follow",follow)) FollowSelected();
-            if (Button(new Rect(r.x+136,r.yMax-38,125,29),"Activity log",sheet == Sheet.OrdersLog))
-            {
-                sheet = sheet == Sheet.OrdersLog ? Sheet.Closed : Sheet.OrdersLog;
-                if (living.Placing) living.TogglePlacement();
+                case "Menu":OpenSheet(Sheet.Menu);break;
+                case "Close":OpenSheet(Sheet.Closed);break;
+                case "Pause":PauseGame();break;
+                case "Save":living.SaveGame();break;
+                case "Load":if(Confirm("Load"))living.LoadGame();break;
+                case "Reset":if(Confirm("Reset"))living.ResetSettlement();break;
+                case "Portraits":
+                    originalFaces=!originalFaces;
+                    ApplySetting(FacesKey,originalFaces?1:0);
+                    break;
+                case "Fold":rosterFolded=!rosterFolded;break;
+                case "Compare":OpenSheet(Sheet.Roster);break;
+                case "Log":case "Trace":
+                    diagnosticLog=key=="Trace";
+                    OpenSheet(Sheet.OrdersLog);
+                    break;
+                case "Training":if(HasPerson && living.TrainingScenario)OpenSheet(Sheet.Training);break;
+                case "Career":if(HasPerson)OpenSheet(Sheet.Career);break;
+                case "Details":OpenSheet(Sheet.Details);break;
+                case "Home":FocusHome();break;
+                case "Follow":if(follow)follow=false;else FollowSelected();break;
+                case "Deselect":ClearSelection();break;
+                case "Discovery":if(Village.choices.Count>0)OpenSheet(Sheet.Discovery);break;
+                case "Offer":
+                    foreach(var p in Village.people)if(p.bio.offer!=Hero.None && !p.bio.dead)
+                    { InspectPerson(p.Id,"nomination");OpenSheet(Sheet.Career);careerTab=2;break; }
+                    break;
+                default:
+                    int split=key.IndexOf('/');
+                    int n=split>0?int.Parse(key.Substring(split+1),System.Globalization.CultureInfo.InvariantCulture):0;
+                    string verb=split>0?key.Substring(0,split):key;
+                    switch(verb)
+                    {
+                        case "Speed":living.SetRate(n);returnSpeed=n;break;
+                        case "Scale":
+                            if(System.Array.IndexOf(Sizes,n)>=0){scalePercent=n;ApplySetting(ScaleKey,n);}
+                            break;
+                        case "Person":InspectPerson(n,"roster");break;
+                        case "Role":if(HasPerson && Village.founded)living.Assign((Job)n);break;
+                        default:
+                            if(sheet==Sheet.Roster)CompareCommand(verb,n);
+                            else if(sheet==Sheet.Career || sheet==Sheet.Training)CareerCommand(verb,n);
+                            else PanelCommand(verb,n);
+                            break;
+                    }
+                    break;
             }
         }
 
-        // Unit clicks and roster rows only select a person. Both arrive here.
-        void RoleSelector(float x, float y)
+        void DrawSettlement()
         {
-            for (int i = 0; i <= (int)Job.Scout; i++)
-            {
-                var job = (Job)i;
-                float width = i switch { 0 => 46, 1 => 66, 2 => 80, 3 => 65, _ => 54 };
-                var button = new Rect(x,y,width,32);
-                if (Button(button,job.ToString(),living.Selected.Role == job)) living.Assign(job);
-                x += width+4;
-            }
-        }
-
-        void InspectorUI()
-        {
-            var r = InspectorPanel;
-            Frame(r);
-            var p = living.Selected;
-            var b = p.bio;
-            float x = r.x+14, y = r.y+10;
-            Portrait(p.Id,new Rect(x,y+1,46,46),Gold);
-            TextAt(x+56,y,177,p.Name,20,Cream,true);
-            TextAt(x+56,y+24,114,$"#{p.Id:00}  /  {p.Role}",14,Gold,true);
-            Label(new Rect(x+168,y+24,60,24),"Lv "+b.Level,13,Gold,true,TextAnchor.MiddleRight);
-            if (Button(new Rect(r.xMax-101,y+5,87,31),"Career",sheet == Sheet.Career))
-            {
-                sheet = sheet == Sheet.Career ? Sheet.Closed : Sheet.Career;
-                if (living.Placing) living.TogglePlacement();
-            }
-            Bar(new Rect(x,y+55,324,1),Rule);
-            TextAt(x,y+60,210,p.Military ? "RETURN TO CIVILIAN WORK" : "ASSIGN ROLE",12,Muted,true);
-            if(living.TrainingScenario && Village.founded && Button(new Rect(x+212,y+59,112,24),"Training",sheet==Sheet.Training))
-            {
-                sheet=sheet==Sheet.Training?Sheet.Closed:Sheet.Training;
-                if(living.Placing)living.TogglePlacement();
-            }
-            if(Village.founded)RoleSelector(x-1,y+87);
-            else TextAt(x,y+91,324,"Roles open when the camp is founded.",14,Muted);
-            var action = p.work == Work.Hauling && Receiver(p) == null && !IsBlocked(p)
-                ? "Choosing storage again" : Village.Action(p);
-            TextAt(x,y+130,324,action,action.Length>34?14:16,IsBlocked(p) ? Alert : Aqua,true);
-            string cargo = p.load > 0 ? $"{p.load} {p.cargo}" : "Empty";
-            string goal = p.load>0 && Receiver(p)==null ? "Pending" : Village.Tile(p.destination);
-            TextAt(x,y+156,324,$"Destination   {goal}      Cargo   {cargo}",14,Muted);
-            TextAt(x,y+179,324,WorkDetail(p),14,Cream);
-            Bar(new Rect(x,y+211,324,1),Rule);
-            TextAt(x,y+218,185,$"Experience    {b.xp} XP",14,Cream,true);
-            TextAt(x+207,y+218,123,$"{b.xp%100} / 100",14,Muted);
-            Meter(x,y+244,324,b.xp%100/100f,Gold);
-            string role = (p.Role == Job.Idle ? "Proficiency" : p.Role + " skill") + "  /  Outfit " + Stage[VisualRank(p)];
-            TextAt(x,y+256,204,role,14,Cream,true);
-            TextAt(x+207,y+256,126,$"{p.Skill} / 100",14,Muted);
-            Meter(x,y+282,324,p.Skill/100f,Aqua);
-            TextAt(x,y+296,165,"Intelligence    "+b.intelligence,14,Aqua,true);
-            TextAt(x+170,y+296,155,"Potential    "+b.potential,14,Gold,true);
-            TextAt(x,y+322,165,"Strength        "+b.strength,14,Muted);
-            TextAt(x+170,y+322,155,"Agility         "+b.agility,14,Muted);
-            TextAt(x,y+346,165,"Wisdom         "+b.wisdom,14,Muted);
-            TextAt(x+170,y+346,155,"Leadership  "+b.leadership,14,Muted);
-        }
-
-        void SettlementHUD()
-        {
-            if (hidePanels) return;
-            var ev = Event.current;
-            if ((ev.type == EventType.MouseDown || ev.type == EventType.MouseUp) && ev.button != 0)
-            { ev.Use(); return; }
-            WorldUI();
-            TopBar();
+            if(hidePanels){hud?.Hide();return;}
+            Preferences();
+            hud??=new CrownCanvas(transform);
+            if(!HasPerson && (sheet==Sheet.Career || sheet==Sheet.Training))OpenSheet(Sheet.Closed);
+            if(sheet==Sheet.Discovery && (Village.choices.Count==0 || Village.choices[0]!=shownDecision))
+                OpenSheet(Sheet.Closed);
+            if(Time.unscaledTime>=confirmUntil)ClearConfirmation();
+            hud.Begin(scalePercent,TopLeft(Mouse.current));
+            hud.allowInput=!Modal;
+            HeaderUI();
             RosterUI();
-            InspectorUI();
-            if (Village.founded) SupplyUI();
+            MapUI();
+            if(HasPerson)DockUI();
             ProjectUI();
-            if (Button(HomePanel, Village.wagon ? "Center on wagon" : "Center on camp")) FocusHome();
-            Minimap();
-            NotesUI();
-            if (sheet != Sheet.Closed) MiddleUI();
+            NewsUI();
+            if(Modal)
+            {
+                hud.allowInput=true;
+                hud.modalStart=hud.controls.Count;
+                hud.Fill(R(0,0,HudW,HudH),0x020b17,.58f);
+                MiddleUI();
+            }
+            else WorldUI();
+            HudHint();
+            hud.End();
         }
+
     }
 }

@@ -8,125 +8,187 @@ namespace Ascension
     {
         readonly List<Rect> occupied = new List<Rect>();
         readonly List<(Rect rect,string text,int tint,bool highlight)> captions=new();
-        int hoveredWorker;
-        bool OnPanel(Vector2 pointer) => pointer.y <= 74 || RosterPanel.Contains(pointer)
-            || InspectorPanel.Contains(pointer) || ProjectsPanel.Contains(pointer) || NotesPanel.Contains(pointer)
-            || Village.founded && SupplyPanel.Contains(pointer)
-            || HomePanel.Contains(pointer) || pointer.x < 225 && pointer.y > High - 226
-            || sheet != Sheet.Closed && MiddlePanel.Contains(pointer);
+        int hoveredWorker, rejectedSite=-1;
+        bool OnPanel(Vector2 pointer) => Modal || hud!=null && hud.Blocks(pointer*Scale);
+
+        void WorldPress(Vector2 point)
+        {
+            var pointer=point/Scale;
+            if(OnPanel(pointer))return;
+            if(living.Placing)
+            {
+                int cell=Pick(new Vector2(point.x,Screen.height-point.y));
+                if(living.PlaceShed(cell))
+                {
+                    projectIndex=Village.projects.Count-1;
+                    buildOpen=false;
+                }
+                else rejectedSite=cell;
+                return;
+            }
+            float distance=Mathf.Clamp(410f/cam.orthographicSize,15,66);
+            int target=0;
+            foreach(var p in Village.people)
+            {
+                if(p.bio.dead || !residents.TryGetValue(p.Id,out var unit))continue;
+                if(!hideTags && unit.label.Contains(pointer))
+                {
+                    InspectPerson(p.Id,cam.orthographicSize<=18?"name":"shield");
+                    return;
+                }
+                var center=ToUI(unit.body.position+Vector3.up*unit.body.localScale.x);
+                float d=Vector2.Distance(pointer,center);
+                if(d<distance){distance=d;target=p.Id;}
+            }
+            if(target>0)InspectPerson(target,"world");
+            else ClearSelection();
+        }
 
         bool ClearForLabel(Rect r)
         {
-            if (r.y < 75 || r.x < 3 || r.xMax > Wide-3 || r.yMax > High-3 ||
-                r.Overlaps(RosterPanel) || r.Overlaps(InspectorPanel) || r.Overlaps(ProjectsPanel) ||
-                r.Overlaps(NotesPanel) || r.Overlaps(HomePanel) || r.Overlaps(ChartFrame) ||
-                Village.founded && r.Overlaps(SupplyPanel) || sheet != Sheet.Closed && r.Overlaps(MiddlePanel))
-                return false;
+            if (r.y<2 || r.x<3 || r.xMax>Wide-3 || r.yMax>High-3 ||
+                hud!=null && hud.Intersects(new Rect(r.position*Scale,r.size*Scale))) return false;
             foreach (var other in occupied) if (other.Overlaps(r)) return false;
             return true;
         }
 
-        Rect Tag(Vector2 center, string caption, float width, int color, bool highlight = false)
+        // Body picking and strategic pins share the survey projection. Nameplates
+        // are drawn at the chosen UI scale, with their own 14-pixel floor.
+        float ProjectUnits => Scale/hud.U;
+        Rect NameRect(Rect r)=>new Rect(r.position*ProjectUnits,r.size*ProjectUnits);
+
+        Rect Tag(Vector2 center, string caption, int color, bool highlight = false)
         {
             if (center.x < 0 || center.y < 0 || center.x > Wide || center.y > High) return Rect.zero;
+            float width=(hud.LabelWidth(caption,15)+24)/ProjectUnits;
+            float height=Mathf.Max(26,22/hud.U)/ProjectUnits;
             var r = new Rect();
             for (int attempt = 0; attempt < 48; attempt++)
             {
                 int column = attempt%3;
                 float offset = column == 0 ? 0 : (column == 1 ? 1 : -1)*(width*.5f+26);
-                var proposed = new Rect(center.x-width/2+offset,center.y-23-(attempt/3)*26,width,23);
-                if (proposed.y < 75) break;
+                var proposed = new Rect(center.x-width/2+offset,center.y-height-(attempt/3)*(height+3),width,height);
+                if (proposed.y < 2) break;
                 if (!ClearForLabel(proposed)) continue;
                 r = proposed;
                 break;
             }
             if (r.width == 0) return Rect.zero;
             occupied.Add(r);
-            if (Event.current.type == EventType.Repaint)
+            var source = new Vector2(Mathf.Clamp(center.x,r.x+9,r.xMax-9),r.yMax);
+            if ((center-source).magnitude > 5)
             {
-                var source = new Vector2(Mathf.Clamp(center.x,r.x+9,r.xMax-9),r.yMax);
-                var delta = center-source;
-                if (delta.magnitude > 5)
-                {
-                    var matrix = GUI.matrix;
-                    GUI.matrix = matrix*Matrix4x4.TRS(source,Quaternion.Euler(0,0,Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg),Vector3.one);
-                    Bar(new Rect(0,-1.5f,delta.magnitude,3),Deep,.65f);
-                    Bar(new Rect(0,-.5f,delta.magnitude,1),color,.95f);
-                    GUI.matrix = matrix;
-                    Diamond(center,3,Deep);
-                    Diamond(center,2,color);
-                }
-                captions.Add((r,caption,color,highlight));
+                hud.Line(source*ProjectUnits,center*ProjectUnits,3,CrownCanvas.Night,.8f);
+                hud.Line(source*ProjectUnits,center*ProjectUnits,1,color);
+                var pt=center*ProjectUnits;
+                hud.Disk(R(pt.x-3,pt.y-3,6,6),color);
             }
+            captions.Add((r,caption,color,highlight));
             return r;
         }
 
-        void BlueprintPreview(int cell, Vector2 mousePosition)
+        bool MarkCovered(Vector2 point,float radius)
         {
-            string error = Village.PlotError(cell);
-            int tint = error.Length == 0 ? Jade : Alert;
-            if (cell >= 0 && Village.fog[cell] > 0)
+            var ext=Vector2.one*(radius*Scale);
+            if(hud.Intersects(new Rect(point*Scale-ext,2*ext)))return true;
+            var box=R(point.x-radius,point.y-radius,radius*2,radius*2);
+            foreach(var label in captions)if(box.Overlaps(label.rect))return true;
+            if(cam.orthographicSize>18)
+                foreach(var view in residents.Values)if(box.Overlaps(view.label))return true;
+            return false;
+        }
+        void BlueprintPreview(int cell)
+        {
+            if(cell!=rejectedSite)rejectedSite=-1;
+            string error=Village.PlotError(cell);
+            if(cell>=0 && rejectedSite==cell && living.Feedback!="")error=living.Feedback;
+            int tint=error==""?Jade:Alert;
+            float ratio=ProjectUnits;
+            var bounds=R(hud.pointer.x-12,hud.pointer.y-12,24,24);
+            void Mark(int id,bool door)
             {
-                for (int z = -1; z <= 1; z++)
-                for (int x = -1; x <= 1; x++)
+                if((uint)id>=w.cost.Length || Village.fog[id]==0 || Village.Taxicab(cell,id)>2)return;
+                Vector2 pt=ToUI(w.Pos(id))*ratio;
+                float radius=(door?12:14)*ratio;
+                var box=R(pt.x-radius,pt.y-radius,radius*2,radius*2);
+                if(hud.Intersects(hud.Pixels(box)))return;
+                bounds.min=Vector2.Min(bounds.min,box.min);
+                bounds.max=Vector2.Max(bounds.max,box.max);
+                void DiamondAt(float r,int color)
                 {
-                    int id = cell + x + z*w.n;
-                    if ((uint)id >= w.cost.Length || Village.fog[id] == 0 || Village.Taxicab(cell,id) > 2) continue;
-                    var point = ToUI(w.Pos(id));
-                    Diamond(point,9,Deep);
-                    Diamond(point,7,tint);
+                    r*=ratio;
+                    hud.Fill(R(pt.x-r,pt.y-r,2*r,2*r),color,1,45);
                 }
-                if (error == "")
-                {
-                    Vector2 door = ToUI(w.Pos(cell - 2*w.n));
-                    Diamond(door,8,Gold);
-                    Diamond(door,5,Deep);
-                }
+                DiamondAt(door?8:9,door?Gold:Deep);
+                DiamondAt(door?5:7,door?Deep:tint);
             }
-            var hint = new Rect(Mathf.Clamp(mousePosition.x-121,10,Wide-252),
-                Mathf.Clamp(mousePosition.y+46,75,High-42),242,32);
-            Bar(hint,Deep,.96f);
-            Label(hint,error.Length == 0 ? "Place at " + Village.Tile(cell) : error,14,tint,true);
+            if(cell>=0 && Village.fog[cell]>0)
+            {
+                for(int z=-1;z<=1;z++)
+                    for(int x=-1;x<=1;x++)Mark(cell+x+z*w.n,false);
+                if(error=="")Mark(cell-2*w.n,true);
+            }
+            // Measure the projected plot including the door. A fixed pointer
+            // offset can land on a diamond as the player rotates or zooms.
+            occupied.Add(new Rect(bounds.position/ratio,bounds.size/ratio));
+            string hint=error==""?"Place Lumber Shed":error;
+            float width=Mathf.Min(HudW-24,hud.LabelWidth(hint,16)+32);
+            const float height=43;
+            float cx=Mathf.Clamp(hud.pointer.x-width*.5f,10,HudW-width-10);
+            float cy=Mathf.Clamp(hud.pointer.y-height*.5f,10,HudH-height-10);
+            bool Fits(float x,float y)
+            {
+                var box=R(x,y,width,height);
+                if(x<5 || y<5 || box.xMax>HudW-5 || box.yMax>HudH-5 || hud.Intersects(hud.Pixels(box)))return false;
+                hud.Fill(box,CrownCanvas.Night,.98f);
+                hud.Outline(box,tint);
+                hud.Text(box,hint,16,tint,true,TextAnchor.MiddleCenter);
+                occupied.Add(new Rect(box.position/ratio,box.size/ratio));
+                return true;
+            }
+            if(Fits(cx,bounds.yMax+8) || Fits(cx,bounds.y-height-8))return;
+            if(!Fits(bounds.xMax+8,cy))Fits(bounds.x-width-8,cy);
         }
 
-        void WorldUI()
+        // M1A's overlay pass remains responsible for terrain diamonds only.
+        // Skip markers underneath panels, even with the mouse on the map edge.
+        void SettlementHUD()
         {
-            var ev = Event.current;
-            var pointer = ev.mousePosition;
-            // A repaint need not be accompanied by an IMGUI motion event.
-            // Use the active device for hover, keeping clicks at their event
-            // position even if the pointer has moved since they were queued.
-            if (ev.type is EventType.Repaint or EventType.Layout &&
-                UnityEngine.InputSystem.Mouse.current is { } mouse)
-            {
-                var screen = mouse.position.ReadValue();
-                pointer = new Vector2(screen.x,Screen.height-screen.y)/Scale;
-            }
-            bool world = !OnPanel(pointer);
-            bool clicked = world && ev.type == EventType.MouseDown && ev.button == 0;
-            int pick = world ? Pick(new Vector2(pointer.x*Scale,Screen.height-pointer.y*Scale)) : -1;
-            bool near = cam.orthographicSize <= 18;
-            var selected = living.Selected;
-            occupied.Clear();
-            captions.Clear();
-            hoveredWorker = 0;
-            if (ev.type == EventType.Repaint)
+            if(hidePanels || Modal || hud==null || !hud.Visible || Event.current.type!=EventType.Repaint)return;
+            if(living.Placing)return;
+            var selected=living.Selected;
+            if (selected != null)
             {
                 for (int i = selected.cursor; i < selected.route.Count; i++)
                 {
                     int id = selected.route[i];
                     if (Village.fog[id] == 0) break;
                     Vector2 step = ToUI(w.Pos(id));
+                    if(MarkCovered(step,3))continue;
                     Diamond(step,3,Deep);
                     Diamond(step,2,Aqua);
                 }
                 if (selected.destination >= 0 && Village.fog[selected.destination] > 0)
                 {
                     var goal = ToUI(w.Pos(selected.destination));
+                    if(MarkCovered(goal,6))return;
                     Diamond(goal,6,Deep);
                     Diamond(goal,4,Gold);
                 }
             }
+        }
+
+        void WorldUI()
+        {
+            var pointer=hud.pointer/ProjectUnits;
+            bool world=!OnPanel(pointer);
+            int pick=world ? Pick(new Vector2(pointer.x*Scale,Screen.height-pointer.y*Scale)) : -1;
+            bool near=cam.orthographicSize<=18;
+            occupied.Clear();
+            captions.Clear();
+            hoveredWorker=0;
+            if(world && living.Placing)BlueprintPreview(pick);
+            else rejectedSite=-1;
             if (near && !hideTags)
             {
                 // Leave the bodies clickable when nearby workers share a depot.
@@ -137,13 +199,13 @@ namespace Ascension
                     float half = Mathf.Clamp(210/cam.orthographicSize,12,40);
                     occupied.Add(Rect.MinMaxRect(ground.x-half,top.y,ground.x+half,ground.y));
                 }
-                Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),Village.wagon?"Settlement Wagon":"Campsite · Storage",148,Gold);
+                Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),Village.wagon?"Settlement Wagon":"Campsite  ·  Storage",CrownCanvas.Amber);
                 foreach (int i in Village.projects)
                 {
                     var t = Village.jobs[i];
                     if (t.cancelled) continue;
                     string caption = t.complete ? "Lumber Shed" : "Shed   " + (t.progress*100/Settlement.BuildUnits) + "%";
-                    Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?2.72f:2.16f)),caption,110,t.complete ? Gold : Jade);
+                    Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?2.72f:2.16f)),caption,t.complete ? CrownCanvas.Amber : Jade);
                 }
             }
             if (!near && !hideTags)
@@ -155,8 +217,6 @@ namespace Ascension
                     occupied.Add(new Rect(anchor.x-8,anchor.y-8,16,16));
                 }
             }
-            int target = -1;
-            float distance = float.MaxValue;
             foreach (var p in Village.people)
             {
                 if (p.bio.dead || !residents.TryGetValue(p.Id,out var unit)) continue;
@@ -167,9 +227,10 @@ namespace Ascension
                 if (hideTags) unit.label = Rect.zero;
                 else if (near)
                 {
-                    string label = p.bio.name + "  /  " + unit.role + (unit.shownRank > 1 ? "  " + Stage[unit.shownRank] : "");
-                    unit.label = Tag(ToUI(pos + Vector3.up*(size*(unit.height+.24f))),label,Mathf.Max(85,label.Length*7.5f+9),
-                        active ? Aqua : Cream,active);
+                    string personName=p.bio.name.Length>17?p.bio.name.Substring(0,16)+"…":p.bio.name;
+                    string label = personName + "  ·  " + unit.role + (unit.shownRank > 1 ? "  " + Stage[unit.shownRank] : "");
+                    unit.label = Tag(ToUI(pos + Vector3.up*(size*(unit.height+.24f))),label,
+                        active ? CrownCanvas.Sea : CrownCanvas.Ivory,active);
                 }
                 else
                 {
@@ -180,30 +241,11 @@ namespace Ascension
                     hoveredWorker = p.Id;
                     pick = -1;
                 }
-                if (!clicked || living.Placing) continue;
-                float d = Vector2.Distance(pointer,center);
-                if (unit.label.Contains(pointer)) { target = p.Id; distance = -1; }
-                else if (d < distance && d < Mathf.Clamp(410f/cam.orthographicSize,15,66))
-                { target = p.Id; distance = d; }
             }
 
-            if (!near && hoveredWorker != 0 && ev.type == EventType.Repaint)
+            if (!near && hoveredWorker != 0)
                 PinCard(Village.Find(hoveredWorker),residents[hoveredWorker].label);
-            if (world && living.Placing)
-            {
-                if (ev.type == EventType.Repaint) BlueprintPreview(pick,pointer);
-                if (clicked)
-                {
-                    if (living.PlaceShed(pick)) projectIndex = Village.projects.Count-1;
-                    ev.Use();
-                }
-            }
-            else if (clicked && target >= 0)
-            {
-                InspectPerson(target,hoveredWorker==0 ? "world" : near ? "name" : "shield");
-                ev.Use();
-            }
-            else if (world && pick >= 0 && Village.fog[pick] != 0 && ev.type == EventType.Repaint)
+            if (world && !living.Placing && pick >= 0 && Village.fog[pick] != 0)
             {
                 string caption = "";
                 var node = Village.Node(pick);
@@ -215,15 +257,17 @@ namespace Ascension
                 else if (Village.sitesByCell.TryGetValue(pick, out int index))
                     caption = w.sites[index].k + (Village.discoveries.Contains(index) ? "   /   Recorded" : "");
                 else if (soil && !w.Water(pick)) caption = "Fertility   /   " + w.soil[pick] + " of 100";
-                if (caption != "") Tag(pointer-Vector2.up*16,caption,195,Gold);
+                if (caption != "") Tag(pointer-Vector2.up*16,caption,CrownCanvas.Amber);
             }
             // All leaders go behind all names, even if two units arrive at
             // the same entrance together and their lines have to cross.
             foreach (var (rect,text,tint,highlight) in captions)
             {
-                Bar(rect,Deep,.96f);
-                Bar(new Rect(rect.x,rect.yMax-2,rect.width,2),tint,highlight ? 1 : .67f);
-                Label(rect,text,13,tint,true);
+                var area=NameRect(rect);
+                hud.Fill(area,highlight?0x103950:0x091d33,.94f);
+                hud.Fill(R(area.x,area.yMax-1.5f,area.width,1.5f),highlight?tint:CrownCanvas.Brass,.91f);
+                if(highlight)hud.Fill(R(area.x,area.y,2.4f,area.height),tint);
+                hud.Text(area,text,15,tint,true,TextAnchor.MiddleCenter);
             }
         }
     }

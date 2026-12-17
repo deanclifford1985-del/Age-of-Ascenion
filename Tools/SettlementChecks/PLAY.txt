@@ -14,44 +14,57 @@ Both launches have separate practice saves. In those sessions only, F8
 exports a text summary to Review Reports beside the game. It lists in-game
 decisions, delays and aggregate frame times. Nothing is sent automatically.
 
-1. Press P to pause. Choose a settler on the map or in the left roster.
-   Use the same role selector on the right to assign each person.
+1. Pause with P. Select a person in the roster, by name, or on the map.
+   Use the illustrated buttons at the bottom to assign a role.
 
    Ada and Bram       Lumber
    Cora               Gatherer
    Edric              Builder
    Linn               Scout
 
-2. Choose Place Lumber Shed. Try tile (14, 81), in the clearing just north of
-   the trees west of camp. Click the green 3 x 3 grid with a gold entrance.
-   Press P again to resume at normal speed.
+2. Open Build at the lower right and choose Place Lumber Shed. On the west
+   bank try the clearing north of the trees west of camp. Click when the
+   full 3 x 3 footprint is green and the gold entrance is clear. Esc cancels.
+   Resume with P. The Builder starts when 24 wood reaches storage.
 
-3. Choose a worker and press Space to follow. Scroll for a close view.
-   The first 24 delivered wood pays for the shed. Delivered stock increases
-   at storage. A reassigned worker finishes carrying any sealed cargo.
+3. Watch the available and reserved wood counts. The 24 reserved wood has
+   already been taken out of the available balance. Open Build again to view
+   progress, switch sites or confirm cancellation. Cancelling an unfinished
+   shed releases its reserve. Removing completed storage gives no refund.
 
-4. Click an exploration response when Linn calls for a decision. Open Career
-   and Activity log to inspect progress, travel, hauling and delays.
+4. Choose Follow or press Space. Open Career record for cargo, destination,
+   experience and hero requirements. Activity log shows goods in transit,
+   deliveries and travel. A role change keeps the same person and any cargo.
+   Settlers choose their sites and routes. Only deliveries increase stock.
+
+5. When a Scout needs a decision, choose Review choice. Only the discoverer
+   waits. Esc dismisses the panel and leaves the choice available.
 
 CONTROLS
 
-W A S D pan    Q / E turn    Wheel zoom    Space follow    Home return
-P pause        F soil        H labels      F2 panels       Esc cancel
-Click the minimap to look elsewhere. At wide zoom click a profession shield
-to inspect a person. H hides both shields and labels. The axe means Lumber,
-berries mean Gatherer, mallet means Builder and compass means Scout.
-Hover a shield to see its matching roster row and current action.
-Choose Compare beside Settlers. Sort using a column heading and choose
-minimum values below it. The Role filter checks someone's current job.
-The Skill filter can show a previous trade. A row opens the same inspector.
-Stars indicate command rank. Eligibility shows career requirements only.
-Civilians choose targets and routes.
-Use Save deliberately. Load and Reset require a second click to confirm.
-A fresh start leaves the previous disk save untouched until you press Save.
-Load finds your earlier campaign when no V2 slot exists for that scenario.
-Save writes a compact file under Crownmere-v2. Its .bak holds the prior V2
-save. The older build cannot read V2, so its original files stay untouched.
-First Play sessions have their own two independent practice slots.
+W A S D pan    Q / E turn    Wheel zoom    Space follow    Home center
+P pause        F soil        H labels      F2 interface    F3 diagnostics
+Tab or arrows move focus. Enter or Space activates the focused button.
+Esc dismisses the top layer, then clears focus or selection.
+Click or drag on the minimap to pan. Click a distant profession shield to
+inspect the person. Hover for their name, role and linked roster entry.
+Use Hide and Show to fold the roster. Larger rosters scroll with the wheel,
+the scroll bar or Page Up and Page Down. Compare sorts and filters people.
+Role means the current profession. Skill can show a previous profession.
+Stars indicate command rank. Eligibility shows the requirements for a title.
+
+MENU
+
+Use Menu at the top right for Save, Load, Reset, portraits and UI scale.
+Scale starts at 90%. Choose 85%, 90%, 100% or 110%. You can switch between
+the illustrated faces and the original founder portraits. These settings
+stay on this PC across launches and do not change camera zoom.
+Load and Reset require a second click within six seconds. A fresh start
+leaves the disk save untouched until you press Save. The game continues
+with a menu open. Use P if you want time to stop.
+Load finds an earlier campaign when no V2 slot exists for that scenario.
+Save writes a compact file under Crownmere-v2. Its .bak holds the previous
+V2 save. Earlier files are retained. First Play has two practice slots.
 
 EXTRA SCENES AND SCENARIOS
 

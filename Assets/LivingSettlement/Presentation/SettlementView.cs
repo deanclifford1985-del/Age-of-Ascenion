@@ -45,6 +45,8 @@ namespace Ascension
             living.Begin(w);
         }
 
+        internal void DisposeHud() { hud?.Dispose();hud=null; }
+
         void RoleLabel(int id, Job role)
         {
             if (residents.TryGetValue(id, out var view)) FitRole(Village.Find(id),view);
@@ -146,7 +148,9 @@ namespace Ascension
                 PoseResident(unit,p,size);
                 if (p.Id == living.SelectedId) scout = unit.body.position;
             }
-            if (halo.gameObject.activeSelf == hidePanels) halo.gameObject.SetActive(!hidePanels);
+            bool showRing = !hidePanels && HasPerson;
+            if (halo.gameObject.activeSelf != showRing) halo.gameObject.SetActive(showRing);
+            if (!HasPerson) follow = false;
             halo.position = scout + Vector3.up * .035f;
             halo.localScale = Vector3.one * Mathf.Max(size,cam.orthographicSize * .039f);
             if (follow) focus = Vector3.Lerp(focus,scout,1-Mathf.Exp(-Time.unscaledDeltaTime*9));
@@ -188,10 +192,12 @@ namespace Ascension
             var mouse = Mouse.current;
             float dt = Time.unscaledDeltaTime;
             living.Review?.Frame(Application.isFocused,living.Rate,dt);
+            bool activating = hud!=null && hud.focus!="";
+            bool handled = HudInput(k, mouse);
             if (k != null)
             {
                 if (k.f8Key.wasPressedThisFrame) living.ExportReview();
-                if (k.fKey.wasPressedThisFrame) soil = !soil;
+                if (!Modal && k.fKey.wasPressedThisFrame) soil = !soil;
                 if (k.hKey.wasPressedThisFrame)
                 {
                     hideTags = !hideTags;
@@ -200,28 +206,34 @@ namespace Ascension
                 if (k.f2Key.wasPressedThisFrame)
                 {
                     hidePanels = !hidePanels;
-                    halo.gameObject.SetActive(!hidePanels);
+                    if (hidePanels)
+                    {
+                        OpenSheet(Sheet.Closed);
+                        hud?.Hide();
+                    }
+                    halo.gameObject.SetActive(!hidePanels && HasPerson);
                 }
-                if (k.spaceKey.wasPressedThisFrame) FollowSelected();
-                if (k.homeKey.wasPressedThisFrame) FocusHome();
-                if (k.escapeKey.wasPressedThisFrame) CancelPanel();
-                if (k.pKey.wasPressedThisFrame) living.SetRate(living.Rate == 0 ? 1 : 0);
-                yaw += (k.eKey.isPressed ? 1 : k.qKey.isPressed ? -1 : 0) * dt * 75;
+                if (!Modal && !activating && k.spaceKey.wasPressedThisFrame) FollowSelected();
+                if (!Modal && k.homeKey.wasPressedThisFrame) FocusHome();
+
+                if (k.pKey.wasPressedThisFrame) PauseGame();
+                if (!Modal) yaw += (k.eKey.isPressed ? 1 : k.qKey.isPressed ? -1 : 0) * dt * 75;
                 var pan = V((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),0,
                     (k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0));
-                if (pan.sqrMagnitude > 0)
+                if (!Modal && pan.sqrMagnitude > 0)
                 {
                     follow = false;
                     focus += Quaternion.Euler(0,yaw,0)*pan.normalized*(dt*cam.orthographicSize*1.6f);
                 }
             }
-            if (mouse != null)
+            if (mouse != null && !handled && !Modal)
             {
                 float wheel = Mathf.Clamp(mouse.scroll.ReadValue().y,-1,1);
                 cam.orthographicSize = Mathf.Clamp(cam.orthographicSize*Mathf.Pow(.86f,wheel),1.8f,103);
             }
             living.Advance(dt);
             RenderSettlement();
+            DrawSettlement();
         }
 
         void SettlementMarkers(Rect bounds)
