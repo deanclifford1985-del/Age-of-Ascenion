@@ -152,7 +152,7 @@ namespace Ascension.Settlers
                     stop=true;
                     Log(p,site.k+" discovery awaits a choice");
                 }
-                else if(site.k=="Fish") RecordSite(p,i,"Silver shoal  /  1.5x fishing potential");
+                else if(site.k=="Fish") RecordSite(p,i,"Silver shoal  /  Fishing shore located");
                 else if(site.k=="Island") RecordSite(p,i,"Crownmere island between two bridges");
                 else RecordSite(p,i,site.k+" recorded at "+Tile(map.Site(site)));
             }
@@ -220,7 +220,7 @@ namespace Ascension.Settlers
                     }
                     break;
                 case "Chest":
-                    if (option == 0) { gold += 50; message = "Recovered 50 gold"; }
+                    if (option == 0) { gold += 50; otherGold+=50; message = "Recovered 50 gold"; }
                     else { keys++; message = "Found a crypt key"; }
                     break;
                 case "Ruins":
@@ -230,7 +230,7 @@ namespace Ascension.Settlers
                         sightDirty = true;
                         message = "The beacon revealed the valley";
                     }
-                    else { gold += 35; message = "Recovered 35 gold"; }
+                    else { gold += 35; otherGold+=35; message = "Recovered 35 gold"; }
                     break;
                 case "Crypt":
                     if (keys <= 0 || farSight || swiftStep) return false;

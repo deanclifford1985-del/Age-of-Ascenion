@@ -28,6 +28,7 @@ namespace Ascension
                 else rejectedSite=cell;
                 return;
             }
+            if(Village.founded && !hideTags && homeTag.Contains(pointer)){InspectCamp();return;}
             float distance=Mathf.Clamp(410f/cam.orthographicSize,15,66);
             int target=0;
             foreach(var p in Village.people)
@@ -44,6 +45,8 @@ namespace Ascension
             }
             if(target>0){InspectPerson(target,"world");return;}
             int pickedSite=SurveyPoint(point/hud.U);
+            if(Village.founded && pickedSite>=0 && Settlement.Inside(w,Village.Home,pickedSite))
+            {InspectCamp();return;}
             int index=Village.KnownEncounter(pickedSite);
             if(index>=0)
             {
@@ -213,7 +216,7 @@ namespace Ascension
                     float half = Mathf.Clamp(210/cam.orthographicSize,12,40);
                     occupied.Add(Rect.MinMaxRect(ground.x-half,top.y,ground.x+half,ground.y));
                 }
-                Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),Village.wagon?"Settlement Wagon":"Campsite  ·  Storage",CrownCanvas.Amber);
+                homeTag=Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),Village.wagon?"Settlement Wagon":Village.HomeName+"  ·  Storage",CrownCanvas.Amber);
                 foreach (int i in Village.projects)
                 {
                     var t = Village.jobs[i];

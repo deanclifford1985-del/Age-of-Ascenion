@@ -4,16 +4,87 @@ Implement in the active M1B Unity project. This owner feedback supersedes confli
 
 ## One implementation brief for M1B
 
-Finish the automatic Scout Reports already underway first. This file combines the corrections through 17e2f44, job skills, camp progression through 782f746 and the opening decisions below. Work on m1b-role-based-settlers. Preserve local commits and uncommitted work even when the remote tracker lags. Compare the actual playable build against each requirement. Keep working features and test them before writing replacements.
+Continue on m1b-role-based-settlers. Preserve local work and tested systems, including Scout Reports and the job skill implementation at 4555fe1. Apply the following continuation before accepting the revised ten-minute openings. This section supersedes conflicting gameplay rules in the earlier roadmap, training docs, tests and project notes.
 
 **Standing direction for the coding agent**
 
-- Follow direct owner instructions and this approved revision for gameplay. Pin its SHA for this run. At the start of future runs use the owner-designated revision or the current version of this file on design/crownmere-playtest-corrections. Read the file directly. Never merge an entire design branch just to import instructions.
+- At session start and each major phase boundary, check this file on design/crownmere-playtest-corrections. Finish the current task safely, compare the SHA with the last applied revision, reconcile approved changes and pin the revision for that phase. Record it in the tracker. Honor explicit owner pins. Read the document directly without merging the design branch.
 - Treat design/crownmere-openings at 606775b as historical reference only. Leave that branch intact. Its food-only outside hires, automatic intake, old building prerequisites and population forecasts are retired. The Watchtower and Keep are in scope here.
-- A new branch or commit alone does not change the active task. Record relevant differences in the handoff and continue. Do not repeatedly ask whether to incorporate them. Resolve routine implementation details and trial settings locally. Ask only for genuinely blocking owner decisions, missing authorization or risk of losing work. Continue independent tasks while blocked.
-- Update the active project's AGENTS.md with this handoff rule and the Scout exception. Reconcile Task Progress.md and related docs with verified local work. Preserve existing IDs, history, clickable Waiting on links and accurate phase totals. Add missing rows below. If an ID is already occupied locally, reuse an equivalent task or take the next free number in that phase and document the mapping. Never mark work complete based on this plan alone.
+- An unrelated branch or commit alone does not change the active task. Record relevant differences in the handoff and continue. Do not repeatedly ask whether to incorporate them. Resolve routine implementation details and trial settings locally. Ask only for genuinely blocking owner decisions, missing authorization or risk of losing work. Continue independent tasks while blocked.
+- Update the active project's AGENTS.md with this handoff rule and the contextual assignment and permanent service rules. Reconcile Task Progress.md and related docs with verified local work. Preserve existing IDs, history, clickable Waiting on links and accurate phase totals. Add missing rows below. If an ID is already occupied locally, reuse an equivalent task or take the next free number in that phase and document the mapping. Never mark work complete based on this plan alone.
 
-## Execution order and tracker assignments
+## Continuation • civilian work and permanent military service
+
+### Development sequence
+
+Extend Task Progress.md on the development branch. Keep 3.6 as historical evidence. Harvester is 10.15 there. Reuse matching work, avoid duplicate tasks and preserve current 7.9 and 11.29 work. Add linked prerequisites and refreshed totals.
+
+| Task | Scope | Prerequisites |
+|---|---|---|
+| 3.7 | Fixed civilian attributes and faster earned practice | 3.6, 10.15 |
+| 3.8 | Context orders and five-minute profession commitment | Existing work queue and Scout orders |
+| 12.10 | One-time Career Inheritance and permanent service | 3.7, 3.8, 12.2 |
+| 11.30 | Commitment feedback and promotion preview | 3.8, 12.10 |
+| 7.10 | Versioned saves, migration and replay proof | 3.7, 3.8, 12.10 |
+
+Design save changes alongside the simulation. Retest 7.9 and 11.29 against 3.7. Revalidate 12.8 and 12.9 with 12.10. Add 7.10 and 11.30 to 10.12 before 9.10 and 8.12. Continue the rest of the approved roadmap. Update SERVICE.md, SYSTEMS.md, AGENTS.md, in-game help and superseded test expectations together.
+
+### 3.7 • Civilian development
+
+- Keep each civilian's natural attributes fixed. Remove work-driven attribute gains, including the 54-credit increments and automatic Leadership from civilian level-ups. Continue character levels, career history, nomination checks and earned practice. Preserve permanent identity and use separate military XP starting at zero for new graduates. Civilian XP grants no combat proficiency or command stars.
+- Retain the 40/60 natural/practiced job formula and performance rules in section 6. Faster practice must never feed back into base attributes, hauling capacity or duplicate XP. Keep character XP accounting separate from practice tuning. Verify output and growth for different natural aptitudes.
+- Tune earned proficiency from zero toward 10–15 at 1 productive minute, 25–35 at 3, 45–55 at 5, 75–85 at 10 and 95–100 at 15. These are trial targets with diminishing returns. Measure every trade including slower stone and gold. Weight verified work by its base effort. Do not grant practice for elapsed time alone. Compare with 4555fe1 and report deviations. Avoid slowing already faster early progression without recording the tradeoff.
+
+### 3.8 • One click assigns a profession and its first target
+
+Select a civilian and right-click a valid world target. Use the same validation and state transition as the roster and unit pane. Show the proposed job and any lock reason before committing. Keep autonomy after the first priority. Never require a second job selection.
+
+| Target | Assignment |
+|---|---|
+| Tree or forest | Lumberjack |
+| Farm, berry bush, deer or fishing spot | Harvester using the indicated method |
+| Stone or gold deposit | Miner prioritizing that mineral |
+| Unfinished building or upgrade | Builder at that site |
+| Damaged friendly building | Builder repair where repair is supported |
+| Unexplored ground | Scout and explore around this point under normal fog rules |
+
+Keep the Scout marker, chest, crypt and circular exploration controls. Respect UI input, ownership, visibility and reachability. Invalid orders cost nothing and leave prior work intact. Retarget autonomously after depletion or completion. Preserve valid cargo and credit the original trade once.
+
+- First assignment is immediate. Each successful new profession starts 300 simulation seconds of commitment. Switching targets or food methods within the job is free and never restarts the clock. Pausing freezes it and game speed scales it. Expiry allows change and never stops work.
+- Enforce centrally across every command path. Idle, cancellation, depleted nodes, interrupted work, reassignment shortcuts and reload cannot clear the lock. Show remaining mm:ss and explain disabled choices. For the enrollment trial, block starting military training until the civilian commitment expires. Newly arrived idle residents may enlist directly if eligible. Canceled training never shortens a commitment.
+- Test 299.9 versus 300 seconds, pause, accelerated play, mid-lock reload, same-job orders and all five founders committed to the same trade. Measure stranded openings before proposing exceptions.
+
+### 12.10 • Career Inheritance
+
+Use only the earned 0–100 proficiency of each row below. Combine every trade the person practiced, regardless of final job or military class. Exclude natural aptitude, effective scores, temporary modifiers and generic Harvesting. For food use the earned method proficiency reconstructed from that method's original credit, once. Keep the general Harvesting ledger for civilian performance. No double counting.
+
+| Earned trade | +12 at mastery | +6 at mastery | +3 at mastery |
+|---|---|---|---|
+| Chopping | Strength | Agility | Constitution |
+| Mining | Strength | Constitution | Dexterity |
+| Building | Intelligence | Dexterity | Strength |
+| Scouting | Intelligence | Agility | Wisdom |
+| Gathering | Wisdom | Intelligence | Agility |
+| Farming | Constitution | Wisdom | Strength |
+| Hunting | Dexterity | Agility | Wisdom |
+| Fishing | Dexterity | Wisdom | Constitution |
+
+- Multiply each contribution by earned proficiency / 100. Sum by attribute before rounding. Limit each bonus to +25 and available headroom to 100. Limit the whole award to +45. For deterministic allocation, proportionally scale capped amounts if over budget, floor each and distribute remaining points to the nearest whole total (halves up) by largest fractional remainder, with stable attribute ID breaking ties. Use fixed-point math. Preserve the raw breakdown and applied result.
+- Acceptance example with room under all caps, Chopping 100 and Mining 50 yield +18 Strength, +6 Agility, +6 Constitution and +2 Dexterity. No practice yields no bonus even at maximum aptitude. Test all skills maxed, near-cap attributes, mixed food methods and ties.
+- On successful first graduation only, atomically consume tuition, record the civilian snapshot, applied bonuses and persistent inheritance flag, and change service status on the same person ID. No award on preview, enrollment, cancellation, facility loss or failed completion. Settle outstanding deliveries before finalizing the snapshot. Refresh confirmation if a delivery changes the quoted bonuses. Preserve civilian history as read-only.
+- Graduates including reserves may never resume civilian work or accept civilian orders. Reclassification, command promotions, hero changes, demotion, save/load and repeated completion events never pay again. Enforce in simulation, UI and AI. Hired soldiers cannot claim a civilian conversion. Apply to active melee and archer courses and reuse for future cavalry and other careers when enabled. Preserve military advancement independent of civilian practice.
+
+### 11.30 and 7.10 • Player feedback and verification
+
+- Preserve the compact portrait HUD and character XP ring. Before enrollment show the recruit's name, level, course, tuition, time, earned skills and attributes before/bonus/after. Warn that service is permanent. Show remaining workers in the job and estimated production lost using recent measured deliveries when available. Label estimates and show unavailable if data is insufficient. Offer Cancel and Begin Training. Use the exact same calculator for preview and graduation. Test keyboard, 720p and 1080p.
+- Persist locks, practice, civilian baseline, service status, inheritance receipt and military XP. For legacy saves preserve current attributes, history, cargo and progress. Use saved values as a grandfathered baseline. Where past trade growth already counted, retain old skills for performance and only count further proficiency gains toward inheritance unless an exact pre-growth baseline can be recovered safely. Mark existing soldiers and identifiable prior graduates as already converted without retroactive awards. Preserve ambiguous records and report them. Avoid retroactive timers and duplicate migration. Test before, during and after graduation including interrupted saves.
+- Rerun both banks, three openings and reloads with real restrictions. Report first legal role switch, idle time due to locks, first gold delivery, paid arrival, graduation time, inherited stats, economic loss and shortages. Include a separate comparison of immediate versus delayed enlistment. Keep older runs as historical controls.
+
+### Future military design • deferred until stealth and siege exist
+
+Preserve the Scout to Spy career path. Experienced Scouts can eventually enter permanent service, infiltrate under stealth and mark observed targets for friendly siege. Prototype accuracy for catapults, structural damage for rams and reduced dispersion for mortars. Test loss of observation, mark expiry, non-stacking and defensive detection by towers, patrols or Sentinels. Keep this outside current M1B acceptance. Proposed spy ranks, sabotage, bonus percentages and additional units remain design options.
+
+## Earlier roadmap and tracker assignments
 
 Numbers identify tracker phases and tasks. Work down the table, advancing prerequisites as needed. New rows extend the published tracker at 86e26bc. A previously completed feature needs regression coverage where the rules changed.
 
@@ -35,7 +106,7 @@ Phase 11 tasks 11.24–11.28 and roster task 10.11 remain regression references.
 
 ## 1. Scout directives and missed encounters
 
-Update AGENTS.md, the command layer, UI and tests for the new exception to tasks 6 and 7.2. Keep role assignment and autonomous execution. No direct movement or harvesting orders for other civilian jobs.
+Keep direct Scout objectives and the contextual profession assignments above. All jobs retain autonomous execution after the initial order.
 
 - A player may mark a destination, click an already discovered chest, crypt or other encounter to mark it for investigation, or right-click terrain or minimap and choose Explore around here. A destination means visit the point. An area means search the surrounding region. Offer clear feedback, cancel, replace and resume automatic scouting. Preserve ordinary left-click minimap camera navigation. Never leak hidden targets via the context menu.
 - Route to the selected Scout when specified. Otherwise let one available Scout claim the marker. Show pending when no Scout is available. Release and requeue on reassignment, loss or path failure. Report inaccessible objectives and use bounded retries. Persist orders and progress. Avoid duplicated claims.
@@ -106,7 +177,7 @@ Owner direction: let the player recruit settlers at the founded camp for a subst
 
 ## 5. Training and the selected-unit HUD
 
-Reuse 12.2 training, without requiring -training in normal play. Show locked facilities and their unlock conditions. Require the appropriate completed building for each course. Walk autonomously to an available drill position. Preserve ID, existing cargo delivery, civilian XP and history through training, cancellation, destroyed facilities, return to work and reload. Avoid an instant military job bypass.
+Reuse 12.2 training, without requiring -training in normal play. Show locked facilities and their unlock conditions. Require the appropriate completed building for each course. Walk autonomously to an available drill position. Preserve ID, existing cargo delivery, civilian XP and history through training, cancellation, destroyed facilities, pre-graduation return to work and reload. Successful graduates remain in military service permanently. Avoid an instant military job bypass.
 
 Use the latest chosen compact design. One connected bottom pane with identity, current activity, Career and Follow at left. Center the selected person's portrait within the stat cluster. Strength, Intelligence and Leadership curve down the left. Agility, Wisdom and Potential curve down the right. Use existing icons and live numbers with hover and keyboard descriptions. Wrap a thin clockwise yellow current-level XP ring around the portrait, with level badge below. Remove the redundant linear XP bar. Use actual level thresholds. Put roles at right. Keep the minimap clear, default 90% scale and check 720p, 1080p and ultrawide. Hide together on deselection. No baked-in example values.
 
@@ -136,8 +207,8 @@ Owner rules are natural aptitude plus practice, one extra unit carried per ten S
 | Hunting | 40% Agility + 35% Dexterity + 25% Intelligence | Tracking and gathering meat |
 | Fishing | 45% Dexterity + 35% Wisdom + 20% Intelligence | Catching fish |
 
-1. Compute natural aptitude from current permanent attributes. Retain earned trade XP separately. Reuse the existing XP-to-proficiency curve for practiced skill, clamped to 0–100. Proposed effective skill = 0.40 × natural + 0.60 × practiced. Round once to nearest whole number, halves up. Example: aptitude 80 and practice 30 give skill 50. Use fixed-point math for deterministic results. Never save a derived score as earned proficiency. Preserve existing training and hero proficiency gates unless explicitly changed.
-2. Use the main Harvesting score for the roster. For an individual food task use 75% Harvesting + 25% relevant specialty. Show both the main and task score in the detail view. Split one productive food practice budget 75/25 between Harvesting and its method. Carry integer remainders, award character XP once, and test low-yield trips. Normalize practice per productive work completed so travel, deliberate delays and tool speed cannot farm XP. Keep attribute growth and practice awards distinct. Only grant credit for delivered batches, verified construction contributions or newly surveyed terrain and discoveries. No idle, repeated delivery, cancellation, reassignment or reload exploits.
+1. Compute natural aptitude from fixed civilian attributes. Retain earned trade XP separately. Use the revised trade-specific progression curve for practiced skill, clamped to 0–100. Proposed effective skill = 0.40 × natural + 0.60 × practiced. Round once to nearest whole number, halves up. Example: aptitude 80 and practice 30 give skill 50. Use fixed-point math for deterministic results. Never save a derived score as earned proficiency. Preserve existing training and hero proficiency gates unless explicitly changed.
+2. Use the main Harvesting score for the roster. For an individual food task use 75% Harvesting + 25% relevant specialty. Show both the main and task score in the detail view. Split one productive food practice budget 75/25 between Harvesting and its method. Carry integer remainders, award character XP once, and test low-yield trips. Normalize practice per productive work completed so travel, deliberate delays and tool speed cannot farm XP. Civilian practice never raises attributes. Only grant credit for delivered batches, verified construction contributions or newly surveyed terrain and discoveries. No idle, repeated delivery, cancellation, reassignment or reload exploits.
 3. Work rate = base rate × (1 + 0.005 × effective skill). Divide duration by this multiplier. Skill 50 means 25% more productive work per second. Only accelerate active labor, never travel, fixed crop growth or payout amounts. Replace overlapping speed modifiers rather than multiplying bonuses twice. Keep depletion and stock conserved.
 4. Trial raw labor for the same nominal work batch: 6 seconds for wood or berries, 18 for stone, 24 for gold. Keep actual yield, extraction progress, carrying and deposit separate. Even at maximum skill, stone takes 12 seconds and gold 16. Compare actual delivered units/minute at matched distances. Maintain the current opening economy as a comparison preset.
 5. Carry capacity = configured base capacity for that resource + floor(Strength / 10). Strength 9, 10, 59, 60 and 100 add 0, 1, 5, 6 and 10. Apply once to carried quantity, never extraction yield. Respect remaining stock, avoid creating goods and preserve sealed cargo across changes. Use actual capacity in planning.
@@ -173,7 +244,7 @@ On Crownmere map 12, deploy the wagon first. Start the clock at founding. Use fi
 | Aggressive | Cottage → Training Grounds → Excavation Site → Farm → Watchtower → Keep | Find gold and food before converting the Scout to melee. Aim for three more trainees from arrivals. Move Farm forward if food is unsafe. |
 | Conservative | Watchtower → Farm → Cottage → Excavation Site → Keep → Training Grounds | Keep Scout active. Protect food coverage and aim to train one arrival. |
 
-Use one Builder. Reassign a founder to Miner for gold once a reachable source and compatible delivery route exist. Recruit explicitly when funded, housed and safe. Respect the same admission and settlement rules in every plan. Keep food and wood production viable. Log deviations, bottlenecks and unmet goals at 10:00. These queues express priorities, not guaranteed completions. Compare the six bank/plan runs and their save/reload replays. Record whether the costly recruit is attainable without lucky gold. Test the Archery Range, Granary and refugee choices separately if the openings skip them.
+Use one Builder. Respect the 300-second commitment. Reassign an eligible founder to Miner for gold once a reachable source and compatible delivery route exist. Recruit explicitly when funded, housed and safe. Respect the same admission and settlement rules in every plan. Keep food and wood production viable. Log deviations, bottlenecks and unmet goals at 10:00. These queues express priorities, not guaranteed completions. Compare the six bank/plan runs and their save/reload replays. Record whether the costly recruit is attainable without lucky gold. Test the Archery Range, Granary and refugee choices separately if the openings skip them.
 
 ## Evidence and handoff
 

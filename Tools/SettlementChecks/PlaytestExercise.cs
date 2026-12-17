@@ -220,6 +220,78 @@ namespace Ascension
                 Check(exact,"Loaded snapshot identical at replacement");
             }
 
+            if(ShowcasePlayer.Option("-campProbe"))
+            {
+                yield return DrawFrame(4);
+                Check(homeTag.width>0,"Readable camp on the starting map");
+                yield return TapAt(homeTag.center*Scale);
+                Check(sheet==Sheet.Camp && !HasPerson && hud.Find("Recruit").key==null &&
+                    Village.Quote.reason.Contains("Cottage"),"Select the camp in the world and explain the five-bed limit");
+                NonOverlapping();
+                Capture("Camp-Opening");
+                yield return Tap("Close");
+                yield return Role(1,Job.Lumber);
+                yield return Role(2,Job.Lumber);
+                yield return Role(3,Job.Harvester);
+                yield return Role(4,Job.Builder);
+                yield return Role(5,Job.Scout);
+                int PlotNear(Facility facility,int around)=>Enumerable.Range(0,w.n*w.n)
+                    .Where(i=>Village.fog[i]>0 && Village.Taxicab(Village.Home,i)<18 && Village.PlotError(i,type:facility)=="")
+                    .OrderBy(i=>Village.Taxicab(i-w.n*2,around)).First();
+                yield return Build(Facility.Cottage,PlotNear(Facility.Cottage,Village.Home+6*d));
+                yield return TapAt(MapAt(Site(1,78)),MouseButton.Right);
+                yield return Tap("Visit");
+                int deposit=Site(0,78);
+                AdvanceTo(()=>Village.Node(deposit)!=null,2000,false);
+                yield return Role(5,Job.Idle);
+                yield return Role(2,Job.Miner);
+                yield return Tap("Mining/2");
+                AdvanceTo(()=>Village.Quote.Allowed && Village.food>=75,6500,false);
+                Check(Village.Population==5 && Village.gold==Village.goldDelivered && Village.gold>=40 &&
+                    Village.Built(Facility.Cottage)==1,"Five founders raised the full price at the original camp");
+                yield return Tap("Camp");
+                Check(sheet==Sheet.Camp && hud.Find("Recruit").key!=null,"Camp shortcut with enough stock and housing");
+                Capture("Camp-Funded");
+                int funds=Village.gold,supply=Village.food;
+                yield return Tap("Recruit");
+                Check(!Village.order.Active && Village.gold==funds && Village.food==supply,"Price shown before confirmation");
+                Capture("Camp-Confirm");
+                yield return Tap("Recruit");
+                int candidate=Village.order.potential;
+                int paidKey=Village.order.key;
+                Check(Village.order.Active && Village.gold==funds-40 && Village.food==supply-40 &&
+                    Village.FreeBeds==2 && hud.Find("Recruit").key==null,"One confirmed queue and one reserved bed");
+                yield return Tap("CancelRecruit");
+                yield return Tap("CancelRecruit");
+                Check(!Village.order.Active && Village.gold==funds && Village.food==supply &&
+                    Village.Quote.potential==candidate,"Refund in full without reroll");
+                yield return Tap("Recruit");
+                yield return Tap("Recruit");
+                Check(Village.order.key!=paidKey && Village.order.Active,"New receipt, same candidate");
+                AdvanceTo(()=>Village.order.progress>=300);
+                yield return DrawFrame();
+                Capture("Camp-Queued");
+                yield return Tap("Close");
+                yield return SaveAndLoad();
+                yield return Tap("Camp");
+                Check(Village.order.progress>=300 && Village.order.Active && Village.order.potential==candidate,"Load the same quoted recruit");
+                AdvanceTo(()=>Village.paidArrivals==1,1700);
+                yield return DrawFrame(4);
+                Check(Village.Population==6 && Village.Find(6).bio.potential==candidate &&
+                    Village.Find(6).Role==Job.Idle && Village.FreeBeds==2 && residents.ContainsKey(6),
+                    "Arrival joins world and roster in the same update");
+                yield return Tap("Close");
+                yield return Role(6,Job.Lumber);
+                AdvanceTo(()=>Village.Find(6).trips>0);
+                yield return Tap("Home");
+                yield return DrawFrame(5);
+                Capture("Camp-NewWorker");
+                Check(Village.recruitmentGold==40 && Village.recruitmentFood==40 && Village.GoldBalanced &&
+                    Village.FoodBalanced && Village.Find(6).bio.xp>0,"One intake charge and productive work");
+                Debug.Log("TRIAL CAMP PASS "+checks+" checks, "+Screen.width+" x "+Screen.height);
+                yield break;
+            }
+
             if(ShowcasePlayer.Option("-settingsProbe"))
             {
                 Check(Village.Capacity==6 && Village.food==18 && Village.rules.welcomePerPerson==11 &&

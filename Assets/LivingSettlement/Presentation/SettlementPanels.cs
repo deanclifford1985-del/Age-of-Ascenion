@@ -120,6 +120,7 @@ namespace Ascension
                 hud.Meter(R(x+81,y+59,90,5),progress*.01f,buildOpen?Ivory:Sea);
             }
             hud.Focus("Build",r);
+            if(!wagon && !buildOpen && !living.Placing)CampButton(x,y);
             if(!buildOpen || living.Placing)return;
 
             int active=0,index=0;

@@ -168,7 +168,7 @@ namespace Ascension
                     for(int i=0;i<3;++i)yield return end;
                     Inspect("Build");
                     if(percent==90 || width==1280 && percent==110)Shot(frame+"-Build");
-                    foreach(var layer in new[]{Sheet.Career,Sheet.Menu,Sheet.Roster,Sheet.OrdersLog,Sheet.Details,Sheet.Training})
+                    foreach(var layer in new[]{Sheet.Career,Sheet.Menu,Sheet.Roster,Sheet.OrdersLog,Sheet.Details,Sheet.Training,Sheet.Camp})
                     {
                         OpenSheet(layer);
                         for(int i=0;i<3;++i)yield return end;

@@ -15,10 +15,10 @@ namespace Ascension.Settlers
         {
             group=Settlement.GroupSize;
             capacity=s.Capacity;
-            after=s.Population+group;
+            after=s.Population+group+s.HeldBeds;
             demand=checked(after*s.rules.foodPerMinute);
             cost=group*s.rules.welcomePerPerson;
-            reserve=checked((int)(((long)demand*s.rules.coverageSeconds+59)/60));
+            reserve=s.Coverage(demand);
             stock=s.food;
         }
 
@@ -50,7 +50,7 @@ namespace Ascension.Settlers
         public int Demand=>Population*rules.foodPerMinute;
         public WelcomeOffer WelcomeQuote=>new WelcomeOffer(this);
         public bool FoodBalanced=>food>=0 && foodEaten>=0 && welcomeSpent>=0 && openingSupply>=0 &&
-            (long)openingSupply+foodDelivered==(long)food+foodEaten+welcomeSpent;
+            (long)openingSupply+foodDelivered==(long)food+foodEaten+welcomeSpent+recruitmentFood+order.food;
 
         // One deterministic debit after deliveries. No time-scale drift, debt,
         // evictions or death penalty for a missed serving in this playtest.

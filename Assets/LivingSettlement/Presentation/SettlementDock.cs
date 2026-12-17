@@ -28,7 +28,8 @@ namespace Ascension
             hud.Text(R(x+80,y+39,151,26),living.Review==null?"Population  "+pop:
                 living.Review.Bank+"  ·  Pop. "+pop,17,Village.Population>Village.Capacity?Warning:Ivory);
             if(hud.allowInput && R(x,y,229,BarSize).Contains(hud.pointer))
-                hud.tip="Residents / beds. A finished Cottage adds "+Village.rules.cottageCapacity+" beds.";
+                hud.tip="Residents / beds. A finished Cottage adds "+Village.rules.cottageCapacity+" beds."+
+                    (Village.order.Active?" One bed is reserved.":"");
             float right=x+width-427;
             float start=x+234;
             float unit=(right-start)/6;
@@ -55,10 +56,10 @@ namespace Ascension
                 hud.Text(R(tx,y+32,span,34),number.ToString("N0"),22,color,true);
                 if(hud.allowInput && R(left,y,spread,BarSize).Contains(hud.pointer))
                     hud.tip= i switch{
-                        0=>$"Demand {Village.Demand} per minute. Eaten {Village.foodEaten}  ·  Missed {Village.shortfall}  ·  Shared {Village.welcomeSpent}.",
+                        0=>$"Demand {Village.Demand} per minute. Eaten {Village.foodEaten}  ·  Missed {Village.shortfall}  ·  Shared {Village.welcomeSpent}.\nRecruitment  ·  {Village.order.food} reserved  ·  {Village.recruitmentFood} spent.",
                         1=>"Available to spend. Reserved wood is already set aside.",
                         2=>"Wood held for construction and training. Cancellation releases it.",
-                        3=>"Gold earned through mining and discoveries.",
+                        3=>$"Gold available after orders. {Village.order.gold} reserved and {Village.recruitmentGold} spent on settlers.",
                         4=>"Stone delivered to camp or an Excavation Site.",
                         _=>"A key opens a guarded crypt."
                     };

@@ -1,6 +1,6 @@
 # Crownmere population and food
 
-The [17 December rules](PLAYTEST_CORRECTIONS.md) replace household-only enrollment. See [the opening trials](../../Review/Production/PlaytestCorrections/README.md#opening-results) for measured timings. The numbers here are editable playtest defaults.
+The [17 December rules](PLAYTEST_CORRECTIONS.md) cover both rescued families and paid settlers. The [initial opening trials](../../Review/Production/PlaytestCorrections/README.md#opening-results) predate paid recruitment. The numbers below are configurable playtest defaults.
 
 ## Residents and capacity
 
@@ -15,11 +15,20 @@ The top bar shows residents and beds. Hover **Food** for current demand, portion
 3. **Welcome** rechecks the offer and finds all three reachable, unoccupied arrival tiles before spending. A blocked entrance, insufficient beds or insufficient food leaves the choice available. Each person receives a unique admission key, persistent ID, individual name and career, attributes, an actor and a portrait. No gold changes hands. The three start idle and appear in the normal selection and comparison flows.
 4. Save on either side of admission. The settlement persists the decision or consumed site, charge, people and discovery XP. It never charges the original welcome again when upgrading an earlier household save.
 
+## Recruiting at the camp
+
+1. Select the camp or open **Camp** above **Build**. Review the next settler’s name, potential, cost, time, available stock, projected demand and free beds. Build a Cottage to make space. Send a Scout to reveal resources, assign a founder as Miner and choose **Gold**. A Miner can deliver to the camp before any additional building is complete.
+2. Choose **Recruit settler** and confirm. A first arrival at the Encampment costs 40 gold and 40 food. Six residents need 18 food per minute. With one minute of coverage, the camp needs at least 58 food to accept the order. Only 40 leaves spendable stock. The other 18 remains available for meals.
+3. One [order](../../Assets/LivingSettlement/Core/Recruitment.cs) holds its price and one bed for the quoted 60 seconds of play. A simultaneous family offer includes the held bed and its future demand. Current meal costs change only on arrival. Cancelling before arrival returns both payments and releases the bed once. Reopening the offer keeps the same candidate.
+4. If housing, food coverage or the entrance becomes unavailable, the candidate waits. Resolve the displayed reason to resume. On admission the new resident appears idle near the camp, ready to select, train or assign. A saved game keeps the same order, progress and transaction ID. The [admission tests](../../Assets/LivingSettlement/Editor/QARecruitment.cs) cover blocked arrival, payment, deferral and recovery.
+
 ## Food ledger
 
-The [pantry](../../Assets/LivingSettlement/Core/Pantry.cs) starts with eight food in a new match. Every 0.1 simulated seconds after deliveries, add population × the per-minute rate to the saved remainder. Each 600 units of that accumulator owes one portion. Keep the fraction. A pause stops demand. Unloaded berries and grain are fungible. Crops, fruit in the field and goods in transit cannot cover meals or admissions.
+The [pantry](../../Assets/LivingSettlement/Core/Pantry.cs) starts with eight food in a new match. Every 0.1 simulated seconds after deliveries, add population × the per-minute rate to the saved remainder. Each 600 units of that accumulator owes one portion. Keep the fraction. A pause stops demand. All delivered food, including meat, berries and crops, supplies the same pantry. Crops, fruit in the field and goods in transit cannot cover meals or admissions.
 
-`Opening food + delivered food = stored food + food eaten + food shared`
+`Opening food + delivered food = spendable food + meals + family payments + paid admissions + pending food`
+
+`Mined gold delivered + other gold received = spendable gold + paid admissions + pending gold`
 
 Servings beyond available food count as missed. There is no negative stock, catch-up debt, death or automatic XP penalty. A later deposit restores supply. The welcome reserve rounds projected demand up to whole portions for the configured coverage window. It is a gate at the time of acceptance, so the remaining food can feed residents immediately.
 
@@ -27,4 +36,4 @@ Servings beyond available food count as missed. There is no negative stock, catc
 
 The [resident ledger](../../Assets/LivingSettlement/Core/ResidentLedger.cs) keeps founder IDs 1–5 and allocates above the highest ID ever issued. A legacy household becomes individual idle workers without changing population, charging again or granting historical XP. An older village can remain over capacity. Original resource layouts, remaining stock and depleted nodes survive loading. See [migration](../../Assets/LivingSettlement/Editor/QAMigration.cs), [intake tests](../../Assets/LivingSettlement/Editor/QAWelcome.cs) and [real older save checks](../../Tools/SettlementChecks/LegacyTrials.cs).
 
-Outside recruitment remains separate. The [supply forecast](../../Assets/LivingSettlement/Core/SupplyForecast.cs) models possible future recruitment reservations. It does not charge the live pantry. A future military group would use **Hire** for gold. Training an existing person costs wood and adds no resident. Automatic population growth, military encounters and starvation deaths are outside this playtest.
+The older [supply forecast](../../Assets/LivingSettlement/Core/SupplyForecast.cs) is historical. Its estimates never charge the live pantry. A future military group would use **Hire** for gold. Training an existing person costs wood and adds no resident. Automatic population growth, military encounters and starvation deaths are outside this playtest.

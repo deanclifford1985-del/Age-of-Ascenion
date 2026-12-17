@@ -45,6 +45,11 @@ namespace Ascension.Settlers
             s.MigrateFood();
             s.Bind(world);
             s.EnrolLegacyHouseholds();
+            if(s.growthSchema==0)
+            {
+                s.otherGold=s.gold-s.goldDelivered;
+                s.growthSchema=1;
+            }
             s.Validate();
             return s;
         }
@@ -185,6 +190,7 @@ namespace Ascension.Settlers
                 }
                 else if (t.Open) held += t.paid;
             }
+            AuditRecruits();
             Require(rocks==stone && rocks==stoneDelivered && goldDelivered==bullion && gold>=0,"minerals");
             Require(wood >= 0 && food >= 0 && woodDelivered == timber && foodDelivered == berries && FoodBalanced &&
                 mealRemainder>=0 && mealRemainder<600 && shortfall>=0

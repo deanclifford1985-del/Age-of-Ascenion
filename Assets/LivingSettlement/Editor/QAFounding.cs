@@ -13,7 +13,7 @@ namespace Ascension.Settlers
                 string side=east?"East":"West";
                 var s=Settlement.Start(world,east:east,wagon:true);
                 var p=s.Find(2);
-                s.gold=23;
+                s.otherGold=s.gold=23;
                 s.keys=2;
                 p.bio.training[(int)Job.Lumber]=18;
                 int door=s.HomeDoor;

@@ -9,6 +9,7 @@ namespace Ascension.Settlers
     public sealed class PlaytestSettings
     {
         public WorkTuning work=new WorkTuning();
+        public SettlementTuning growth=new SettlementTuning();
         public int campCapacity=5, cottageCapacity=3;
         public int openingFood=8, foodPerMinute=3, welcomePerPerson=12, coverageSeconds=60;
         public int fishFood=144, deerFood=64, escapeEvery=5;
@@ -33,6 +34,8 @@ namespace Ascension.Settlers
             if(work==null)throw new InvalidDataException("Missing job settings");
             var result=(PlaytestSettings)MemberwiseClone();
             result.work=work.CheckedCopy();
+            if(growth==null)throw new InvalidDataException("Missing settlement settings");
+            result.growth=growth.CheckedCopy();
             return result;
         }
     }
@@ -83,6 +86,7 @@ namespace Ascension.Settlers
                     rules.huntSeconds=defaults.huntSeconds;
                     rules.escapeEvery=defaults.escapeEvery;
                 }
+                if(growthSchema==0)rules.growth=new SettlementTuning();
                 rules=rules.CheckedCopy();
             }
         }

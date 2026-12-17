@@ -63,5 +63,30 @@
     "farming": [40, 35, 25],
     "hunting": [40, 35, 25],
     "fishing": [45, 35, 20]
+  },
+  "growth": {
+    "gold": [
+      40,
+      32,
+      26,
+      20
+    ],
+    "food": [
+      40,
+      32,
+      26,
+      20
+    ],
+    "seconds": [
+      60,
+      60,
+      60,
+      60
+    ],
+    "towerWood": 95,
+    "towerSeconds": 35,
+    "towerSight": 16,
+    "keepWood": 360,
+    "keepSeconds": 100
   }
 }

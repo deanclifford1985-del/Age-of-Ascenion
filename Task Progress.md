@@ -5,10 +5,11 @@
 **Crownmere is playable.** Start with five idle founders and one campsite. Assign professions, place buildings and decide discoveries. Scouts can take exploration objectives. Workers choose how to do their jobs.
 
 - **Windows playtest** · [Launch guide and evidence](Review/Production/PlaytestCorrections/README.md) · [Live settlement](Review/Production/PlaytestCorrections/Gameplay/Settlement.png) · [Opening results](Review/Production/PlaytestCorrections/README.md#opening-results) · [Current controls](Docs/M1B/SYSTEMS.md)
-- **Current directive** · [Consolidated M1B at 2de1d17](Docs/M1B/PLAYTEST_CORRECTIONS.md) extends [Phase 14](#phase-14). The first playtest records retain their original rules, including the separate food jobs and family-based opening trials.
+- **Current directive** · [Phase revision d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) extends the [2de1d17 cycle](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2de1d177c0f3adb080ba42d49fe9020f870fafc7/Docs/M1B/PLAYTEST_CORRECTIONS.md) after paid recruitment. [Current rules](Docs/M1B/PLAYTEST_CORRECTIONS.md) add [civilian practice](#task-3-7), [context orders](#task-3-8), [permanent service](#task-12-10), [player feedback](#task-11-30) and [migration](#task-7-10). Earlier results use the rules in effect when recorded.
 - **Tracker mapping** · The earlier openings proposal already occupied 10.13 locally. Its outside hiring rules are retired. The approved Harvester work uses the next free row after the new Cottage task, [10.15](#task-10-15). All other assigned numbers match the consolidated directive.
 - **Presentation** · [Asset tracker](UNIT_ASSET_STATUS.md) covers 36 roles and 144 rank variants in the [gallery](Review/Production/Gallery/README.md). The consolidated settlement offers Idle, five jobs and two military courses.
 - **Open review** · [1.6](#task-1-6) needs the owner’s M1A environment decision. [9.1](#task-9-1) and [9.5](#task-9-5) need independent players. [8.9](#task-8-9) needs another Windows machine.
+- **Deferred design** · Scout to Spy requires stealth and siege. Target marking, observation expiry, defensive detection and siege bonuses remain outside M1B.
 
 ## Phase summary
 
@@ -16,21 +17,21 @@
 | --- | ---: | ---: | ---: |
 | [1. M1A exploration and Crownmere](#phase-1) | 7 | 1 | 5 |
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
-| [3. M1B step 2 · Jobs and movement](#phase-3) | 6 | 0 | 0 |
+| [3. M1B step 2 · Jobs and movement](#phase-3) | 6 | 0 | 2 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
-| [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 0 | 1 |
+| [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 1 | 0 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
-| [7. M1B step 6 · Roster and saves](#phase-7) | 9 | 0 | 0 |
+| [7. M1B step 6 · Roster and saves](#phase-7) | 9 | 0 | 1 |
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 6 |
-| [10. Population and settlement expansion](#phase-10) | 11 | 2 | 2 |
-| [11. Art and presentation](#phase-11) | 29 | 0 | 0 |
-| [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 5 |
+| [10. Population and settlement expansion](#phase-10) | 12 | 1 | 2 |
+| [11. Art and presentation](#phase-11) | 29 | 0 | 1 |
+| [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **151 tasks** | **119** | **5** | **27** |
+| **156 tasks** | **120** | **5** | **31** |
 
-**Of the 27 tasks yet to start, 19 are waiting on earlier work and 8 have no open prerequisite.**
+**Of the 31 tasks yet to start, 22 are waiting on earlier work and 9 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -83,6 +84,8 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 3.4 | <a name="task-3-4"></a>Release reservations on cancellation or reassignment. Deliver outstanding cargo once for the original trade. | Completed | — |
 | 3.5 | <a name="task-3-5"></a>Expose the worker’s action, destination, cargo and reason for waiting. | Completed | — |
 | 3.6 | <a name="task-3-6"></a>Calculate effective skills from attributes and practice. Verify work, carrying, sight, movement and saved labor. [48 matched deliveries and 12 fog trials](Review/Production/ConsolidatedM1B/Evidence/Skills/README.md) passed on two banks. | Completed | — |
+| 3.7 | <a name="task-3-7"></a>Keep civilian attributes fixed. Measure earned practice by trade against [3.6](#task-3-6) and retest roster ranking and the portrait HUD. | Not started | — |
+| 3.8 | <a name="task-3-8"></a>Assign the first work target by right-click. Keep automatic work after it. Enforce 300 seconds per profession across all controls and verify the exact boundary. | Not started | — |
 
 <a name="phase-4"></a>
 
@@ -107,7 +110,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 5.3 | <a name="task-5-3"></a>Keep partial work through Builder changes. Return reserved wood once if construction is cancelled. | Completed | — |
 | 5.4 | <a name="task-5-4"></a>A finished Lumber Shed accepts wood. [10.7](#task-10-7) adds other stores. Camp remains the shared fallback. | Completed | — |
 | 5.5 | <a name="task-5-5"></a>Reroute loaded workers after shed loss. Prevent duplicate payment, refunds or lost cargo. | Completed | — |
-| 5.6 | <a name="task-5-6"></a>Construct B38 Watchtower or Sentinel Tree. Verify terrain visibility, fog memory, overlapping vision, destruction and one milestone. | Not started | — |
+| 5.6 | <a name="task-5-6"></a>Construct B38 Watchtower or Sentinel Tree. Verify terrain visibility, fog memory, overlapping vision, destruction and one milestone. | In progress | — |
 
 <a name="phase-6"></a>
 
@@ -139,6 +142,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 7.7 | <a name="task-7-7"></a>Document future promotion, title, role-change and save migration hooks. | Completed | — |
 | 7.8 | <a name="task-7-8"></a>Protect original saves and backups. [Pack and validate fog and jobs](Review/Production/PlayReview/README.md#saved-games) without changing queue order, storage or credit. | Completed | — |
 | 7.9 | <a name="task-7-9"></a>Rank all residents before paging by five jobs or four methods. Ties use person ID. Verify [keyboard, pointer, selection and Compare](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-720.txt) with twelve residents and a page-two expert. | Completed | — |
+| 7.10 | <a name="task-7-10"></a>Migrate saved commitments, practice, attributes and service receipts. Test legacy civilians, veterans, interrupted training, graduation and replay. | Not started | [3.7](#task-3-7), [3.8](#task-3-8), [12.10](#task-12-10) |
 
 <a name="phase-8"></a>
 
@@ -178,7 +182,7 @@ The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. 
 | 9.7 | <a name="task-9-7"></a>Review Scout progression and island incentives against exploration choices. | Not started | [9.5](#task-9-5) |
 | 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [9.1](#task-9-1), [9.6](#task-9-6), [9.7](#task-9-7) |
 | 9.9 | <a name="task-9-9"></a>Provide [west and east practice sessions](Review/Production/PlayReview/README.md#first-play), separate saves and optional F8 reports for the offline worksheet. Verify both starts with scripted input. | Completed | — |
-| 9.10 | <a name="task-9-10"></a>Deploy the wagon. Measure six ten-minute openings and reloads from founding without windfalls or refugees. Report recruitment, miner output, military training, Keep timing, shortages, delays and unmet goals. | Not started | [10.12](#task-10-12) |
+| 9.10 | <a name="task-9-10"></a>Measure six wagon openings and replays without windfalls or refugees. Log legal switches, lock delays, mining, paid intake, training, inherited bonuses, Keep timing and shortages. Compare immediate and delayed enlistment separately. | Not started | [10.12](#task-10-12) |
 
 <a name="phase-10"></a>
 
@@ -191,15 +195,15 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 10.1 | <a name="task-10-1"></a>Define [food demand, shortages and growth](Docs/M1B/POPULATION.md). Test recruitment coverage and refugee counting without changing live rates. | Completed | — |
 | 10.2 | <a name="task-10-2"></a>[Migrate five-founder saves](Docs/M1B/POPULATION.md) and allocate persistent IDs for arrivals. Verify duplicate rejection, household counts, death and an expanded save. Live family admission is covered by 10.4. | Completed | — |
 | 10.3 | <a name="task-10-3"></a>Consume delivered food at the [live trial rate](Docs/M1B/POPULATION.md). Preserve fractional demand, missed portions and recovery. | Completed | — |
-| 10.4 | <a name="task-10-4"></a>Refugee workforce completed in [14.8](#task-14-8) and [14.9](#task-14-9). Add one explicit paid settler at a time, with Gold, Food, coverage, a reserved bed, fixed potential and safe arrivals. | In progress | — |
+| 10.4 | <a name="task-10-4"></a>[Families](#task-14-9) cost food. [Paid residents](Docs/M1B/POPULATION.md) reserve gold, food and a bed. [West](Review/Production/ConsolidatedM1B/Evidence/Recruitment/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Recruitment/East.txt) passed 24 Windows checks each, including [quote](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Quote.png), [reservation](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Reserved.png), refund, reload and [first job](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Greta.png). | Completed | — |
 | 10.5 | <a name="task-10-5"></a>[Deploy the Crown wagon](Review/Production/Founding/README.md) with one workforce, stock and entrance. Preserve the campsite quick start. | Completed | — |
-| 10.6 | <a name="task-10-6"></a>Upgrade B02 to B03 in place at settlement level 3. Keep the depot open, preserve existing recruitment quotes and apply the lower price to future orders. Require Builder labor. | Not started | [5.6](#task-5-6), [10.4](#task-10-4) |
+| 10.6 | <a name="task-10-6"></a>Upgrade B02 to B03 in place at settlement level 3. Keep the depot open, preserve existing recruitment quotes and apply the lower price to future orders. Require Builder labor. | Not started | [5.6](#task-5-6) |
 | 10.7 | <a name="task-10-7"></a>Accept compatible loads at camp, Lumber Shed, Granary or Excavation Site. Check storage opening, removal, loaded rerouting and a single credit. | Completed | — |
 | 10.8 | <a name="task-10-8"></a>Plant a fertile Farm, work elsewhere while crops grow, return for harvest and physically deliver grain. Preserve the field timer and carried grain through reload or Farm loss. | Completed | — |
 | 10.9 | <a name="task-10-9"></a>Reserve a discovered shore and bring catches to food storage. Verify missing tackle, route loss, competition, exhaustion and partial final catches on both banks. | Completed | — |
 | 10.10 | <a name="task-10-10"></a>Assign a Miner to Auto, Stone or Gold. Exhaust finite deposits and account for delivered stone and treasury gold. | Completed | — |
 | 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
-| 10.12 | <a name="task-10-12"></a>The first cross-bank expansion passed. Repeat settlement tests for job skills, ranking, unified food, housing, payment, vision, Keep and both training facilities. | In progress | [10.6](#task-10-6), [12.8](#task-12-8), [12.9](#task-12-9) |
+| 10.12 | <a name="task-10-12"></a>Repeat cross-bank tests for job skills, commitment, resource recovery, housing, payment, vision, Keep, training, migration and player feedback. Retain the initial [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt) as a control. | In progress | [10.6](#task-10-6), [12.8](#task-12-8), [12.9](#task-12-9), [7.10](#task-7-10), [11.30](#task-11-30) |
 | 10.13 | <a name="task-10-13"></a>Future military hiring is separate from rescued families and paid camp settlers. The earlier [606775b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/606775b) forecast is historical. Its automatic purchases and outside hiring rules are retired. | Not started | — |
 | 10.14 | <a name="task-10-14"></a>Verify five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
 | 10.15 | <a name="task-10-15"></a>Use one [Harvester](Docs/M1B/JOB_SKILLS.md) assignment for berries, crops, deer and fish. Preserve method history, XP, routes, claims and load identity under [migration](#food-migration). | Completed | — |
@@ -241,6 +245,7 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 11.27 | <a name="task-11-27"></a>Compare [matched captures](Review/Production/CrownmereUI/README.md#screen-coverage) at 720p, 1080p, 1440p and 3440 × 1440. Check [all four UI scales](Review/Production/CrownmereUI/After/Readability.csv) without changing camera zoom. | Completed | — |
 | 11.28 | <a name="task-11-28"></a>Build the [Windows x64 player](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/deb0caa43944672734010b12e7222e090f8be452) from verified sources. Check the [Unity tests](Review/Production/CrownmereUI/Evidence/Unity.txt), both graphics backends, extracted ZIP, screenshots and [release evidence](Review/Production/CrownmereUI/README.md#verification). | Completed | — |
 | 11.29 | <a name="task-11-29"></a>Integrate the connected [portrait HUD](Review/Production/ConsolidatedM1B/Evidence/Ranking/Minimum.png), six curved attributes, level ring and [job details](Review/Production/ConsolidatedM1B/Evidence/Ranking/Scores.png). [192 views](Review/Production/ConsolidatedM1B/Evidence/Ranking/Readability.csv) and [134 Windows checks](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-1080.txt) passed. | Completed | — |
+| 11.30 | <a name="task-11-30"></a>Explain commitments, show measured production loss when available, preview applied bonuses and confirm permanent service with pointer or keyboard. | Not started | [3.8](#task-3-8), [12.10](#task-12-10) |
 
 <a name="phase-12"></a>
 
@@ -257,8 +262,9 @@ The career model supports rank changes. Playable command and advanced combat rem
 | 12.5 | <a name="task-12-5"></a>Add strategic objectives, force selection, route, rally time and retreat thresholds. Let Generals choose timing and composition. | Not started | [12.4](#task-12-4) |
 | 12.6 | <a name="task-12-6"></a>Add leadership meetings, loyalty warnings, recall, retreat and regrouping after a commander is lost. | Not started | [12.5](#task-12-5) |
 | 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker. | Not started | [12.6](#task-12-6) |
-| 12.8 | <a name="task-12-8"></a>Recheck B19 melee training from [14.10](#task-14-10) with the paid roster and new building labor. Verify walking, cancellation and destroyed facilities. | In progress | [10.4](#task-10-4) |
-| 12.9 | <a name="task-12-9"></a>Recheck B21 Archery Range with the paid roster and new labor rules, including direct qualification after Cottage and Lumber Shed. | In progress | [10.4](#task-10-4) |
+| 12.8 | <a name="task-12-8"></a>Recheck B19 melee training from [14.10](#task-14-10) with the paid roster and new building labor. Verify walking, cancellation and destroyed facilities. | In progress | [12.10](#task-12-10) |
+| 12.9 | <a name="task-12-9"></a>Recheck B21 Archery Range with the paid roster and new labor rules, including direct qualification after Cottage and Lumber Shed. | In progress | [12.10](#task-12-10) |
+| 12.10 | <a name="task-12-10"></a>Grant Career Inheritance on first graduation from earned trades, preserve the civilian record, begin military XP at zero and keep all graduates in service. | Not started | [3.7](#task-3-7), [3.8](#task-3-8) |
 
 <a name="phase-13"></a>
 

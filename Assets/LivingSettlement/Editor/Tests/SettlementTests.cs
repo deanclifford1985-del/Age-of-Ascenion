@@ -23,6 +23,7 @@ namespace Ascension.Tests
         [TestCase("Clearing")]
         [TestCase("Courses")]
         [TestCase("Welcome")]
+        [TestCase("Recruitment")]
         [TestCase("Facilities")]
         [TestCase("Production")]
         [TestCase("Food")]

@@ -98,7 +98,7 @@ namespace Ascension.Settlers
         public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false,
             PlaytestSettings settings=null,bool practice=false)
         {
-            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
+            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
             s.practice=practice;
             s.food=s.openingSupply=s.rules.openingFood;
             if (wagon)
@@ -595,6 +595,7 @@ namespace Ascension.Settlers
             if(ticks%5==0)AdvanceClearings();
             AdvanceCrops();
             ServeMeals();
+            AdvanceRecruit();
             if (plannedThisTick) return;
             for (int i = 0; i < people.Count; i++)
             {

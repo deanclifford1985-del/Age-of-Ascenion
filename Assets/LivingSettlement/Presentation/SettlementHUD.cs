@@ -22,7 +22,7 @@ namespace Ascension
             else if(job is Job.Farmer or Job.Miner)hud.WorkBadge(r,job==Job.Farmer,border);
             else hud.Badge(r,(uint)job<Tools.Length?Tools[(int)job]:"Career",border);
         }
-        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, Survey, ScoutLog }
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, Survey, ScoutLog, Camp }
         Sheet sheet;
         CrownCanvas hud;
         int projectIndex, confirmProject=-1, scalePercent, listStart, visibleRows, careerTab, historyPage;
@@ -45,6 +45,8 @@ namespace Ascension
             living.ReportOpen=false;
             reportFrame=-1;
             seenSurveyNote=Village.surveyNote;
+            seenIntake=Village.arrivalNote;
+            homeTag=Rect.zero;
             surveyCell=-1;
             logPage=0;
             projectIndex=Village.projects.Count-1;
@@ -242,7 +244,7 @@ namespace Ascension
             if(ReportActive && (reportFrame==Time.frameCount ||
                 key!="Later" && key!="Choose/0" && key!="Choose/1" &&
                 key!="ChangeChoice/-1" && key!="ChangeChoice/1"))return;
-            if(key!="Load" && key!="Reset" && key!="CancelProject")ClearConfirmation();
+            if(key!="Load" && key!="Reset" && key!="CancelProject" && key!="Recruit" && key!="CancelRecruit")ClearConfirmation();
             switch(key)
             {
                 case "Menu":OpenSheet(Sheet.Menu);break;
@@ -266,6 +268,9 @@ namespace Ascension
                 case "Career":if(HasPerson)OpenSheet(Sheet.Career);break;
                 case "Details":OpenSheet(Sheet.Details);break;
                 case "Home":FocusHome();break;
+                case "Camp":InspectCamp();break;
+                case "Recruit":ChangeAdmission(false);break;
+                case "CancelRecruit":ChangeAdmission(true);break;
                 case "Follow":if(follow)follow=false;else FollowSelected();break;
                 case "Deselect":ClearSelection();break;
                 case "Discovery":if(Village.choices.Count>0)ShowDecision(Village.NextReport??Village.choices[0]);break;
