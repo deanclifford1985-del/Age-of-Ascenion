@@ -95,6 +95,13 @@ Shader "Ascension/Workshop"
                 if (cut==3) c=lerp(c,leather*(c.b+.37),max(linen,blue)*bodice*step(y,.743));
                 if (cut==4) c=lerp(c,teal*(c.b+.31),max(blue,linen*step(y,.45)));
                 if (cut==5) c=lerp(c,royal*(c.b+.24),linen*vest);
+                if (cut==7)c=lerp(c,float3(.29,.39,.57)*(.51+c.b),step(.522,y)*step(y,.78)*max(blue,linen));
+                if (cut==8)
+                {
+                    float hood=max(blue,smoothstep(.006,.057,c.g-c.r));
+                    c=lerp(c,royal*(.24+1.5*max(c.b,c.g)),hood);
+                    c=lerp(c,cream*(c.b+.134),linen*step(y,.42));
+                }
                 if (rank>1 && _Profile.z>0)
                 {
                     float coat=max(blue*step(.30,y),max(blue,linen)*bodice*trim);

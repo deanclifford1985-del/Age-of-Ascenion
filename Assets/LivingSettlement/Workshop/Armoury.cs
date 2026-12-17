@@ -382,6 +382,32 @@ namespace Ascension.Workshop
                     break;
             }
         }
+        void Practice(ref Vector3 a,ref Vector3 b,float time)
+        {
+            float phase=Repeat(time*.685f,1);
+            float draw=SmoothStep(0,1,InverseLerp(.02f,.42f,phase))*
+                (1-SmoothStep(0,1,InverseLerp(.58f,.87f,phase)));
+            float beat=Sin(phase*PI*2);
+            switch(outfit.role)
+            {
+                case "Swordsman": case "Wood Elf Warrior":
+                    a=V(.207f-.109f*draw,.516f+.192f*draw,.203f+.207f*draw);
+                    b+=V(-.042f*draw,.021f,-.037f*draw);
+                    grip=Q(35+54*draw,29-31*draw,-11);
+                    break;
+                case "Longbowman":case "Dryad":
+                    b=V(-.135f,.571f+.174f*draw,.219f+.173f*draw);
+                    a=V(.131f,.576f+.149f*draw,.31f-.155f*draw);
+                    grip=Q(88,-29,0);
+                    offGrip=Q(4,25,22-18*draw);
+                    break;
+                case "Archmage":case "Druid":
+                    a+=V(.021f*beat,.120f*draw,.043f);
+                    b+=V(.067f*draw,.086f*draw,.052f*draw);
+                    grip=Q(7+21*draw,11*beat,-7);
+                    break;
+            }
+        }
         void Regalia()
         {
             if(haloSun)

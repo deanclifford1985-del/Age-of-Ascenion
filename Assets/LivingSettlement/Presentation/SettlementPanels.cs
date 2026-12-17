@@ -134,6 +134,7 @@ namespace Ascension
             float x = r.x+18, y = r.y+13;
             Frame(r);
             if (Button(new Rect(r.xMax-92,y,73,28),"Close")) { sheet = Sheet.Closed; return; }
+            if (sheet == Sheet.Training) { TrainingUI(x,y); return; }
             if (sheet == Sheet.OrdersLog)
             {
                 TextAt(x,y,410,"SETTLEMENT ACTIVITY",17,Gold,true);

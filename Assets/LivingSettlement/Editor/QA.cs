@@ -46,7 +46,7 @@ namespace Ascension.Settlers
         public static string RunGroup(string name)
         {
             log = new List<string>();
-            if (name == "All" || name == "Careers") Careers();
+            if (name == "All" || name == "Careers") { Careers(); Service(); }
             if (name == "All" || name == "Jobs") Jobs();
             if (name == "All" || name == "Harvest") Harvest();
             if (name == "All" || name == "Construction") Construction();

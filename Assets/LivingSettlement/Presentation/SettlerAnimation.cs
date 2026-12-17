@@ -31,6 +31,7 @@ namespace Ascension
             public Rect label;
             public Performer actor;
             public int previousTick=-1, shownRank;
+            public Job dressed;
             public Vector3 before,last;
             public bool positioned;
             public float lastTime=-1,distance,poseDue,receiving=-1;
@@ -57,10 +58,22 @@ namespace Ascension
 
         void FitRole(Person p,PersonView view)
         {
-            int tier=VisualRank(p);
-            string gear=(uint)p.Role<Wardrobe.Length?Wardrobe[(int)p.Role]:Wardrobe[0];
-            var costume=new Costume(gear,tier,p.Id);
-            view.role=p.Role.ToString();
+            var trade=p.work==Work.Drilling?p.course:p.Role;
+            int tier=trade==p.Role?VisualRank(p):Clamp(1+p.bio.Skill(trade)/25,1,4);
+            bool grove=p.bio.nation==Nation.Grove;
+            string gear=trade switch
+            {
+                Job.Melee=>grove?"Wood Elf Warrior":"Swordsman",
+                Job.Archer=>grove?"Dryad":"Longbowman",
+                Job.Caster=>grove?"Druid":"Archmage",
+                Job.Centaur=>"Centaur",
+                Job.Idle when grove=>"Grove Tender",
+                Job.Scout when grove=>"Sprite",
+                _=>(uint)trade<Wardrobe.Length?Wardrobe[(int)trade]:Wardrobe[0]
+            };
+            var costume=new Costume(gear,tier,p.Id,grove);
+            view.dressed=trade;
+            view.role=p.work==Work.Drilling?"Training":p.Role.ToString();
             view.shownRank=tier;
             if(view.actor==null)
             {
@@ -77,7 +90,8 @@ namespace Ascension
 
         void PoseResident(PersonView u,Person p,float size)
         {
-            if(VisualRank(p)!=u.shownRank)FitRole(p,u);
+            bool drill=p.work==Work.Drilling;
+            if((drill?p.course:p.Role)!=u.dressed || !drill && (VisualRank(p)!=u.shownRank||u.role=="Training"))FitRole(p,u);
             float now=living.PresentationClock;
             bool fresh=!u.positioned||now<u.lastTime;
             float dt=fresh?0:Min(.25f,now-u.lastTime);
@@ -113,6 +127,8 @@ namespace Ascension
                 if(!fresh&&p.lastPaid>u.paid)u.receiving=now;
                 u.paid=p.lastPaid;
             }
+            if(drill)face=w.Pos(Village.Home)-point;
+            else if(p.work==Work.Ready)face=point-w.Pos(Village.Home);
             if(p.work==Work.Unloading||now-u.receiving<.27f)
                 foreach(var depot in Village.stores)
                     if(depot.active&&depot.door==p.cell){face=w.Pos(depot.cell)-point;break;}
@@ -186,7 +202,7 @@ namespace Ascension
             float loop=run?1.34f:load!=Goods.None?.84f:1.07f;
             var motion=new Workshop.Motion(act,now,Repeat(u.distance/loop,1),progress,load)
             {
-                reach=reach, turn=Clamp(heading/90,-1,1),walking=moving
+                reach=reach, turn=Clamp(heading/90,-1,1),walking=moving,drill=drill
             };
             u.actor.Play(motion,lod);
             u.poseDue=now+(lod==2?.094f:0);

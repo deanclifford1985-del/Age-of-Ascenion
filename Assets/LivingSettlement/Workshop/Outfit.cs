@@ -167,7 +167,11 @@ namespace Ascension.Workshop
                     Place(glass,root.InverseTransformPoint(joints[4].position)+q*V(.036f,.074f,.114f),q);
                 }
             }
-            if(scroll) Place(scroll,spine+chest*V(-.081f,-.221f,-.174f),chest*Q(-9,0,34));
+            if(scroll)
+            {
+                float depth=outfit.role=="Ranger"||cape?.144f:outfit.female?.104f:.123f;
+                Place(scroll,spine+chest*V(.072f,-.193f,-depth),chest*Q(-4,0,35));
+            }
             if(twig)
             {
                 bool show=Action!=ActionPose.Gather||m.fraction>.48f;

@@ -15,8 +15,11 @@ namespace Ascension.Settlers
         public bool Placing { get; private set; }
         public string Feedback { get; private set; } = "";
         [SerializeField] bool startWithWagon;
+        [SerializeField] bool trainingYard;
+        public bool TrainingScenario => trainingYard || Array.IndexOf(Environment.GetCommandLineArgs(),"-training")>=0;
         public bool WagonScenario => startWithWagon || Array.IndexOf(Environment.GetCommandLineArgs(),"-wagon")>=0;
         public string SavePath => testSlot ?? Path.Combine(Application.persistentDataPath,
+            TrainingScenario ? (WagonScenario ? "Crownmere-Wagon-Training.json" : "Crownmere-Training.json") :
             WagonScenario ? "Crownmere-Wagon.json" : "Crownmere-M1B.json");
         [NonSerialized] internal string testSlot; // Editor replay uses its own temporary save.
         float accumulated, feedbackUntil;

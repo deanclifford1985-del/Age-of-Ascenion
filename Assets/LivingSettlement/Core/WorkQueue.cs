@@ -53,7 +53,7 @@ namespace Ascension.Settlers
         public int Capacity => 6 + bio.strength / 25;
         public float Speed => (load > 0 ? 17 : 25) + bio.agility * .12f;
         public int Skill => bio.SkillNow;
-        public bool Busy => work == Work.Harvesting || work == Work.Building;
+        public bool Busy => work == Work.Harvesting || work == Work.Building || work == Work.Drilling;
     }
 
     public sealed partial class Settlement
@@ -195,9 +195,9 @@ namespace Ascension.Settlers
             foreach (var store in stores)
                 if (store.active) Illuminate(store.cell, store.Camp ? 11 : 5);
             foreach (var p in people)
-                if (!p.bio.dead && (p.Role != Job.Scout || p.bio.commanding)) Illuminate(p.cell, 5);
+                if (!p.bio.dead && (p.Role != Job.Scout || p.bio.commanding || p.Enrolled)) Illuminate(p.cell, 5);
             foreach (var p in people)
-                if (!p.bio.dead && !p.bio.commanding && p.Role == Job.Scout)
+                if (!p.bio.dead && !p.bio.commanding && !p.Enrolled && p.Role == Job.Scout)
                 {
                     int gain = Illuminate(p.cell, ScoutSight);
                     if (gain > 0) p.bio.Survey(gain, council);
@@ -386,6 +386,12 @@ namespace Ascension.Settlers
             p.route.Clear();
             p.cursor = 0;
             p.fraction = 0;
+            if (p.work == Work.Mustering)
+            {
+                if (p.Enrolled && DrillPlace(p.cell)) p.work = Work.Drilling;
+                else Wait(p, "Training place changed");
+                return;
+            }
             if (p.work == Work.SteppingAside)
             {
                 ReleaseWork(p);
@@ -474,6 +480,8 @@ namespace Ascension.Settlers
             p.blocked = "";
             if (p.load > 0) { SendHome(p, p.cargo); return; }
             if (p.bio.commanding) { p.work = Work.Command; return; }
+            if (p.Enrolled) { PlanDrill(p); return; }
+            if (p.Military) { p.work=Work.Ready; return; }
             if (p.Role == Job.Idle) { p.work = Work.Idle; return; }
             p.work = Work.Planning;
             switch (p.Role)
@@ -498,6 +506,7 @@ namespace Ascension.Settlers
             {
                 if (p.bio.dead) continue;
                 if (p.Next >= 0) Move(p);
+                else if (p.work == Work.Drilling) Drill(p);
                 else if (p.work == Work.Harvesting) WorkNode(p);
                 else if (p.work == Work.Building) BuildProject(p);
                 else if (p.work == Work.Unloading && p.due <= clock) Arrive(p);
@@ -521,6 +530,10 @@ namespace Ascension.Settlers
             _ when wagon => deploymentTicks == 0 ? "Ready to make camp" : "Unpacking the wagon",
             Work.Idle => "Awaiting a role",
             Work.Planning when p.load > 0 => "Finding storage",
+            Work.Planning when p.Enrolled => "Finding a training place",
+            Work.Mustering => "Joining "+p.course+" training",
+            Work.Drilling => "Training "+p.course+"   "+p.drillTicks*100/CourseTicks+"%",
+            Work.Ready => "On reserve duty",
             Work.Planning when p.Role == Job.Lumber => "Searching for timber",
             Work.Planning when p.Role == Job.Gatherer => "Searching for berries",
             Work.Planning => "Considering next task",

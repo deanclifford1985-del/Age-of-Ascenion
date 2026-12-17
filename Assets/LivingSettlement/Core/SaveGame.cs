@@ -77,6 +77,19 @@ namespace Ascension.Settlers
                 var b = p.bio;
                 Require(p.Id >= 1 && p.Id <= 5 && ids.Add(p.Id) && b.training.Length == 12 &&
                     b.names.Count > 0 && b.history.Count > 0 && b.job == b.history[b.history.Count-1], "person");
+                Require(b.nation==nation && ((uint)b.job<=(uint)Job.Scout || ValidCourse(b.job)),
+                    "current career");
+                bool drill=p.work==Work.Drilling, muster=p.work==Work.Mustering;
+                Require(p.Enrolled
+                    ? founded && ValidCourse(p.course) && p.course!=p.Role && !b.dead && !b.commanding &&
+                        p.ticket<0 && p.drillTicks>=0 && p.drillTicks<CourseTicks &&
+                        (drill || muster || p.work==Work.Planning || p.work==Work.Waiting ||
+                            (p.work==Work.Hauling || p.work==Work.Unloading) && p.load>0)
+                    : p.drillTicks==0 && !muster && !drill, "training course");
+                if(muster||drill) Require(p.load==0 && DrillPlace(p.destination) &&
+                    (drill ? p.cell==p.destination && p.Next<0 : p.Next>=0 &&
+                        p.route[p.route.Count-1]==p.destination), "training station");
+                Require(p.work!=Work.Ready || p.Military && !p.Enrolled && !b.commanding && p.Next<0 && p.load==0, "reserve duty");
                 if (wagon) Require(b.job == Job.Idle && !b.commanding && p.work == Work.Idle &&
                     p.ticket < 0 && p.load == 0 && p.Next < 0, "wagon passenger");
                 Require(p.cell >= 0 && p.cell < fog.Length && fog[p.cell] != 0 && !obstacles[p.cell] &&

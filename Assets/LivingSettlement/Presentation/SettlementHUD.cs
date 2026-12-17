@@ -7,7 +7,7 @@ namespace Ascension
     {
         const int Jade = 0x96e9bd, Quiet = 0x183344, Rule = 0x395262, Alert = 0xffbc87;
         const float PanelWidth = 352;
-        enum Sheet { Closed, Career, OrdersLog }
+        enum Sheet { Closed, Career, OrdersLog, Training }
         Sheet sheet;
         int projectIndex, confirmProject = -1;
         string confirmation = "";
@@ -174,14 +174,20 @@ namespace Ascension
                 if (living.Placing) living.TogglePlacement();
             }
             Bar(new Rect(x,y+55,324,1),Rule);
-            TextAt(x,y+60,324,"ASSIGN ROLE",12,Muted,true);
+            TextAt(x,y+60,210,p.Military ? "RETURN TO CIVILIAN WORK" : "ASSIGN ROLE",12,Muted,true);
+            if(living.TrainingScenario && Village.founded && Button(new Rect(x+212,y+59,112,24),"Training",sheet==Sheet.Training))
+            {
+                sheet=sheet==Sheet.Training?Sheet.Closed:Sheet.Training;
+                if(living.Placing)living.TogglePlacement();
+            }
             if(Village.founded)RoleSelector(x-1,y+87);
             else TextAt(x,y+91,324,"Roles open when the camp is founded.",14,Muted);
             var action = Village.Action(p);
             TextAt(x,y+130,324,action,16,p.work == Work.Waiting ? Alert : Aqua,true);
             string cargo = p.load > 0 ? $"{p.load} {p.cargo}" : "Empty";
             TextAt(x,y+156,324,$"Destination   {Village.Tile(p.destination)}      Cargo   {cargo}",14,Muted);
-            string detail = p.work == Work.Building ? $"Built {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%"
+            string detail = p.Enrolled ? $"Course   {p.course}    /    {p.drillTicks*100/Settlement.CourseTicks}%"
+                : p.work == Work.Building ? $"Built {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%"
                 : p.work == Work.Harvesting ? $"Working   {p.workDone:F1} / {p.workNeeded:F1} s"
                 : p.load > 0 ? $"Batch {p.batch}   /   {p.carriedSteps} loaded " + (p.carriedSteps == 1 ? "tile" : "tiles")
                 : p.reason != "" ? p.reason : $"Delivered   {p.lifetimeWood} wood    {p.lifetimeFood} food";

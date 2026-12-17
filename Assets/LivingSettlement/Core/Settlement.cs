@@ -9,7 +9,7 @@ namespace Ascension.Settlers
     public enum Work
     {
         Idle, Planning, Approach, Harvesting, Hauling, Building, Exploring,
-        Discovering, Returning, Waiting, Command, Unloading, SteppingAside
+        Discovering, Returning, Waiting, Command, Unloading, SteppingAside, Mustering, Drilling, Ready
     }
 
     [Serializable]
@@ -113,7 +113,10 @@ namespace Ascension.Settlers
         {
             if (!founded || order != CivilianOrder.AssignRole || (uint)role > (uint)Job.Scout) return false;
             var p = Find(id);
-            if (p == null || p.bio.dead || p.bio.commanding || p.Role == role) return false;
+            if (p == null || p.bio.dead || p.bio.commanding) return false;
+            if (p.Enrolled) CancelCourse(id);
+            else if (p.Role == role) return false;
+            if (p.Role == role) return true;
             ReleaseWork(p);
             p.bio.job = role;
             p.bio.history.Add(role);
@@ -130,10 +133,10 @@ namespace Ascension.Settlers
         public bool ChangeCommand(int id, bool standDown, bool advance)
         {
             var p = Find(id);
-            if (!founded || p == null || p.bio.dead) return false;
+            if (!founded || p == null || p.bio.dead || p.Enrolled) return false;
             if (!(standDown ? p.bio.StandDown() : advance ? p.bio.Appoint() : p.bio.Recall())) return false;
             ReleaseWork(p);
-            p.work = p.bio.commanding ? Work.Command : Work.Planning;
+            p.work = p.bio.commanding ? Work.Command : p.Military ? Work.Ready : Work.Planning;
             ResumeDuty(p);
             return true;
         }

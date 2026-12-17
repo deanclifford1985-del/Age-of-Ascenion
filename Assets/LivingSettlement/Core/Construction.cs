@@ -35,10 +35,12 @@ namespace Ascension.Settlers
                 foreach (int id in projects)
                     if (jobs[id].Open && jobs[id].access == i) return "Keep the blueprint entrance clear";
                 foreach (var p in people)
-                    if (p.cell == i || p.Next == i || p.ticket >= 0 && jobs[p.ticket].access == i)
+                    if (p.cell == i || p.Next == i || p.Enrolled && p.destination==i || p.ticket >= 0 && jobs[p.ticket].access == i)
                         return "Occupied by a settler";
             }
             int door = Door(center);
+            foreach(var p in people)
+                if (p.Enrolled && p.destination==door) return "Keep the training place clear";
             if (!KnownWalkable(door) || map.Water(door) || sitesByCell.ContainsKey(door))
                 return "Needs an open south entrance";
             return "";

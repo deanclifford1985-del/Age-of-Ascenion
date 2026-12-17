@@ -11,11 +11,11 @@ namespace Ascension.Workshop
         public ActionPose action;
         public Goods load;
         public float time, cycle, fraction, reach, turn;
-        public bool walking;
+        public bool walking,drill;
         public Motion(ActionPose action,float time,float cycle=0,float fraction=0,Goods load=Goods.None)
         {
             this.action=action; this.time=time; this.cycle=cycle; this.fraction=fraction; this.load=load;
-            reach=.62f; turn=0;
+            reach=.62f; turn=0;drill=false;
             walking=action is ActionPose.Run or ActionPose.Walk or ActionPose.Carry or ActionPose.Turn;
         }
     }
@@ -279,6 +279,7 @@ namespace Ascension.Workshop
                 a=V(.197f,.541f,.171f);grip=Q(84,-31,-11);
             }
             ArmPose(ref a,ref b,wave,t);
+            if(m.drill)Practice(ref a,ref b,t);
             Reach(5,1,a,scan&&outfit.rank==1?0:rightTool||twig||cargo!=Goods.None||scan?.96f:.24f,effort);
             Reach(13,-1,b,leftTool||chop||cargo!=Goods.None?.96f:.25f,effort);
             if(scan&&outfit.rank==1)

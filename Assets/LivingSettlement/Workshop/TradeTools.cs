@@ -142,6 +142,10 @@ namespace Ascension.Workshop
             s.Band(Y*.263f,Y*.284f,.057f,rank>1?Gold:Honey);
             s.Band(Y*.018f,Y*.04f,.043f,rank>1?Gold:Bark);
             s.Band(Y*.274f,Y*.286f,.047f,Ink);
+            // Buckled sling wraps from the case toward the shoulder and belt.
+            s.Cord(.012f,Hide,V(.018f,.035f,.028f),V(.052f,.043f,.083f),V(.108f,.092f,.143f));
+            s.Cord(.013f,Hide,V(.022f,.213f,.04f),V(.056f,.246f,.078f),V(.093f,.255f,.149f));
+            s.Band(V(.032f,.211f,.045f),V(.052f,.228f,.065f),.015f,Gold,6);
             for(int i=0;i<(s.low?3:7);i++)
             {
                 Vector3 u=V(Cos(i*2.4f),0,Sin(i*2.4f));

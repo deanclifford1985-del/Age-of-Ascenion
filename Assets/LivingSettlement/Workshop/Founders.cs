@@ -12,7 +12,7 @@ namespace Ascension.Workshop
         {
             token=null;
             int id=outfit.person;
-            if(id<1||id>5||Detail==2||outfit.grove||outfit.trim==0)return;
+            if(id<1||id>5||Detail==2||outfit.grove||outfit.trim==0||outfit.role=="Swordsman"&&!outfit.female)return;
             string key="Keepsake."+id;
             var mesh=WorkshopLibrary.Object(key,()=>
             {

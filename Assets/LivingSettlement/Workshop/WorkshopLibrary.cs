@@ -31,6 +31,15 @@ namespace Ascension.Workshop
                     asset="Gatherer-I";
                     dye=role switch { "Settler"=>1, "Lumberjack"=>2, "Builder"=>3, "Ranger"=>4, _=>0 };
                 }
+                // Keep each founder's civilian skin and face in the training preview.
+                // The course selects the kit, independent of career XP or command.
+                if(person!=0 && role is "Swordsman" or "Longbowman" or "Archmage")
+                {
+                    trim=4;
+                    asset=female?"Gatherer-I":role=="Archmage"?"Ranger-I":role.Replace(" ","")+"-I";
+                    if(female && role=="Swordsman")dye=7;
+                    if(role=="Archmage")dye=8;
+                }
                 if(role=="Gatherer"&&!female)
                 {
                     asset="Settler-I";
@@ -53,7 +62,7 @@ namespace Ascension.Workshop
                 1=>new Color(.81f,.73f,.67f), 2=>new Color(.95f,.87f,.82f),4=>new Color(.71f,.62f,.54f),
                 _=>Color.white
             };
-            properties.SetFloat("_Founder",person);
+            properties.SetFloat("_Founder",!female && role=="Swordsman"?0:person);
             properties.SetColor("_Hair",hair);
             properties.SetColor("_Skin",skin);
             properties.SetVector("_Profile",new Vector4(dye,rank,trim,grove?1:0));
