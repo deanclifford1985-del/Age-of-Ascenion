@@ -179,7 +179,7 @@ namespace Ascension
             TextAt(x,y+218,185,$"Experience    {b.xp} XP",14,Cream,true);
             TextAt(x+207,y+218,123,$"{b.xp%100} / 100",14,Muted);
             Meter(x,y+244,324,b.xp%100/100f,Gold);
-            string role = p.Role == Job.Idle ? "Proficiency" : p.Role + " skill";
+            string role = (p.Role == Job.Idle ? "Proficiency" : p.Role + " skill") + "    /    Outfit " + Stage[VisualRank(p)];
             TextAt(x,y+256,204,role,14,Cream,true);
             TextAt(x+207,y+256,126,$"{p.Skill} / 100",14,Muted);
             Meter(x,y+282,324,p.Skill/100f,Aqua);
@@ -193,6 +193,7 @@ namespace Ascension
 
         void SettlementHUD()
         {
+            if (hidePanels) return;
             var ev = Event.current;
             if ((ev.type == EventType.MouseDown || ev.type == EventType.MouseUp) && ev.button != 0)
             { ev.Use(); return; }

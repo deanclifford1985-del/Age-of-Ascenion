@@ -8,13 +8,7 @@ namespace Ascension
     public partial class Survey
     {
         // M1B reuses the existing Crownmere renderer, camera and landmarks.
-        // Nothing in the simulation depends on these temporary views.
-        sealed class PersonView
-        {
-            public Transform body, feet;
-            public string role;
-            public Rect label;
-        }
+        // The actor and transform registry stay keyed by persistent person ID.
 
         readonly Dictionary<int, PersonView> residents = new Dictionary<int, PersonView>();
         readonly Dictionary<int, (int kind, int slot, Matrix4x4 original)> forest =
@@ -34,9 +28,12 @@ namespace Ascension
             // Never leave a survey pawn, active or inactive, in the settlement.
             Destroy(originalScout.gameObject);
             Destroy(originalLegs.gameObject);
+            Destroy(herald.gameObject);
+            Destroy(heraldLegs.gameObject);
             halo.name = "Selected settler";
             Build();
             campBatch = MakeMesh("Settlement and berry sites");
+            living.BeforeStep += RememberPositions;
             living.Replaced += ResetView;
             living.Changed += RoleLabel;
             living.Begin(w);
@@ -44,27 +41,29 @@ namespace Ascension
 
         void RoleLabel(int id, Job role)
         {
-            if (residents.TryGetValue(id, out var view)) view.role = role.ToString();
+            if (residents.TryGetValue(id, out var view)) FitRole(Village.Find(id),view);
         }
 
         void ResetView()
         {
+            ClearYards();
             foreach (var p in Village.people)
             {
                 if (!residents.TryGetValue(p.Id, out var view))
                 {
-                    view = new PersonView
-                    {
-                        body = p.Id == 1 ? herald : Instantiate(herald, transform),
-                        feet = p.Id == 1 ? heraldLegs : Instantiate(heraldLegs, transform)
-                    };
+                    view = new PersonView { body = Workshop.WorkshopLibrary.Child(transform,"Settler " + p.Id) };
                     residents.Add(p.Id, view);
                 }
-                view.body.name = "Settler " + p.Id;
-                view.feet.name = "Feet " + p.Id;
-                view.body.rotation = view.feet.rotation = Quaternion.Euler(0, 148, 0);
+                view.body.rotation = Quaternion.Euler(0, 151+6*p.Id, 0);
+                view.previousTick = -1;
+                view.distance = 0;
+                view.positioned = false;
+                view.paid = p.lastPaid;
+                view.receiving = -1;
+                view.actor?.Restart();
                 RoleLabel(p.Id, p.Role);
             }
+            hidePanels = hideTags = false;
             yaw = 0;
             all = follow = soil = false;
             cam.orthographicSize = 9f;
@@ -97,15 +96,6 @@ namespace Ascension
             foreach (var landmark in w.sites)
                 if (landmark.k == "Berries" && Village.Node(w.Site(landmark))?.complete != true)
                     Existing("Berries", w.Site(landmark));
-            Existing("Refugees", Village.Home);
-            foreach (int index in Village.projects)
-            {
-                var t = Village.jobs[index];
-                if (t.cancelled) continue;
-                if (t.complete) Existing("Chest", t.cell);
-                draw.anchor = new Vector2(Village.X(t.cell),Village.Z(t.cell));
-                Flag(w.Pos(t.cell), 1.8f);
-            }
             draw.anchor = new Vector2(-1,-1);
             draw.Apply(campBatch);
             appliedTerrain = Village.visualRevision;
@@ -137,28 +127,26 @@ namespace Ascension
         {
             bool changed = appliedTerrain != Village.visualRevision;
             if (changed) RefreshVillage();
+            RenderBuildings();
             if (changed || appliedFog != Village.fogRevision) VillageFog(changed);
             float size = Mathf.Clamp(cam.orthographicSize*.085f,1,2.1f);
             foreach (var p in Village.people)
             {
                 var unit = residents[p.Id];
-                var point = w.Pos(p.cell);
-                if (p.Next >= 0)
-                {
-                    var end = w.Pos(p.Next);
-                    var delta = end - point;
-                    delta.y = 0;
-                    unit.body.rotation = unit.feet.rotation = Quaternion.LookRotation(delta);
-                    point = Vector3.Lerp(point, end, p.fraction);
-                }
-                unit.body.position = unit.feet.position = point;
-                unit.body.localScale = unit.feet.localScale = Vector3.one * size;
-                if (p.Id == living.SelectedId) scout = point;
+                PoseResident(unit,p,size);
+                if (p.Id == living.SelectedId) scout = unit.body.position;
             }
+            if (halo.gameObject.activeSelf == hidePanels) halo.gameObject.SetActive(!hidePanels);
             halo.position = scout + Vector3.up * .035f;
             halo.localScale = Vector3.one * Mathf.Max(size,cam.orthographicSize * .039f);
             if (follow) focus = Vector3.Lerp(focus,scout,1-Mathf.Exp(-Time.unscaledDeltaTime*9));
             CameraPose();
+            if (cam.orthographicSize < 5)
+            {
+                float close = Mathf.InverseLerp(5,1.8f,cam.orthographicSize);
+                cam.transform.rotation = Quaternion.Euler(Mathf.Lerp(45,23,close),yaw,0);
+                cam.transform.position = focus+Vector3.up*(.76f*close)-cam.transform.forward*195;
+            }
         }
 
         void FocusHome()
@@ -181,6 +169,12 @@ namespace Ascension
             if (k != null)
             {
                 if (k.fKey.wasPressedThisFrame) soil = !soil;
+                if (k.hKey.wasPressedThisFrame) hideTags = !hideTags;
+                if (k.f2Key.wasPressedThisFrame)
+                {
+                    hidePanels = !hidePanels;
+                    halo.gameObject.SetActive(!hidePanels);
+                }
                 if (k.spaceKey.wasPressedThisFrame) FollowSelected();
                 if (k.homeKey.wasPressedThisFrame) FocusHome();
                 if (k.escapeKey.wasPressedThisFrame) CancelPanel();
@@ -197,7 +191,7 @@ namespace Ascension
             if (mouse != null)
             {
                 float wheel = Mathf.Clamp(mouse.scroll.ReadValue().y,-1,1);
-                cam.orthographicSize = Mathf.Clamp(cam.orthographicSize*Mathf.Pow(.86f,wheel),5,103);
+                cam.orthographicSize = Mathf.Clamp(cam.orthographicSize*Mathf.Pow(.86f,wheel),1.8f,103);
             }
             living.Advance(dt);
             RenderSettlement();

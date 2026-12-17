@@ -102,7 +102,7 @@ namespace Ascension
                     Diamond(goal,4,Gold);
                 }
             }
-            if (near)
+            if (near && !hideTags)
             {
                 // Leave the bodies clickable when nearby workers share a depot.
                 foreach (var unit in residents.Values)
@@ -112,13 +112,13 @@ namespace Ascension
                     float half = Mathf.Clamp(210/cam.orthographicSize,12,40);
                     occupied.Add(Rect.MinMaxRect(ground.x-half,top.y,ground.x+half,ground.y));
                 }
-                Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.05f),"Campsite",92,Gold);
+                Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),"Campsite · Storage",148,Gold);
                 foreach (int i in Village.projects)
                 {
                     var t = Village.jobs[i];
                     if (t.cancelled) continue;
                     string caption = t.complete ? "Lumber Shed" : "Shed   " + (t.progress*100/Settlement.BuildUnits) + "%";
-                    Tag(ToUI(w.Pos(t.cell)+Vector3.up*2.15f),caption,110,t.complete ? Gold : Jade);
+                    Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?2.72f:2.16f)),caption,110,t.complete ? Gold : Jade);
                 }
             }
             int target = -1;
@@ -130,9 +130,10 @@ namespace Ascension
                 Vector3 pos = unit.body.position;
                 float size = unit.body.localScale.x;
                 Vector2 center = ToUI(pos+Vector3.up*size);
-                if (near)
+                if (hideTags) unit.label = Rect.zero;
+                else if (near)
                 {
-                    string label = p.bio.name + "  /  " + unit.role;
+                    string label = p.bio.name + "  /  " + unit.role + (unit.shownRank > 1 ? "  " + Stage[unit.shownRank] : "");
                     unit.label = Tag(ToUI(pos + Vector3.up*(size*2.5f)),label,Mathf.Max(85,label.Length*7.5f+9),
                         active ? Aqua : Cream,active);
                 }

@@ -18,6 +18,10 @@ namespace Ascension.Settlers
         [NonSerialized] internal string testSlot; // Editor replay uses its own temporary save.
         float accumulated, feedbackUntil;
         int feedbackTick;
+        internal float PresentationClock => Game.clock + accumulated;
+        internal float SimulationRemainder => accumulated;
+        internal float Interpolation => accumulated / Settlement.Step;
+        internal event Action BeforeStep;
         internal event Action Replaced;
         internal event Action<int, Job> Changed;
 
@@ -37,6 +41,7 @@ namespace Ascension.Settlers
         void OnDestroy()
         {
             if (Game != null) Game.RoleChanged -= Forward;
+            Workshop.WorkshopLibrary.Clear();
         }
 
         internal void Begin(Basin map) => Adopt(Settlement.Start(map));
@@ -87,6 +92,7 @@ namespace Ascension.Settlers
             accumulated += Mathf.Min(delta, .25f) * Rate;
             while (accumulated >= Settlement.Step)
             {
+                BeforeStep?.Invoke();
                 Game.Tick();
                 accumulated -= Settlement.Step;
             }

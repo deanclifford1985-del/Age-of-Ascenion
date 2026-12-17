@@ -17,8 +17,9 @@ namespace Ascension.Workshop
         {
             this.role=role; this.grove=grove; this.rank=Mathf.Clamp(rank,1,4);
             this.person=person;
-            female=person==0 ? role=="Gatherer" : person==1 || person==3;
+            female=person==0 ? role is "Gatherer" or "Grove Tender" or "Dryad" or "Centaur" or "Sprite" or "Nymph" or "Wood Elf Warrior" : person==1 || person==3;
             asset=(grove?"Grove-":"")+role.Replace(" ","")+"-I";
+            if(grove&&role=="Ancient Treewalker"&&this.rank==4)asset="Grove-AncientTreewalker-IV";
             dye=trim=0;
             if(!grove)
             {

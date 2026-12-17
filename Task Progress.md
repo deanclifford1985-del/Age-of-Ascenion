@@ -4,9 +4,9 @@
 
 **Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
-- **In progress** · [1.6](#task-1-6) Crownmere visual review, [9.2](#task-9-2) Lumber Shed balance and [9.4](#task-9-4) Scout progression.
-- **Next playtest** · [9.1](#task-9-1) Check whether players understand worker decisions. [9.3](#task-9-3) Measure how quickly a new shed earns back its cost.
-- **Phase 11** · [1.8](#task-1-8) is approved. [Rank I body and equipment checks](Review/Production/Crown/README.md) are available. Further ranks, animation and Grove production are in progress. [1.6](#task-1-6) remains open for environment review.
+- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Production tracker](UNIT_ASSET_STATUS.md) records remaining roles.
+- **Measured** · [Lumber and Scout results](Review/Production/Balance/README.md) cover eight sites and both banks. The price and progression rates remain unchanged.
+- **Review** · [1.6](#task-1-6) still needs the owner’s environment decision. [9.1](#task-9-1) needs independent player feedback.
 
 ## Phase summary
 
@@ -20,14 +20,14 @@
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 5 | 0 | 0 |
 | [7. M1B step 6 · Roster and saves](#phase-7) | 7 | 0 | 0 |
 | [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
-| [9. Crownmere balance and player review](#phase-9) | 0 | 2 | 6 |
+| [9. Crownmere balance and player review](#phase-9) | 3 | 0 | 5 |
 | [10. Population and settlement expansion](#phase-10) | 0 | 0 | 12 |
-| [11. Art and presentation](#phase-11) | 3 | 6 | 7 |
+| [11. Art and presentation](#phase-11) | 9 | 5 | 2 |
 | [12. Military careers and Field Generals](#phase-12) | 1 | 0 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **108 tasks** | **54** | **9** | **45** |
+| **108 tasks** | **63** | **6** | **39** |
 
-**Of the 45 tasks yet to start, 32 are waiting on earlier work and 13 have no open prerequisite.**
+**Of the 39 tasks yet to start, 27 are waiting on earlier work and 12 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -153,17 +153,17 @@ The Windows package opens directly into the settlement. The M1A standalone explo
 
 ## 9. Crownmere balance and player review
 
-The current test uses Crownmere seed 12. A single west-bank comparison cannot establish balance across sites or starting sides.
+The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. Additional player decisions and maps are needed before changing balance.
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 9.1 | <a name="task-9-1"></a>Ask a player to assign roles and explain blocked work, storage choices and reserved wood using the interface alone. | Not started | — |
-| 9.2 | <a name="task-9-2"></a>Compare shed throughput and haul length across both banks and multiple sites. One west-bank placement is measured. | In progress | — |
-| 9.3 | <a name="task-9-3"></a>Measure time to recover the 24-wood cost, unloading queues and depletion in longer matches. | Not started | — |
-| 9.4 | <a name="task-9-4"></a>Compare Scout pairings, time to first discovery and XP versus workers. Baseline skill and two-Scout runs are recorded. | In progress | — |
+| 9.2 | <a name="task-9-2"></a>Measure wood per minute and loaded steps for eight sites with paired controls on both banks. | Completed | — |
+| 9.3 | <a name="task-9-3"></a>Track full 24-wood recovery, queues and depletion at 180 and 600 seconds. | Completed | — |
+| 9.4 | <a name="task-9-4"></a>Compare single and paired Scouts, first choices, coverage and worker XP on both banks. | Completed | — |
 | 9.5 | <a name="task-9-5"></a>Play both starts under fog. Record when players choose the island, bypasses or alternative settlement sites. | Not started | — |
-| 9.6 | <a name="task-9-6"></a>Decide whether to change the shed cost, worker timing or store selection using the measured results. | Not started | [9.2](#task-9-2), [9.3](#task-9-3) |
-| 9.7 | <a name="task-9-7"></a>Review Scout progression and island incentives against exploration choices. | Not started | [9.4](#task-9-4), [9.5](#task-9-5) |
+| 9.6 | <a name="task-9-6"></a>Decide whether to change the shed cost, worker timing or store selection using the measured results. | Not started | — |
+| 9.7 | <a name="task-9-7"></a>Review Scout progression and island incentives against exploration choices. | Not started | [9.5](#task-9-5) |
 | 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [8.10](#task-8-10), [9.1](#task-9-1), [9.6](#task-9-6), [9.7](#task-9-7) |
 
 <a name="phase-10"></a>
@@ -197,20 +197,20 @@ The current build tracks delivered food and population. Food consumption, popula
 | --- | --- | --- | --- |
 | 11.1 | <a name="task-11-1"></a>Record the 12 Crown and Grove concept sheets as references and retire the former preview pack and importer. | Completed | — |
 | 11.2 | <a name="task-11-2"></a>Inspect all 12 reference sheets and record the approved sheet, row and column for all 144 variants. | Completed | — |
-| 11.3 | <a name="task-11-3"></a>Build and test the five Crown professions in isolation, starting with Rank I. Compare with the original artwork. | In progress | — |
-| 11.4 | <a name="task-11-4"></a>Check Grove silhouettes and team recognition alongside the Crown roles. | In progress | — |
-| 11.5 | <a name="task-11-5"></a>Test idle, walk, run, carry, chop, gather, lift, deposit, build, scout, turn and wait poses. | In progress | — |
-| 11.6 | <a name="task-11-6"></a>Replace temporary unit visuals through the existing ID and role events. Verify careers and routes survive swaps. | Not started | [11.4](#task-11-4), [11.5](#task-11-5) |
-| 11.7 | <a name="task-11-7"></a>Replace the temporary shed marker and review building, portrait and interface consistency. | Not started | — |
-| 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | Not started | [11.6](#task-11-6), [11.7](#task-11-7) |
+| 11.3 | <a name="task-11-3"></a>Build and test the five Crown professions in isolation, starting with Rank I. Compare with the original artwork. | Completed | — |
+| 11.4 | <a name="task-11-4"></a>Check Grove silhouettes and team recognition alongside the Crown roles. | Completed | — |
+| 11.5 | <a name="task-11-5"></a>Test idle, walk, run, carry, chop, gather, lift, deposit, build, scout, turn and wait poses. | Completed | — |
+| 11.6 | <a name="task-11-6"></a>Replace temporary unit visuals through the existing ID and role events. Verify careers and routes survive swaps. | Completed | — |
+| 11.7 | <a name="task-11-7"></a>Replace the temporary shed marker and review building, portrait and interface consistency. | In progress | — |
+| 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | In progress | [11.7](#task-11-7) |
 | 11.9 | <a name="task-11-9"></a>Review Rank I body silhouettes, gear sockets and all 15 body LOD imports in the isolated Unity scene. | Completed | — |
-| 11.10 | <a name="task-11-10"></a>Model and check the five Crown civilian professions at visual ranks II to IV. | In progress | — |
-| 11.11 | <a name="task-11-11"></a>Check the seven priority Grove designs, including four-legged Centaurs and the Ancient Treewalker IV. | In progress | — |
-| 11.12 | <a name="task-11-12"></a>Produce Crown military, command, siege and resource variants for the full showcase. | Not started | [11.10](#task-11-10) |
-| 11.13 | <a name="task-11-13"></a>Produce remaining Grove command, infantry and worker variants for the full showcase. | Not started | [11.11](#task-11-11) |
+| 11.10 | <a name="task-11-10"></a>Model and check the five Crown civilian professions at visual ranks II to IV. | Completed | — |
+| 11.11 | <a name="task-11-11"></a>Check the seven priority Grove designs, including four-legged Centaurs and the Ancient Treewalker IV. | Completed | — |
+| 11.12 | <a name="task-11-12"></a>Produce Crown military, command, siege and resource variants for the full showcase. | In progress | — |
+| 11.13 | <a name="task-11-13"></a>Produce remaining Grove command, infantry and worker variants for the full showcase. | In progress | — |
 | 11.14 | <a name="task-11-14"></a>Create a navigable gallery with all 144 entries, label toggle, action playback and LOD controls. | In progress | — |
 | 11.15 | <a name="task-11-15"></a>Measure 50, 100, 250 and 500 visible models, including mixed armies. | Not started | [11.14](#task-11-14) |
-| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | Not started | [11.6](#task-11-6), [11.7](#task-11-7) |
+| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | Not started | [11.7](#task-11-7) |
 
 <a name="phase-12"></a>
 
@@ -242,7 +242,7 @@ The current build supports nominations and saved offers. Playable hero abilities
 | 13.4 | <a name="task-13-4"></a>Verify a full career from civilian to Mira Wayfinder in a live match, including discovery deeds, title, reassignment and reload. | Not started | — |
 | 13.5 | <a name="task-13-5"></a>Connect verified combat deeds to the Elara, Orin, Thorn, Ilyon and Michael paths. | Not started | [12.3](#task-12-3) |
 | 13.6 | <a name="task-13-6"></a>Implement the six signature abilities and test timing, counterplay, cooldowns and repeat-hit limits. | Not started | [13.4](#task-13-4), [13.5](#task-13-5) |
-| 13.7 | <a name="task-13-7"></a>Show earned titles, rarity, rank and arrival cues without revealing a hidden location. | Not started | [11.6](#task-11-6), [13.4](#task-13-4) |
+| 13.7 | <a name="task-13-7"></a>Show earned titles, rarity, rank and arrival cues without revealing a hidden location. | Not started | [13.4](#task-13-4) |
 | 13.8 | <a name="task-13-8"></a>Verify matched ranked opportunities, meter timing, offer limits, deaths and replacement rules for both factions. | Not started | [13.5](#task-13-5) |
 | 13.9 | <a name="task-13-9"></a>Compare first hero timing, encounter outcomes and missed cues in mirrored playtests. | Not started | [12.7](#task-12-7), [13.6](#task-13-6), [13.7](#task-13-7), [13.8](#task-13-8) |
 

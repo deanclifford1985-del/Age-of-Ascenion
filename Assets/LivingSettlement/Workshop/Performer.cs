@@ -159,15 +159,21 @@ namespace Ascension.Workshop
                 cargo=m.load;
                 if(accessoriesChanged)Equip();
             }
-            if(last>=0&&m.time>=last&&Action!=m.action)
+            if(last>=0 && m.time>last && m.time-last<.23f && Action!=m.action)
             {
                 for(int j=0;j<joints.Length;j++)from[j]=joints[j].localRotation;
                 previousRoot=joints[0].localPosition;
                 transition=m.time;
             }
-            if(m.time<last)transition=-1;
+            if(m.time<last||m.time-last>=.23f||(m.time==last&&Action!=m.action))transition=-1;
             Action=m.action;
             float t=m.time;
+            if(Tree||Centaur||Sprite)
+            {
+                GrovePose(m);
+                Finish(m,0,0,0,0);
+                return;
+            }
             float phase=m.cycle;
             bool running=Action==ActionPose.Run;
             bool chop=Action==ActionPose.Chop;
@@ -246,14 +252,30 @@ namespace Ascension.Workshop
             {
                 b=V(-.197f,.497f,.183f+.033f*wave);
                 offGrip=Q(19-6*wave,18,63);
-                if(scan)a=pos[4]+rot[4]*(outfit.rank>1?V(.059f,.073f,.17f):V(.077f,.119f,.117f));
+                if(scan)a=pos[4]+rot[4]*(outfit.rank>1?V(.059f,.073f,.17f):V(.111f,.155f,.102f));
             }
             if(twig&&!gather){a=V(.178f,.542f,.177f-wave*.036f);}
+            if(outfit.role=="Grove Tender")
+            {
+                a=V(.232f,.567f,.193f); grip=Q(2,0,-13);
+                b=V(-.198f,.519f,.111f);offGrip=Q(0,0,0);
+            }
+            if(outfit.role=="Dryad")
+            {
+                b=V(-.178f,.578f,.219f);offGrip=Q(11,9,34);
+                a=V(.197f,.541f,.171f);grip=Q(84,-31,-11);
+            }
             Reach(5,1,a,scan&&outfit.rank==1?0:rightTool||twig||cargo!=Goods.None||scan?.96f:.24f,effort);
             Reach(13,-1,b,leftTool||chop||cargo!=Goods.None?.96f:.25f,effort);
             if(scan&&outfit.rank==1)
                 rot[7]=Quaternion.FromToRotation(bind[8]-bind[7],rot[4]*V(-1,.05f,.08f));
 
+            Finish(m,bob,put,take,explore);
+        }
+
+        void Finish(Motion m,float bob,float put,float take,float explore)
+        {
+            float t=m.time;
             float mix=transition<0?1:SmoothStep(0,1,Clamp01((t-transition)/.145f));
             joints[0].localPosition=Vector3.Lerp(previousRoot,pos[0],mix);
             for(int i=0;i<joints.Length;i++)

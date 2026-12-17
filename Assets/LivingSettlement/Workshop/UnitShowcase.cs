@@ -56,7 +56,7 @@ namespace Ascension.Workshop
                 var t=Child(assembly,key+" "+rank);
                 t.localPosition=V((n%columns-(columns-1)*.5f)*1.82f,0,((rows-1)*.5f-n/columns)*2.85f);
                 t.localRotation=Q(0,Angle);
-                t.localScale=Vector3.one*1.8f;
+                t.localScale=Vector3.one*(role=="Sprite"?1.21f:role.Contains("Treewalker")?1.93f:1.8f);
                 Footing.Create(t);
                 actors.Add(new Performer(t,new Costume(role,rank,0,grove)));
             }

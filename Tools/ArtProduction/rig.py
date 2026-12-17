@@ -60,6 +60,7 @@ class Frame:
 def human(v,name):
     # Joints follow transverse contours. Arms have open space on the medial side.
     # Keep long skirts on the pelvis with a soft response to both thighs.
+    name=name.removeprefix('Grove-')
     dress=name.split('-')[0] in ['Gatherer','Nymph','Cleric','GroveTender','Dryad','Archmage','Druid','GroveWarden']
     female=dress or name.startswith(('SettlerF','RangerF','Elf','WoodElf','Sprite'))
     x,y,z=v.T
@@ -76,6 +77,9 @@ def human(v,name):
     hip=.523 if female else .505
     shoulder=.784 if female else .748
     ht=.855 if female else .816
+    sprite=name.startswith('Sprite')
+    if sprite:hip,shoulder,ht=.475,.684,.743
+    if name.startswith(('Dryad','GroveTender')):hip,shoulder,ht=.519,.755,.823
     f.add("Pelvis",(0,hip,axis(hip,.09)),-1)
     f.add("Spine",(0,hip+.068,axis(hip+.068,.08)),0)
     f.add("Chest",(0,shoulder-.08,axis(shoulder-.08,.078)),1)
@@ -83,9 +87,9 @@ def human(v,name):
     f.add("Head",(0,ht,axis(ht+.026,.065)),3)
     for s,side in [(1,'R'),(-1,'L')]:
         so=Vector(((.089 if female else .111)*s,shoulder,axis(shoulder,.11)))
-        elbow=limb(s,.655 if female else .625,.120 if female else .151)
-        wrist=limb(s,.572 if female else .527,.19 if female else .23)
-        fingers=limb(s,.505 if female else .455,.195 if female else .245)
+        elbow=limb(s,.587 if sprite else .638 if name.startswith(('Dryad','GroveTender')) else .655 if female else .625,.120 if female else .151)
+        wrist=limb(s,.523 if sprite else .557 if name.startswith(('Dryad','GroveTender')) else .572 if female else .527,.19 if female else .23)
+        fingers=limb(s,.49 if sprite else .505 if female else .455,.195 if female else .245)
         ankle=limb(s,.082,.021)
         knee=limb(s,.242,.025)
         knee.z=max(knee.z,.008)
@@ -271,15 +275,142 @@ def textures(name,ob):
         tex.save(quality=95)
         bpy.data.images.remove(tex)
 
+def smooth(ob,w,n=3):
+    pairs=np.array([e.vertices[:] for e in ob.data.edges])
+    l,r=np.concatenate([pairs,pairs[:,::-1]]).T
+    neighbours=np.bincount(l,minlength=len(w)).clip(1)
+    for i in range(n):
+        avg=np.zeros_like(w)
+        np.add.at(avg,l,w[r])
+        w=w*.60+avg*(.4/neighbours[:,None])
+    return w/w.sum(axis=1,keepdims=True).clip(1e-6)
+
+def tree(ob,name):
+    v=points(ob);x,y,z=v.T
+    ax=abs(x)
+    ancient='Ancient' in name
+    final=name.endswith('IV')
+    iron='Guardian' in name
+    pelvis,shoulder,fore,wrist,brow=(.45,.65,.507,.394,.723) if final else (
+        (.393,.594,.487,.361,.645) if ancient else (.485,.693,.531,.398,.777) if iron else (.454,.626,.501,.374,.689))
+    f=Frame()
+    cz=.046 if ancient else .006
+    f.add('Pelvis',(0,pelvis,cz),-1)
+    f.add('Spine',(0,pelvis+.049,cz),0)
+    f.add('Chest',(0,shoulder-.044,cz),1)
+    f.add('Neck',(0,brow-.05,cz+.02),2)
+    f.add('Head',(0,brow,cz+.055),3)
+    for s,d in [(1,'R'),(-1,'L')]:
+        a=f.add('UpperArm.'+d,(s*(.149 if ancient else .118),shoulder,cz+.01),2)
+        f.add('Forearm.'+d,(s*.244,fore,cz+.016),a)
+        f.add('Hand.'+d,(s*.296,wrist,cz+.044),a+1)
+        f.add('Fingers.'+d,(s*.312,wrist-.084,cz+.058),a+2)
+        f.add('Thigh.'+d,(s*.071,pelvis-.013,cz),0)
+        f.add('Shin.'+d,(s*.121,.234,cz+.03),a+4)
+        f.add('Foot.'+d,(s*.164,.067,cz-.011),a+5)
+        f.add('Toe.'+d,(s*.164,.021,cz+.084),a+6)
+    f.add('Canopy',(0,brow,-.029),2)
+    w=np.zeros((len(x),len(f.names)))
+    canopy=S(brow-.042,brow+.056,y)*S(.084,.006,z)
+    canopy=np.maximum(canopy,S(brow+.026,brow+.115,y))
+    canopy=np.maximum(canopy,S(.212,.286,ax)*S(shoulder-.01,shoulder+.05,y))
+    edge=np.interp(y,[.16,.265,wrist,fore,shoulder],[.244,.222,.184,.162,.13])
+    upper=S(edge-.021,edge+.03,ax)*S(.136,.202,y)*(1-S(shoulder+.006,shoulder+.074,y))
+    arm=upper*(1-canopy)
+    # Do not bind the bark beard and ceremonial tabard to the legs.
+    lower=(1-S(pelvis-.087,pelvis+.015,y))*S(.013,.07,ax)
+    lower=np.maximum(lower,1-S(.06,.19,y))
+    leg=(1-arm-canopy)*lower
+    trunk=1-arm-leg-canopy
+    spine=S(pelvis-.01,pelvis+.061,y);chest=S(shoulder-.101,shoulder-.022,y)
+    throat=S(brow-.09,brow-.021,y);head=S(brow-.056,brow+.016,y)
+    w[:,0]=trunk*(1-spine);w[:,1]=trunk*spine*(1-chest)
+    w[:,2]=trunk*spine*chest*(1-throat)
+    w[:,3]=trunk*spine*chest*throat*(1-head)
+    w[:,4]=trunk*spine*chest*throat*head
+    w[:,21]=canopy
+    for a,s in [(5,1),(13,-1)]:
+        armSide=arm*(x*s>0);legSide=leg*S(-.018,.018,x*s)
+        b=S(fore+.037,fore-.038,y);c=S(wrist+.032,wrist-.023,y);d=S(wrist-.062,wrist-.115,y)
+        w[:,a]=armSide*(1-b);w[:,a+1]=armSide*b*(1-c)
+        w[:,a+2]=armSide*b*c*(1-d);w[:,a+3]=armSide*b*c*d
+        knee=S(.292,.197,y);foot=S(.105,.023,y)
+        w[:,a+4]=legSide*(1-knee);w[:,a+5]=legSide*knee*(1-foot)
+        w[:,a+6]=legSide*knee*foot
+    return f,smooth(ob,w)
+
+def centaur(ob,name):
+    elder='Elder' in name
+    v=points(ob);x,y,z=v.T;ax=abs(x)
+    f=Frame()
+    f.add('Pelvis',(0,.440,.112),-1)
+    f.add('Spine',(0,.526,.310),0)
+    f.add('Chest',(0,.638,.330),1)
+    f.add('Neck',(0,.73,.317),2)
+    f.add('Head',(0,.76,.339),3)
+    def centre(h,arm,sign,front=True):
+        q=(abs(y-h)<.023)&(x*sign>0)
+        if arm:q&=(z>.185)&(ax>(.165 if h<.559 else .136))
+        elif front:q&=(z>.13)
+        else:q&=(z<.08)&(z>-.256)
+        a=v[q]
+        if not len(a):raise ValueError('Missing link at '+str(h))
+        m=(np.percentile(a,12,axis=0)+np.percentile(a,88,axis=0))*.5
+        return (m[0],h,m[2])
+    for s,side in [(1,'R'),(-1,'L')]:
+        a=f.add('UpperArm.'+side,(s*(.105 if elder else .089),.701,.306),2)
+        f.add('Forearm.'+side,centre(.578,True,s),a)
+        f.add('Hand.'+side,centre(.48,True,s),a+1)
+        f.add('Fingers.'+side,centre(.435,True,s),a+2)
+        f.add('Thigh.'+side,(s*.083,.40,.316),0)
+        f.add('Shin.'+side,centre(.213,False,s),a+4)
+        f.add('Foot.'+side,centre(.072,False,s),a+5)
+        f.add('Toe.'+side,centre(.03,False,s),a+6)
+    for s,side in [(1,'R'),(-1,'L')]:
+        a=f.add('Hip.'+side,(s*.081,.399,-.085),0)
+        f.add('Hock.'+side,centre(.211,False,s,False),a)
+        f.add('Pastern.'+side,centre(.070,False,s,False),a+1)
+        f.add('Hind hoof.'+side,centre(.037,False,s,False),a+2)
+    f.add('Tail',(0,.526,-.182),0)
+    f.add('Switch',(0,.388,-.286),29)
+    f.add('Mane',(0,.761,.247),4)
+    w=np.zeros((len(x),len(f.names)))
+    width=np.interp(y,[.38,.48,.54,.64,.716],[.169,.164,.141,.102,.105] if elder else [.152,.146,.126,.094,.084])
+    arms=S(width-.02,width+.029,ax)*S(.335,.40,y)*S(.155,.24,z)*(1-S(.682,.766,y))
+    mane=(1-arms)*S(.58,.682,y)*S(.28,.128,z)
+    tail=(1-arms-mane)*S(-.168,-.243,z)
+    rest=1-arms-mane-tail
+    legs=rest*S(.424,.286,y)
+    trunk=rest-legs
+    turn=S(.483,.603,y)*S(.124,.25,z)
+    rib=S(.564,.678,y);neck=S(.7,.748,y);head=S(.73,.783,y)
+    w[:,0]=trunk*(1-turn);w[:,1]=trunk*turn*(1-rib);w[:,2]=trunk*turn*rib*(1-neck)
+    w[:,3]=trunk*turn*rib*neck*(1-head);w[:,4]=trunk*turn*rib*neck*head
+    for a,s in [(5,1),(13,-1)]:
+        arm=arms*(x*s>=0)
+        b=S(.62,.534,y);c=S(.511,.448,y);d=S(.448,.40,y)
+        w[:,a]=arm*(1-b);w[:,a+1]=arm*b*(1-c);w[:,a+2]=arm*b*c*(1-d);w[:,a+3]=arm*b*c*d
+        leg=legs*S(-.026,.026,x*s)
+        k=S(.25,.168,y);foot=S(.098,.048,y)
+        fore=S(.03,.193,z)
+        for j,m in [(a+4,leg*fore),(21 if s==1 else 25,leg*(1-fore))]:
+            w[:,j]=m*(1-k);w[:,j+1]=m*k*(1-foot);w[:,j+2]=m*k*foot
+    w[:,29]=tail*S(.293,.475,y);w[:,30]=tail-w[:,29];w[:,31]=mane
+    return f,smooth(ob,w)
+
 def process(name):
     reset()
     path=WD/'Incoming'/(name+'.glb')
     if not path.exists():path=Path('ArtSource')/('Grove' if name.startswith('Grove-') else 'Crown')/(name+'.glb')
     ob=load_source(path)
     ob.name=name
-    heading=normalize(ob)
-    fr,dress=human(points(ob),name)
-    w=human_weights(ob,fr,dress,name.startswith(('Gatherer','Grove-Gatherer')))
+    horse='Centaur' in name
+    heading=normalize(ob,0 if horse else -90 if name.startswith('Grove-') else None)
+    if horse:fr,w=centaur(ob,name)
+    elif 'Treewalker' in name or 'BarkGuardian' in name:fr,w=tree(ob,name)
+    else:
+        fr,dress=human(points(ob),name)
+        w=human_weights(ob,fr,dress,name.startswith(('Gatherer','Grove-Gatherer','Grove-GroveTender')))
     skin(ob,fr,w)
     counts=export(name,ob,fr)
     textures(name,ob)
