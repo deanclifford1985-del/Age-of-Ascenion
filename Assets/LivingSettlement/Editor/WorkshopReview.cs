@@ -32,7 +32,8 @@ namespace Ascension.Workshop
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var stage=new GameObject(full?"Unit showcase":"Crown production review").AddComponent<UnitShowcase>();
             stage.allRanks=full;
-            stage.columns=full?4:5;
+            stage.columns=full?12:5;
+            if(full)stage.roles=UnitShowcase.Roster();
             stage.preview=full?0:-1;
             if(!EditorSceneManager.SaveScene(scene,path))throw new IOException(path);
             return stage;

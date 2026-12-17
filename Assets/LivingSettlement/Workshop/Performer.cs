@@ -148,8 +148,27 @@ namespace Ascension.Workshop
             Solve(i,wrist,V(sign*(.42f+outwards),-.58f,-1));
             Vector3 tip=bind[i+3]-bind[i+2];
             var direction=Vector3.Slerp(axis,(pos[i+2]-pos[i+1]).normalized,.24f);
-            rot[i+2]=Quaternion.FromToRotation(tip,direction)*Q(4*gripStrength,0,-16*sign*gripStrength);
-            StartJoint(i+3,Q(21*gripStrength,0,-86*sign*gripStrength));
+            var wristPose=Quaternion.FromToRotation(tip,direction);
+            if(rig.bind.Length!=21)
+            {
+                rot[i+2]=wristPose*Q(4*gripStrength,0,-16*sign*gripStrength);
+                StartJoint(i+3,Q(21*gripStrength,0,-86*sign*gripStrength));
+                return;
+            }
+            // The axis across the knuckles is different for every exported A pose.
+            // Twist toward the shaft, folding the fingers toward the thumb in that
+            // plane. A diagonal grip leaves the wrist free at the end of a stroke.
+            var across=Vector3.Cross(tip.normalized,sign*X).normalized;
+            Vector3 handle=(i==5?grip:offGrip)*Y;
+            if(i==13 && outfit.role is "Miner" or "Fisher" or "Grove Tender")handle=offGrip*X;
+            if(cargo!=Goods.None)handle=Y;
+            var baseAxis=wristPose*across;
+            var side=Vector3.Cross(direction,baseAxis);
+            float cosine=Vector3.Dot(baseAxis,handle),sine=Vector3.Dot(side,handle);
+            float spin=Atan2(2*sine*cosine,.59f+cosine*cosine-sine*sine)*Rad2Deg*.5f;
+            float strength=InverseLerp(.32f,.91f,gripStrength);
+            rot[i+2]=Quaternion.AngleAxis(Clamp(spin,-54,54)*strength,direction)*wristPose;
+            StartJoint(i+3,Quaternion.AngleAxis(-Lerp(13,outfit.female?116:outfit.woodlandTrade?133:119,strength),across));
         }
 
         public void Play(Motion m,int lod=0)
@@ -279,6 +298,7 @@ namespace Ascension.Workshop
                 a=V(.197f,.541f,.171f);grip=Q(84,-31,-11);
             }
             ArmPose(ref a,ref b,wave,t);
+            if(outfit.resource && cargo==Goods.None)HoldTools(ref a,ref b,wave,t);
             if(m.drill)Practice(ref a,ref b,t);
             Reach(5,1,a,scan&&outfit.rank==1?0:rightTool||twig||cargo!=Goods.None||scan?.96f:.24f,effort);
             Reach(13,-1,b,leftTool||chop||cargo!=Goods.None?.96f:.25f,effort);

@@ -102,6 +102,34 @@ Shader "Ascension/Workshop"
                     c=lerp(c,royal*(.24+1.5*max(c.b,c.g)),hood);
                     c=lerp(c,cream*(c.b+.134),linen*step(y,.42));
                 }
+                if (cut>=9)
+                {
+                    float value=max(max(c.r,c.g),c.b);
+                    float3 indigo=float3(.046,.12,.52);
+                    float3 violet=float3(.366,.04,.445);
+                    float3 moss=float3(.226,.354,.042);
+                    float purple=smoothstep(.007,.057,min(c.r,c.b)-c.g);
+                    float green=smoothstep(.018,.07,c.g-c.b)*smoothstep(.012,.084,c.g-c.r*.81);
+                    if(cut==9||cut==11)
+                    {
+                        float cloth=smoothstep(.052,.164,c.b)*smoothstep(.34,.46,y)*step(y,.765);
+                        float zone=step(x,.111+max(0,.5-y)*.136);
+                        c=lerp(c,indigo*(.34+.94*value),zone*cloth);
+                        if(cut==11)c=lerp(c,cream*(.23+value*.56),max(linen,blue)*step(.124,x)*step(.588,y)*step(y,.77));
+                    }
+
+                    if(cut==10)c=lerp(c,rank==1?moss*(.7+value):violet*(.35+value),purple*step(y,.795));
+                    if(cut==12||cut==14)
+                    {
+                        float2 squares=sin(p.xy*float2(123,146));
+                        float thread=.5*step(0,squares.x)+.5*step(0,squares.y);
+                        float3 fabric=cut==12?lerp(violet,cream,thread)*.69:moss;
+                        c=lerp(c,fabric*(value+.31),linen*step(.582,y)*step(y,.746)*step(.122,x));
+                        c=lerp(c,rank==1?moss*(.44+value):violet*(.47+value),purple*step(y,.81));
+                    }
+                    if(cut==13)c=lerp(c,rank==1?moss*(value+.45):violet*(.33+value),max(purple,blue));
+                    if(_Profile.w>0 && rank>2)c=lerp(c,violet*(value+.2),green*bodice);
+                }
                 if (rank>1 && _Profile.z>0)
                 {
                     float coat=max(blue*step(.30,y),max(blue,linen)*bodice*trim);
@@ -183,6 +211,17 @@ Shader "Ascension/Workshop"
                 float3 sky=lerp(float3(.33,.29,.32),float3(.56,.633,.76),top);
                 float3 lit=color*ao*(sky+diff*float3(.75,.65,.49)+.22*saturate(dot(n,v)));
                 lit+=shine*lerp(float3(1,.95,.88),color+.13,metal)+rim*(.08+.16*metal+.21*color);
+                if(_Paint>.5)
+                {
+                    // Brush a darker cool bounce below the rim and reflect a soft
+                    // horizon in polished brass and steel. Preserve painted metal
+                    // values under the elevated and low-angle gallery cameras.
+                    float3 r=reflect(-v,n);
+                    float skyLight=smoothstep(-.35,.44,r.y);
+                    float surfaceBand=1.-smoothstep(.02,.27,abs(r.y-.17));
+                    lit*=lerp(float3(.78,.73,.78),float3(1.04,1.,.94),smoothstep(-.10,.8,dot(n,key)));
+                    lit=lerp(lit,lit*(.61+.47*skyLight)+.27*surfaceBand*(.18+color),metal);
+                }
                 return half4(lit+glow*color,1);
             }
             ENDHLSL

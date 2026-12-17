@@ -154,28 +154,37 @@ MonoBehaviour:
   - Gatherer
   - Builder
   - Ranger
-  - Grove/Grove Tender
-  - Grove/Sprite
-  - Grove/Dryad
-  - Grove/Centaur
-  - Grove/Elder Centaur
-  - Grove/Treewalker
-  - Grove/Ancient Treewalker
   - Swordsman
   - Royal Guard
   - Longbowman
   - Archmage
   - Cleric
   - Field General
-  - Grove/Wood Elf Warrior
-  - Grove/Bark Guardian
-  - Grove/Druid
-  - Grove/Nymph
-  - Grove/Grove Warden
   - Mounted Knight
   - Royal Paladin
   - Catapult
   - Trebuchet
+  - Farmer
+  - Fisher
+  - Miner
+  - Grove/Grove Tender
+  - Grove/Sprite
+  - Grove/Wood Elf Warrior
+  - Grove/Bark Guardian
+  - Grove/Dryad
+  - Grove/Centaur
+  - Grove/Elder Centaur
+  - Grove/Druid
+  - Grove/Nymph
+  - Grove/Grove Warden
+  - Grove/Treewalker
+  - Grove/Ancient Treewalker
+  - Grove/Lumberjack
+  - Grove/Gatherer
+  - Grove/Builder
+  - Grove/Farmer
+  - Grove/Fisher
+  - Grove/Miner
   allRanks: 1
   columns: 12
   Angle: 166

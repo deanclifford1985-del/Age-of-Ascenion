@@ -33,7 +33,7 @@ namespace Ascension.Workshop
             {
                 Gold or Gilt or Bronze or Steel or Ice or Iron or Amber=>.83f, Jade=>.23f, _=>0
             };
-            surface.Add(new Vector2(metal,color==Jade ? .58f : 0f));
+            surface.Add(new Vector2(metal,color==Jade ? .58f : color==0xffdf68?1.46f:0f));
             return points.Count-1;
         }
         public void Tri(int a,int b,int c) { triangles.Add(a); triangles.Add(b); triangles.Add(c); }
@@ -144,6 +144,17 @@ namespace Ascension.Workshop
         public Mesh Finish(string name)
         {
             var m=new Mesh { name=name,indexFormat=Count>65535?IndexFormat.UInt32:IndexFormat.UInt16 };
+            // Broad painted variation travels with each object. Bake into vertex
+            // colour once, so distant formations share the same simple material.
+            for(int i=0;i<points.Count;i++)
+            {
+                var p=points[i];var dye=colors[i];
+                float stroke=Cos(35*p.y+8*p.z+Sin(24*p.x))*.057f+Sin(84*p.x+56*p.z+17*p.y)*.047f;
+                float grain=Sin(292*p.x+128*p.z+32*p.y)*Cos(162*p.y-21*p.x)*.044f;
+                float finish=Lerp(.945f,.90f,surface[i].x)+stroke+grain;
+                dye.a=(byte)Min(255,RoundToInt(dye.a*finish));
+                colors[i]=dye;
+            }
             m.SetVertices(points);m.SetColors(colors);m.SetUVs(0,surface);m.SetTriangles(triangles,0);
             m.RecalculateNormals();m.RecalculateBounds();m.UploadMeshData(true);
             return m;

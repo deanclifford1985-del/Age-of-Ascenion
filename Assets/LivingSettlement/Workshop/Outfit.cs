@@ -9,14 +9,15 @@ namespace Ascension.Workshop
     internal enum Part
     {
         Axe,Mallet,Plans,Bow,Glass,Quiver,Logs,Basket,Fruit,Sprig,Cloak,Mantle,Circlet,Tabard,Cuff,Greave,Spear,Arrow,Flanks,Branch,Hamper,Wing,
-        Sword,Shield,Banner,Tome,Sun,Staff,Water,Lance,Chamfron,Plume
+        Sword,Shield,Banner,Tome,Sun,Staff,Water,Lance,Chamfron,Plume,
+        Headdress,Pitchfork,Wheat,Tackle,Trout,Creel,Pick,Ore,Lantern,WorkApron,StagGuard,Thorn
     }
     internal static partial class Equipment
     {
         public static Mesh Make(Part part, Costume c, bool low)
         {
             string key=part+"."+c.rank+(c.grove?".Grove":".Crown")+(low?".far":"")+
-                (part is Part.Cloak or Part.Mantle or Part.Circlet or Part.Shield?"."+c.role:"")+(c.female?".f":"");
+                (part is Part.Cloak or Part.Mantle or Part.Circlet or Part.Shield or Part.Headdress or Part.StagGuard?"."+c.role:"")+(c.female?".f":"");
             return WorkshopLibrary.Object(key,()=>
             {
                 var s=new Sculpt(low);
@@ -25,7 +26,7 @@ namespace Ascension.Workshop
                 {
                     case Part.Axe:Axe(s,rank,c.grove);break;
                     case Part.Mallet:Mallet(s,rank,c.grove);break;
-                    case Part.Plans:Plans(s,rank);break;
+                    case Part.Plans:Plans(s,rank,c.grove);break;
                     case Part.Bow:Bow(s,rank,c.grove);break;
                     case Part.Glass:Glass(s,rank);break;
                     case Part.Quiver:Quiver(s,rank,c.grove);break;
@@ -39,6 +40,18 @@ namespace Ascension.Workshop
                     case Part.Tabard:Tabard(s,c);break;
                     case Part.Cuff:Cuff(s,c,false);break;
                     case Part.Greave:Cuff(s,c,true);break;
+                    case Part.Headdress:Headdress(s,c);break;
+                    case Part.Pitchfork:Pitchfork(s,c);break;
+                    case Part.Wheat:Wheat(s,c);break;
+                    case Part.Pick:Pick(s,c);break;
+                    case Part.Ore:Ore(s,c);break;
+                    case Part.Lantern:Lantern(s,c);break;
+                    case Part.Trout:Trout(s,c);break;
+                    case Part.Tackle:Tackle(s,c);break;
+                    case Part.Creel:Creel(s,c);break;
+                    case Part.StagGuard:StagGuard(s,c);break;
+                    case Part.Thorn:Thorn(s,c);break;
+                    case Part.WorkApron:WorkApron(s);break;
                     default:Heraldry(s,part,c);break;
                 }
                 return s.Finish(key);
@@ -49,8 +62,8 @@ namespace Ascension.Workshop
             bool scout=c.role=="Ranger";
             int cloth=c.grove?Violet:c.rank==1?0x2f524b:Blue;
             float length=scout?(c.rank==1?.424f:.505f):c.rank==4?.651f:.32f;
-            Vector3 Hem(float u,float v)=>V(u*(.111f+v*(.078f+c.rank*.013f)),
-                -v*length+v*u*u*.033f, -.031f-v*(.149f+v*.035f)+.048f*u*u+.016f*Cos(13*u)*(.55f+.45f*v));
+            Vector3 Hem(float u,float v)=>V(u*(.111f+v*(.087f+c.rank*.024f)),
+                -v*length+v*u*u*.033f, -.031f-v*(.166f+v*.073f)+.080f*u*u+.019f*Cos(13*u)*(.55f+.45f*v));
             int n=s.low?8:22;
             for(int i=0;i<n;i++)
             {
@@ -60,7 +73,7 @@ namespace Ascension.Workshop
                     float lo=j*.2f,hi=(j+1)*.2f;
                     Vector3 p=Hem(a,lo),q=Hem(b,lo),r=Hem(b,hi),t=Hem(a,hi);
                     s.Flat(p,q,r,t,cloth,.87f);
-                    s.Flat(q,p,t,r,c.rank==4&&!c.grove?Linen:c.grove?Plum:scout?0x234545:Navy,.77f);
+                    s.Flat(q,p,t,r,c.grove?0x652784:scout&&c.rank==1?0x234545:0x1b3881,.82f);
                 }
                 int seam=c.rank>1?Gold:0x648279;
                 s.Cord(.005f,seam,Hem(a,1),Hem(b,1));
@@ -74,7 +87,21 @@ namespace Ascension.Workshop
                     for(int j=0;j<8;j++)s.Oval(Hem(d,.13f*j)-Z*.013f,.0055f,Ink);
                 }
             }
-            if(c.rank>=2&&!s.low)Crest(s,Hem(0,.615f)-Z*.034f,Q(18,180),.13f,c.grove);
+            if(c.rank>=2&&!s.low)
+            {
+                Crest(s,Hem(0,.615f)-Z*.034f,Q(18,180),.13f,c.grove);
+                if(c.rank==4)
+                {
+                    for(int side=-1;side<=1;side+=2)
+                    for(int j=1;j<=7;j++)
+                    {
+                        float u=.106f*j*side;
+                        var p=Hem(u,.89f-.12f*u*u)-Z*.012f;
+                        s.Leaflet(p,p+V(.009f*side,.043f,.005f),X,.009f,Gold,.56f);
+                        s.Leaflet(p,p+V(.036f*side,.018f,.003f),Y,.008f,Gilt,.61f);
+                    }
+                }
+            }
         }
     }
 
@@ -112,7 +139,7 @@ namespace Ascension.Workshop
             if((outfit.role=="Gatherer"&&empty)||cargo==Goods.Food)
             {
                 pack=Add(Part.Basket);
-                if(!empty)
+                if(!empty||outfit.grove && outfit.role=="Gatherer" && !live)
                 {
                     fruit=Add(Part.Fruit);
                     fruit.SetParent(pack,false);
@@ -122,6 +149,7 @@ namespace Ascension.Workshop
             PersonalPin();
             GroveKit();
             MilitaryKit();
+            TradeKit();
             if(outfit.role is "Ranger" or "Field General" or "Grove Warden" ||
                 outfit.rank>=3&&!Tree&&!Sprite&&!Centaur&&!Mounted || outfit.role=="Mounted Knight"&&outfit.rank>=3)
             {
@@ -131,7 +159,15 @@ namespace Ascension.Workshop
             Honors();
         }
 
-        Vector3 Palm(int i)=>root.InverseTransformPoint(Vector3.Lerp(joints[i].position,joints[i+1].position,.58f));
+        Vector3 Palm(int i)
+        {
+            Vector3 wrist=root.InverseTransformPoint(joints[i].position);
+            Vector3 tip=bind[i+1]-bind[i];
+            var q=Quaternion.Inverse(root.rotation)*joints[i].rotation;
+            if(rig.bind.Length!=21)return wrist+q*(tip*.58f);
+            var knuckle=Vector3.ProjectOnPlane(i==7?X:-X,tip).normalized;
+            return wrist+q*(tip*(outfit.female?.92f:outfit.woodlandTrade?.947f:.91f)-knuckle*(outfit.female?.010f:outfit.woodlandTrade?.011f:.021f));
+        }
         void ShowEquipment(Motion m,float bob,float put,float take,float explore)
         {
             static void Place(Transform part,Vector3 pos,Quaternion q)
@@ -196,6 +232,7 @@ namespace Ascension.Workshop
             FitHonors();
             GroveFit(m.time);
             Regalia();
+            FitTrade(m);
             if(cape)
             {
                 float drift=-2-Sin(m.time*4.1f)*2-bob*3-(m.walking?9:0);

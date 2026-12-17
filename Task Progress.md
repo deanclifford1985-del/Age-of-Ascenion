@@ -4,7 +4,7 @@
 
 **Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
-- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Infantry, command and cavalry](Review/Production/Command/README.md) and [siege engines](Review/Production/Siege/README.md) bring the gallery to 108 variations. The [production tracker](UNIT_ASSET_STATUS.md) records evidence and open work for each rank.
+- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Infantry, command and cavalry](Review/Production/Command/README.md), [siege engines](Review/Production/Siege/README.md) and the resource trades now appear in the [144-figure gallery](Review/Production/Gallery/README.md). The [production tracker](UNIT_ASSET_STATUS.md) records evidence and open work for each rank.
 - **Training** · [Three founders train and return to service](Review/Production/Training/README.md) in the optional `-training` scenario. The standard camp still opens with five idle people.
 - **Measured** · [Lumber and Scout results](Review/Production/Balance/README.md) cover eight sites and both banks. The price and progression rates remain unchanged.
 - **Review** · [1.6](#task-1-6) still needs the owner’s environment decision. [9.1](#task-9-1) needs independent player feedback.
@@ -23,12 +23,12 @@
 | [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 3 | 0 | 5 |
 | [10. Population and settlement expansion](#phase-10) | 2 | 0 | 10 |
-| [11. Art and presentation](#phase-11) | 10 | 4 | 2 |
+| [11. Art and presentation](#phase-11) | 13 | 3 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **108 tasks** | **67** | **5** | **36** |
+| **108 tasks** | **70** | **4** | **34** |
 
-**Of the 36 tasks yet to start, 22 are waiting on earlier work and 14 have no open prerequisite.**
+**Of the 34 tasks yet to start, 21 are waiting on earlier work and 13 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -207,11 +207,11 @@ The current build tracks delivered food and population. Food consumption, popula
 | 11.9 | <a name="task-11-9"></a>Review Rank I body silhouettes, gear sockets and all 15 body LOD imports in the isolated Unity scene. | Completed | — |
 | 11.10 | <a name="task-11-10"></a>Model and check the five Crown civilian professions at visual ranks II to IV. | Completed | — |
 | 11.11 | <a name="task-11-11"></a>Check the seven priority Grove designs, including four-legged Centaurs and the Ancient Treewalker IV. | Completed | — |
-| 11.12 | <a name="task-11-12"></a>Produce Crown military, command, siege and resource variants for the full showcase. | In progress | — |
-| 11.13 | <a name="task-11-13"></a>Produce remaining Grove command, infantry and worker variants for the full showcase. | In progress | — |
-| 11.14 | <a name="task-11-14"></a>Create a navigable gallery with all 144 entries, label toggle, action playback and LOD controls. | In progress | — |
-| 11.15 | <a name="task-11-15"></a>Measure 50, 100, 250 and 500 visible models, including mixed armies. | Not started | [11.14](#task-11-14) |
-| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | Not started | — |
+| 11.12 | <a name="task-11-12"></a>Produce Crown military, command, siege and resource variants for the full showcase. | Completed | — |
+| 11.13 | <a name="task-11-13"></a>Produce remaining Grove command, infantry and worker variants for the full showcase. | Completed | — |
+| 11.14 | <a name="task-11-14"></a>Navigate [all 144 gallery entries](Review/Production/Gallery/README.md) with rank comparison, a label toggle, action playback and LOD controls. | Completed | — |
+| 11.15 | <a name="task-11-15"></a>Measure 50, 100, 250 and 500 visible models, including mixed armies. | In progress | — |
+| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | In progress | — |
 
 <a name="phase-12"></a>
 

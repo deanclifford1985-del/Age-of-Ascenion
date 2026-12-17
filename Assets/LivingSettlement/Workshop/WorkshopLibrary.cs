@@ -13,17 +13,31 @@ namespace Ascension.Workshop
         public readonly string role, asset;
         public readonly bool grove, female;
         public readonly int rank, person, dye, trim;
+        internal bool resource=>role is "Farmer" or "Fisher" or "Miner";
+        internal bool woodlandTrade=>grove && role is "Lumberjack" or "Gatherer" or "Builder";
         public Costume(string role,int rank=1,int person=0,bool grove=false)
         {
             this.role=role; this.grove=grove; this.rank=Mathf.Clamp(rank,1,4);
             this.person=person;
-            female=person==0 ? role is "Gatherer" or "Grove Tender" or "Dryad" or "Centaur" or "Sprite" or "Nymph" or "Cleric" or "Wood Elf Warrior" : person==1 || person==3;
+            female=person==0 ? grove && (role is "Farmer" or "Fisher" or "Miner") || role is "Gatherer" or "Grove Tender" or "Dryad" or "Centaur" or "Sprite" or "Nymph" or "Cleric" or "Wood Elf Warrior" : person==1 || person==3;
             asset=(grove?"Grove-":"")+role.Replace(" ","")+"-I";
             if(!grove && role is "Catapult" or "Trebuchet")
                 asset=role+"-"+(this.rank switch { 1=>"I",2=>"II",3=>"III",_=>"IV" });
             if(grove&&role=="Ancient Treewalker"&&this.rank==4)asset="Grove-AncientTreewalker-IV";
             dye=trim=0;
-            if(!grove)
+            // The three tool sets can be worn on either faction's working body.
+            // Gallery entries are independent of the playable job enum.
+            if(role is "Farmer" or "Fisher" or "Miner")
+            {
+                asset=grove?"Grove-WoodElfWarrior-I":role=="Farmer"?"Settler-I":"Lumberjack-I";
+                dye=grove?10:role=="Farmer"?9:11;
+            }
+            else if(grove && role is "Lumberjack" or "Builder" or "Gatherer")
+            {
+                asset=role=="Gatherer"?"Grove-GroveTender-I":"Grove-GroveWarden-I";
+                dye=role=="Gatherer"?13:role=="Lumberjack"?12:14;
+            }
+            else if(!grove)
             {
                 trim=role switch { "Settler"=>1, "Builder"=>2, "Ranger"=>3, "Gatherer" or "Lumberjack"=>4, _=>0 };
                 if(trim>0 && female)

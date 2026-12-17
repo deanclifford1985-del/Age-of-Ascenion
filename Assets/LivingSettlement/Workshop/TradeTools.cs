@@ -27,7 +27,7 @@ namespace Ascension.Workshop
         {
             Haft(s,rank,-.137f,.358f);
             int begin=s.Count;
-            int core=rank>2?(grove?Violet:Blue):Steel;
+            int core=grove&&rank>=2?Violet:rank>2?Blue:Steel;
             int edge=rank==4?Gold:Ice;
             Vector3 Blade(float r,float a,float side)
             {
@@ -108,11 +108,11 @@ namespace Ascension.Workshop
             }
             s.Band(a+dir*.35f,a+dir*.46f,radius*1.06f,rank>1?Gold:Hide);
         }
-        static void Plans(Sculpt s,int rank)
+        static void Plans(Sculpt s,int rank,bool grove)
         {
             Roll(s,Y*-.103f,Y*.212f,.021f,rank);
             Roll(s,V(.029f,-.091f,.015f),V(.006f,.235f,.01f),.015f,rank);
-            s.Band(V(.014f,-.026f,.007f),V(.014f,-.009f,.007f),.039f,Navy);
+            s.Band(V(.014f,-.026f,.007f),V(.014f,-.009f,.007f),.039f,grove?Violet:Navy);
             s.Oval(V(.012f,-.016f,.048f),.011f,rank>1?Gold:Apple);
         }
         static void Bow(Sculpt s,int rank,bool grove)

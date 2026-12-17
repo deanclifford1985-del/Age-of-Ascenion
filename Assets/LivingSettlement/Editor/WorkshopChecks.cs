@@ -19,9 +19,7 @@ namespace Ascension.Workshop
         public static string Check(string[] keys=null)
         {
             WorkshopReview.OpenStudy();
-            keys??=new[]{"Settler","Lumberjack","Gatherer","Builder","Ranger",
-                "Grove/Grove Tender","Grove/Sprite","Grove/Dryad","Grove/Centaur",
-                "Grove/Elder Centaur","Grove/Treewalker","Grove/Ancient Treewalker"};
+            keys??=UnitShowcase.Roster();
             var report=new StringBuilder();
             report.AppendLine("role,rank,joints,closeTris,midTris,farTris,poses,samples,rootOrArmRange,footOrWinchRange");
             int models=0,tests=0;
@@ -42,7 +40,7 @@ namespace Ascension.Workshop
                         var mat=artist.Skin.sharedMaterial;
                         Require(mat.GetTexture("_BaseMap")&&mat.GetTexture("_NormalMap")&&mat.GetTexture("_Surface"),key+" missing maps");
                         Require(!ShaderUtil.ShaderHasError(mat.shader),key+" character shader failed");
-                        int actions=!grove&&(role is "Settler" or "Lumberjack" or "Gatherer" or "Builder" or "Ranger")?12:3;
+                        int actions=(role is "Settler" or "Lumberjack" or "Gatherer" or "Builder" or "Ranger")?12:3;
                         int start=tests;
                         float hipLow=1,hipHigh=0,ankleLow=1,ankleHigh=0;
                         for(int i=0;i<actions;i++)

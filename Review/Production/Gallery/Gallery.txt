@@ -1,0 +1,1 @@
+PASS  144 distinct models, 36 rank groups, 432 in-frame LOD checks. At +7 ms 31 actors sampled. Offscreen 0. On return 144.

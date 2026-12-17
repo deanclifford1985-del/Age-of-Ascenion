@@ -15,13 +15,13 @@ namespace Ascension.Workshop
             bool gala=c.role is "Settler" or "Gatherer" or "Grove Tender";
             int count=s.low?6:16;
             float width=c.female?.092f:.113f;
-            float depth=c.female?.127f:.119f;
+            float depth=c.female?.112f:c.woodlandTrade?.146f:.121f;
             // Open-front embroidered vest and the high collar.
             if(!scout && c.role is not ("Ancient Treewalker" or "Archmage" or "Druid"))
             {
                 int tone=rank==3&&c.role=="Settler"?Linen:cloth;
                 Vector3 Front(float t,float v)=>V(t*width*(1-.24f*v),
-                    .093f-v*.145f-.049f*(1-Abs(t))*(1-v),depth*(1-.30f*t*t)+.009f*Sin(PI*v)-.004f*v);
+                    .093f-v*.183f-.049f*(1-Abs(t))*(1-v),depth*(1-.37f*t*t)+.012f*Sin(PI*v)-.019f*v*v);
                 for(int i=0;i<count;i++)
                 {
                     float a=2f*i/count-1,b=2f*(i+1)/count-1;
@@ -31,6 +31,7 @@ namespace Ascension.Workshop
                         s.Flat(Front(a,v),Front(a,v+.25f),Front(b,v+.25f),Front(b,v),tone,.83f);
                     }
                     s.Cord(.005f,Gold,Front(a,0),Front(b,0));
+                    if(!s.low)s.Cord(.004f,Bronze,Front(a,1),Front(b,1));
                 }
                 for(int side=-1;side<=1;side+=2)
                 {
@@ -46,13 +47,13 @@ namespace Ascension.Workshop
             for(int d=-1;d<=1;d+=2)
             {
                 float radius=(rank==2?.080f:final?.118f:.103f)*(c.female?.88f:1);
-                Vector3 center=V(width*d,.056f,-.004f);
+                Vector3 center=V(width*d,.062f,.004f);
                 Vector3 Cap(float u,float v)
                 {
-                    float t=(.16f+.84f*v)*1.52f;
-                    return center+V(d*radius*(Sin(t)*Cos(u)+.13f),radius*(Cos(t)*.72f-.15f*Sin(t)*Cos(u)),radius*Sin(t)*Sin(u));
+                    float t=(.017f+.983f*v)*1.52f;
+                    return center+V(d*radius*(Sin(t)*Cos(u)+.13f),radius*(Cos(t)*.83f-.15f*Sin(t)*Cos(u)),radius*Sin(t)*Sin(u));
                 }
-                int tone=rank==3&&!gala&&!scout&&!c.grove ? Steel:cloth;
+                int tone=rank==3&&!gala&&!scout&&!c.grove && (!c.resource||c.role=="Miner") ? Steel:cloth;
                 if(rank>2||scout||c.female||c.grove)
                 {
                     int k=s.Count;
@@ -79,9 +80,15 @@ namespace Ascension.Workshop
                             float a=i*.505f;
                             Vector3 p=Cap(a,.33f);
                             Vector3 end=Cap(a,1)+V(.034f*d*Cos(a),-.022f,.027f*Sin(a));
-                            int col=scout?Linen:c.grove?0x9f5cc2:final?Linen:Gold;
+                            int col=scout?Linen:c.grove?(i%2==0?0xab4fc9:0x79218a):final?Linen:Gold;
                             s.Leaflet(p,end,V(-Sin(a)*d,0,Cos(a)),.019f,col,.48f);
                         }
+                    }
+                    if(final&&c.grove&&!s.low)
+                    {
+                        Vector3 blossom=Cap(1.06f,.46f)+V(.005f*d,.005f,.011f);
+                        Blossom(s,blossom,.029f,Linen);
+                        Blossom(s,blossom+V(.026f*d,-.009f,-.011f),.024f,0xf88ac5);
                     }
                 }
                 if(final&&!c.grove)
@@ -110,6 +117,21 @@ namespace Ascension.Workshop
                 float width=.067f+.019f*v;
                 return V(u*width,-len*v-.044f*v*(1-Abs(u)),.119f+.054f*v-.007f*u*u+.004f*Cos(u*7));
             }
+            // Cinch the skirt to a real belt. A gap at the waist is especially
+            // visible on slimmer Grove roles when looking down from the RTS view.
+            float belt=c.female?.115f:.133f;
+            s.Turn(-Y*.017f,Y*.028f,belt*1.05f,belt,c.grove?Plum:Bark,16,c.female?1.07f:.946f);
+            if(!s.low)
+            {
+                s.Turn(Y*.02f,Y*.026f,belt*1.03f,belt*1.02f,Gold,18,c.female?1.07f:.946f);
+                for(int d=-1;d<=1;d+=2)
+                {
+                    s.Bead(V(.081f*d,.001f,.103f),V(.011f,.019f,.006f),Gold,6,4,Q(0,36*d));
+                    s.Bead(V(.113f*d,-.059f,.062f),V(.038f,.045f,.037f),Hide,8,5,Q(3,0,-13*d));
+                    s.Bead(V(.115f*d,-.046f,.075f),V(.038f,.026f,.035f),Honey);
+                    s.Oval(V(.123f*d,-.055f,.109f),.008f,Gold);
+                }
+            }
             int columns=s.low?4:12;
             for(int i=0;i<columns;i++)
             {
@@ -117,7 +139,7 @@ namespace Ascension.Workshop
                 for(int j=0;j<3;j++)
                 {
                     float v=j/3f,t=(j+1)/3f;
-                    s.Flat(P(a,v),P(a,t),P(b,t),P(b,v),rank==4&&Abs(a)<.43f?Linen:baseInk,.8f);
+                    s.Flat(P(a,v),P(a,t),P(b,t),P(b,v),rank==4&&!c.grove&&Abs(a)<.43f?Linen:baseInk,.8f);
                 }
                 s.Cord(.006f,Gold,P(a,1),P(b,1));
             }
@@ -131,7 +153,21 @@ namespace Ascension.Workshop
                         s.Leaflet(P(d*.78f,v)+Z*.006f,P(d*.48f,v+.139f)+Z*.006f,Y,.011f,Gold);
                     }
             }
-            if(!s.low)Crest(s,P(0,.56f)+Z*.008f,Q(-15),.073f,c.grove);
+            if(!s.low)
+            {
+                if(rank==4&&!c.grove)
+                {
+                    var basePoint=P(0,.89f)+Z*.009f;
+                    s.Cord(.004f,Gold,basePoint,basePoint+V(0,.095f,-.015f));
+                    for(int j=0;j<4;j++)
+                    for(int d=-1;d<=1;d+=2)
+                    {
+                        var a=basePoint+V(0,.018f*j,-.003f*j);
+                        s.Leaflet(a,a+V(d*(.032f-.004f*j),.031f,-.004f),X,.009f,Gold,.55f);
+                    }
+                }
+                else Crest(s,P(0,.56f)+Z*.008f,Q(-15),.073f,c.grove);
+            }
             var gem=V(0,.007f,.133f);
             s.Bead(gem,V(.038f,.034f,.014f),Gold,8,4,Q(0,0,45));
             s.Bead(gem+Z*.014f,V(.021f,.021f,.008f),rank>=3?Jade:Amber,6,4);
@@ -166,7 +202,20 @@ namespace Ascension.Workshop
             s.Cord(.0075f,Gold,ring);
             s.Bead(ring[0],V(.016f,.024f,.010f),Gold);
             s.Oval(ring[0]+Z*.01f,.009f,Jade);
-            if(c.role=="Gatherer"||c.role=="Grove Tender")
+            if(c.woodlandTrade && c.role!="Gatherer")
+            {
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Vector3 Fork(float x,float y,float z)=>V(x*side,y,z);
+                    s.Sweep(new[]{Fork(.044f,.115f,.056f),Fork(.079f,.14f,.015f),Fork(.115f,.161f,-.034f),Fork(.136f,.20f,-.093f),Fork(.123f,.229f,-.141f)},new[]{.011f,.012f,.009f,.006f,.0003f},Gold,8);
+                    for(int i=0;i<3;i++)
+                    {
+                        var p=Fork(.077f+.024f*i,.143f+.019f*i,-.041f*i);
+                        s.Sweep(new[]{p,p+Fork(.012f,.026f,.022f),p+Fork(.007f,.065f,.019f)},new[]{.007f,.006f,.0004f},Gilt,7);
+                    }
+                }
+            }
+            else if(c.role=="Gatherer"||c.role=="Grove Tender")
             {
                 for(int j=0;j<5;j++)
                     Blossom(s,ring[(17+j)%ring.Length],.021f+.012f*Sin(j*1.4f),c.grove?0xe55dcf:Linen);
@@ -212,6 +261,12 @@ namespace Ascension.Workshop
             tunic=apron=circlet=bracerR=bracerL=bootR=bootL=null;
             if(outfit.rank<2||AncientIV)return;
             if(Sprite){if(outfit.rank==4)circlet=Add(Part.Circlet);return;}
+            if(outfit.role is "Treewalker" or "Ancient Treewalker")
+            {
+                tunic=Add(Part.StagGuard);
+                bracerR=Add(Part.Thorn);bracerL=Add(Part.Thorn);
+                return;
+            }
             tunic=Add(Part.Mantle);
             if(Mounted)
             {
@@ -224,7 +279,7 @@ namespace Ascension.Workshop
             if(!Centaur)apron=Add(Part.Tabard);
             if(Tree){tunic.localScale=Vector3.one*1.16f;apron.localScale=Vector3.one*1.13f;}
             if(Centaur)tunic.localScale=Vector3.one*.93f;
-            if((outfit.rank==4||outfit.role=="Royal Guard"||outfit.role=="Field General")&&!Tree&&!Centaur&&outfit.role!="Cleric")
+            if((outfit.rank==4||outfit.role=="Royal Guard"||outfit.role=="Field General")&&!Tree&&!Centaur&&!outfit.resource&&outfit.role!="Cleric")
                 circlet=Add(Part.Circlet);
             if(Detail==2)return;
             if(outfit.rank>=3||Tree)
@@ -247,7 +302,7 @@ namespace Ascension.Workshop
                 Vector3 a=root.InverseTransformPoint(joints[start].position),b=root.InverseTransformPoint(joints[end].position);
                 part.SetLocalPositionAndRotation(Vector3.Lerp(a,b,slide),Quaternion.FromToRotation(Y,b-a));
             }
-            if(tunic)OnJoint(tunic,2,Mounted?V(0,.024f,0):Tree?V(0,.016f,-.014f):O);
+            if(tunic)OnJoint(tunic,2,Mounted?V(0,.024f,0):outfit.role=="Bark Guardian"?V(0,.016f,-.014f):O);
             if(apron)OnJoint(apron,0,Y*.028f,.73f);
             if(circlet)OnJoint(circlet,4,Mounted?Y*.018f:outfit.female?Y*.004f:outfit.role=="Ranger"?Y*.022f:O);
             if(bracerR){ Along(bracerR,7,6,.09f); Along(bracerL,15,14,.09f); }

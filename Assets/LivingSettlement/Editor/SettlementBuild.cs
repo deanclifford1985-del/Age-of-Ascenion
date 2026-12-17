@@ -35,8 +35,8 @@ namespace Ascension.Settlers
                 throw new InvalidOperationException("Wait for Edit mode and script compilation");
             for (int i = 0; i < SceneManager.sceneCount; i++)
                 if (SceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Unsaved scene");
-            if (!File.Exists(SettlementScene.Path) || Directory.Exists("Assets/AscensionRoster"))
-                throw new InvalidOperationException("Check the M1B scene and art hold");
+            if (!File.Exists(SettlementScene.Path) || !File.Exists(Workshop.WorkshopReview.Hall) || Directory.Exists("Assets/AscensionRoster"))
+                throw new InvalidOperationException("Check the M1B scenes and remove any local copy of the retired preview pack from the build inputs");
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone,BuildTarget.StandaloneWindows64))
                 throw new InvalidOperationException("Windows Build Support required");
             string folder = "Builds/M1B/Crownmere-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
@@ -45,7 +45,7 @@ namespace Ascension.Settlers
             string path = folder + "/Age of Ascension.exe";
             var options = new BuildPlayerOptions
             {
-                scenes = new[] { SettlementScene.Path },
+                scenes = new[] { SettlementScene.Path, Workshop.WorkshopReview.Hall },
                 locationPathName = path,
                 target = BuildTarget.StandaloneWindows64,
                 extraScriptingDefines = new[] { "CROWNMERE_ACCEPTANCE" },
@@ -70,7 +70,7 @@ namespace Ascension.Settlers
             }
             var r = report.summary;
             string summary = $"Unity {Application.unityVersion}    {r.platform}    {r.result}\n" +
-                $"Scene    {SettlementScene.Path}\nWarnings    {r.totalWarnings}\nErrors    {r.totalErrors}\n" +
+                $"Scenes    {SettlementScene.Path}    {Workshop.WorkshopReview.Hall}\nWarnings    {r.totalWarnings}\nErrors    {r.totalErrors}\n" +
                 $"Bytes    {r.totalSize}\nElapsed    {r.totalTime}\nPlayer    {path}\n";
             File.WriteAllText(folder + "/BuildSummary.txt",summary);
             if (r.result != BuildResult.Succeeded) throw new InvalidOperationException(summary);
