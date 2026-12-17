@@ -22,6 +22,32 @@ namespace Ascension.Settlers
 
         static void Skills()
         {
+            for(int origin=0;origin<=160;origin+=5)
+            for(int delta=-14;delta<=14;delta++)
+            {
+                if(origin+delta<0 || origin+delta>160)continue;
+                int steps=2*Max(1,Abs(delta));
+                for(int k=1;k<steps;k++)
+                {
+                    int tile=Settlement.RayTile(origin,delta,k,steps);
+                    if(tile!=Settlement.RayTile(origin+delta,-delta,steps-k,steps) ||
+                        tile!=160-Settlement.RayTile(160-origin,-delta,k,steps) ||
+                        tile!=Round((origin*steps+k*delta)/(double)steps))throw new Exception("Asymmetric ray");
+                }
+            }
+            Check(true,"Half-tile sight tests agree in both directions and across the map");
+            float progress=0;
+            for(int i=0;i<1000;i++)
+            {
+                int travel=Settlement.AdvanceTravel(progress,14,32.2f);
+                if(travel!=((i*32200)%140000)+32200)throw new Exception("Fractional drift");
+                progress=Settlement.FractionOfTile(travel%140000,14);
+            }
+            Check(progress==0 && Settlement.AdvanceTravel(.875f,16,20)==160000,
+                "Exact tile arrivals over 1,000 ticks and a partially travelled save");
+            Check(Settlement.DueAt(1034.6001f,10346) && Settlement.DueAt(1034.6f,10346) &&
+                !Settlement.DueAt(1034.61f,10346) && !Settlement.DueAt(1034.6f,10345) &&
+                Settlement.DueAt(18000.0001f,180000),"Long sessions preserve exact scheduling without early retries");
             var s=Settlement.Start(Crownmere());
             var p=s.Find(1);
             var b=p.bio;

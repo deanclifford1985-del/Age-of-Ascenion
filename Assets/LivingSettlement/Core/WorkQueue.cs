@@ -305,12 +305,18 @@ namespace Ascension.Settlers
             sightDirty = true;
         }
 
+        // Retry offsets have a resolution of 0.01s. Compare this existing
+        // save field at that resolution. After 1024s a float increment can
+        // exceed the old 0.0001s tolerance and delay work by a whole tick.
+        internal static bool DueAt(float due,int tick) =>
+            Round((double)due*100)<=tick*(100L/TicksPerSecond);
+
         internal void Wait(Person p, string reason, float seconds = 1.7f)
         {
             ReleaseWork(p);
             p.work = Work.Waiting;
             p.blocked = reason;
-            p.due = clock + seconds + .09f * p.Id;
+            p.due = (float)((ticks*(100L/TicksPerSecond)+Round((double)seconds*100)+9L*p.Id)/100.0);
         }
 
         // Finished builders and exhausted workers leave the unloading lane free.
@@ -448,7 +454,7 @@ namespace Ascension.Settlers
             p.store = -1;
             p.destination = -1;
             p.work = Work.Planning;
-            p.due = clock + .3f;
+            p.due = (ticks+3)/(float)TicksPerSecond;
             CheckDeliveryQuote(p);
             return true;
         }
@@ -478,7 +484,7 @@ namespace Ascension.Settlers
                 {
                     p.work = Work.Unloading;
                     p.blocked = "Storage entrance in use";
-                    p.due = drop.nextUnloadTick * Step;
+                    p.due = drop.nextUnloadTick/(float)TicksPerSecond;
                     return;
                 }
                 if (!Deposit(p)) Wait(p, "Storage changed", .1f);
@@ -524,6 +530,14 @@ namespace Ascension.Settlers
             (p.work==Work.Exploring || p.work==Work.Returning) ?
             (swiftStep?74:52)*Rates.Walk(p.bio)/1000f : p.Speed;
 
+        // Rates have up to three decimal places. Work in thousandths of
+        // cost per second through a tick, preserving the existing save field
+        // as a fraction of the current tile. Carry the excess to the next tile.
+        const int CostUnits=1000*TicksPerSecond;
+        internal static int AdvanceTravel(float fraction,int cost,float speed) =>
+            (int)Round((double)fraction*(cost*CostUnits))+(int)Round((double)speed*1000);
+        internal static float FractionOfTile(int units,int cost) => (float)((double)units/(cost*CostUnits));
+
         void Move(Person p)
         {
             int target = p.Next;
@@ -541,13 +555,16 @@ namespace Ascension.Settlers
             }
             p.stalledAt=0;
             p.blocked = "";
-            float speed = TravelRate(p);
-            p.fraction += Step * speed / MoveCost(target);
-            if (p.fraction < 1) return;
-            float leftover = (p.fraction - 1) * MoveCost(target);
+            int cost=MoveCost(target);
+            int travelled=AdvanceTravel(p.fraction,cost,TravelRate(p));
+            if(travelled<cost*CostUnits)
+            {
+                p.fraction=FractionOfTile(travelled,cost);
+                return;
+            }
             p.cell = target;
             p.cursor++;
-            p.fraction = p.Next < 0 ? 0 : leftover / Max(1, MoveCost(p.Next));
+            p.fraction=p.Next<0?0:FractionOfTile(travelled-cost*CostUnits,Max(1,MoveCost(p.Next)));
             if (p.load > 0) p.carriedSteps++;
             sightDirty = true;
             if (p.work == Work.Hauling && p.reconsider)
@@ -604,7 +621,7 @@ namespace Ascension.Settlers
                 else if (p.work == Work.Drilling) Drill(p);
                 else if (p.work == Work.Harvesting) WorkNode(p);
                 else if (p.work == Work.Building) BuildProject(p);
-                else if (p.work == Work.Unloading && p.due <= clock) Arrive(p);
+                else if (p.work == Work.Unloading && DueAt(p.due,ticks)) Arrive(p);
             }
             if (sightDirty) UpdateSight();
             if(ticks%5==0)AdvanceClearings();
@@ -616,7 +633,7 @@ namespace Ascension.Settlers
             {
                 int k = (i + nextPlanner) % people.Count;
                 var p = people[k];
-                if (p.bio.dead || p.confirmService || p.due > clock + .0001f || (p.work != Work.Waiting && p.work != Work.Planning)) continue;
+                if (p.bio.dead || p.confirmService || (p.work != Work.Waiting && p.work != Work.Planning) || !DueAt(p.due,ticks)) continue;
                 nextPlanner = (k + 1) % people.Count;
                 Decide(p);
                 break;

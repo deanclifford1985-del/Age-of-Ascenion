@@ -1,0 +1,7 @@
+Map 1 west, start 22/83, sight 373, open 330, rich walkable meadow 17, known sites Berries, cost to center 684
+Map 1 east, start 138/77, sight 373, open 330, rich walkable meadow 17, known sites Berries, cost to center 684
+Map 4 west, start 22/50, sight 373, open 304, rich walkable meadow 50, known sites Stone, cost to center 995
+Map 4 east, start 138/110, sight 373, open 304, rich walkable meadow 50, known sites Stone, cost to center 995
+Map 12 west, start 22/81, sight 373, open 362, rich walkable meadow 0, known sites Berries, cost to center 718
+Map 12 east, start 138/79, sight 373, open 362, rich walkable meadow 0, known sites Berries, cost to center 718
+Crownmere meadows within radius 13: 525 tiles, 214 rich, range 38 to 82. Core 17x17: 20 rich tiles, exact center 38.

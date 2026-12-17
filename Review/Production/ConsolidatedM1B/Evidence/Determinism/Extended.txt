@@ -1,0 +1,826 @@
+754 passed, 0 failed
+PASS Five unique idle founders, no duplicate start
+PASS Same potential distribution for both factions and banks
+PASS Role events, attributes, XP and retained career skills
+PASS Direct move, waypoint, harvest, scout, build and target-tree orders denied
+PASS Three nomination slots
+PASS Distinct deeds, Orin odds, ranked credit and level 20 guarantee
+PASS Crossed thresholds processed in order until offer
+PASS Saved offer accepted once, person retained independently of rank
+PASS Decline consumes one window with no failure bonus
+PASS Civilian levels and titles never qualify for command stars
+PASS Training rejects an active civilian commitment
+PASS A valid course reserves one place in the career, rejects duplicate or cross-faction requests and keeps cargo
+PASS A trainee delivers once, receives only the Lumber XP and clears the unloading lane (1, 1 vs 1, load 0 carry 8, wood 8, food 0, balance True, XP 16, at 12740 vs 12741)
+PASS Current profession remains active in the record until completion
+PASS A saved melee course qualifies Bram exactly once without a star, title or XP gain
+PASS Enroll veteran in Archer
+PASS Enroll veteran in Caster
+PASS Ranged and caster courses retain one career with no command or direct order bypass
+PASS Stand down into reserve before changing career
+PASS Cancellation preserves previous service, history and presentation
+PASS Permanent reserve duty preserves prior trade, hero identity and earned command rank
+PASS Five simultaneous trainees find five distinct reachable places on the opposite bank
+PASS A save cannot credit an overrun course twice
+PASS Grove cavalry require the spirit bond, with no civilian movement orders
+PASS Centaur ceremony preserves the Grove person's history
+PASS Blocked training backs off and restoring the same civilian role cancels the course
+PASS Paths use known walkable cells and avoid campsite
+PASS Return cost matches the physical route
+PASS Exclusive queue reservation
+PASS Reassignment releases the work site
+PASS Goods in transit unavailable and remote deposit denied
+PASS Blocked path retains cargo and reports why
+PASS Missing storage backs off without losing stock or searching every frame
+PASS Reassigned idle settler finishes the original consignment once
+PASS Duplicate batch ID rejected at the correct store
+PASS Simultaneous arrivals queue before unloading and receiving credit
+PASS A saved unloading queue pays each delivered batch once
+PASS Loaded worker takes a local detour around an occupied work tile
+PASS Detour keeps the destination, contributor and cargo intact
+PASS Half-tile sight tests agree in both directions and across the map
+PASS Exact tile arrivals over 1,000 ticks and a partially travelled save
+PASS Long sessions preserve exact scheduling without early retries
+PASS Nine exact weighted aptitudes use current permanent attributes
+PASS All cargo types add 0 capacity at 9 Strength
+PASS All cargo types add 1 capacity at 10 Strength
+PASS All cargo types add 5 capacity at 59 Strength
+PASS All cargo types add 6 capacity at 60 Strength
+PASS All cargo types add 10 capacity at 100 Strength
+PASS Aptitude 80 plus earned 30 yields 50 and 25 percent faster work
+PASS No intermediate rounding
+PASS Natural score retains hundredths
+PASS Exactly a half point rounds up
+PASS Natural benefits never qualify a novice for hero status
+PASS Maximum miner takes 12 seconds for eight stone, 16 for eight gold, four for two gold
+PASS Building time budgets in seconds
+PASS Expert Scout walks 30 percent faster and sees 20 percent farther
+PASS Walking bonus ends with Scout assignment
+PASS Method blend uses the correct quarter and never grants new XP
+PASS Scoring, invalid role attempts and unsourced food credit are side-effect free
+PASS Derived skills recalculate from exact saved inputs
+PASS A match owns an immutable copy of its initial settings
+PASS Bad natural weights rejected
+PASS West intervening ridge blocks sight beyond its crest
+PASS West radius 13.2 reveals the thirteenth tile exactly once
+PASS West sight closes to explored memory on reassignment
+MEASURE West ridge occluded 6 tiles inside Scout radius 13.2
+PASS East intervening ridge blocks sight beyond its crest
+PASS East radius 13.2 reveals the thirteenth tile exactly once
+PASS East sight closes to explored memory on reassignment
+MEASURE East ridge occluded 6 tiles inside Scout radius 13.2
+PASS Idle time grants no practice
+PASS All 100 next-point estimates agree with rounded effort
+PASS Lumber five measured effort checkpoints, no civilian stat or military gain
+PASS Miner five measured effort checkpoints, no civilian stat or military gain
+PASS Builder five measured effort checkpoints, no civilian stat or military gain
+PASS Gatherer five measured effort checkpoints, no civilian stat or military gain
+PASS Farmer five measured effort checkpoints, no civilian stat or military gain
+PASS Fisher five measured effort checkpoints, no civilian stat or military gain
+PASS Hunter five measured effort checkpoints, no civilian stat or military gain
+PASS Mixed catches conserve the single practice budget down to one millisecond
+PASS Survey fragments pay for 3600 new tiles and no Leadership
+PASS Equal character XP can represent different verified work with fixed carrying capacity
+PASS Reject civilian credit for unsourced food, military, Idle or negative exploration
+PASS Legacy strengths and scores are retained, no retroactive inheritance
+PASS Only subsequent civilian gains transfer
+PASS New practice snapshot is idempotent
+PASS Malformed ledgers, repeated migration and unearned baselines rejected
+PASS West preview and invalid clicks leave the village unchanged
+PASS West one click assigns and holds an unclaimed tree before planning
+PASS Same-job retarget releases old reservation without renewing commitment
+PASS Repeat clicks, Idle, different jobs and course attempts cannot reset a cut or the timer
+PASS Same job retarget keeps sealed load
+PASS After reload deliver once before the chosen tree
+PASS Mid-lock reload preserves remaining time
+PASS 299.9 seconds still blocks assignment, training and Idle
+PASS Exactly 300 seconds permits the next job and starts a fresh commitment
+PASS Priority follows any in-flight delivery
+MEASURE West first legal context switch 300.0s, 168 wood delivered, 21 trips
+PASS Unknown terrain offers a circular survey only. Cancelling does not retire the Scout
+PASS Cancelled blueprint releases the priority and keeps the profession
+PASS A real berry patch offers Harvesting
+PASS Missing equipment keeps previous reservation and path
+PASS Fishing is the next priority
+PASS Fishing to hunting is free without restarting the lock
+PASS A specific observed herd is tracked
+PASS Miner priority changes in the same profession
+PASS The chosen vein takes precedence over closer deposits
+PASS Completed farm offers its linked crop
+PASS First priority plants and yields to automatic work
+PASS West five Builder can recover at 300 seconds
+MEASURE West five Builder, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS West five Miner can recover at 300 seconds
+MEASURE West five Miner, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS West five Lumber can recover at 300 seconds
+MEASURE West five Lumber, 0.0 of 1500 worker seconds idle or waiting, 722 wood, 0 food, 67 unfed, 591 known cells
+PASS West five Harvester can recover at 300 seconds
+MEASURE West five Harvester, 1269.9 of 1500 worker seconds idle or waiting, 0 wood, 144 food, 0 unfed, 377 known cells
+PASS West five Scout can recover at 300 seconds
+MEASURE West five Scout, 194.7 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 25031 known cells
+PASS East preview and invalid clicks leave the village unchanged
+PASS East one click assigns and holds an unclaimed tree before planning
+PASS Same-job retarget releases old reservation without renewing commitment
+PASS Repeat clicks, Idle, different jobs and course attempts cannot reset a cut or the timer
+PASS Same job retarget keeps sealed load
+PASS After reload deliver once before the chosen tree
+PASS Mid-lock reload preserves remaining time
+PASS 299.9 seconds still blocks assignment, training and Idle
+PASS Exactly 300 seconds permits the next job and starts a fresh commitment
+PASS Priority follows any in-flight delivery
+MEASURE East first legal context switch 300.0s, 136 wood delivered, 17 trips
+PASS Unknown terrain offers a circular survey only. Cancelling does not retire the Scout
+PASS Cancelled blueprint releases the priority and keeps the profession
+PASS A real berry patch offers Harvesting
+PASS Missing equipment keeps previous reservation and path
+PASS Fishing is the next priority
+PASS Fishing to hunting is free without restarting the lock
+PASS A specific observed herd is tracked
+PASS Miner priority changes in the same profession
+PASS The chosen vein takes precedence over closer deposits
+PASS Completed farm offers its linked crop
+PASS First priority plants and yields to automatic work
+PASS East five Builder can recover at 300 seconds
+MEASURE East five Builder, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS East five Miner can recover at 300 seconds
+MEASURE East five Miner, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS East five Lumber can recover at 300 seconds
+MEASURE East five Lumber, 0.0 of 1500 worker seconds idle or waiting, 602 wood, 0 food, 67 unfed, 592 known cells
+PASS East five Harvester can recover at 300 seconds
+MEASURE East five Harvester, 1205.8 of 1500 worker seconds idle or waiting, 0 wood, 144 food, 0 unfed, 373 known cells
+PASS East five Scout can recover at 300 seconds
+MEASURE East five Scout, 264.6 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 25031 known cells
+PASS Hidden non-specialist leads Building with ID-stable ties
+PASS Restore order after Building without touching the simulation
+PASS Hidden non-specialist leads Harvesting with ID-stable ties
+PASS Restore order after Harvesting without touching the simulation
+PASS Hidden non-specialist leads Mining with ID-stable ties
+PASS Restore order after Mining without touching the simulation
+PASS Hidden non-specialist leads Chopping with ID-stable ties
+PASS Restore order after Chopping without touching the simulation
+PASS Hidden non-specialist leads Scouting with ID-stable ties
+PASS Restore order after Scouting without touching the simulation
+PASS Hidden non-specialist leads Gathering with ID-stable ties
+PASS Restore order after Gathering without touching the simulation
+PASS Hidden non-specialist leads Farming with ID-stable ties
+PASS Restore order after Farming without touching the simulation
+PASS Hidden non-specialist leads Hunting with ID-stable ties
+PASS Restore order after Hunting without touching the simulation
+PASS Hidden non-specialist leads Fishing with ID-stable ties
+PASS Restore order after Fishing without touching the simulation
+PASS Skill changes refresh the existing order
+PASS Sorting through reload retains career, reassignment and cargo provenance
+PASS Sorted delivery pays its original trade once
+PASS Distinct real timber reservations and known berry node
+PASS Walk to an adjacent cell before cutting
+PASS Cutting debits a real node but pays no XP or wood
+PASS Actual mid-haul role changes pay the contributing trade once
+PASS Stock reconciles with physical deliveries of wood and berries
+PASS Finite harvest, exhausted jobs, felled paths, fixed attributes and earned practice
+PASS Inaccessible resources do not attract reservations or busy loops
+MEASURE barrier INT 10 tree 16, 80, path cost 190, first 8 wood by 12.7s
+MEASURE barrier INT 95 tree 24, 78, path cost 90, first 8 wood by 8.6s
+PASS Intelligence favors a faster complete route over a deceptively close tree
+PASS Intelligence also selects a faster store across a misleading barrier
+PASS Reject overlap, landmarks, fog, people and off-map placement
+PASS Unfunded blueprint explains shortage and cannot accept wood
+PASS Live Builder shortage reflects a delivery between retries without claiming a job
+PASS Fully available wood does not imply a reservation before the next plan
+PASS Inaccessible blueprint retries with no charge
+PASS One Builder holds one reservation until completion
+PASS Cancel mid-build returns escrow once and releases worker and space
+PASS Replacement builder continues the original job and payment
+PASS A finished shed accepts only wood, work credit follows both contributors
+PASS Lost storage removed mid-haul with no construction refund
+PASS Same consignment reroutes to campsite after shed loss
+PASS Delivered wood funds a full automatic construction exactly once
+MEASURE seed 12 camp 180s, 192 wood, 24 trips, 259 loaded tiles, 64.00 wood/min, 10.79 tiles/trip
+MEASURE seed 12 shed 180s, 320 wood, 40 trips, 147 loaded tiles, 106.67 wood/min, 3.67 tiles/trip
+PASS Matched run produces more wood with shorter real loaded trips
+PASS Frontier uses only known paths, repeated sight gives no credit
+PASS Unseen rewards and impassable hidden terrain cannot influence route selection
+PASS Two scouts reserve separate reachable frontier regions
+MEASURE two scouts, 60s gained 7666 tiles, plans 16 and 21
+PASS Concurrent scouts keep moving without sharing a reserved frontier
+PASS Released scout keeps discoveries and training
+PASS Saved chest choice spends one decision and pays one discovery
+PASS Scout automatically resumes after a decision
+PASS Role change preserves unresolved discoveries and credits their author
+PASS Guarded crypt offers no reward without a key
+PASS One crypt key buys one of the two relics
+PASS An unaffordable group stays available until declined
+PASS Beacon maps surrounding terrain as memory
+PASS Exhausted scout returns home and rests
+MEASURE Scout 5 INT 84, skill 0, 102 initial options, 9044 new tiles in 120s, 40 plans, 9 encounters
+MEASURE Scout 5 INT 84, skill 75, 192 initial options, 11535 new tiles in 120s, 46 plans, 11 encounters
+PASS Experienced scout covers more ground in the matched survey
+PASS V1 loading preserves the original file and all simulation fields
+PASS V5 conversion preserves the first backup, running state and every expanded field
+PASS Disk envelope contains map data
+PASS Corrupt map data rejected before replacing live progress
+PASS Truncated resource records rejected
+PASS Disk save restores partial movement, sealed cargo, fog, job owner and construction escrow
+PASS Reloaded and uninterrupted settlements agree after 120 more seconds
+PASS Two Lumber, Gatherer, Builder and Scout all contribute autonomously
+MEASURE five roles at 152.0s, 248 wood delivered, 224 spendable, 74 food, 1 shed, 9556 new tiles
+PASS New save atomically replaces the slot and retains the previous generation
+PASS Previously paid cargo in a save is rejected before replacing live state
+PASS Reset yields one founded camp, exactly five idle people and fresh sight, resources and reservations
+PASS The opposite bank uses a valid matched opening
+PASS Production snapshot retains pending decisions
+PASS Repeatable disk round trip for pending decision
+PASS Repeatable disk round trip for Grove east
+PASS Repeatable disk round trip for wagon
+PASS Repeatable disk round trip for new camp
+PASS Six independent scenario slots in each generation
+PASS First Play can still read both earlier practice saves without overwriting them
+PASS Load can continue an earlier campaign before its first compact save
+PASS Three compact saves preserve the old campaign, its backup and the latest compact backup
+PASS Damage cannot silently roll a current campaign back to the earlier slot
+PASS West migration materializes the household and retains founder records and active cargo
+PASS West household admission changes no existing career or population
+PASS West duplicate admission cannot convert a household member into another arrival
+PASS West expanded slot keeps claimed admissions, routes and paid batches
+PASS West sixth worker completes exactly one pending deposit after reassignment and restore
+PASS West death never releases a person ID
+PASS West rejects a rolled back ID allocator
+PASS West rejects two people with one admission
+PASS West rejects an ID collision with a founder
+PASS West rejects missing ledger on an expanded save
+PASS West rejects unknown roster versions
+PASS West blocked entrance consumes no identity or household
+PASS West empty household and unfounded wagon cannot enroll a worker
+PASS East migration materializes the household and retains founder records and active cargo
+PASS East household admission changes no existing career or population
+PASS Both banks give the new resident identical starting attributes and potential
+PASS East duplicate admission cannot convert a household member into another arrival
+PASS East expanded slot keeps claimed admissions, routes and paid batches
+PASS East sixth worker completes exactly one pending deposit after reassignment and restore
+PASS East death never releases a person ID
+PASS East rejects a rolled back ID allocator
+PASS East rejects two people with one admission
+PASS East rejects an ID collision with a founder
+PASS East rejects missing ledger on an expanded save
+PASS East rejects unknown roster versions
+PASS East blocked entrance consumes no identity or household
+PASS East empty household and unfounded wagon cannot enroll a worker
+PASS Roster comparison opens with every living founder
+PASS Two Lumber careers sort by professional skill independently of command
+PASS Profession and minimum skill intersect
+PASS Trade filter reads the requested career
+PASS No civilian can earn a star or combat XP through professional work
+PASS Title qualifications use the preferred path without making an offer
+PASS Roster minimum for Level 5 returns [2,3] expected [2,3]
+PASS Roster minimum for Stars 1 returns [5] expected [5]
+PASS Roster minimum for Potential 78 returns [1,5] expected [1,5]
+PASS Roster minimum for Strength 65 returns [5] expected [5]
+PASS Ordinary walking remains independent of civilian experience
+PASS Roster minimum for Speed 32 returns [1] expected [1]
+PASS Roster minimum for Speed 33 returns [] expected []
+PASS All 18 sort directions retain planner order, routes, hero checks and inventory
+PASS Former Lumber experience is searchable after reassignment
+PASS Empty results leave population intact
+PASS A deceased resident stays in history without occupying a live roster row
+PASS Roster minimum for Speed 52 returns [5] expected [5]
+PASS Five mouths accrue integer demand independently of frame grouping
+PASS Pause and forecast leave stock, clock, people and the save unchanged
+PASS A full basket cannot fund growth in transit
+PASS Coverage, arrival reservations, food escrow and capacity bound outside recruitment
+PASS Household enrollment creates one idle person with the next reserved ID
+PASS Welcomed households count once through enrollment and the death of one resident
+PASS A malformed person-tick remainder cannot create demand
+PASS West packed wagon reserves one clearing without work orders
+PASS West repeated founding input cannot duplicate settlers
+PASS West partial deployment resumes once at the saved tick
+PASS West deployment opens the original door, inventory and careers intact
+PASS West saved camp accepts physical deliveries through the same door
+PASS East packed wagon reserves one clearing without work orders
+PASS East repeated founding input cannot duplicate settlers
+PASS East partial deployment resumes once at the saved tick
+PASS East deployment opens the original door, inventory and careers intact
+PASS East saved camp accepts physical deliveries through the same door
+PASS A v1 quick-start save without wagon fields remains founded
+PASS Corrupt founding timer cannot replace a live session
+PASS An unclaimed visit waits. No non-Scout or hidden encounter can be targeted
+PASS Scout claims known path
+PASS Reassignment transfers one marker after load
+PASS Destination physically visited
+PASS Selected Scout replaces the old visit
+PASS Inaccessible camp footprint stops after three attempts. Retry and cancel are safe
+PASS A pair of Scouts divide a widening circle
+PASS Survey sectors and coverage restored
+MEASURE West circle r26, 2121 cells, 0 missed, tick 587, Area explored • 100%
+PASS All reachable pockets observed under fog
+PASS Loss releases the marker
+PASS West solo Scout leaves occluded viewpoints and finishes after reload
+MEASURE West sealed circle failures 3, claims 0, plans 22
+PASS Two blocked Scouts reach the retry limit together
+PASS An explicit retry can restore the pair
+PASS After the route opens the same circle can finish
+PASS An unclaimed visit waits. No non-Scout or hidden encounter can be targeted
+PASS Scout claims known path
+PASS Reassignment transfers one marker after load
+PASS Destination physically visited
+PASS Selected Scout replaces the old visit
+PASS Inaccessible camp footprint stops after three attempts. Retry and cancel are safe
+PASS A pair of Scouts divide a widening circle
+PASS Survey sectors and coverage restored
+MEASURE East circle r26, 2121 cells, 0 missed, tick 448, Area explored • 100%
+PASS All reachable pockets observed under fog
+PASS Loss releases the marker
+PASS East solo Scout leaves occluded viewpoints and finishes after reload
+MEASURE East sealed circle failures 3, claims 0, plans 22
+PASS Two blocked Scouts reach the retry limit together
+PASS An explicit retry can restore the pair
+PASS After the route opens the same circle can finish
+PASS West Free closes on Chest at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS West Free closes on Crypt at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Chest directive accepted
+PASS West Investigate closes on Chest at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Crypt directive accepted
+PASS West Investigate closes on Crypt at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Chest directive accepted
+PASS West Sweep closes on Chest at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Crypt directive accepted
+PASS West Sweep closes on Crypt at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS East Free closes on Chest at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS East Free closes on Crypt at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Chest directive accepted
+PASS East Investigate closes on Chest at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Crypt directive accepted
+PASS East Investigate closes on Crypt at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Chest directive accepted
+PASS East Sweep closes on Chest at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Visible Crypt directive accepted
+PASS East Sweep closes on Crypt at 4x without spending or choosing
+PASS Deferred site and XP survive restore
+PASS One interaction reward after reloading
+PASS Explicit sweep and single credit persist
+PASS Overlapping decisions can be deferred and answered out of order
+PASS Sight alone never opens a Scout Report
+PASS Report linked to the actual observer, site and tick
+PASS Ada reports the exact housing and food shortfall
+PASS Persist the report ID and visibility without recapturing a loaded world
+PASS A deferred case releases its Scout at no cost
+PASS Deferred evidence and original time survive a round trip
+PASS Mismatched site cannot accept a stale confirmation
+PASS An older choice without a view remains answerable exactly once
+PASS A ridge hides an approach even within the faction sight circle
+PASS Losing the key between report and confirmation prevents entry
+PASS One explicit relic choice closes the crypt report
+PASS Unseen deposits give no work or tooltip
+PASS A Scout records the deposit and its access for the faction
+PASS Deposit memory survives leaving sight and reloading
+PASS Unreachable fish and deer are skipped while the connected food patch is productive
+PASS Twelve valid trios with exactly one known at the start
+PASS Three finite bushes exhaust separately and retire assignments
+PASS An unseen trio does not wake a Harvester
+PASS A Scout wakes the same Harvester without reassignment and a real delivery pays once
+MEASURE West berries exhausted at 144 delivered. Recovered to 152 at 225.6s
+PASS Unseen deposits give no work or tooltip
+PASS A Scout records the deposit and its access for the faction
+PASS Deposit memory survives leaving sight and reloading
+PASS Unreachable fish and deer are skipped while the connected food patch is productive
+PASS Twelve valid trios with exactly one known at the start
+PASS Three finite bushes exhaust separately and retire assignments
+PASS An unseen trio does not wake a Harvester
+PASS A Scout wakes the same Harvester without reassignment and a real delivery pays once
+MEASURE East berries exhausted at 144 delivered. Recovered to 152 at 292.1s
+PASS West a real tree blocks normal placement. Clearing is explicit
+PASS Builder alone cannot clear or charge the plot
+PASS West clearing activity reflects the new Lumber crew even while paused
+PASS Partial tree stands. Reservations remain exclusive
+PASS Partial cut and plan restored
+PASS West the final cut removes the last blocker from the Builder's readout immediately
+PASS Felling unblocks the terrain before cargo reaches storage
+PASS Depletion and open terrain survive load
+PASS Tree-blocked land becomes a functional shed after delivery and revalidation
+MEASURE West tree #13 at 14, 77 yield 24 to 16 to 0, 1 blockers, completed at 60.8s
+PASS Removing a building exposes the cleared floor. Clearing respects other restrictions
+PASS East a real tree blocks normal placement. Clearing is explicit
+PASS Builder alone cannot clear or charge the plot
+PASS East clearing activity reflects the new Lumber crew even while paused
+PASS Partial tree stands. Reservations remain exclusive
+PASS Partial cut and plan restored
+PASS East the final cut removes the last blocker from the Builder's readout immediately
+PASS Felling unblocks the terrain before cargo reaches storage
+PASS Depletion and open terrain survive load
+PASS Tree-blocked land becomes a functional shed after delivery and revalidation
+MEASURE East tree #0 at 146, 83 yield 24 to 16 to 0, 1 blockers, completed at 64.5s
+PASS Removing a building exposes the cleared floor. Clearing respects other restrictions
+PASS Only miners set priorities. Fishing uses Harvester
+PASS West miner waits while Harvester starts work, no credit before delivery
+PASS One physical stone batch debited. Changing priority keeps the cargo
+PASS Miner credit survives a change to Harvester and reload
+PASS Gold priority selects gold. The treasury waits for physical delivery
+PASS Auto finishes both finite deposits, exactly once
+MEASURE West stone 15, gold 13, mining XP 56, deliveries 4
+PASS Only miners set priorities. Fishing uses Harvester
+PASS East miner waits while Harvester starts work, no credit before delivery
+PASS One physical stone batch debited. Changing priority keeps the cargo
+PASS Miner credit survives a change to Harvester and reload
+PASS Gold priority selects gold. The treasury waits for physical delivery
+PASS Auto finishes both finite deposits, exactly once
+MEASURE East stone 15, gold 13, mining XP 56, deliveries 4
+PASS One XP at a time conserves all 37 points through delivery splits and reloads
+PASS West hidden Fisher offers no task
+PASS West missing equipment explains blocked Fisher
+PASS West lost fishing approach releases its reservation and grants nothing
+PASS West Fisher uses one reachable position with no contested harvest
+PASS A sealed catch debits the real source only
+PASS West method survives a job change, haul and reload
+PASS West finite Fisher deliveries reconcile through the final small batch
+MEASURE West Fisher at 56, 71, 17 delivered, 3 trips, 34 XP, 129.8s
+PASS West hidden Hunter offers no task
+PASS West missing equipment explains blocked Hunter
+PASS West Hunter uses one reachable position with no contested harvest
+PASS A sealed catch debits the real source only
+PASS West method survives a job change, haul and reload
+PASS West escaped deer give no cargo or credit (cooldown 80, remaining 9 after 8, carried 0, delivered 8, XP 16)
+PASS West finite Hunter deliveries reconcile through the final small batch
+MEASURE West Hunter at 21, 56, 17 delivered, 3 trips, 34 XP, 100.6s
+PASS West Harvester takes a wild job during fixed growth
+PASS West same Harvester returns to a ripe field and deposits both methods
+PASS West migrate expanded roster, history, hero practice, load and route exactly once
+PASS West second load never splits practice again
+PASS West repeated migration rejected
+PASS West original food consignment pays exactly once after migration
+PASS East hidden Fisher offers no task
+PASS East missing equipment explains blocked Fisher
+PASS East lost fishing approach releases its reservation and grants nothing
+PASS East Fisher uses one reachable position with no contested harvest
+PASS A sealed catch debits the real source only
+PASS East method survives a job change, haul and reload
+PASS East finite Fisher deliveries reconcile through the final small batch
+MEASURE East Fisher at 104, 89, 17 delivered, 3 trips, 34 XP, 139.0s
+PASS East hidden Hunter offers no task
+PASS East missing equipment explains blocked Hunter
+PASS East Hunter uses one reachable position with no contested harvest
+PASS A sealed catch debits the real source only
+PASS East method survives a job change, haul and reload
+PASS East escaped deer give no cargo or credit (cooldown 80, remaining 9 after 8, carried 0, delivered 8, XP 16)
+PASS East finite Hunter deliveries reconcile through the final small batch
+MEASURE East Hunter at 139, 104, 17 delivered, 3 trips, 34 XP, 114.0s
+PASS East Harvester takes a wild job during fixed growth
+PASS East same Harvester returns to a ripe field and deposits both methods
+PASS East migrate expanded roster, history, hero practice, load and route exactly once
+PASS East second load never splits practice again
+PASS East repeated migration rejected
+PASS East original food consignment pays exactly once after migration
+PASS West trial prices and two independent facility locks
+PASS Granary is food-only
+MEASURE West Granary 16, 78 12 matched deliveries, food 96/96, steps 6.50/0.58, seconds 3.35/0.29
+PASS Granary shortens actual steps and pickup-to-deposit time across the same number of loads
+PASS A completed Granary closes once
+PASS Granary loss preserves cargo without a refund
+PASS Infertile ground explicitly rejected
+PASS A real planting starts the clock without paying food
+PASS West waiting Harvester shows the field countdown each tick through ripening without prepayment
+PASS Unattended crops wait, including across reload
+PASS Farm repeats with one exclusive field and local food delivery
+PASS Losing the Farm retires the field ticket
+PASS Grain already in transit survives field loss
+PASS Known mineral access is reported and no mineral prerequisite blocks the first site
+PASS Lost Excavation Site reroutes a loaded miner
+PASS Cottage unlocks melee. Archery also needs a shed
+PASS Archery can come first
+PASS Military blueprint refunds exactly once across reload
+PASS All seven projects funded by physical deliveries, only three depots
+MEASURE West all seven projects, 654 wood spent, 41 farm food, 16 stone
+PASS East trial prices and two independent facility locks
+PASS Granary is food-only
+MEASURE East Granary 140, 86 12 matched deliveries, food 96/96, steps 10.50/1.50, seconds 5.35/0.85
+PASS Granary shortens actual steps and pickup-to-deposit time across the same number of loads
+PASS A completed Granary closes once
+PASS Granary loss preserves cargo without a refund
+PASS Infertile ground explicitly rejected
+PASS A real planting starts the clock without paying food
+PASS East waiting Harvester shows the field countdown each tick through ripening without prepayment
+PASS Unattended crops wait, including across reload
+PASS Farm repeats with one exclusive field and local food delivery
+PASS Losing the Farm retires the field ticket
+PASS Grain already in transit survives field loss
+PASS Known mineral access is reported and no mineral prerequisite blocks the first site
+PASS Lost Excavation Site reroutes a loaded miner
+PASS Cottage unlocks melee. Archery also needs a shed
+PASS Archery can come first
+PASS Military blueprint refunds exactly once across reload
+PASS All seven projects funded by physical deliveries, only three depots
+MEASURE East all seven projects, 654 wood spent, 41 farm food, 16 stone
+MEASURE West pantry 0, first food 10.5s, consumed 0, missed 2
+PASS West first delivery and consumption with 0 food at founding
+MEASURE West pantry 8, first food 10.5s, consumed 2, missed 0
+PASS West first delivery and consumption with 8 food at founding
+PASS Pantry alone cannot admit a family
+PASS Exactly fifteen servings for five residents over a minute
+PASS A food and housing shortfall preserves the choice, Scout XP and all inventory
+PASS Finished Cottage allows intake without auto-enrollment
+PASS Decline closes the case without charging food or gold
+PASS Blocked arrival is atomic
+PASS Three arrivals with one 36-food charge and one discovery credit
+PASS Three distinct idle people at accessible arrival points persist. Replay has no effects
+PASS Eight mouths count once without background XP
+PASS New people work immediately. Lost housing prevents intake without eviction
+PASS Expanded roster and career choices survive reload after housing loss
+MEASURE West group 8, stock 60 to 24, 8 residents, 8 controllable, 24 meals over 60 s, 3 new careers
+MEASURE East pantry 0, first food 12.5s, consumed 0, missed 3
+PASS East first delivery and consumption with 0 food at founding
+MEASURE East pantry 8, first food 12.5s, consumed 3, missed 0
+PASS East first delivery and consumption with 8 food at founding
+PASS Pantry alone cannot admit a family
+PASS Exactly fifteen servings for five residents over a minute
+PASS A food and housing shortfall preserves the choice, Scout XP and all inventory
+PASS Finished Cottage allows intake without auto-enrollment
+PASS Decline closes the case without charging food or gold
+PASS Blocked arrival is atomic
+PASS Three arrivals with one 36-food charge and one discovery credit
+PASS Three distinct idle people at accessible arrival points persist. Replay has no effects
+PASS Eight mouths count once without background XP
+PASS New people work immediately. Lost housing prevents intake without eviction
+PASS Expanded roster and career choices survive reload after housing loss
+MEASURE East group 9, stock 60 to 24, 8 residents, 8 controllable, 24 meals over 60 s, 3 new careers
+PASS Five founders fill the initial beds
+PASS No order before founding
+PASS 39 gold is insufficient
+PASS 57 food is insufficient
+PASS 40 gold and 40 food in escrow with 18 food remaining, a single bed held and no new demand yet
+PASS Halfway save keeps the admission key, paid terms and potential
+PASS Cancellation releases only the outstanding payment and bed
+PASS A cancellation cannot reroll an applicant
+PASS A stale cancellation cannot affect a new reservation
+PASS Coverage is checked again at the gate
+PASS Supply recovery creates the original applicant exactly once
+PASS Reloaded admission neither repeats nor earns idle XP
+PASS Paid resident earns only real work credit
+PASS Blocked gate retains the pending order at the exact boundary
+PASS An open gate admits one resident to a safe tile
+PASS Completed transaction round trips exactly
+PASS Altered food amount rejected
+PASS Changed candidate rejected
+PASS Unknown admission rejected
+PASS Escrow duplication rejected
+PASS Illegal progress rejected
+PASS West a queued bed blocks a family of three in an eight-person camp
+PASS Cottage loss evicts nobody
+PASS An unhoused arrival waits without another charge
+PASS Rehousing resumes the exact candidate after save and reload
+PASS West paid idle arrival enters Melee without a civilian commitment
+PASS West Melee arrival walks to the correct yard and completes 399 ticks
+PASS West paid Melee reload reproduces one graduation without inventing practice or losing identity
+PASS West paid idle arrival enters Archer without a civilian commitment
+PASS West Archer arrival walks to the correct yard and completes 399 ticks
+PASS West paid Archer reload reproduces one graduation without inventing practice or losing identity
+PASS Family quote includes a queued bed and all nine mouths
+PASS Rescue costs only food and does not spend or replace a paid ticket
+PASS Concurrent admission retains all four distinct arrivals and one quoted price
+MEASURE West rescue plus admission, population 9, welcome 36 food, paid 40 gold and 40 food, candidate Greta potential 78
+PASS Quick discovery does not end commitment
+PASS Founder switches to the known vein at five minutes
+PASS West founder reassignment funds forty gold with camp storage and no windfall
+MEASURE West five founders only, 40 gold delivered by 502.7s, 80 Mining XP, 0 structures
+PASS East a queued bed blocks a family of three in an eight-person camp
+PASS Cottage loss evicts nobody
+PASS An unhoused arrival waits without another charge
+PASS Rehousing resumes the exact candidate after save and reload
+PASS East paid idle arrival enters Melee without a civilian commitment
+PASS East Melee arrival walks to the correct yard and completes 399 ticks
+PASS East paid Melee reload reproduces one graduation without inventing practice or losing identity
+PASS East paid idle arrival enters Archer without a civilian commitment
+PASS East Archer arrival walks to the correct yard and completes 399 ticks
+PASS East paid Archer reload reproduces one graduation without inventing practice or losing identity
+PASS Family quote includes a queued bed and all nine mouths
+PASS Rescue costs only food and does not spend or replace a paid ticket
+PASS Concurrent admission retains all four distinct arrivals and one quoted price
+MEASURE East rescue plus admission, population 9, welcome 36 food, paid 40 gold and 40 food, candidate Greta potential 78
+PASS Quick discovery does not end commitment
+PASS Founder switches to the known vein at five minutes
+PASS East founder reassignment funds forty gold with camp storage and no windfall
+MEASURE East five founders only, 40 gold delivered by 514.6s, 80 Mining XP, 0 structures
+PASS Observation requires a founded settlement
+PASS West B38 name, price, labor and Builder requirement
+PASS Unfunded observation has no milestone
+PASS No remote sight during construction
+PASS West crest visible, terrain behind it occluded, no claims or storage
+PASS West same tower sees across a clear horizon inside its trial radius
+PASS Both completed structures contribute sight
+PASS Reload reproduces exact overlapping vision
+PASS Removing one tower preserves its receipt, other observers and memory
+PASS Only unobserved terrain returns to fog
+PASS Destroying the final tower retains explored memory, camp sight and the milestone
+PASS Legacy completed receipts retain milestones after reload
+PASS A rebuild is paid separately
+MEASURE West tower 95 wood, 312 labor ticks after first increment, 833 visible with ridge, 177 returned to memory after one removal, 148 distant visible on either tower
+PASS East B38 name, price, labor and Builder requirement
+PASS Unfunded observation has no milestone
+PASS No remote sight during construction
+PASS East crest visible, terrain behind it occluded, no claims or storage
+PASS East same tower sees across a clear horizon inside its trial radius
+PASS Both completed structures contribute sight
+PASS Reload reproduces exact overlapping vision
+PASS Removing one tower preserves its receipt, other observers and memory
+PASS Only unobserved terrain returns to fog
+PASS Destroying the final tower retains explored memory, camp sight and the milestone
+PASS Legacy completed receipts retain milestones after reload
+PASS A rebuild is paid separately
+MEASURE East tower 95 wood, 312 labor ticks after first increment, 814 visible with ridge, 177 returned to memory after one removal, 141 distant visible on either tower
+PASS Wagon cannot upgrade
+PASS West original camp, independent level, no second hub
+PASS Rebuilding one type cannot advance a level
+PASS First Cottage plus repeated sheds is level 2
+PASS Cottage plus tower plus shed unlocks the upgrade without applying the discount
+PASS Demolition removes current benefits but preserves settlement level
+PASS Legacy completion receipts restore milestones, no upgrade before affordability
+PASS Inaccessible upgrade rejects before payment
+PASS One reservation and a separate reachable workplace, no expanded footprint
+PASS No timer completion while Builder is absent, loaded trips continue
+PASS Cancelled upgrade refunds once and cannot remove the original camp
+PASS Assigning a Builder permits a new upgrade
+PASS Physical labor persists
+PASS Begin a full-price admission before upgrading
+PASS Upgrade preserves the in-flight quote, route and depot while future prices change
+PASS Completed upgrade cannot be repeated, removed or placed in the field
+PASS West original terms True tier 1, 40 and 40, deliveries +56 wood and +40 food, quote 53, store Keep, food worker Gathering berries
+PASS Next confirmation pays the lower price
+PASS Both receipts balance with distinct quoted tiers, one completed upgrade
+PASS Reject a saved upgrade occupying the hauling door
+MEASURE West Keep, settlement level 3, tier 2, 360 wood, receipts 40 and 32, 7 residents
+PASS East original camp, independent level, no second hub
+PASS Rebuilding one type cannot advance a level
+PASS First Cottage plus repeated sheds is level 2
+PASS Cottage plus tower plus shed unlocks the upgrade without applying the discount
+PASS Demolition removes current benefits but preserves settlement level
+PASS Legacy completion receipts restore milestones, no upgrade before affordability
+PASS Inaccessible upgrade rejects before payment
+PASS One reservation and a separate reachable workplace, no expanded footprint
+PASS No timer completion while Builder is absent, loaded trips continue
+PASS Cancelled upgrade refunds once and cannot remove the original camp
+PASS Assigning a Builder permits a new upgrade
+PASS Physical labor persists
+PASS Begin a full-price admission before upgrading
+PASS Upgrade preserves the in-flight quote, route and depot while future prices change
+PASS Completed upgrade cannot be repeated, removed or placed in the field
+PASS East original terms True tier 1, 40 and 40, deliveries +48 wood and +32 food, quote 53, store Heartwood Sanctuary, food worker Walking to berries
+PASS Next confirmation pays the lower price
+PASS Both receipts balance with distinct quoted tiers, one completed upgrade
+PASS Reject a saved upgrade occupying the hauling door
+MEASURE East Heartwood Sanctuary, settlement level 3, tier 2, 360 wood, receipts 40 and 32, 7 residents
+PASS West standard starting roles cannot bypass training
+PASS Archery opens independently. Two tuition reservations with cargo retained
+PASS Distinct drill places after exactly one productive delivery
+PASS Voluntary cancellation releases exactly one fee
+PASS Training progress and fee persist. No early qualification
+PASS Exactly four hundred drill ticks. Civilian history, XP and rank stay separate
+PASS Graduates stay in service
+PASS Both completed buildings can train concurrently
+PASS Range loss refunds only its own active trainee and restores the job
+PASS Both paths qualify. No service rewards or training at a removed range
+PASS Switching work during a course refunds once
+MEASURE West paid courses 2, training spend 80, construction spend 384, held 0
+PASS East standard starting roles cannot bypass training
+PASS Archery opens independently. Two tuition reservations with cargo retained
+PASS Distinct drill places after exactly one productive delivery
+PASS Voluntary cancellation releases exactly one fee
+PASS Training progress and fee persist. No early qualification
+PASS Exactly four hundred drill ticks. Civilian history, XP and rank stay separate
+PASS Graduates stay in service
+PASS Both completed buildings can train concurrently
+PASS Range loss refunds only its own active trainee and restores the job
+PASS Both paths qualify. No service rewards or training at a removed range
+PASS Switching work during a course refunds once
+MEASURE East paid courses 2, training spend 80, construction spend 384, held 0
+PASS Maximum aptitude alone grants nothing
+PASS 100 Chopping plus 50 Mining gives 18 Strength, 6 Agility, 6 Constitution, 2 Dexterity
+PASS Four food methods contribute once. Strength takes the tie ahead of Agility
+PASS All eight trades reach the total cap after per-stat caps
+PASS Available headroom limits every attribute
+PASS One free attribute cannot take more than 25 points
+PASS Stable attribute ID breaks remainder ties
+PASS Preview, wrong ID, enrollment and cancellation grant no award
+PASS Begin melee on the same individual
+PASS No premature graduation
+PASS Single event with exact civilian snapshot, bonuses and independent zero military XP
+PASS Inherited attributes cannot inflate historical civilian skill
+PASS Reserve duty closes the civilian record and all civilian order paths
+PASS Military command and reclassification remain available
+PASS Second class, command and hero title cannot pay again
+PASS Receipt and military XP survive a second reload
+PASS Altered or replayed conversion receipts rejected
+PASS A hired military record has no path to civilian work
+PASS Hired soldiers cannot receive civilian inheritance
+PASS West melee route independent of ranged and the shed
+PASS Idle founder can enroll immediately with no invented output estimate
+PASS Late cancellation releases a single fee without inheritance
+PASS West working forecast uses measured deposits and counts the other available Lumberjack
+PASS Last receipt settled exactly once
+PASS Yard loss returns worker with original attributes and tuition once
+PASS Final pre-graduation state holds only the quoted tuition
+PASS Melee tuition and inherited attributes commit together
+PASS Reload after graduation cannot spend twice
+MEASURE West paid melee tuition 40, award 4/2/1/0/0/0, previous civilian XP 432, military XP 0
+PASS Stale cargo quote cannot authorize a changed bonus
+PASS Revised quote waits across reload and is accepted once
+PASS Actual archer inheritance matches the refreshed quote
+MEASURE West re-confirmation at delivery, 3/1/1/0/0/0 to 3/2/1/0/0/0
+PASS East melee route independent of ranged and the shed
+PASS Idle founder can enroll immediately with no invented output estimate
+PASS Late cancellation releases a single fee without inheritance
+PASS East working forecast uses measured deposits and counts the other available Lumberjack
+PASS Last receipt settled exactly once
+PASS Yard loss returns worker with original attributes and tuition once
+PASS Final pre-graduation state holds only the quoted tuition
+PASS Melee tuition and inherited attributes commit together
+PASS Reload after graduation cannot spend twice
+MEASURE East paid melee tuition 40, award 4/2/1/0/0/0, previous civilian XP 448, military XP 0
+PASS Stale cargo quote cannot authorize a changed bonus
+PASS Revised quote waits across reload and is accepted once
+PASS Actual archer inheritance matches the refreshed quote
+MEASURE East re-confirmation at delivery, 3/1/1/0/0/0 to 3/2/1/0/0/0
+PASS West V4 Carrier exact prices, population, clock and no retroactive lock
+PASS West Carrier every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+PASS Only new productive effort qualifies on a grandfathered record
+MEASURE V4 West Carrier, tick 3534, 0 prior courses, 0 prior graduates, cargo 8, held 0
+PASS West V4 During exact prices, population, clock and no retroactive lock
+PASS West During every record grandfathered once, original file unchanged
+PASS Old course is resumable through the last pre-graduation tick
+PASS Grandfathered drill graduates once with no retroactive award
+MEASURE V4 West During, tick 3803, 0 prior courses, 0 prior graduates, cargo 0, held 40
+PASS West V4 Reserve exact prices, population, clock and no retroactive lock
+PASS West Reserve every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 West Reserve, tick 4003, 1 prior courses, 1 prior graduates, cargo 0, held 0
+PASS West V4 Returned exact prices, population, clock and no retroactive lock
+PASS West Returned every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+MEASURE V4 West Returned, tick 4095, 1 prior courses, 1 prior graduates, cargo 8, held 0
+PASS West V4 Historical exact prices, population, clock and no retroactive lock
+PASS West Historical every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 West Historical, tick 4496, 2 prior courses, 2 prior graduates, cargo 0, held 0
+PASS East V4 Carrier exact prices, population, clock and no retroactive lock
+PASS East Carrier every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+PASS Only new productive effort qualifies on a grandfathered record
+MEASURE V4 East Carrier, tick 3812, 0 prior courses, 0 prior graduates, cargo 8, held 0
+PASS East V4 During exact prices, population, clock and no retroactive lock
+PASS East During every record grandfathered once, original file unchanged
+PASS Old course is resumable through the last pre-graduation tick
+PASS Grandfathered drill graduates once with no retroactive award
+MEASURE V4 East During, tick 4074, 0 prior courses, 0 prior graduates, cargo 0, held 40
+PASS East V4 Reserve exact prices, population, clock and no retroactive lock
+PASS East Reserve every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 East Reserve, tick 4274, 1 prior courses, 1 prior graduates, cargo 0, held 0
+PASS East V4 Returned exact prices, population, clock and no retroactive lock
+PASS East Returned every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+MEASURE V4 East Returned, tick 4373, 1 prior courses, 1 prior graduates, cargo 8, held 0
+PASS East V4 Historical exact prices, population, clock and no retroactive lock
+PASS East Historical every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 East Historical, tick 4793, 2 prior courses, 2 prior graduates, cargo 0, held 0
+PASS Actual V5 Windows file keeps half the timer and the new practice ledger
+PASS V5 continuation and the rewritten save unlock at 300 seconds with identical results
+PASS A current V6 file with missing service records is never remigrated
+PASS Ambiguous command history retained and flagged, never silently converted
+PASS Interrupted write leaves the previous file and separate slots intact
+PASS Recovery from the physical backup reproduces exactly one graduation
+PASS Truncated current slot does not silently revert to an earlier campaign
+PASS  1200 simulated seconds, 200 inventory audits, 15 role changes, 24 blueprints, 23 built, 20 cancellations or removals, 15 reloads, 6 choices, 25045 explored, 1797 wood, 466 food

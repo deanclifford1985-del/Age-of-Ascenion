@@ -1,0 +1,13 @@
+12 passed, 0 failed. Prescribed legs from start via outer lanes or center, then opposite start. Fog routes target up to eight known cells ahead.
+PASS  Fog / W to E / z=80: goal True, wet deck steps 22, center steps 17, cost 1437, ideal 27.63s, orders 17, site stops 1
+PASS  Fog / E to W / z=80: goal True, wet deck steps 22, center steps 17, cost 1437, ideal 27.63s, orders 17, site stops 1
+PASS  Fog / W to E / z=116: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 26, site stops 1
+PASS  Fog / E to W / z=116: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 25, site stops 1
+PASS  Fog / W to E / z=44: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 25, site stops 1
+PASS  Fog / E to W / z=44: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 26, site stops 1
+PASS  QA  / W to E / z=80: goal True, wet deck steps 22, center steps 17, cost 1437, ideal 27.63s, orders 4, site stops 1
+PASS  QA  / E to W / z=80: goal True, wet deck steps 22, center steps 17, cost 1437, ideal 27.63s, orders 4, site stops 1
+PASS  QA  / W to E / z=116: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 4, site stops 1
+PASS  QA  / E to W / z=116: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 4, site stops 1
+PASS  QA  / W to E / z=44: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 4, site stops 1
+PASS  QA  / E to W / z=44: goal True, wet deck steps 7, center steps 0, cost 2440, ideal 46.92s, orders 4, site stops 1

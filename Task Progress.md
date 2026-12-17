@@ -24,15 +24,15 @@
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
 | [7. M1B step 6 · Roster and saves](#phase-7) | 10 | 0 | 0 |
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 2 |
-| [9. Crownmere balance and player review](#phase-9) | 4 | 1 | 5 |
+| [9. Crownmere balance and player review](#phase-9) | 5 | 1 | 4 |
 | [10. Population and settlement expansion](#phase-10) | 14 | 0 | 1 |
 | [11. Art and presentation](#phase-11) | 30 | 0 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 5 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **156 tasks** | **130** | **2** | **24** |
+| **156 tasks** | **131** | **2** | **23** |
 
-**Of the 24 tasks yet to start, 17 are waiting on earlier work and 7 have no open prerequisite.**
+**Of the 23 tasks yet to start, 17 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -170,7 +170,7 @@ The Windows package opens directly into the settlement. The M1A standalone explo
 
 ## 9. Crownmere balance and player review
 
-The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. Additional player decisions and maps are needed before changing balance.
+The [current delivery tests](Review/Production/ConsolidatedM1B/Evidence/Hauling/README.md) and [earlier paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. The trial decision keeps the current settings. Wider balance changes still need player sessions and more maps.
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
@@ -179,9 +179,9 @@ The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. 
 | 9.3 | <a name="task-9-3"></a>Track [full 24-wood recovery](Review/Production/PlaytestCorrections/Evidence/Balance/Investment.csv), queues and depletion at 180 and 600 seconds. | Completed | — |
 | 9.4 | <a name="task-9-4"></a>Compare [single and paired Scouts](Review/Production/PlaytestCorrections/Evidence/Balance/Scouts.csv), first choices, coverage and worker XP on both banks. | Completed | — |
 | 9.5 | <a name="task-9-5"></a>Play both starts under fog. Record when players choose the island, bypasses or alternative settlement sites. | Not started | — |
-| 9.6 | <a name="task-9-6"></a>Decide whether to change the shed cost, worker timing or store selection using the measured results. | Not started | — |
+| 9.6 | <a name="task-9-6"></a>[Trial decision](Review/Production/ConsolidatedM1B/Evidence/Hauling/README.md) keeps the 24-wood shed, job timing and reachable storage choices. Well-placed sheds netted 288 wood west and 216 east in ten minutes. Poor placement cost 24 on either bank. | Completed | — |
 | 9.7 | <a name="task-9-7"></a>Review Scout progression and island incentives against exploration choices. | Not started | [9.5](#task-9-5) |
-| 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [9.1](#task-9-1), [9.6](#task-9-6), [9.7](#task-9-7) |
+| 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [9.1](#task-9-1), [9.7](#task-9-7) |
 | 9.9 | <a name="task-9-9"></a>Provide [west and east practice sessions](Review/Production/PlayReview/README.md#first-play), separate saves and optional F8 reports for the offline worksheet. Verify both starts with scripted input. | Completed | — |
 | 9.10 | <a name="task-9-10"></a>Measure six wagon openings and reloads plus no-mining and delayed-enrollment controls. Compare one paid resident entering service immediately, working for five minutes or remaining in civilian work. | In progress | — |
 
@@ -189,7 +189,7 @@ The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. 
 
 ## 10. Population and settlement expansion
 
-The current playtest consumes food, checks beds and admits a discovered family as three people. Ordinary outside recruitment, fishing and the Keep upgrade remain separate.
+The current settlement supports paid Gold + Food recruitment at camp, family rescues for food, Harvester fishing, housing, mining and Builder-led Keep upgrades. Hiring an outside military group remains future work.
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
@@ -204,7 +204,7 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 10.9 | <a name="task-10-9"></a>Reserve a discovered shore and bring catches to food storage. Verify missing tackle, route loss, competition, exhaustion and partial final catches on both banks. | Completed | — |
 | 10.10 | <a name="task-10-10"></a>Assign a Miner to Auto, Stone or Gold. Exhaust finite deposits and account for delivered stone and treasury gold. | Completed | — |
 | 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
-| 10.12 | <a name="task-10-12"></a>[Cross-bank regression](Review/Production/ConsolidatedM1B/Evidence/Regression/README.md) passed 751 simulation assertions, 32 EditMode tests, both courses, commitment and storage checks. Rechecked all 208 HUD views after repairing a clipped hint. Retain the earlier [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt). | Completed | — |
+| 10.12 | <a name="task-10-12"></a>[Cross-bank regression](Review/Production/ConsolidatedM1B/Evidence/Regression/README.md) and [754 simulation checks](Review/Production/ConsolidatedM1B/Evidence/Determinism/README.md) include both courses, commitments, storage and 208 HUD views. Fixed a clipped hint, a half-tile sight discrepancy and a late worker retry. The original [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt) remain available. | Completed | — |
 | 10.13 | <a name="task-10-13"></a>Future military hiring is separate from rescued families and paid camp settlers. The earlier [606775b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/606775b) forecast is historical. Its automatic purchases and outside hiring rules are retired. | Not started | — |
 | 10.14 | <a name="task-10-14"></a>Verify five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
 | 10.15 | <a name="task-10-15"></a>Use one [Harvester](Docs/M1B/JOB_SKILLS.md) assignment for berries, crops, deer and fish. Preserve method history, XP, routes, claims and load identity under [migration](#food-migration). | Completed | — |
@@ -312,13 +312,15 @@ The Scout work depended on the existing roles, job queue and fog. Shared observa
 
 ## Verification notes
 
+**Simulation checks** · [754 checks and stress test](Review/Production/ConsolidatedM1B/Evidence/Determinism/Extended.txt) · [Visibility, movement and retry timing](Review/Production/ConsolidatedM1B/Evidence/Determinism/README.md) · [M1A sandbox regression](Review/Production/ConsolidatedM1B/Evidence/Survey/README.md)
+
 **Job ranking** · [Current roster](Review/Production/ConsolidatedM1B/Evidence/Ranking/Ranked.png) · [720p at 85%](Review/Production/ConsolidatedM1B/Evidence/Ranking/Minimum.png) · [Skills and method availability](Review/Production/ConsolidatedM1B/Evidence/Ranking/Scores.png). [Rendering checks](Review/Production/ConsolidatedM1B/Evidence/Ranking/Readability.csv) cover four resolutions, four scales and twelve views on the same camera and save. [720p](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-720.txt) and [1080p](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-1080.txt) passed 134 input checks each.
 
 <a name="food-migration"></a>**Food migration** · [Harvester tests](Assets/LivingSettlement/Editor/QAFood.cs) cover two banks, four methods and one XP at a time. The [older-save checks](Tools/SettlementChecks/LegacyTrials.cs) used four V2 campaigns and two V3 campaigns generated with 9870aa3. The six-person V3 settlements kept all 144 west and 112 east food XP. Both kept a Gatherer reservation and paid a Farmer’s eight grain once after reassignment. The new V4 slot leaves older slots intact.
 
-**Current player** · [Build bdc2dfd](Review/Production/PlaytestCorrections/README.md#windows-playtest) · `Builds/Crownmere-Playtest/Windows/Age of Ascension/Age of Ascension.exe` · [Gameplay and logs](Review/Production/PlaytestCorrections/README.md#verification)
+**Earlier corrections player** · [Build bdc2dfd](Review/Production/PlaytestCorrections/README.md#windows-playtest) · `Builds/Crownmere-Playtest/Windows/Age of Ascension/Age of Ascension.exe` · [Gameplay and logs](Review/Production/PlaytestCorrections/README.md#verification)
 
-The [current measurements](Review/Production/PlaytestCorrections/README.md#delivery-comparisons) include both banks. The previous interface and baseline below are historical. Finite yields, patch placement, active demand and Scout routing have since changed.
+The [earlier measurements](Review/Production/PlaytestCorrections/README.md#delivery-comparisons) include both banks. The previous interface and baseline below are historical. Finite yields, patch placement, active demand and Scout routing have since changed.
 
 **Earlier UI player** · [Source deb0caa](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/deb0caa43944672734010b12e7222e090f8be452) · [Windows verification](Review/Production/CrownmereUI/README.md#verification) · [Matched captures](Review/Production/CrownmereUI/README.md#screen-coverage) · [Gameplay tests](Review/Production/CrownmereUI/Evidence/Controls/Normal.txt)
 

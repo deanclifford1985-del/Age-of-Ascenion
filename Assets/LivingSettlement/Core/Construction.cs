@@ -314,7 +314,7 @@ namespace Ascension.Settlers
             Log(p, $"{DisplayName(t.facility)} opened at {Tile(t.cell)}");
             ReleaseWork(p);
             p.work = Work.Planning;
-            p.due = clock + .2f;
+            p.due = (ticks+2)/(float)TicksPerSecond;
             if(t.facility==Facility.Keep){WakeBuilders();visualRevision++;}
             else StorageChanged();
         }

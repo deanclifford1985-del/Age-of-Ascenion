@@ -1,0 +1,63 @@
+62 passed, 0 failed. Play mode controller calls at 0.05s steps for site walks.
+PASS  Map 1 west: minimap pan, fertility, hidden target denial and no new knowledge
+PASS  Blocked terrain refused
+PASS  Visible movement and dimmed memory
+PASS  QA allows distant paths
+PASS  Restore fog drops hidden route
+PASS  Swap and reset while moving
+PASS  Map 1 east: minimap pan, fertility, hidden target denial and no new knowledge
+PASS  Blocked terrain refused
+PASS  Visible movement and dimmed memory
+PASS  QA allows distant paths
+PASS  Restore fog drops hidden route
+PASS  Swap and reset while moving
+PASS  Map 4 west: minimap pan, fertility, hidden target denial and no new knowledge
+PASS  Blocked terrain refused
+PASS  Visible movement and dimmed memory
+PASS  QA allows distant paths
+PASS  Restore fog drops hidden route
+PASS  Swap and reset while moving
+PASS  Map 4 east: minimap pan, fertility, hidden target denial and no new knowledge
+PASS  Blocked terrain refused
+PASS  Visible movement and dimmed memory
+PASS  QA allows distant paths
+PASS  Restore fog drops hidden route
+PASS  Swap and reset while moving
+PASS  Map 12 west: minimap pan, fertility, hidden target denial and no new knowledge
+PASS  Blocked terrain refused
+PASS  Visible movement and dimmed memory
+PASS  QA allows distant paths
+PASS  Restore fog drops hidden route
+PASS  Swap and reset while moving
+PASS  Map 12 east: minimap pan, fertility, hidden target denial and no new knowledge
+PASS  Blocked terrain refused
+PASS  Visible movement and dimmed memory
+PASS  QA allows distant paths
+PASS  Restore fog drops hidden route
+PASS  Swap and reset while moving
+PASS  Changed 1 to 12 mid-step
+PASS  Refugees halt travel
+PASS  Leave without accepting and return
+PASS  Welcome three once, leave, revisit
+PASS  Ruins reached
+PASS  Beacon extends known terrain once and precludes salvage
+PASS  Inspect silver shoal with 1.5x potential
+PASS  Record shoal
+PASS  Locked crypt reached
+PASS  Crypt denies claim without a key
+PASS  Leave locked crypt, reach chest
+PASS  Take key, refuse second reward, return to crypt
+PASS  Far sight expands visibility and consumes a key
+PASS  Second chest reached
+PASS  Second crypt reached
+PASS  One relic cap
+PASS  Relics and party reset
+PASS  Chest for gold
+PASS  Leave and revisit gold chest
+PASS  Gold permanently excludes key for that chest
+PASS  Ruins for salvage
+PASS  Salvage grants exactly 35
+PASS  Fresh run for second relic type
+PASS  Return with key
+PASS  Swift step speed 74 vs 52
+PASS  No path between visible endpoints through hidden tiles
