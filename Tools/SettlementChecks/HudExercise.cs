@@ -310,7 +310,8 @@ namespace Ascension
             foreach(var person in Village.people)
             foreach(CivilianOrder command in Enum.GetValues(typeof(CivilianOrder)))
                 if(command!=CivilianOrder.AssignRole)AssertTrial(!Village.Issue(person.Id,command),"civilian order firewall");
-            Check(initial==Village.Snapshot(),"No right-click or direct civilian orders, including Scout");
+            Check(sheet==Sheet.Survey && initial==Village.Snapshot(),"Right click opens Scout choices without issuing any direct order");
+            yield return Tap("Close");
             if(living.Review!=null)
             {
                 Check(living.Review.east==Village.east,"First Play bank agrees with map");
@@ -349,9 +350,9 @@ namespace Ascension
             Check(ada.lastPaid==batch && ada.bio.xp==reward && ada.lifetimeWood==woodBefore+load && ada.trips==1,"Reloaded cargo cannot pay twice");
             yield return Tap("Role/1");
             Check(ada.bio.xp==reward && ada.bio.training[1]==reward && ada.bio.history.Last()==Job.Lumber,"Rejoining the trade retains earned XP");
-            AdvanceTo(()=>Village.wood>=24 && Village.food>0);
+            AdvanceTo(()=>Village.wood>=24 && Village.foodDelivered>0);
             yield return DrawFrame();
-            Check(Village.woodDelivered==Village.wood && Village.foodDelivered==Village.food && Village.discovered>0,"Only delivered wood and food reach stores");
+            Check(Village.woodDelivered==Village.wood && Village.FoodBalanced && Village.discovered>0,"Only delivered wood and food reach stores");
             yield return Tap("Career");
             Check(sheet==Sheet.Career && careerTab==0,"Open character overview and proficiency");
             yield return Tap("CareerTab/1");
@@ -413,6 +414,7 @@ namespace Ascension
             yield return DrawFrame();
             NonOverlapping();
             Capture("Reservation");
+            yield return Tap("Catalog");
             yield return Tap("Place");
             int otherSite=-1;
             for(int z=75;z<=87 && otherSite<0;z++)
@@ -528,7 +530,7 @@ namespace Ascension
             yield return KeyTap(Key.Escape);
             Check(Village.choices.Contains(choice) && !Modal,"Escape preserves unresolved discovery");
             yield return Tap("Discovery");
-            yield return Tap("Choose/0");
+            yield return Tap(choice.kind=="Refugees"?"Choose/1":"Choose/0");
             Check(!Modal && !Village.choices.Contains(choice) && Village.discoveries.Contains(choice.site),"Choice records the site and returns to settlement");
             AdvanceTo(()=>Village.Find(choice.person).work==Work.Exploring);
             Check(Village.Find(choice.person).Role==Job.Scout,"Scout resumes independently");

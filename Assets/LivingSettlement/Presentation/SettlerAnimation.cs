@@ -7,7 +7,7 @@ namespace Ascension
 {
     public partial class Survey
     {
-        static readonly string[] Wardrobe={ "Settler", "Lumberjack", "Gatherer", "Builder", "Ranger" };
+        static readonly string[] Wardrobe={ "Settler", "Lumberjack", "Gatherer", "Builder", "Ranger", "Farmer", "Fisher", "Miner" };
         static readonly string[] Stage={ "", "I", "II", "III", "IV" };
         bool hidePanels,hideTags;
 
@@ -122,8 +122,8 @@ namespace Ascension
             {
                 var t=Village.jobs[p.ticket];
                 Vector3 target=w.Pos(t.cell);
-                float depth=t.type==SiteType.Berries?.28f:.072f;
-                if(t.type==SiteType.Shed)
+                float depth=t.type==SiteType.Berries?.28f:t.type==SiteType.Crop?1.06f:.072f;
+                if(t.type==SiteType.Project)
                 {
                     depth=CrownYard.BenchDepth(.1f*u.height);
                     hitY=CrownYard.BenchTop/u.height;
@@ -140,12 +140,12 @@ namespace Ascension
                 }
                 face=target-point;
                 face.y=0;
-                float wanted=t.type==SiteType.Shed?.51f:t.type==SiteType.Berries?.447f:.592f;
+                float wanted=t.type==SiteType.Project?.51f:t.type==SiteType.Berries?.447f:.592f;
                 float adjust=Clamp(face.magnitude-depth-wanted*u.height,-.246f,.286f);
                 stance=face.normalized*adjust;
                 reach=Clamp((face.magnitude-depth-adjust)/u.height,.438f,.673f);
                 u.contact=point+stance+face.normalized*(u.height*reach)+Vector3.up*(u.height*hitY);
-                if(t.type==SiteType.Shed)u.contact+=Vector3.right*(u.height*.1f);
+                if(t.type==SiteType.Project)u.contact+=Vector3.right*(u.height*.1f);
             }
             if(p.lastPaid!=u.paid)
             {
@@ -154,7 +154,7 @@ namespace Ascension
                 if(!fresh&&p.load==0&&p.lastPaid>u.paid)u.receiving=now;
                 u.paid=p.lastPaid;
             }
-            if(drill)face=w.Pos(Village.Home)-point;
+            if(drill)face=w.Pos(Village.DrillCenter(p))-point;
             else if(p.work==Work.Ready)face=point-w.Pos(Village.Home);
             if(p.work==Work.Unloading||now-u.receiving<.27f)
                 foreach(var depot in Village.stores)
@@ -228,7 +228,7 @@ namespace Ascension
             else if(moving&&Abs(heading)>54&&load==Goods.None)act=ActionPose.Turn;
             var motion=new Workshop.Motion(act,now,u.phase,progress,load)
             {
-                reach=reach, contactY=hitY, turn=Clamp(heading/90,-1,1),walking=moving,running=run,drill=drill
+                grain=p.cargoTrade==Job.Farmer, reach=reach, contactY=hitY, turn=Clamp(heading/90,-1,1),walking=moving,running=run,drill=drill
             };
             if((act==ActionPose.Chop||act==ActionPose.Build)&&Abs(heading)<16)u.stroke=progress;
             u.actor.Play(motion,lod);

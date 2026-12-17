@@ -7,7 +7,7 @@ namespace Ascension.Workshop
 {
     // Swept profiles and stitched panels for wearable equipment. Distances relative
     // to body height keep each socket usable across differently proportioned bodies.
-    internal sealed class Sculpt
+    internal sealed partial class Sculpt
     {
         internal const int Gold=0xf4ae36, Gilt=0xffdf88, Bronze=0x975020, Amber=0xd27825,
             Blue=0x244daa, Navy=0x162e72, Ice=0xd8e8ff, Steel=0x8695ac, Iron=0x374057,

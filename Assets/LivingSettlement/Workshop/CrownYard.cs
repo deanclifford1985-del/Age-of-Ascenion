@@ -1,4 +1,5 @@
 using UnityEngine;
+using Ascension.Settlers;
 using static Ascension.Workshop.WorkshopLibrary;
 using static Ascension.Workshop.Sculpt;
 using static UnityEngine.Mathf;
@@ -23,12 +24,15 @@ namespace Ascension.Workshop
         readonly MeshRenderer surface;
         readonly Transform shading;
         readonly bool camp;
+        readonly Facility facility;
+        int cropStage=-1;
         int current=-2,detail=-1;
 
-        internal CrownYard(Transform owner,Vector3 where,bool camp)
+        internal CrownYard(Transform owner,Vector3 where,bool camp,Facility facility=Facility.LumberShed)
         {
             this.camp=camp;
-            root=Child(owner,camp?"Crown campsite & supplies":"Lumber Shed");
+            this.facility=facility;
+            root=Child(owner,camp?"Crown campsite & supplies":Settlement.BuildingName(facility));
             root.position=where;
             shading=Footing.Create(root,true,2.38f);
             frame=Attach(root,"Carpentry",false,null);
@@ -40,14 +44,23 @@ namespace Ascension.Workshop
             root.gameObject.SetActive(false);
             Drop(root.gameObject);
         }
-        internal void Update(int progress,int total,float distance)
+        internal void Update(int progress,int total,float distance,int crop=0)
         {
             int stage=camp||progress>=total?Finished:progress==0?0:1+progress*5/total;
             int tier=distance<10?0:distance<27?1:2;
-            if(current==stage&&detail==tier)return;
+            if(current==stage&&detail==tier&&cropStage==crop)return;
+            cropStage=crop;
             current=stage;detail=tier;
             shading.localScale=V(2.91f,1,2.84f)*(stage==0?.55f:1);
-            if(stage==Finished)
+            if(stage==Finished && !camp && facility!=Facility.LumberShed)
+            {
+                frame.transform.localScale=Vector3.one;
+                frame.transform.localRotation=Quaternion.identity;
+                frame.sharedMesh=CrownPlots.Model(facility,crop,tier==2);
+                shadow.sharedMesh=tier<2?CrownPlots.Model(facility,crop,true):null;
+                surface.sharedMaterial=Accessories(false);
+            }
+            else if(stage==Finished)
             {
                 string id=camp?Camp:Shed;
                 var reference=Get(id);

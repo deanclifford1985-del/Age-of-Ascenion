@@ -6,8 +6,46 @@ namespace Ascension
 {
     public partial class Survey
     {
+        void ServiceUI(Rect r)
+        {
+            var p=living.Selected;
+            bool grove=Village.nation==Nation.Grove;
+            float x=r.x,y=r.y;
+            Founder(p,R(x,y,64,64),Amber);
+            hud.Text(R(x+78,y,608,33),p.Name+"   ·   "+p.Role+"   ·   Level "+p.bio.Level,21,Ivory,true);
+            string status=p.bio.commanding?"Stand down before training":p.work==Work.Discovering?"Resolve the discovery first":
+                p.Enrolled?Village.Action(p):p.Military?"Assign a civilian profession to return to work":
+                Village.wood+" wood available  ·  "+Village.heldWood+" reserved";
+            hud.Text(R(x+78,y+35,611,31),status,17,Sea,true);
+            if(p.Enrolled)hud.Meter(R(x,y+73,690,8),p.drillTicks/(float)Village.TrainingTicks,Amber);
+            void Row(float top,Job trade,string name)
+            {
+                Facility facility=Settlement.College(trade);
+                hud.Fill(R(x,top,692,1),Ice);
+                hud.ModelBadge(R(x,top+21,84,84),facility);
+                hud.Text(R(x+100,top+12,354,36),name,22,Amber,true,Left,true);
+                hud.Text(R(x+100,top+48,357,33),Settlement.BuildingName(facility)+"   ·   "+Village.Built(facility)+" open",17,Ivory);
+                string locked=Village.CourseGate(trade);
+                bool active=p.Enrolled && p.course==trade;
+                string note=active?p.tuition+" wood held  ·  "+p.drillTicks*100/Village.TrainingTicks+"%":
+                    locked!=""?locked:Village.Tuition+" wood  ·  "+Village.rules.trainingSeconds+" seconds";
+                hud.Text(R(x+100,top+82,370,33),note,17,locked=="" || active?Sea:Warning,true);
+                var slot=R(x+471,top+40,218,48);
+                if(active)hud.Button("CancelCourse",slot,"Cancel training");
+                else if(p.Role==trade)hud.Text(slot,"Current career",17,Sea,true,Center);
+                else hud.Button("Course/"+(int)trade,slot,locked!=""?"Locked":"Train "+trade,false,
+                    locked=="" && !p.Enrolled && !p.bio.commanding && p.work!=Work.Discovering);
+            }
+            Row(y+97,Job.Melee,grove?"Wood Elf Warrior":"Swordsman");
+            Row(y+229,Job.Archer,grove?"Dryad":"Longbowman");
+            hud.Fill(R(x,y+364,690,1),Ice);
+            hud.Text(R(x,y+372,690,46),"Cargo is delivered first. Cancel training for a full wood refund.",17,Pale,false,Left,false,true);
+            hud.Text(R(x,y+427,690,36),"Training keeps identity and experience. Combat orders remain locked.",17,Amber);
+        }
+
         void TrainingUI(Rect r)
         {
+            if(!Village.practice){ServiceUI(r);return;}
             var p=living.Selected;
             bool grove=Village.nation==Nation.Grove;
             float x=r.x,y=r.y;

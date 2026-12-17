@@ -62,7 +62,7 @@ namespace Ascension
             while(Village.choices.Count>0)
             {
                 var c=Village.choices[0];
-                AssertTrial(Village.Resolve(c.site,c.kind=="Ruins"?1:0),"choice");
+                AssertTrial(Village.Resolve(c.site,c.kind is "Ruins" or "Refugees" ? 1 : 0),"choice");
                 count++;
             }
             return count;

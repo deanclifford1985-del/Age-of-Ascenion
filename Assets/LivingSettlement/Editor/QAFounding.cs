@@ -39,8 +39,8 @@ namespace Ascension.Settlers
                 s=Settlement.Restore(world,s.Snapshot());
                 Assign(s,2,Job.Lumber);
                 Assign(s,3,Job.Gatherer);
-                Until(s,()=>s.food>0 && s.wood>0);
-                Check(s.stores.Count==1 && s.food==s.foodDelivered && s.wood==s.woodDelivered &&
+                Until(s,()=>s.foodDelivered>0 && s.wood>0);
+                Check(s.stores.Count==1 && s.FoodBalanced && s.wood==s.woodDelivered &&
                     s.gold==23 && !s.DeployWagon(),side+" saved camp accepts physical deliveries through the same door");
             }
             var quick=Settlement.Start(world);

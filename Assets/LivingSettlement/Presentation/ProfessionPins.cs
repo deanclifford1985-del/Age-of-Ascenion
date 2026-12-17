@@ -67,7 +67,7 @@ namespace Ascension.Settlers
     {
         // Cache a small, mipmapped icon for each active tool. Draw at four
         // samples per axis in the 24-unit design grid. No font dependencies.
-        readonly Texture2D[] cache=new Texture2D[16];
+        readonly Texture2D[] cache=new Texture2D[20];
         public void Clear()
         {
             foreach(var icon in cache)if(icon)Workshop.WorkshopLibrary.Drop(icon);
@@ -77,9 +77,9 @@ namespace Ascension.Settlers
             int tool=job switch
             {
                 Job.Lumber=>1,Job.Gatherer=>2,Job.Builder=>3,Job.Scout=>4,
-                Job.Melee=>5,Job.Archer=>6,Job.Caster=>7,_=>0
+                Job.Melee=>5,Job.Archer=>6,Job.Caster=>7,Job.Farmer=>8,Job.Miner=>9,_=>0
             };
-            int slot=tool+(selected?8:0);
+            int slot=tool+(selected?10:0);
             if(cache[slot])return cache[slot];
             const int size=96;
             var t=new Texture2D(size,size,TextureFormat.RGBA32,true)
@@ -140,6 +140,15 @@ namespace Ascension.Settlers
                 case 7:
                     if(Abs(x)+Abs(y-3.7f)*.76f<3.4f)return ice;
                     if(Abs(x)<1.3f&&y> -7.5f&&y<2||Abs(Abs(x)-4)<1&&Abs(y-2)<1.6f)return gold;
+                    break;
+                case 8:
+                    if(Abs(x)<.9f && Abs(y)<7.5f)return gold;
+                    for(int n=0;n<3;n++)
+                        if(Abs(Abs(x)-2.7f)*.6f+Abs(y+3.4f-3.5f*n-.65f*Abs(x))<1.7f)return n==2?ivory:gold;
+                    break;
+                case 9:
+                    if(Abs(v)<1.16f && u>-7.9f && u<5.5f)return gold;
+                    if(Abs(v)<7.6f && Abs(u-4+v*v*.058f)<1.66f-Abs(v)*.124f)return ice;
                     break;
                 default:
                     if(x*x+(y-3.8f)*(y-3.8f)<11)return ivory;

@@ -4,14 +4,18 @@ using static System.Math;
 
 namespace Ascension.Settlers
 {
-    public enum Goods { None, Wood, Food }
-    public enum SiteType { Tree, Berries, Shed, Stone, Gold, Deer, Fish }
+    public enum Goods { None, Wood, Food, Stone, Gold }
+    public enum SiteType { Tree, Berries, Project, Stone, Gold, Deer, Fish, Crop }
+    public enum Mining { Auto, Stone, Gold }
+    public enum Facility { LumberShed, Granary, Excavation, Farm, Cottage, TrainingGrounds, ArcheryRange }
 
     [Serializable]
     public sealed class Ticket
     {
         public SiteType type;
         public AccessReport lastAccess;
+        public Facility facility;
+        public int farm, ripeTick; // Crop links to project ID + 1, zero means no planting.
         public int id, cell, access = -1, owner, remaining, paid;
         public bool cancelled, complete, clearing;
         public string restriction="";
@@ -25,9 +29,12 @@ namespace Ascension.Settlers
     {
         public int id, cell, door, nextUnloadTick;
         public bool active = true;
+        public Facility facility;
         public bool Camp => id == 0;
-        public string Name => Camp ? "Campsite" : "Lumber Shed";
-        public bool Accepts(Goods cargo) => active && (Camp || cargo == Goods.Wood);
+        public string Name => Camp ? "Campsite" : Settlement.BuildingName(facility);
+        public bool Accepts(Goods cargo) => active && cargo!=Goods.None && (Camp ||
+            facility==Facility.LumberShed && cargo==Goods.Wood || facility==Facility.Granary && cargo==Goods.Food ||
+            facility==Facility.Excavation && cargo is Goods.Stone or Goods.Gold);
         [NonSerialized] internal KnownPaths paths;
         [NonSerialized] internal int revision = -1;
         internal KnownPaths Routes(Settlement game)
@@ -47,6 +54,9 @@ namespace Ascension.Settlers
         public int ticket = -1, store = -1, destination = -1, cursor, plans, nextDetour;
         public float fraction, due, workDone, workNeeded;
         public Goods cargo;
+        public Job cargoTrade;
+        public Mining priority;
+        public int lifetimeStone, lifetimeGold, liftedTick;
         public bool reconsider;
         public int load, batch, lastPaid, carriedSteps, lifetimeWood, lifetimeFood, trips;
         public List<int> route = new List<int>();
@@ -67,6 +77,7 @@ namespace Ascension.Settlers
         public byte[] fog;
         public int discovered, revision, wood, food, woodDelivered, foodDelivered, woodTrips,
             haulSteps, completedProjects, nextPlanner;
+        public int stone, stoneDelivered, goldDelivered, foodTrips, foodHaulSteps, foodHaulTicks;
         public List<string> journal = new List<string>();
         [NonSerialized] internal bool[] obstacles, cleared;
         [NonSerialized] internal KnownPaths paths;
@@ -84,9 +95,11 @@ namespace Ascension.Settlers
         public int HomeDoor => stores[0].door;
 
         public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false,
-            PlaytestSettings settings=null)
+            PlaytestSettings settings=null,bool practice=false)
         {
             var s = new Settlement { seed = map.seed, expansion=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
+            s.practice=practice;
+            s.food=s.openingSupply=s.rules.openingFood;
             if (wagon)
             {
                 if (faction != Nation.Crown) throw new ArgumentException("The settlement wagon belongs to the Crown");
@@ -127,8 +140,8 @@ namespace Ascension.Settlers
             Footprint(Home, true);
             foreach (var job in jobs)
             {
-                if (job.type == SiteType.Shed) { if (!job.cancelled && !job.clearing) Footprint(job.cell, true); }
-                else
+                if (job.type == SiteType.Project) { if (!job.cancelled && !job.clearing) Footprint(job.cell, true); }
+                else if(job.type!=SiteType.Crop)
                 {
                     nodeAt.Add(job.cell, job);
                     if (job.type == SiteType.Tree && job.complete) cleared[job.cell] = true;
@@ -218,7 +231,7 @@ namespace Ascension.Settlers
         {
             var t = new Ticket { type = type, id = jobs.Count, cell = cell, remaining = quantity };
             jobs.Add(t);
-            if (type != SiteType.Shed) nodeAt.Add(cell, t);
+            if (type != SiteType.Project && type != SiteType.Crop) nodeAt.Add(cell, t);
             return t;
         }
 
@@ -226,7 +239,8 @@ namespace Ascension.Settlers
         {
             if (p.ticket != -1 || !t.Open || t.owner != 0 || !KnownWalkable(access)) return false;
             foreach (var other in people)
-                if (other != p && other.ticket >= 0 && jobs[other.ticket].access == access) return false;
+                if (other != p && (other.ticket >= 0 && jobs[other.ticket].access == access ||
+                    other.Enrolled && other.destination==access)) return false;
             t.owner = p.Id;
             p.ticket = t.id;
             t.access = access;
@@ -348,6 +362,9 @@ namespace Ascension.Settlers
             if (p.load > 0 || quantity <= 0 || goods == Goods.None)
                 throw new InvalidOperationException("Invalid pickup");
             p.cargo = goods;
+            p.liftedTick=ticks;
+            p.cargoTrade=goods==Goods.Wood?Job.Lumber:goods!=Goods.Food?Job.Miner:
+                p.Role==Job.Farmer?Job.Farmer:Job.Gatherer;
             p.load = quantity;
             p.carriedSteps = 0;
             p.batch++;
@@ -371,15 +388,32 @@ namespace Ascension.Settlers
                 haulSteps += p.carriedSteps;
                 woodTrips++;
             }
-            else
+            else if(p.cargo==Goods.Food)
             {
                 food += p.load;
                 foodDelivered += p.load;
                 p.lifetimeFood += p.load;
+                foodTrips++;
+                foodHaulSteps+=p.carriedSteps;
+                foodHaulTicks+=ticks-p.liftedTick;
+            }
+            else if(p.cargo==Goods.Stone)
+            {
+                stone+=p.load;
+                stoneDelivered+=p.load;
+                p.lifetimeStone+=p.load;
+            }
+            else
+            {
+                gold+=p.load;
+                goldDelivered+=p.load;
+                p.lifetimeGold+=p.load;
             }
             p.trips++;
             Log(p, $"Delivered {p.load} {p.cargo} to {drop.Name} after {p.carriedSteps} steps");
-            p.bio.Contribute(p.cargo == Goods.Wood ? Job.Lumber : Job.Gatherer, p.load * 2, council);
+            p.bio.Contribute(p.cargoTrade, p.load * 2, council);
+            p.cargoTrade=Job.Idle;
+            p.liftedTick=0;
             p.load = p.carriedSteps = 0;
             p.cargo = Goods.None;
             p.store = -1;
@@ -396,7 +430,7 @@ namespace Ascension.Settlers
             p.fraction = 0;
             if (p.work == Work.Mustering)
             {
-                if (p.Enrolled && DrillPlace(p.cell)) p.work = Work.Drilling;
+                if (p.Enrolled && DrillPlace(p,p.cell)) p.work = Work.Drilling;
                 else Wait(p, "Training place changed");
                 return;
             }
@@ -425,7 +459,7 @@ namespace Ascension.Settlers
             {
                 if (p.ticket < 0 || jobs[p.ticket].owner != p.Id || !jobs[p.ticket].Open)
                 { Wait(p, "Work site changed"); return; }
-                p.work = jobs[p.ticket].type == SiteType.Shed ? Work.Building : Work.Harvesting;
+                p.work = jobs[p.ticket].type == SiteType.Project ? Work.Building : Work.Harvesting;
                 return;
             }
             ResolveArrival(p);
@@ -508,7 +542,9 @@ namespace Ascension.Settlers
             switch (p.Role)
             {
                 case Job.Lumber:
+                case Job.Miner:
                 case Job.Gatherer: PlanWorker(p); break;
+                case Job.Farmer: PlanFarmer(p); break;
                 case Job.Builder: PlanBuilder(p); break;
                 case Job.Scout: PlanScout(p); break;
             }
@@ -526,7 +562,11 @@ namespace Ascension.Settlers
             council.Tick(clock);
             foreach (var p in people)
             {
-                if (p.bio.dead) continue;
+                if (p.bio.dead)
+                {
+                    if(p.Enrolled)CancelCourse(p.Id);
+                    continue;
+                }
                 if (p.Next >= 0) Move(p);
                 else if (p.work == Work.Drilling) Drill(p);
                 else if (p.work == Work.Harvesting) WorkNode(p);
@@ -535,6 +575,8 @@ namespace Ascension.Settlers
             }
             if (sightDirty) UpdateSight();
             if(ticks%5==0)AdvanceClearings();
+            AdvanceCrops();
+            ServeMeals();
             if (plannedThisTick) return;
             for (int i = 0; i < people.Count; i++)
             {
@@ -558,7 +600,8 @@ namespace Ascension.Settlers
                 var t = jobs[id];
                 if (!t.Open || t.owner != 0) continue;
                 if(t.clearing)continue;
-                if (t.paid == 0 && wood < ShedCost) return $"Need {ShedCost-wood} more wood";
+                int cost=Price(t.facility);
+                if (t.paid == 0 && wood < cost) return $"Need {cost-wood} more wood";
                 return "Checking the building site";
             }
             return "Waiting for a blueprint";
@@ -572,19 +615,25 @@ namespace Ascension.Settlers
             Work.Planning when p.load > 0 => "Finding storage",
             Work.Planning when p.Enrolled => "Finding a training place",
             Work.Mustering => "Joining "+p.course+" training",
-            Work.Drilling => "Training "+p.course+"   "+p.drillTicks*100/CourseTicks+"%",
+            Work.Drilling => "Training "+p.course+"   "+p.drillTicks*100/TrainingTicks+"%",
             Work.Ready => "On reserve duty",
             Work.Planning when p.Role == Job.Lumber => "Searching for timber",
             Work.Planning when p.Role == Job.Gatherer => "Searching for berries",
+            Work.Planning when p.Role==Job.Miner => "Looking for deposits",
+            Work.Planning when p.Role==Job.Farmer => "Checking fields",
             Work.Planning => "Considering next task",
             Work.Waiting => WaitReason(p),
             Work.Approach when p.Role == Job.Builder => "Walking to blueprint",
+            Work.Approach when p.Role==Job.Farmer => "Walking to field",
+            Work.Approach when p.Role==Job.Miner => "Walking to "+jobs[p.ticket].type,
             Work.Approach => p.Role == Job.Lumber ? "Walking to timber" : "Walking to berries",
+            Work.Harvesting when p.Role==Job.Farmer => jobs[p.ticket].ripeTick==0?"Planting":"Harvesting grain",
+            Work.Harvesting when p.Role==Job.Miner => "Mining "+jobs[p.ticket].type,
             Work.Harvesting => p.Role == Job.Lumber ? "Cutting timber" : "Gathering berries",
-            Work.Hauling => $"Delivering {p.load} {p.cargo} to " + (p.store == 0 ? "Campsite" : "Lumber Shed"),
+            Work.Hauling => $"Delivering {p.load} {p.cargo} to " + (stores.Find(d=>d.id==p.store)?.Name??"storage"),
             Work.Unloading => p.blocked,
             Work.SteppingAside => "Clearing storage entrance",
-            Work.Building => "Constructing Lumber Shed",
+            Work.Building => "Building "+BuildingName(jobs[p.ticket].facility),
             Work.Exploring when p.marker>0 => Order(p.marker)?.Label ?? "Exploring",
             Work.Exploring when p.lookingFor>0 => "Investigating "+map.sites[p.lookingFor-1].k,
             Work.Exploring => "Exploring " + Direction(p.destination) + " frontier",

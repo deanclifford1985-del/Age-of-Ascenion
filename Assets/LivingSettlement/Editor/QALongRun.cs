@@ -41,7 +41,7 @@ namespace Ascension.Settlers
                 }
                 if (tick % 587 == 0)
                 {
-                    var project = s.jobs.LastOrDefault(t => t.type == SiteType.Shed && !t.cancelled);
+                    var project = s.jobs.LastOrDefault(t => t.type == SiteType.Project && !t.cancelled);
                     if (project != null && s.CancelProject(project.id)) removals++;
                 }
                 if (tick % 797 == 0)

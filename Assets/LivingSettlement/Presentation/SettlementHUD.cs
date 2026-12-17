@@ -15,7 +15,12 @@ namespace Ascension
         static readonly int[] Sizes={85,90,100,110};
         static readonly string[] Faces={"Ada","Bram","Cora","Edric","Linn"};
         static readonly string[] Tools={"Camp","Lumber","Food","Builder","Scout"};
-        static readonly string[] JobNames={"Idle","Lumber","Gatherer","Builder","Scout"};
+        static readonly Job[] Trades={Job.Idle,Job.Lumber,Job.Gatherer,Job.Builder,Job.Scout,Job.Farmer,Job.Miner};
+        void TradeIcon(Rect r,Job job,int border=Brass)
+        {
+            if(job is Job.Farmer or Job.Miner)hud.WorkBadge(r,job==Job.Farmer,border);
+            else hud.Badge(r,(uint)job<Tools.Length?Tools[(int)job]:"Career",border);
+        }
         enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, Survey, ScoutLog }
         Sheet sheet;
         CrownCanvas hud;
@@ -44,6 +49,8 @@ namespace Ascension
             picker=-1;
             sheet=Sheet.Closed;
             buildOpen=Village.wagon;
+            clearFirst=showSites=false;
+            blueprint=Facility.LumberShed;
             rosterFolded=mapDrag=scrollDrag=false;
             shownDecision=null;
             returnSpeed=1;
@@ -244,7 +251,7 @@ namespace Ascension
                     diagnosticLog=key=="Trace";
                     OpenSheet(Sheet.OrdersLog);
                     break;
-                case "Training":if(HasPerson && living.TrainingScenario)OpenSheet(Sheet.Training);break;
+                case "Training":if(HasPerson && Village.founded)OpenSheet(Sheet.Training);break;
                 case "Career":if(HasPerson)OpenSheet(Sheet.Career);break;
                 case "Details":OpenSheet(Sheet.Details);break;
                 case "Home":FocusHome();break;
@@ -268,6 +275,7 @@ namespace Ascension
                             break;
                         case "Person":InspectPerson(n,"roster");break;
                         case "Role":if(HasPerson && Village.founded)living.Assign((Job)n);break;
+                        case "Mining":if(HasPerson)Village.Prefer(living.SelectedId,(Mining)n);break;
                         default:
                             if(sheet==Sheet.Roster)CompareCommand(verb,n);
                             else if(sheet==Sheet.Career || sheet==Sheet.Training)CareerCommand(verb,n);

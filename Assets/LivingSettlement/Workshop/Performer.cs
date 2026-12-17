@@ -12,7 +12,7 @@ namespace Ascension.Workshop
         public ActionPose action;
         public Goods load;
         public float time, cycle, fraction, reach, turn, contactY;
-        public bool walking,running,drill;
+        public bool walking,running,drill,grain;
         // Distances are fractions of the rendered height for a complete gait cycle.
         public static float CycleLength(bool run,bool laden)=>run?1.18f:laden?.64f:.752f;
         public static float Plant(bool run)=>run?.355f:.5f;
@@ -21,7 +21,7 @@ namespace Ascension.Workshop
         public Motion(ActionPose action,float time,float cycle=0,float fraction=0,Goods load=Goods.None)
         {
             this.action=action; this.time=time; this.cycle=cycle; this.fraction=fraction; this.load=load;
-            reach=.62f; contactY=action==ActionPose.Chop?CutHeight:.436f; turn=0;drill=false;
+            reach=.62f; contactY=action==ActionPose.Chop?CutHeight:.436f; turn=0;drill=false;grain=false;
             running=action==ActionPose.Run;
             walking=action is ActionPose.Run or ActionPose.Walk or ActionPose.Carry or ActionPose.Turn;
         }
@@ -50,6 +50,7 @@ namespace Ascension.Workshop
         Vector3 previousRoot;
         float transition=-1, last=-1;
         Goods cargo;
+        bool grain;
         Transform rightTool,leftTool, pack, fruit, bundle, glass, twig, cape;
         Transform accessories;
 
@@ -237,13 +238,14 @@ namespace Ascension.Workshop
         public void Play(Motion m,int lod=0)
         {
             lod=Clamp(lod,0,rig.detail.Length-1);
-            bool refresh=Detail!=lod || cargo!=m.load;
+            bool refresh=Detail!=lod || cargo!=m.load || grain!=m.grain;
             if(refresh)
             {
-                bool accessoriesChanged=Detail<0 || (Detail==2)!=(lod==2) || cargo!=m.load;
+                bool accessoriesChanged=Detail<0 || (Detail==2)!=(lod==2) || cargo!=m.load || grain!=m.grain;
                 if (Detail!=lod) Wear(lod);
                 Detail=lod;
                 cargo=m.load;
+                grain=m.grain;
                 if(accessoriesChanged)
                 {
                     if(!Mechanism) Equip();

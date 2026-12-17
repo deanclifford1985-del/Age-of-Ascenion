@@ -18,9 +18,11 @@ namespace Ascension
             if(living.Placing)
             {
                 int cell=Pick(new Vector2(point.x,Screen.height-point.y));
-                if(living.PlaceShed(cell))
+                if(living.PlaceBuilding(cell))
                 {
                     projectIndex=Village.projects.Count-1;
+                    clearFirst=false;
+                    showSites=true;
                     buildOpen=false;
                 }
                 else rejectedSite=cell;
@@ -107,7 +109,8 @@ namespace Ascension
         void BlueprintPreview(int cell)
         {
             if(cell!=rejectedSite)rejectedSite=-1;
-            string error=Village.PlotError(cell);
+            var type=living.Planned;
+            string error=Village.PlotError(cell,living.ClearTrees,type:type);
             if(cell>=0 && rejectedSite==cell && living.Feedback!="")error=living.Feedback;
             int tint=error==""?Jade:Alert;
             float ratio=ProjectUnits;
@@ -138,7 +141,10 @@ namespace Ascension
             // Measure the projected plot including the door. A fixed pointer
             // offset can land on a diamond as the player rotates or zooms.
             occupied.Add(new Rect(bounds.position/ratio,bounds.size/ratio));
-            string hint=error==""?"Place Lumber Shed":error;
+            int count=Village.Blockers(cell);
+            string hint=error==""?(count==0?"Place ":"Clear "+count+" first  ·  ")+Settlement.BuildingName(type):error;
+            if(error=="" && type==Facility.Excavation)hint+="  ·  "+Village.DepositSurvey(cell);
+            if(error=="" && type==Facility.Farm)hint+="  ·  Soil "+w.soil[cell]+"%";
             float width=Mathf.Min(HudW-24,hud.LabelWidth(hint,16)+32);
             const float height=43;
             float cx=Mathf.Clamp(hud.pointer.x-width*.5f,10,HudW-width-10);
@@ -189,7 +195,8 @@ namespace Ascension
         {
             var pointer=hud.pointer/ProjectUnits;
             bool world=!OnPanel(pointer);
-            int pick=world ? Pick(new Vector2(pointer.x*Scale,Screen.height-pointer.y*Scale)) : -1;
+            int pick=!world?-1:living.Placing?Pick(new Vector2(pointer.x*Scale,Screen.height-pointer.y*Scale)):
+                SurveyPoint(hud.pointer);
             bool near=cam.orthographicSize<=18;
             occupied.Clear();
             captions.Clear();
@@ -211,7 +218,9 @@ namespace Ascension
                 {
                     var t = Village.jobs[i];
                     if (t.cancelled) continue;
-                    string caption = t.complete ? "Lumber Shed" : "Shed   " + (t.progress*100/Settlement.BuildUnits) + "%";
+                    string caption=Settlement.BuildingName(t.facility);
+                    if(t.clearing)caption+="  ·  "+Village.ClearingStatus(t);
+                    else if(!t.complete)caption+="  "+(t.progress*100/Settlement.BuildUnits)+"%";
                     Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?2.72f:2.16f)),caption,t.complete ? CrownCanvas.Amber : Jade);
                 }
             }
@@ -261,7 +270,13 @@ namespace Ascension
                     caption=Village.ResourceDescription(pick);
                 }
                 else if (Village.sitesByCell.TryGetValue(pick, out int index))
-                    caption = w.sites[index].k + (Village.discoveries.Contains(index) ? "   /   Recorded" : "");
+                {
+                    caption=w.sites[index].k;
+                    if(Village.discoveries.Contains(index))caption+="  ·  Recorded";
+                    else if(Village.DecisionAt(index)!=null)caption+="  ·  Review decision";
+                    else if(Village.KnownEncounter(pick)>=0)
+                        caption+=Village.Guarded(index)?"  ·  Guarded":"  ·  Click to investigate";
+                }
                 else if (soil && !w.Water(pick)) caption = "Fertility   /   " + w.soil[pick] + " of 100";
                 if (caption != "") Tag(pointer-Vector2.up*16,caption,CrownCanvas.Amber);
             }

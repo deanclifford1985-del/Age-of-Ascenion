@@ -43,7 +43,7 @@ namespace Ascension.Settlers
             reverse.CopyRoute(start, path, true);
             Check(path.Last() == s.HomeDoor && path.Sum(i => s.MoveCost(i)) == outbound
                   && reverse.Cost(start) == outbound, "Return cost matches the physical route");
-            var ticket = s.Enqueue(SiteType.Shed, map.ID(17,82), 0);
+            var ticket = s.Enqueue(SiteType.Project, map.ID(17,82), 0);
             Check(s.Reserve(a, ticket, start) && !s.Reserve(b, ticket, start), "Exclusive queue reservation");
             Assign(s, a.Id, Job.Lumber);
             Check(ticket.owner == 0 && a.ticket == -1, "Reassignment releases the work site");

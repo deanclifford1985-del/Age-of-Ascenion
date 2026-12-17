@@ -100,6 +100,16 @@ namespace Ascension.Settlers
                 wisdom = 47 + i * 5, dexterity = 53 + i, constitution = 68 - 3 * i,
                 willpower = 56 + 3 * i, leadership = 32 + i * 2
             };
+            if(id>Names.Length)
+            {
+                // Stable, bank-independent variation. No career, rank or XP is copied.
+                bio.strength=45+id*19%32;
+                bio.intelligence=51+id*11%33;
+                bio.agility=48+id*7%26;
+                bio.wisdom=45+id*9%32;
+                bio.leadership=28+id*13%27;
+                bio.constitution=54+id*5%22;
+            }
             bio.names.Add(bio.name);
             bio.history.Add(Job.Idle);
             return new Person { bio = bio };
@@ -112,10 +122,12 @@ namespace Ascension.Settlers
             return null;
         }
 
+        public static bool Civilian(Job trade) => (uint)trade <= (uint)Job.Farmer || trade==Job.Miner;
+
         // Assign responsibilities here. Only ScoutOrders.Mark accepts a survey objective.
         public bool Issue(int id, CivilianOrder order, Job role = Job.Idle)
         {
-            if (!founded || order != CivilianOrder.AssignRole || (uint)role > (uint)Job.Scout) return false;
+            if (!founded || order != CivilianOrder.AssignRole || !Civilian(role)) return false;
             var p = Find(id);
             if (p == null || p.bio.dead || p.bio.commanding) return false;
             if (p.Enrolled) CancelCourse(id);

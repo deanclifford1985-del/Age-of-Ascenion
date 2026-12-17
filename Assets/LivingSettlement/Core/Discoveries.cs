@@ -15,7 +15,7 @@ namespace Ascension.Settlers
             "Ruins" => "Light the beacon",
             "Chest" => "Take 50 gold",
             "Crypt" => "Far sight",
-            "Refugees" => "Welcome three",
+            "Refugees" => "Welcome",
             _ => "Record"
         };
         public string Right => kind switch
@@ -23,6 +23,7 @@ namespace Ascension.Settlers
             "Ruins" => "Take 35 gold",
             "Chest" => "Take a key",
             "Crypt" => "Swift step",
+            "Refugees" => "Decline",
             _ => ""
         };
         public string Explanation => kind switch
@@ -200,8 +201,13 @@ namespace Ascension.Settlers
             switch (c.kind)
             {
                 case "Refugees":
-                    refugees += 3;
-                    message = "Three refugees joined the settlement";
+                    if(option==1)message="The family continued its journey";
+                    else if(!AdmitGroup(index,GroupSize,false,out message))
+                    {
+                        Later(index);
+                        discoveryNote=message+"  ·  Saved in the Scout log";
+                        return false;
+                    }
                     break;
                 case "Chest":
                     if (option == 0) { gold += 50; message = "Recovered 50 gold"; }

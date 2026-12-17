@@ -13,8 +13,8 @@ namespace Ascension
             float right=HudW-Margin, top=TopY+BarSize+11;
             // A project drawer may reach the top-right corner. Reserve a
             // separate column for interruptions, keeping the toast clear.
-            bool tight=buildOpen && HasPerson && HudH<923 && ActiveProject(0)!=null;
-            if(tight)right-=392;
+            bool tight=buildOpen && !Village.wagon;
+            if(tight)right-=DrawWidth+10;
             float leftEdge=right-326;
             if(seenSurveyNote!=Village.surveyNote)
             {
@@ -44,9 +44,9 @@ namespace Ascension
                     hud.Button("Offer",box,"Hero offer  ·  "+p.bio.name,true);
                     break;
                 }
-            string message=living.Placing?"Place on clear ground  ·  Gold marks the entrance  ·  Esc cancels":living.Feedback;
+            string message=living.Placing?Settlement.BuildingName(living.Planned)+(living.ClearTrees?"  ·  Clear trees":"")+"  ·  Gold marks the door  ·  Esc cancels":living.Feedback;
             if(message=="")return;
-            float maxX=banner?leftEdge-12:HudW-330;
+            float maxX=banner?leftEdge-12:tight?right-6:HudW-330;
             float wide=Mathf.Min(687,maxX-329);
             float h=wide<525?85:57;
             var toast=R(Mathf.Min((HudW-wide)*.5f,maxX-wide),TopY+BarSize+11,wide,h);
@@ -69,6 +69,8 @@ namespace Ascension
             // never cover the pointer or become an accidental hit target.
             float w=Mathf.Min(462,HudW-24),h=66;
             var p=hud.pointer;
+            if(hud.focus!="" && hud.Find(hud.focus) is {key:not null} target)
+                p=target.rect.center;
             float x=Mathf.Clamp(p.x+19,10,HudW-w-10);
             float y=p.y+h+32<HudH?p.y+18:p.y-h-18;
             hud.Fill(R(x,y,w,h),Night,.98f);
@@ -95,7 +97,10 @@ namespace Ascension
                 case Sheet.OrdersLog:LogUI(Dialog(diagnosticLog?"Planning log":"Settlement activity",804,633));break;
                 case Sheet.Career:CareerUI(Dialog("Career record",932,706));break;
                 case Sheet.Details:DiagnosticsUI(Dialog("Developer details",792,492));break;
-                case Sheet.Discovery:DiscoveryUI(Dialog("Exploration decision",734,408));break;
+                case Sheet.Discovery:
+                    if(shownDecision.kind=="Refugees")WelcomeUI(Dialog("A family seeks shelter",754,531));
+                    else DiscoveryUI(Dialog("Exploration decision",734,408));
+                    break;
                 case Sheet.Survey:SurveyMenuUI();break;
                 case Sheet.ScoutLog:SurveyLog(Dialog("Scout log",916,652));break;
                 case Sheet.Training:TrainingUI(Dialog("Training yard",748,574));break;
@@ -155,7 +160,7 @@ namespace Ascension
             var (logs,food,people)=CargoTotals();
             hud.Text(R(x,y,r.width,36),$"{logs} wood and {food} food in transit   ·   {people} carrying goods",19,Sea,true);
             hud.Text(R(x,y+36,r.width,33),$"{Village.wood} wood available   ·   {Village.heldWood} reserved   ·   {Village.food} food stored",18,Ivory);
-            hud.Text(R(x,y+70,r.width,33),$"{Village.discovered:N0} tiles explored   ·   {Village.discoveries.Count} sites recorded   ·   {Village.refugees} welcomed",17,Pale);
+            hud.Text(R(x,y+70,r.width,33),$"{Village.discovered:N0} tiles explored   ·   {Village.discoveries.Count} sites recorded   ·   {Village.Welcomed} welcomed",17,Pale);
             double haul=Village.woodTrips==0?0:(double)Village.haulSteps/Village.woodTrips;
             hud.Text(R(x,y+104,r.width,33),$"{Village.woodDelivered} wood delivered   ·   {Village.woodTrips} trips   ·   {haul:F2} loaded tiles per trip",17,Pale);
             hud.Fill(R(x,y+148,r.width,1),Brass);
@@ -179,6 +184,33 @@ namespace Ascension
             hud.Button(key+"/"+(page-1),R(x,y,46,38),"‹",false,page>0,24);
             hud.Text(R(x+49,y,106,38),$"{page+1} of {count}",17,Ivory,true,Center);
             hud.Button(key+"/"+(page+1),R(x+158,y,46,38),"›",false,page+1<count,24);
+        }
+
+        void WelcomeUI(Rect r)
+        {
+            var c=shownDecision;
+            var quote=Village.WelcomeQuote;
+            float x=r.x,y=r.y;
+            hud.Badge(R(x,y,68,68),"Food");
+            hud.Text(R(x+82,y,606,36),Village.Find(c.person).Name+" found "+quote.group+" hungry settlers",23,Ivory,true,Left,true);
+            hud.Text(R(x+82,y+37,604,32),"Each arrival joins the roster, ready for a profession.",17,Pale);
+            void Entry(int i,string label,string value,bool ok=true)
+            {
+                float top=y+82+i*42;
+                hud.Fill(R(x,top,r.width,1),Ice,.67f);
+                hud.Text(R(x+4,top+4,342,36),label,18,Ivory);
+                hud.Text(R(x+345,top+4,346,36),value,18,ok?Sea:Warning,true,Right);
+            }
+            Entry(0,"Population after welcome",quote.after+" of "+quote.capacity+" beds",quote.after<=quote.capacity);
+            Entry(1,"Food in storage",quote.stock+" of "+quote.Required+" required",quote.stock>=quote.Required);
+            Entry(2,"Shared meal",quote.group+" × "+Village.rules.welcomePerPerson+" = "+quote.cost+" food");
+            Entry(3,"Stock after sharing",quote.Remaining<0?"Short "+(-quote.Remaining)+" food":
+                quote.Remaining+" left  ·  "+quote.reserve+" to keep",quote.Remaining>=quote.reserve);
+            Entry(4,"Demand at "+quote.after+" residents",quote.demand+" per min  ·  "+Village.rules.coverageSeconds+" s cover");
+            hud.Text(R(x,y+299,r.width,44),quote.Reason,19,quote.Allowed?Sea:Warning,true,Center);
+            hud.Button("Choose/0",R(x,y+357,265,50),"Welcome",true,quote.Allowed);
+            hud.Button("Later",R(x+274,y+357,203,50),"Later");
+            hud.Button("Choose/1",R(x+486,y+357,215,50),"Decline");
         }
 
         void DiscoveryUI(Rect r)

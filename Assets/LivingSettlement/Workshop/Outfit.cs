@@ -10,7 +10,7 @@ namespace Ascension.Workshop
     {
         Axe,Mallet,Plans,Bow,Glass,Quiver,Logs,Basket,Fruit,Sprig,Cloak,Mantle,Circlet,Tabard,Cuff,Greave,Spear,Arrow,Flanks,Branch,Hamper,Wing,
         Sword,Shield,Banner,Tome,Sun,Staff,Water,Lance,Chamfron,Plume,Trapper,LegGuard,
-        Headdress,Pitchfork,Wheat,Tackle,Trout,Creel,Pick,Ore,Lantern,WorkApron,StagGuard,Thorn,Brow,Wisteria,Trug
+        Headdress,Pitchfork,Wheat,Tackle,Trout,Creel,Pick,Ore,Lantern,WorkApron,StagGuard,Thorn,Brow,Wisteria,Trug,Sheaves,Rocks,Nuggets
     }
     internal static partial class Equipment
     {
@@ -35,6 +35,9 @@ namespace Ascension.Workshop
                     case Part.Basket:Basket(s,rank,c.grove);break;
                     case Part.Trug:Basket(s,rank,c.grove,true);break;
                     case Part.Fruit:Berries(s,rank);break;
+                    case Part.Sheaves:Produce(s,true,false);break;
+                    case Part.Rocks:Produce(s,false,false);break;
+                    case Part.Nuggets:Produce(s,false,true);break;
                     case Part.Sprig:Sprig(s);break;
                     case Part.Cloak:Cloak(s,c);break;
                     case Part.Trapper:Trapper(s,c);break;
@@ -147,12 +150,12 @@ namespace Ascension.Workshop
             }
             if(outfit.role=="Gatherer"&&empty&&Detail!=2) twig=Add(Part.Sprig);
             if(cargo==Goods.Wood) bundle=Add(Part.Logs);
-            if((outfit.role=="Gatherer"&&empty)||cargo==Goods.Food)
+            if((outfit.role=="Gatherer"&&empty)||cargo is Goods.Food or Goods.Gold or Goods.Stone)
             {
                 pack=Add(empty?Part.Basket:Part.Trug);
                 if(!empty||outfit.grove && outfit.role=="Gatherer" && !live)
                 {
-                    fruit=Add(Part.Fruit);
+                    fruit=Add(cargo==Goods.Gold?Part.Nuggets:cargo==Goods.Stone?Part.Rocks:grain?Part.Sheaves:Part.Fruit);
                     fruit.SetParent(pack,false);
                     fruit.localPosition=.229f*Y;
                 }
@@ -270,7 +273,7 @@ namespace Ascension.Workshop
             if(bundle)FitLoad(bundle,true,palm,left);
             if(pack)
             {
-                if(cargo==Goods.Food)FitLoad(pack,false,palm,left);
+                if(cargo!=Goods.None)FitLoad(pack,false,palm,left);
                 else Place(pack,spine+chest*V(-.045f,-.128f,cape?-.233f:outfit.female?-.172f:-.19f),chest*Q(-8,0,4));
             }
             FitPin();

@@ -49,7 +49,7 @@ namespace Ascension.Settlers
         {
             if(state.wood+state.heldWood+state.spentWood!=state.woodDelivered ||
                 state.woodDelivered!=state.people.Sum(p=>p.lifetimeWood) ||
-                state.food!=state.foodDelivered || state.food!=state.people.Sum(p=>p.lifetimeFood))
+                !state.FoodBalanced || state.foodDelivered!=state.people.Sum(p=>p.lifetimeFood))
                 throw new InvalidDataException("Stock or per-person ledger diverged at "+state.clock);
         }
         static void CompareSite(Basin map,bool east,int x,int z,List<string> throughput,List<string> capital)

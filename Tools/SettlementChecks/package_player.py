@@ -46,6 +46,8 @@ def pack(root, target, revision):
                 files[PREFIX + path.relative_to(root).as_posix()] = path
     guide = Path(__file__).with_name("PLAY.txt").read_text(encoding="utf-8")
     extras = {PREFIX + "PLAY.txt": guide.format(revision=revision).replace("\n", "\r\n")}
+    sample = "Crownmere-trials.example.json"
+    extras[PREFIX + sample] = Path(__file__).with_name(sample).read_text(encoding="utf-8")
     for name, flag in MODES.items():
         extras[PREFIX + name + ".cmd"] = (
             '@echo off\r\nstart "" /D "%~dp0" "%~dp0Age of Ascension.exe" ' + flag + '\r\n')
@@ -69,7 +71,7 @@ def pack(root, target, revision):
         checksum = sha(result)
     with target.with_suffix(".zip.sha256").open("x", encoding="ascii") as f:
         f.write(checksum + "  " + target.name + "\n")
-    print(f"Verified {len(files)} runtime files, {len(MODES)} launchers and PLAY.txt")
+    print(f"Verified {len(files)} runtime files, {len(MODES)} launchers, PLAY.txt and trial template")
     print(checksum, target, target.stat().st_size)
 
 

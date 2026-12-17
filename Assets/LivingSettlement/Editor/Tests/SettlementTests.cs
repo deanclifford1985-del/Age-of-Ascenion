@@ -18,6 +18,10 @@ namespace Ascension.Tests
         [TestCase("Encounters")]
         [TestCase("Knowledge")]
         [TestCase("Clearing")]
+        [TestCase("Courses")]
+        [TestCase("Welcome")]
+        [TestCase("Facilities")]
+        [TestCase("Production")]
         public void Crownmere(string group)
         {
             var checks = Type.GetType("Ascension.Settlers.QualityChecks, Assembly-CSharp-Editor", true);

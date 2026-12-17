@@ -12,9 +12,10 @@ namespace Ascension.Settlers
     {
         internal readonly string current, previous, compact;
         internal string ReadPath => File.Exists(current)?current:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
-        internal CampaignSlot(string root,bool wagon,bool training)
+        internal CampaignSlot(string root,bool wagon,bool training,bool? reviewEast=null)
         {
-            string name=training ? wagon ? "Crownmere-Wagon-Training.json" : "Crownmere-Training.json" :
+            string name=reviewEast.HasValue ? (reviewEast.Value?"Crownmere-Review-East.json":"Crownmere-Review-West.json") :
+                training ? wagon ? "Crownmere-Wagon-Training.json" : "Crownmere-Training.json" :
                 wagon ? "Crownmere-Wagon.json" : "Crownmere-M1B.json";
             previous=Path.Combine(root,name);
             compact=Path.Combine(root,"Crownmere-v2",name);
@@ -24,8 +25,8 @@ namespace Ascension.Settlers
 
     public sealed partial class Settlement
     {
-        // Only the disk envelope changes. Version 1 of the simulation, every
-        // persistent ID, and the order in which jobs were discovered survive.
+        // The third disk envelope also carries observed availability and extended jobs.
+        // Preserve version 1 simulation IDs and the original order of discovery.
         internal const int DiskVersion = 3;
         const int RecordBytes = 8;
 

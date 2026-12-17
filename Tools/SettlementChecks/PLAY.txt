@@ -22,23 +22,61 @@ decisions, delays and aggregate frame times. Nothing is sent automatically.
    Edric              Builder
    Linn               Scout
 
-2. Open Build at the lower right and choose Place Lumber Shed. On the west
-   bank try the clearing north of the trees west of camp. Click when the
-   full 3 x 3 footprint is green and the gold entrance is clear. Esc cancels.
-   Resume with P. The Builder starts when 24 wood reaches storage.
+2. Resume with P. Watch food and delivered wood. The camp has 5 beds.
+   Build a Cottage for 3 more beds. A Lumber Shed shortens wood deliveries.
+   Settlers pick routes and jobs. Reassignment preserves the person, skills
+   and cargo. Goods enter stock only when a worker unloads them.
 
-3. Watch the available and reserved wood counts. The 24 reserved wood has
-   already been taken out of the available balance. Open Build again to view
-   progress, switch sites or confirm cancellation. Cancelling an unfinished
-   shed releases its reserve. Removing completed storage gives no refund.
+3. Select a Scout to direct that person. With anyone else selected, the
+   first available Scout takes the request. Right-click the map or minimap.
+   Visit sets a destination. Explore around here searches a circle of 12,
+   24 or 40 tiles. A second Scout can share the search. Click a discovered
+   encounter on the ground to investigate it. Select Scouts below the
+   minimap for progress, saved choices, retries and cancellation.
+   A new order replaces the selected Scout's current assignment.
+   With no Scout, a marker waits. Other workers have no move orders.
 
-4. Choose Follow or press Space. Open Career record for cargo, destination,
-   experience and hero requirements. Activity log shows goods in transit,
-   deliveries and travel. A role change keeps the same person and any cargo.
-   Settlers choose their sites and routes. Only deliveries increase stock.
+4. Review choice opens a discovery. Later saves the decision and lets the
+   Scout continue. For a crypt, take a key from a chest first. The key is
+   spent only when you choose a reward. A family of 3 needs 3 free beds
+   and, at the first intake, at least 60 stored food. Welcome shares 36 and
+   leaves at least a minute of food for 8. Each arrival can work immediately.
+   Hover Food to check demand and missed meals. Decline closes that offer.
 
-5. When a Scout needs a decision, choose Review choice. Only the discoverer
-   waits. Esc dismisses the panel and leaves the choice available.
+5. Open Build and choose a building, then Place blueprint. Click a valid
+   3 by 3 plot with a clear entrance. Esc stops placement. Turn Clear trees
+   on before placement to request local felling. Lumber workers still need
+   to deliver each load. Other obstructions can still prevent construction.
+   A Builder commits wood once the site and supplies are ready. Reserved
+   wood is already excluded from available stock. Under Sites you can view,
+   cancel or remove a project. Only unfinished work returns its reservation.
+
+BUILDINGS AND PROFESSIONS     /     DEFAULT TRIAL PRICES IN WOOD
+
+    24  Lumber Shed         Wood delivery point
+    60  Granary             Local berry and grain deliveries
+    80  Cottage             Adds 3 beds when complete
+    90  Excavation Site     Accepts stone and gold. Check local access.
+   120  Farm                Needs fertile ground. Press F to inspect soil.
+   140  Training Grounds    Melee course. Requires a finished Cottage.
+   140  Archery Range       Archer course. Requires a Cottage and Shed.
+
+The camp accepts all goods. Miner can favour Stone or Gold or use Auto.
+Scouting can reopen work for anyone waiting for a new source. Farmers
+plant, wait for growth, harvest and physically deliver food. A field needs
+a Farmer to produce. Fishing, hunting and advanced combat are future work.
+
+Select a resident and choose Training. Each course reserves 40 wood.
+A trainee delivers cargo first, then walks to a drill position and trains
+for 40 seconds. Cancel to release unspent tuition. Graduates go on reserve.
+Assign a civilian role to return to work. No special launch option is needed.
+
+SELECTED PERSON
+
+Follow tracks the person. Career shows cargo, experience, history and title
+requirements. The yellow ring tracks progress to the next level. Hover or
+focus any of the six attributes for its meaning. Activity log shows work,
+deliveries and travel.
 
 CONTROLS
 
@@ -62,9 +100,18 @@ stay on this PC across launches and do not change camera zoom.
 Load and Reset require a second click within six seconds. A fresh start
 leaves the disk save untouched until you press Save. The game continues
 with a menu open. Use P if you want time to stop.
-Load finds an earlier campaign when no V2 slot exists for that scenario.
-Save writes a compact file under Crownmere-v2. Its .bak holds the previous
-V2 save. Earlier files are retained. First Play has two practice slots.
+Load looks in Crownmere-v3, then Crownmere-v2, then the original location.
+Campaign and practice saves have separate slots. Save writes the new slot
+and keeps the prior version of that slot as a .bak. Loading an older save
+enrolls already welcomed residents for free and keeps the old harvest map.
+
+OPTIONAL BALANCE TRIALS
+
+Copy Crownmere-trials.example.json beside the executable and name the copy
+Crownmere-trials.json. Edit integer values with a text editor, then start a
+new settlement or reset. The example by itself changes nothing. Each save
+retains its own rules. Invalid ranges use the defaults and show a notice.
+Remove or rename your copy to go back to defaults for new settlements.
 
 EXTRA SCENES AND SCENARIOS
 
@@ -78,12 +125,10 @@ Unit Showcase.cmd   (-showcase)   View all 144 stage variants. Click a figure.
   H labels. L mesh detail. Space pause. Wheel zoom. Home returns to all roles.
 
 Wagon Opening.cmd   (-wagon)      Found the campsite from the Crown wagon.
-Career Training.cmd (-training)   Select a founder, Training, then a course.
+Career Training.cmd (-training)   Free, short practice courses at camp.
   Qualified founders enter reserve and can go back to their civilian job.
   Each scenario uses its own save slot. The showcase has no campaign save.
 
-This development build includes the five playable civilian roles. The gallery
-also previews future trades, military units and the Grove. Advanced combat,
-population growth and food consumption are outside this build.
+The gallery also previews future trades, military units and the Grove.
 
 If the default graphics backend fails to launch, try Direct3D 11.cmd.

@@ -5,7 +5,7 @@ using static AgeOfAscension.Progression.HeroOffers;
 
 namespace Ascension.Settlers
 {
-    // Values are persisted in saved matches. Only Idle through Scout are assignable here.
+    // Values are persisted in saved matches. Keep the numeric values stable across careers and saved matches.
     public enum Job { Idle, Lumber, Gatherer, Builder, Scout, Farmer, Fisher, Miner, Melee, Archer, Caster, Centaur }
     public enum Nation { Crown, Grove }
     public enum Hero { None, Mira, Michael, Elara, Orin, Thorn, Ilyon }
@@ -36,7 +36,9 @@ namespace Ascension.Settlers
         public bool nominated, dead, commanding;
         public Hero title, offer, preference = Hero.Mira;
         public int epicFailures, legendaryFailures;
-        public int Level => 1 + xp / 100;
+        public const int XpPerLevel=100;
+        public int Level => 1 + xp / XpPerLevel;
+        public int LevelXp => xp%XpPerLevel;
         public int Skill(Job role) => Min(100, training[(int)role] / 8);
         public int SkillNow => Skill(job);
         public string DisplayName => title == Hero.None ? name : Council.Name(title);

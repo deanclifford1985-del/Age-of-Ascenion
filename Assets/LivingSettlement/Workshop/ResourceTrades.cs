@@ -156,6 +156,24 @@ namespace Ascension.Workshop
             }
         }
 
+        internal static Texture2D WorkIcon(bool grain)
+        {
+            var emblem=new Sculpt();
+            var outfit=new Costume(grain?"Farmer":"Miner",3);
+            if(grain)
+            {
+                Wheat(emblem,outfit);
+                emblem.Stretch(0,O,V(1.42f,1,1));
+            }
+            else
+            {
+                Pick(emblem,outfit);
+                emblem.Stretch(0,O,V(1.04f,1,1.45f));
+            }
+            emblem.Transform(0,O,Q(0,0,grain?22:36));
+            return emblem.Icon(outfit.role,true);
+        }
+
         static void Wheat(Sculpt s,Costume c)
         {
             int n=s.low?7:21;

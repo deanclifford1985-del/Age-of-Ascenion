@@ -10,7 +10,7 @@ namespace Ascension.Settlers
             while (s.choices.Count > 0)
             {
                 var c = s.choices[0];
-                if (!s.Resolve(c.site, c.kind == "Ruins" ? 1 : 0)) throw new Exception("Failed to resolve " + c.kind);
+                if (!s.Resolve(c.site, c.kind is "Ruins" or "Refugees" ? 1 : 0)) throw new Exception("Failed to resolve " + c.kind);
             }
         }
 
@@ -108,7 +108,9 @@ namespace Ascension.Settlers
             Check(s.Resolve(s.choices[0].site,0) && s.keys == 0 && s.ScoutSight == 18
                 && faster.Resolve(faster.choices[0].site,1) && faster.swiftStep && !faster.farSight, "One crypt key buys one of the two relics");
             s = Beside("Refugees");
-            Check(s.Resolve(s.choices[0].site,0) && s.Population == 8 && s.people.Count == 5, "Refugees increase population without creating an extra worker");
+            int group=s.choices[0].site;
+            Check(!s.Resolve(group,0) && s.DecisionAt(group).deferred && s.Population==5 && s.people.Count==5 &&
+                s.Resolve(group,1) && s.Population==5 && s.welcomeSpent==0,"An unaffordable group stays available until declined");
             s = Beside("Ruins");
             area = s.discovered;
             Check(s.Resolve(s.choices[0].site,0) && s.discovered > area && s.fog.Any(t => t == 139),

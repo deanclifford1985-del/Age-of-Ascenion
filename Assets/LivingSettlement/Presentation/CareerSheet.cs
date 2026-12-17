@@ -31,9 +31,10 @@ namespace Ascension
             var store=Receiver(p);
             if(p.load>0)return store!=null?store.Name:"Looking for storage";
             if(p.Enrolled)return "Training yard";
-            if(p.work==Work.Building || p.Role==Job.Builder && p.work==Work.Approach)return "Lumber Shed site";
+            if(p.work==Work.Building || p.Role==Job.Builder && p.work==Work.Approach)return Settlement.BuildingName(Village.jobs[p.ticket].facility)+" site";
             if(p.work==Work.Harvesting || p.work==Work.Approach)
-                return p.Role==Job.Gatherer?"Berry bushes":"Timber stand";
+                return p.Role switch{Job.Gatherer=>"Berry bushes", Job.Miner=>Village.jobs[p.ticket].type+" deposit",
+                    Job.Farmer=>"Farm", _=>"Timber stand"};
             if(p.work==Work.Exploring)return Village.Direction(p.destination)+" frontier";
             if(p.work==Work.Returning)return "Campsite";
             if(p.work==Work.Discovering)return "Discovery site";
@@ -61,21 +62,20 @@ namespace Ascension
             hud.Fill(R(x+467,y+6,1,398),Ice);
             float col=x+488;
             hud.Text(R(col,y,390,34),"Profession proficiency",22,Amber,true,Left,true);
-            for(int i=1;i<=4;i++)
+            for(int j=1;j<Trades.Length;j++)
             {
-                float top=y+42+49*(i-1);
-                hud.Badge(R(col,top+1,40,40),Tools[i]);
-                hud.Text(R(col+51,top,115,27),JobNames[i],17,Ivory,true);
-                hud.Text(R(col+160,top,122,27),b.training[i]+" XP",16,Pale,false,Right);
-                hud.Text(R(col+283,top,105,27),b.Skill((Job)i)+" / 100",17,Sea,true,Right);
-                hud.Meter(R(col+51,top+32,336,6),b.Skill((Job)i)/100f,Sea);
+                var job=Trades[j];
+                float top=y+42+43*(j-1);
+                TradeIcon(R(col,top+1,36,36),job);
+                hud.Text(R(col+47,top,125,26),job.ToString(),17,Ivory,true);
+                hud.Text(R(col+172,top,110,26),b.training[(int)job]+" XP",16,Pale,false,Right);
+                hud.Text(R(col+283,top,105,26),b.Skill(job)+" / 100",17,Sea,true,Right);
+                hud.Meter(R(col+47,top+29,340,5),b.Skill(job)/100f,Sea);
             }
-            hud.Fill(R(col,y+250,388,1),Ice);
-            hud.Text(R(col,y+263,388,48),Village.Action(p),18,ShadeOf(StatusOf(p)),true,Left,false,true);
-            hud.Text(R(col,y+316,388,32),"Destination    "+DestinationFor(p),17,Ivory);
-            hud.Text(R(col,y+350,388,32),"Cargo    "+(p.load>0?$"{p.load} {p.cargo}":"Empty"),17,Ivory);
-            hud.Text(R(col,y+385,388,44),IsBlocked(p)?"Waiting for conditions to change.":
-                p.Role==Job.Idle?"Ready for assignment.":"Outfit stage   "+Stage[VisualRank(p)],16,Pale,false,Left,false,true);
+            hud.Fill(R(col,y+307,388,1),Ice);
+            hud.Text(R(col,y+312,388,48),Village.Action(p),17,ShadeOf(StatusOf(p)),true,Left,false,true);
+            hud.Text(R(col,y+364,388,29),"Destination    "+DestinationFor(p),17,Ivory);
+            hud.Text(R(col,y+395,388,29),"Cargo    "+(p.load>0?$"{p.load} {p.cargo}":"Empty"),17,Ivory);
         }
 
         void HistoryUI(Person p,float x,float y)
@@ -92,7 +92,7 @@ namespace Ascension
                 float top=y+47+i*53;
                 hud.Fill(R(x,top,429,49),i%2==0?Denim:Night,.87f);
                 int id=(int)role;
-                hud.Badge(R(x+8,top+4,41,41),id<=4?Tools[id]:"Career");
+                TradeIcon(R(x+8,top+4,41,41),(Job)id);
                 hud.Text(R(x+62,top,157,49),role.ToString(),18,Ivory,true);
                 hud.Text(R(x+200,top,214,49),j==b.history.Count-1?"Current role":j==0?"First role":"Assignment "+(j+1),17,j==b.history.Count-1?Sea:Pale,false,Right);
             }
@@ -101,10 +101,10 @@ namespace Ascension
             hud.Text(R(col,y,415,38),"Lifetime accomplishments",23,Amber,true,Left,true);
             void Total(int row,string label,int count)
             {
-                float top=y+48+row*47;
+                float top=y+48+row*36;
                 hud.Text(R(col,top,318,38),label,17,Pale);
                 hud.Text(R(col+316,top,90,38),count.ToString("N0"),20,Ivory,true,Right);
-                hud.Fill(R(col,top+41,408,1),Ice,.72f);
+                hud.Fill(R(col,top+35,408,1),Ice,.72f);
             }
             Total(0,"Completed deliveries",p.trips);
             Total(1,"Wood delivered",p.lifetimeWood);
@@ -112,6 +112,8 @@ namespace Ascension
             Total(3,"Discovery types resolved",b.Count(Deed.Discovery));
             Total(4,"Objectives secured",b.Count(Deed.Objective));
             Total(5,"Allies saved",b.Count(Deed.Save));
+            Total(6,"Stone delivered",p.lifetimeStone);
+            Total(7,"Gold delivered",p.lifetimeGold);
             hud.Text(R(col,y+343,407,75),b.stars>=4?"Highest command rank reached.":
                 b.CanPromote?"Eligible for the next command star.":
                 $"Next star requires level {b.CommandLevel} and Leadership {b.CommandLeadership}"+
@@ -206,10 +208,15 @@ namespace Ascension
                 case "Accept":case "Decline":
                     if(b.offer!=Hero.None)council.Resolve(b,key=="Accept");
                     break;
-                case "CancelCourse":if(living.TrainingScenario)Village.CancelCourse(p.Id);break;
+                case "CancelCourse":Village.CancelCourse(p.Id);break;
                 case "Course":
-                    if(living.TrainingScenario && !Village.BeginCourse(p.Id,(Job)n,(Job)n==Job.Centaur))
-                        living.Notice("Training unavailable.");
+                    if(!Village.BeginCourse(p.Id,(Job)n,(Job)n==Job.Centaur))
+                        living.Notice("Training unavailable. Check the route to the facility.");
+                    else if(!Village.practice)
+                    {
+                        OpenSheet(Sheet.Closed);
+                        living.Notice(p.Name+" enrolled  ·  "+p.tuition+" wood reserved");
+                    }
                     break;
             }
         }

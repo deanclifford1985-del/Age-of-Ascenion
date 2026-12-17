@@ -82,7 +82,7 @@ namespace Ascension.Settlers
             return value;
         }
 
-        public void Search(Settlement game, int start, bool reverse = false, int budget = int.MaxValue, int avoid = -1)
+        public void Search(Settlement game, int start, bool reverse = false, int budget = int.MaxValue, int avoid = -1, int excludePlot = -1)
         {
             reached.Clear();
             count = 0;
@@ -99,7 +99,8 @@ namespace Ascension.Settlers
                 if (i < cost.Length - n) Visit(i + n);
                 void Visit(int next)
                 {
-                    if (next == avoid || !game.KnownWalkable(next)) return;
+                    if (next == avoid || !game.KnownWalkable(next) ||
+                        excludePlot>=0 && Settlement.Inside(game.Map,excludePlot,next)) return;
                     Offer(next, i, cost[i] + game.MoveCost(reverse ? i : next));
                 }
             }

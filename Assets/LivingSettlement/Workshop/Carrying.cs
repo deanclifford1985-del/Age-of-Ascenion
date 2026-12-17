@@ -100,6 +100,22 @@ namespace Ascension.Workshop
             if(rank>1)Crest(s,V(0,.115f,-.102f),Q(0,180,-2),.061f,grove);
         }
 
+        static void Produce(Sculpt s,bool grain,bool gold)
+        {
+            for(int i=0;i<(s.low?7:17);i++)
+            {
+                float angle=i*2.39996f;
+                var pos=V(Cos(angle),0,Sin(angle))*Sqrt(i/(s.low?7f:17f))*.096f;
+                if(grain)
+                {
+                    s.Turn(pos-Y*.044f,pos*1.45f+Y*(.092f+.024f*Sin(i)),.023f,.012f,i%3==0?Gilt:Gold,5);
+                    if(!s.low)s.Band(pos,pos*1.5f+Y*(.136f+.024f*Sin(i)),.004f,Honey,4);
+                }
+                else s.Bead(pos+Y*(.05f-pos.sqrMagnitude*5),V(.043f,.032f,.045f),
+                    gold?i%3==0?Gilt:Gold:i%3==0?Ice:Steel,5,3,Q(i*31,i*47));
+            }
+        }
+
         static void Berries(Sculpt s,int rank)
         {
             int count=s.low?10:37;

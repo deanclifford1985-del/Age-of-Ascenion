@@ -22,7 +22,6 @@ namespace Ascension.Settlers
         string source = "opening";
         internal readonly bool east;
         internal string Bank => east ? "East" : "West";
-        internal string Slot => "Crownmere-Review-"+Bank+".json";
 
         internal FirstPlay(bool east) { this.east=east; }
 

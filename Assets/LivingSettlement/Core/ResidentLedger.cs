@@ -31,8 +31,8 @@ namespace Ascension.Settlers
             nextPersonId = Names.Length + 1;
         }
 
-        // The caller must already have approved housing, cost and timing.
-        // There is no live recruitment command or automatic growth rule.
+        // Single-person primitive for roster tests and future external recruitment.
+        // Live refugee arrivals use the atomic group transaction in Pantry.
         // Both banks use the same candidate for the next ID. The value can
         // be inspected before admission without spending or advancing it.
         internal int CandidatePotential => Potential[(nextPersonId-1) % Names.Length];
@@ -57,7 +57,7 @@ namespace Ascension.Settlers
             return true;
         }
 
-        int ArrivalCell()
+        int ArrivalCell(HashSet<int> reserved=null,int radius=4)
         {
             // Stay on known ground connected to the store door. Search a
             // short distance in mirrored order and leave entrances free.
@@ -74,11 +74,13 @@ namespace Ascension.Settlers
                 {
                     int cell=from+step;
                     if (!KnownWalkable(cell) || Taxicab(from,cell)!=1 || !visited.Add(cell)) continue;
-                    if (!nodeAt.ContainsKey(cell) && !sitesByCell.ContainsKey(cell) &&
+                    if ((reserved==null || !reserved.Contains(cell)) &&
+                        (!nodeAt.ContainsKey(cell) || Felled(cell)) && !sitesByCell.ContainsKey(cell) &&
                         !stores.Exists(s=>s.door==cell) &&
                         !projects.Exists(i=>!jobs[i].cancelled && jobs[i].access==cell) &&
-                        !people.Exists(p=>!p.bio.dead && (p.cell==cell || p.Next==cell))) return cell;
-                    if (depth<3) queue.Enqueue((cell,depth+1));
+                        !people.Exists(p=>!p.bio.dead && (p.cell==cell || p.Next==cell ||
+                            p.destination==cell || p.ticket>=0 && jobs[p.ticket].access==cell))) return cell;
+                    if (depth+1<radius) queue.Enqueue((cell,depth+1));
                 }
             }
             return -1;

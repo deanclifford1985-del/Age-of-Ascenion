@@ -11,9 +11,9 @@ namespace Ascension.Settlers
 
         public float WorkSeconds(Goods goods, int amount)
         {
-            var role = goods == Goods.Wood ? Job.Lumber : Job.Gatherer;
-            float aptitude = goods == Goods.Wood ? bio.strength : bio.wisdom;
-            float rate = (goods == Goods.Wood ? 1.3f : 1.55f)
+            var role = goods==Goods.Wood?Job.Lumber:goods!=Goods.Food?Job.Miner:Role==Job.Farmer?Job.Farmer:Job.Gatherer;
+            float aptitude = goods != Goods.Food ? bio.strength : bio.wisdom;
+            float rate = (role==Job.Miner?1.05f:goods == Goods.Wood ? 1.3f : 1.55f)
                 + aptitude * .012f + bio.Skill(role) * .019f;
             return .65f + amount / rate;
         }
@@ -45,7 +45,7 @@ namespace Ascension.Settlers
         {
             bool woodcutting = p.Role == Job.Lumber;
             var kind = woodcutting ? SiteType.Tree : SiteType.Berries;
-            var good = woodcutting ? Goods.Wood : Goods.Food;
+            bool mining=p.Role==Job.Miner;
             int known=0, active=0, unclaimed=0;
             int budget = 2 + p.bio.intelligence / 6;
             p.evaluated = 0;
@@ -57,7 +57,7 @@ namespace Ascension.Settlers
             // unreachable and reserved work before applying the planning budget.
             foreach (var t in jobs)
             {
-                if(t.type!=kind)continue;
+                if(mining ? !Matches(t.type,p.priority) : t.type!=kind)continue;
                 known++;
                 if(!t.Open || t.remaining<=0)continue;
                 active++;
@@ -86,7 +86,8 @@ namespace Ascension.Settlers
             foreach (var t in candidates)
             {
                 int approach = Access(t.cell, paths);
-                int amount = Min(t.remaining, woodcutting ? p.Capacity : 6 + p.bio.wisdom / 25);
+                var good=Product(t);
+                int amount = Batch(p,t);
                 var drop = Nearest(approach, good, out int haul, p);
                 if (drop == null) continue;
                 p.evaluated++;
@@ -116,7 +117,8 @@ namespace Ascension.Settlers
             if (best == null || !Reserve(p, best, access))
             {
                 if (ClearEntrance(p)) return;
-                string resource=woodcutting?"timber":"berries";
+                string resource=woodcutting?"timber":!mining?"berries":p.priority==Mining.Auto?"minerals":
+                    p.priority==Mining.Gold?"gold":"stone";
                 Wait(p,known==0?$"No known {resource} — scouting needed":
                     active==0?$"Known {resource} exhausted — scout for more":
                     unclaimed==0?$"All {resource} in use":
@@ -124,10 +126,9 @@ namespace Ascension.Settlers
                 return;
             }
             p.store = preferred.id;
-            int units = Min(best.remaining, woodcutting ? p.Capacity : 6 + p.bio.wisdom / 25);
-            p.workNeeded = p.WorkSeconds(good, units);
+            p.workNeeded = p.WorkSeconds(Product(best),Batch(p,best));
             p.reason = $"{p.evaluated} options, {preferred.Name}, {p.expectedRate:0.00}/s";
-            Log(p, $"{good} at {Tile(best.cell)} via {Tile(access)}, INT {p.bio.intelligence}, " +
+            Log(p, $"{Product(best)} at {Tile(best.cell)} via {Tile(access)}, INT {p.bio.intelligence}, " +
                 $"cost {p.predictedOut}+{p.predictedHaul}, {p.workNeeded:0.0}s work, {p.reason}");
             Travel(p, Work.Approach, access, paths);
         }
@@ -139,8 +140,9 @@ namespace Ascension.Settlers
             { Wait(p, "Resource no longer accessible"); return; }
             p.workDone += Step;
             if (p.workDone + .0001f < p.workNeeded) return;
-            var cargo = t.type == SiteType.Tree ? Goods.Wood : Goods.Food;
-            int amount = Min(t.remaining, cargo == Goods.Wood ? p.Capacity : 6 + p.bio.wisdom / 25);
+            if(t.type==SiteType.Crop){WorkField(p,t);return;}
+            var cargo=Product(t);
+            int amount=Batch(p,t);
             t.remaining -= amount;
             visualRevision++;
             if (t.remaining == 0)

@@ -41,6 +41,13 @@ namespace Ascension.Settlers
             {
                 rules=new PlaytestSettings();
                 originalTerrain=true;
+                practice=people.Exists(p=>p.Enrolled || p.Military);
+                foreach(var p in people)
+                    if(p.load>0)
+                    {
+                        p.cargoTrade=p.cargo==Goods.Wood?Job.Lumber:Job.Gatherer;
+                        p.liftedTick=ticks;
+                    }
             }
             else if(expansion!=1 || rules==null)throw new InvalidDataException("Unsupported settlement settings");
             else rules=rules.CheckedCopy();

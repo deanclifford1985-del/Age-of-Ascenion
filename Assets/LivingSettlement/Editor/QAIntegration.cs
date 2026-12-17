@@ -74,7 +74,7 @@ namespace Ascension.Settlers
                     && s.haulSteps == saved.haulSteps && s.discoveries.SequenceEqual(saved.discoveries),
                     "Reloaded and uninterrupted settlements agree after 120 more seconds");
                 Check(s.people.All(p => p.bio.xp > 0) && s.people.Count == 5 && s.stores.Count == 2
-                    && s.wood + 24 == s.woodDelivered && s.food == s.foodDelivered && s.discovered > initial
+                    && s.wood + 24 == s.woodDelivered && s.FoodBalanced && s.discovered > initial
                     && s.food > 0 && s.wood > 0 && s.heldWood == 0 && s.spentWood == 24,
                     "Two Lumber, Gatherer, Builder and Scout all contribute autonomously");
                 log.Add($"MEASURE five roles at {s.clock:F1}s, {s.woodDelivered} wood delivered, {s.wood} spendable, " +
@@ -97,7 +97,7 @@ namespace Ascension.Settlers
             var old = s.Find(1);
             s = Settlement.Start(m);
             s.Validate();
-            Check(old != s.Find(1) && s.Population == 5 && s.wood == 0 && s.food == 0 && s.choices.Count == 0
+            Check(old != s.Find(1) && s.Population == 5 && s.wood == 0 && s.food == s.rules.openingFood && s.foodDelivered==0 && s.choices.Count == 0
                 && s.stores.Count == 1 && s.stores[0].Camp && s.jobs.All(t => t.owner == 0 && t.Open)
                 && s.discovered == initial && s.people.All(p => p.Role == Job.Idle && p.bio.xp == 0 && p.load == 0 && p.Next < 0),
                 "Reset yields one founded camp, exactly five idle people and fresh sight, resources and reservations");

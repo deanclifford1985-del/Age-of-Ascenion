@@ -19,6 +19,31 @@ namespace Ascension
             if(hudMap.Contains(point))return w.ID(Mathf.RoundToInt(uv.x*160),Mathf.RoundToInt((1-uv.y)*160));
             var pixel=point*hud.U;
             var ray=cam.ScreenPointToRay(new Vector2(pixel.x,Screen.height-pixel.y));
+            // At a fog boundary, tracing the zero-height ground first can land in
+            // an unknown cell below a clearly visible model. Pick only observed
+            // encounter volumes, with dimensions matching SurveyModels.BuildSite.
+            float nearest=float.PositiveInfinity;
+            int landmark=-1;
+            foreach(int index in Village.KnownSites)
+            {
+                var site=w.sites[index];
+                int cell=w.Site(site);
+                if(Village.KnownEncounter(cell)<0)continue;
+                Vector3 size=site.k switch
+                {
+                    "Chest"=>V(1.45f,1.05f,1.04f),
+                    "Refugees"=>V(4,1.8f,2.65f),
+                    "Crypt"=>V(2.4f,3.25f,1.6f),
+                    _=>V(2.4f,2.25f,1.6f)
+                };
+                var bounds=new Bounds(w.Pos(cell)+Vector3.up*(size.y*.5f),size);
+                if(bounds.IntersectRay(ray,out float depth) && depth<nearest)
+                {
+                    nearest=depth;
+                    landmark=cell;
+                }
+            }
+            if(landmark>=0)return landmark;
             var hit=ray.GetPoint(-ray.origin.y/ray.direction.y);
             for(int i=0;i<3;i++)
             {
@@ -164,8 +189,8 @@ namespace Ascension
                 case "RetryOrder":Village.RetryMarker(value);break;
                 case "DropOrder":Village.CancelMarker(value);break;
                 case "Later":
-                    if(shownDecision!=null && Village.Later(shownDecision.site))
-                    {living.Notice(Village.discoveryNote);OpenSheet(Sheet.Closed);}
+                    if(shownDecision!=null && (shownDecision.deferred || Village.Later(shownDecision.site)))
+                    {living.Notice("Decision kept in the Scout log");OpenSheet(Sheet.Closed);}
                     break;
                 case "ChangeChoice":
                     int count=Village.choices.Count;

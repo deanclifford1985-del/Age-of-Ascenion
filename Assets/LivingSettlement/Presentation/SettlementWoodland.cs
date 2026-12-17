@@ -167,8 +167,8 @@ namespace Ascension
                     if(Village.KnownWalkable(id))Brush(Woodland.Stubble,frame,coarse);
                     continue;
                 }
-                float amount=ResourceScale(id);
-                if(amount<1)frame=frame*Matrix4x4.Scale(Vector3.one*amount);
+                float crownScale=ResourceScale(id);
+                if(crownScale<1)frame=frame*Matrix4x4.Scale(Vector3.one*crownScale);
                 detailedTrees.Add(id);
                 groups[info.kind][info.slot/512].matrices[info.slot%512]=buried;
                 // The original scout depth offset put a whole worker above foreground

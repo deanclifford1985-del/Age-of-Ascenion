@@ -16,7 +16,7 @@ namespace Ascension.Settlers
             {
                 string side=east?"East":"West";
                 var s=Settlement.Start(map,east:east);
-                s.refugees=3;
+                s.refugees=1;
                 Assign(s,1,Job.Lumber);
                 Until(s,()=>s.Find(1).trips>0 && s.Find(1).load>0 && s.Find(1).fraction>0);
                 Assign(s,1,Job.Gatherer);
@@ -34,12 +34,16 @@ namespace Ascension.Settlers
                 }
                 if(added.Any(key=>old.Contains("\""+key+"\"")))throw new InvalidOperationException("Malformed legacy fixture");
                 s=Settlement.Restore(map,old);
-                Check(s.Snapshot()==current && s.nextPersonId==6 && s.Population==8 &&
-                    s.Find(1).bio.names.Count==2 && s.Find(1).load>0,side+" migration retains all founder records and active cargo");
+                Check(s.nextPersonId==7 && s.Population==6 && s.people.Count==6 && s.refugees==0 &&
+                    s.Find(1).bio.names.Count==2 && s.Find(1).load>0 && s.Find(6).fromHousehold,
+                    side+" migration materializes the household and retains founder records and active cargo");
+                // Also exercise the standalone single-admission primitive on an independent snapshot.
+                s=Read<Settlement>(current);
+                s.Bind(map);
                 int potential=s.CandidatePotential;
                 var people=s.people.Select(Write).ToArray();
-                Check(s.TryAdmit(1001,"Mae",true,out int sixth) && sixth==6 && s.refugees==2 &&
-                    s.Population==8 && s.Find(6).bio.potential==potential && s.Find(6).Role==Job.Idle &&
+                Check(s.TryAdmit(1001,"Mae",true,out int sixth) && sixth==6 && s.refugees==0 &&
+                    s.Population==6 && s.Find(6).bio.potential==potential && s.Find(6).Role==Job.Idle &&
                     s.people.Take(5).Select(Write).SequenceEqual(people),side+" household admission changes no existing career or population");
                 if(!east)first=Write(s.Find(6).bio);
                 else Check(first==Write(s.Find(6).bio),"Both banks give the new resident identical starting attributes and potential");
@@ -61,7 +65,7 @@ namespace Ascension.Settlers
                 copy.Find(6).bio.dead=true;
                 copy=Settlement.Restore(map,copy.DiskSnapshot());
                 Check(copy.TryAdmit(1002,"Nell",false,out int fresh) && fresh==7 && copy.Find(6).bio.dead &&
-                    copy.Population==8 && copy.nextPersonId==8 && copy.refugees==2,side+" death never releases a person ID");
+                    copy.Population==6 && copy.nextPersonId==8 && copy.refugees==0,side+" death never releases a person ID");
                 copy.Validate();
                 void Reject(Action<Settlement> change,string reason)
                 {
@@ -97,9 +101,13 @@ namespace Ascension.Settlers
             var slot=new CampaignSlot(root,false,false);
             try
             {
-                var versions=new[]{slot,new CampaignSlot(root,true,false),new CampaignSlot(root,false,true),new CampaignSlot(root,true,true)};
-                Check(versions.SelectMany(v=>new[]{v.current,v.previous}).Distinct().Count()==8 &&
-                    versions.All(v=>v.ReadPath==v.current),"Four independent scenario slots in each generation");
+                var versions=new[]{slot,new CampaignSlot(root,true,false),new CampaignSlot(root,false,true),new CampaignSlot(root,true,true),
+                    new CampaignSlot(root,false,false,false),new CampaignSlot(root,false,false,true)};
+                Check(versions.SelectMany(v=>new[]{v.current,v.compact,v.previous}).Distinct().Count()==18 &&
+                    versions.All(v=>v.ReadPath==v.current),"Six independent scenario slots in each generation");
+                Check(versions[4].previous==Path.Combine(root,"Crownmere-Review-West.json") &&
+                    versions[5].previous==Path.Combine(root,"Crownmere-Review-East.json"),
+                    "First Play can still read both earlier practice saves without overwriting them");
                 string source=game.Snapshot();
                 File.WriteAllText(slot.previous,source);
                 File.WriteAllText(slot.previous+".bak","preserve");

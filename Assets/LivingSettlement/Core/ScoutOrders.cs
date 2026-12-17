@@ -11,6 +11,9 @@ namespace Ascension.Settlers
     {
         public int id, cell, preferred, site, radius, failures, retryTick, mapped, total, band;
         public SurveyGoal goal;
+        // A blocked volunteer sits out the current attempt while the remaining
+        // sector workers keep searching. Persist this across mid-sweep saves.
+        public List<int> blockedScouts=new List<int>();
         public bool Inaccessible => failures >= 3;
         public int Percent => total==0 ? 0 : mapped*100/total;
         public string Label => goal==SurveyGoal.Sweep ? $"Search {radius} tiles" :
@@ -112,6 +115,7 @@ namespace Ascension.Settlers
         void Take(Person p, Directive m)
         {
             ResetScoutPath(p);
+            m.blockedScouts.Remove(p.Id);
             p.marker=m.id;
         }
 
@@ -162,7 +166,12 @@ namespace Ascension.Settlers
             if(m==null)return;
             LeaveScout(p);
             ResetScoutPath(p);
-            if(AssignedScouts(m)>0)return;
+            if(AssignedScouts(m)>0)
+            {
+                m.blockedScouts.Add(p.Id);
+                return;
+            }
+            m.blockedScouts.Clear();
             m.failures++;
             m.retryTick=ticks+10*m.failures;
             surveyNote=m.Label+" • "+MarkerStatus(m);
@@ -194,13 +203,18 @@ namespace Ascension.Settlers
                     int d=Taxicab(p.cell,m.cell)+(prior==null?0:map.n*2);
                     if(d<distance){best=p; distance=d;}
                 }
-                if(best!=null)Take(best,m);
+                if(best!=null)
+                {
+                    m.blockedScouts.Clear();
+                    Take(best,m);
+                }
             }
             foreach(var p in people)
             {
                 if(!CanScout(p)||p.marker!=0||p.load!=0||p.work==Work.Discovering)continue;
                 foreach(var m in orders)
-                    if(m.goal==SurveyGoal.Sweep && m.retryTick<=ticks && !m.Inaccessible && AssignedScouts(m)>0)
+                    if(m.goal==SurveyGoal.Sweep && m.retryTick<=ticks && !m.Inaccessible &&
+                        !m.blockedScouts.Contains(p.Id) && AssignedScouts(m)>0)
                     {Take(p,m);break;}
             }
         }

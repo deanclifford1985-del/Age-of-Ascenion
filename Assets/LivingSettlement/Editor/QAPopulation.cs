@@ -9,7 +9,7 @@ namespace Ascension.Settlers
             Migration();
             CompareResidents();
             // Deliberately artificial conversion and capacities, never a game default.
-            var game=Settlement.Start(Crownmere());
+            var game=Settlement.Start(Crownmere(),settings:new PlaytestSettings{openingFood=0,foodPerMinute=0});
             string before=game.Snapshot();
             var low=game.Forecast(16,10,8);
             var half=game.Forecast(7,10,8);

@@ -12,7 +12,10 @@ namespace Ascension
         void Founder(Person p,Rect rect,int border)
         {
             residents.TryGetValue(p.Id,out var view);
-            hud.Badge(rect,FaceKey(p.Id),border,view?.portrait,originalFaces);
+            // Each later cohort uses the second portrait set first. Changing the
+            // preference switches both cohorts without depending on profession.
+            bool alternate=originalFaces^(((p.Id-1)/Faces.Length)%2!=0);
+            hud.Badge(rect,FaceKey(p.Id),border,view?.portrait,alternate);
         }
         void HeaderUI()
         {
@@ -21,43 +24,52 @@ namespace Ascension
             hud.Panel("Resources",R(x,y,width,BarSize));
             hud.Badge(R(x+13,y+9,56,56),"Crown",Amber);
             hud.Text(R(x+79,y+6,152,35),"Crownmere",24,Amber,true,Left,true);
-            hud.Text(R(x+80,y+39,151,26),living.Review==null?"Population  "+Village.Population:
-                living.Review.Bank+"  ·  Pop. "+Village.Population,17,Ivory);
+            string pop=Village.Population+"/"+Village.Capacity;
+            hud.Text(R(x+80,y+39,151,26),living.Review==null?"Population  "+pop:
+                living.Review.Bank+"  ·  Pop. "+pop,17,Village.Population>Village.Capacity?Warning:Ivory);
+            if(hud.allowInput && R(x,y,229,BarSize).Contains(hud.pointer))
+                hud.tip="Residents / beds. A finished Cottage adds "+Village.rules.cottageCapacity+" beds.";
             float right=x+width-427;
             float start=x+234;
-            float unit=(right-start)/5;
+            float unit=(right-start)/6;
             float cursor=start;
             void Stock(int i,string label,string icon,int number,int color)
             {
                 float left=cursor;
                 // Keep both complete wood labels at 720p, even at 110%.
-                float spread=unit*(i switch{0=>.92f,1=>1.30f,2=>1.13f,3=>.88f,_=>.77f});
+                float spread=unit*(i switch{0=>.97f,1=>1.42f,2=>1.12f,3=>.78f,4=>.90f,_=>.81f});
                 cursor+=spread;
                 hud.Fill(R(left,y+15,1,44),Ice,.78f);
-                float inset=spread>170?17:9;
+                float inset=spread>210?16:8;
                 float tx=left+inset;
                 if(icon!=null)
                 {
-                    hud.Badge(R(tx,y+15,44,44),icon);
-                    tx+=53;
+                    float side=unit>149?44:37;
+                    var badge=R(tx,y+37-side*.5f,side,side);
+                    if(icon=="Stone")hud.RockBadge(badge);
+                    else hud.Badge(badge,icon);
+                    tx+=side+7;
                 }
                 float span=left+spread-tx-4;
                 hud.Text(R(tx,y+9,span,25),label,16,Pale);
                 hud.Text(R(tx,y+32,span,34),number.ToString("N0"),22,color,true);
                 if(hud.allowInput && R(left,y,spread,BarSize).Contains(hud.pointer))
                     hud.tip= i switch{
-                        0=>"Food in storage. Berries still being carried are excluded.",
+                        0=>$"Demand {Village.Demand} per minute. Eaten {Village.foodEaten}  ·  Missed {Village.shortfall}  ·  Shared {Village.welcomeSpent}.",
                         1=>"Available to spend. Reserved wood is already set aside.",
-                        2=>"Wood held for construction. Cancellation releases the reservation.",
-                        3=>"Gold received through discoveries.",
+                        2=>"Wood held for construction and training. Cancellation releases it.",
+                        3=>"Gold earned through mining and discoveries.",
+                        4=>"Stone delivered to camp or an Excavation Site.",
                         _=>"A key opens a guarded crypt."
                     };
             }
-            Stock(0,"Food","Food",Village.food,Sea);
+            bool low=Village.Demand>0 && Village.food*4<Village.Demand;
+            Stock(0,low?"Low food":"Food","Food",Village.food,low?Warning:Sea);
             Stock(1,"Available wood","Wood",Village.wood,Amber);
             Stock(2,"Reserved wood",null,Village.heldWood,Village.heldWood>0?Amber:Ivory);
             Stock(3,"Gold","Gold",Village.gold,Amber);
-            Stock(4,"Keys","Key",Village.keys,Ivory);
+            Stock(4,"Stone","Stone",Village.stone,Ivory);
+            Stock(5,"Keys","Key",Village.keys,Ivory);
             float a=right;
             hud.Fill(R(a,y+15,1,44),Ice);
             int time=(int)Village.clock;
@@ -81,7 +93,7 @@ namespace Ascension
             {
                 string reason=Village.WaitReason(p);
                 return reason=="Waiting for a blueprint" || reason=="Checking the building site" ||
-                    reason.StartsWith("Waiting for a ") ? WorkerState.Waiting : WorkerState.Blocked;
+                    reason.StartsWith("Waiting for a ") || reason.StartsWith("Clearing  ·") || reason.StartsWith("Growing") || reason.StartsWith("All ") ? WorkerState.Waiting : WorkerState.Blocked;
             }
             return p.work==Work.Waiting?WorkerState.Waiting:WorkerState.Working;
         }
@@ -90,7 +102,7 @@ namespace Ascension
         };
         string ShortActivity(Person p)
         {
-            if(p.work==Work.Building)return $"Building shed  ·  {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%";
+            if(p.work==Work.Building)return $"Building  ·  {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%";
             if(p.work==Work.Hauling && Receiver(p)==null)return "Finding storage";
             if(p.work==Work.Discovering)return "Waiting for choice";
             if(p.work==Work.Idle && p.load==0 && !Village.wagon)return "Awaiting a role";
@@ -98,16 +110,22 @@ namespace Ascension
             if(p.work==Work.Planning)return p.load>0?"Finding storage":p.Enrolled?"Joining training":"Planning work";
             if(p.work==Work.SteppingAside)return "Clearing entrance";
             if(p.work==Work.Approach && p.Role==Job.Builder)return "Going to build";
-            if(p.work==Work.Hauling && p.load>0 && Receiver(p) is { } depot)return p.load+(p.cargo==Goods.Food?" food":" wood")+" to "+(depot.Camp?"camp":"shed");
+            if(p.work==Work.Hauling && p.load>0 && Receiver(p) is { } depot)return p.load+" "+p.cargo+" to "+DepotName(depot);
             if(p.Role==Job.Builder)
             {
                 string wait=Village.WaitReason(p);
                 if(wait=="Waiting for a blueprint")return "Waiting for plans";
                 if(wait=="Checking the building site")return "Checking site";
+                if(wait.StartsWith("Clearing  ·") || wait.StartsWith("Needs Lumber  ·"))return wait.Replace(" left","");
             }
             if(StatusOf(p)==WorkerState.Blocked)
             {
                 string reason=Village.WaitReason(p);
+                if(reason=="Needs a completed Farm")return "Needs a Farm";
+                if(reason=="Field or store inaccessible")return "Field route blocked";
+                if(reason.StartsWith("Known ") && reason.Contains(" exhausted"))return "Scout for "+reason.Split(' ')[1];
+                if(reason.StartsWith("No known "))return "Scout for "+reason.Split(' ')[2];
+                if(reason.StartsWith("No ") || reason.StartsWith("Waiting for "))return reason;
                 if(reason.StartsWith("Need ") && reason.EndsWith(" more wood"))
                     return "Blocked  ·  "+reason.Substring(5).Replace(" more "," ");
                 return p.load>0?"Blocked  ·  Hauling":"Blocked  ·  "+reason;
@@ -122,7 +140,7 @@ namespace Ascension
             {
                 if(p.bio.dead)continue;
                 live++;
-                if(p.Role==Job.Idle)idle++;
+                if(p.Role==Job.Idle && !p.Enrolled && !p.bio.commanding && p.load==0)idle++;
             }
             float x=Margin,y=TopY+BarSize+11;
             const float step=67;
@@ -167,10 +185,14 @@ namespace Ascension
                 Founder(p,R(r.x+9,r.y+7,50,50),selected?Amber:0x9e855a);
                 hud.Disk(R(r.x+43,r.y+42,16,16),Night);
                 hud.Disk(R(r.x+46,r.y+45,10,10),tone);
-                hud.Text(R(tx,r.y+4,59,27),p.Name,18,selected?Sea:Ivory,true);
                 string role=DisplayedRole(p);
-                hud.Text(R(tx+61,r.y+4,cardWidth-188,27),role,16,Amber);
-                hud.Text(R(r.xMax-61,r.y+4,54,27),(p.bio.Level<100?"Lv ":"Lv")+p.bio.Level,16,Pale,false,Right);
+                string level=(p.bio.Level<100?"Lv ":"Lv")+p.bio.Level;
+                float levelWidth=Mathf.Clamp(hud.LabelWidth(level,16)+2,41,58);
+                float inset=Mathf.Clamp(hud.LabelWidth(p.Name,18)+8,61,role.Length>7?72:82);
+                float levelX=r.xMax-7-levelWidth;
+                hud.Text(R(tx,r.y+4,inset-6,27),p.Name,18,selected?Sea:Ivory,true);
+                hud.Text(R(tx+inset,r.y+4,levelX-tx-inset-3,27),role,16,Amber);
+                hud.Text(R(levelX,r.y+4,levelWidth,27),level,16,Pale,false,Right);
                 hud.Text(R(tx,r.y+31,r.width-72,26),ShortActivity(p),16,tone);
                 if(over)hud.tip=$"{p.Name}   ·   {state}   ·   {Village.Action(p)}";
                 hud.Focus(key,r);
@@ -192,64 +214,100 @@ namespace Ascension
         {
             var p=living.Selected;
             var b=p.bio;
-            float roleStep=hud.U<.80f?106:95;
-            float width=868+(roleStep-95)*5;
-            const float height=156;
+            const float width=980,height=177;
             float x=(HudW-width)*.5f,y=HudH-height-Margin;
             hud.Panel("Selected",R(x,y,width,height));
-            Founder(p,R(x+16,y+13,78,78),Amber);
-            hud.Text(R(x+105,y+9,140,34),p.Name,24,Amber,true,Left,true);
-            hud.Text(R(x+244,y+11,70,30),"Lv "+b.Level,18,Ivory,true,Right);
-            hud.Text(R(x+105,y+44,116,27),DisplayedRole(p),18,Sea,true);
-            hud.Text(R(x+217,y+44,97,27),b.xp+" XP",16,Ivory,false,Right);
-            hud.Meter(R(x+105,y+77,209,9),b.xp%100/100f,Amber);
-            bool training=living.TrainingScenario && Village.founded;
-            float careerWidth=training?111:hud.U<.86f?193:162;
-            float cy=y+100;
-            var career=R(x+14,cy,careerWidth,42);
+            hud.Fill(R(x+272,y+14,1,149),Brass,.75f);
+            hud.Fill(R(x+567,y+14,1,149),Brass,.75f);
+            hud.Text(R(x+17,y+8,198,37),p.Name,24,Amber,true,Left,true);
+            hud.Text(R(x+18,y+43,237,28),DisplayedRole(p),18,Ivory,true);
+            var state=StatusOf(p);
+            int shade=ShadeOf(state);
+            string activity=Village.Action(p);
+            if(p.load>0 && p.work!=Work.Hauling)activity=p.load+" "+p.cargo+"  ·  "+activity;
+            hud.Disk(R(x+19,y+89,11,11),shade);
+            hud.Text(R(x+38,y+67,222,54),activity,17,shade,false,Left,false,true);
+            hud.Button("Deselect",R(x+222,y+14,37,37),"×",false,true,23);
+            var career=R(x+14,y+122,126,41);
             bool hot=hud.Hot("Career",career);
             hud.Skin(career,hot?"Hover":"Button");
-            hud.Badge(R(career.x+7,cy+5,32,32),"Career");
-            hud.Text(R(career.x+40,cy,careerWidth-46,42),training?"Career":"Career record",16,Ivory,true,Center);
+            hud.Badge(R(career.x+8,career.y+5,31,31),"Career");
+            hud.Text(R(career.x+39,career.y,career.width-47,41),"Career",17,Ivory,true,Center);
             hud.Focus("Career",career);
-            if(training)hud.Button("Training",R(x+130,cy,99,42),"Training",false,true,16);
-            float followLeft=training?233:careerWidth+19;
-            hud.Button("Follow",R(x+followLeft,cy,315-followLeft,42),follow?"Unfollow":"Follow",follow,true,16);
-            hud.Fill(R(x+328,y+13,1,130),Brass,.7f);
-            hud.Button("Deselect",R(x+width-50,y+12,38,36),"×",false,true,23);
-            if(!Village.founded)
+            hud.Button("Follow",R(x+144,y+122,115,41),follow?"Unfollow":"Follow",follow,true,17);
+
+            float cx=x+420;
+            var ring=R(cx-58,y+14,116,116);
+            hud.Disk(ring,Night);
+            Founder(p,R(cx-52,y+20,104,104),Brass);
+            hud.Experience(ring,(float)b.LevelXp/Career.XpPerLevel);
+            var badge=R(cx-47,y+131,94,34);
+            hud.Fill(badge,Night);
+            hud.Outline(badge,Brass,1.35f);
+            hud.Text(badge,"Lv "+b.Level,19,Amber,true,Center);
+            var overview=R(cx-50,y+14,100,151);
+            if(hud.Hot("Experience",overview))hud.tip=$"{b.xp} total XP  ·  {b.LevelXp} / {Career.XpPerLevel} this level. {Career.XpPerLevel-b.LevelXp} XP to level {b.Level+1}.";
+            hud.Focus("Experience",overview);
+            void Stat(int side,int row,string name,int number,string explanation)
             {
-                hud.Badge(R(x+352,y+36,83,83),"Camp");
-                hud.Text(R(x+452,y+36,343,36),"Found the campsite first",21,Amber,true,Left,true);
-                hud.Text(R(x+452,y+72,365,55),"Professions become available when the wagon finishes unpacking.",17,Ivory,false,Left,false,true);
-                return;
-            }
-            for(int i=0;i<5;i++)
-            {
-                string key="Role/"+i;
-                var r=R(x+341+i*roleStep,y+12,roleStep-4,94);
-                bool selected=(int)p.Role==i && !p.Enrolled;
-                bool enabled=!b.commanding;
-                bool over=hud.Hot(key,r,enabled);
-                hud.Skin(r,!enabled?"Disabled":selected?"Selected":over?"Hover":"Button");
-                hud.Badge(R(r.center.x-27,r.y+7,54,54),Tools[i],selected?Night:Brass);
-                hud.Text(R(r.x+3,r.y+61,r.width-6,29),JobNames[i],16,selected?Night:Ivory,true,Center);
-                if(selected)
+                string key="Stat"+name;
+                float inset=row==1?0:12;
+                float top=y+12+53*row;
+                float left=side<0?cx-139+inset:cx+64-inset;
+                var r=R(left,top,75,45);
+                bool hover=hud.Hot(key,r);
+                if(hover)
                 {
-                    hud.Outline(R(r.x+1,r.y+1,r.width-2,r.height-2),Amber,2);
-                    var c=new Vector2(r.xMax-13,r.y+14);
-                    hud.Disk(R(c.x-10,c.y-10,20,20),Night);
-                    hud.Line(c+new Vector2(-5,0),c+new Vector2(-1,4),2.6f,Sea);
-                    hud.Line(c+new Vector2(-1,4),c+new Vector2(6,-5),2.6f,Sea);
+                    hud.Fill(r,Denim,.8f);
+                    hud.tip=name+"  ·  "+number+"     "+explanation;
                 }
+                float at=side<0?left:left+34;
+                hud.Badge(R(at,top+2,41,41),name,hover?Sea:Brass);
+                hud.Text(R(side<0?left+41:left-2,top,36,45),number.ToString(),18,hover?Sea:Ivory,true,Center);
                 hud.Focus(key,r);
             }
-            var state=StatusOf(p);
-            string activity=state==WorkerState.Blocked?"Blocked  ·  "+Village.WaitReason(p):
-                p.work==Work.Building?ShortActivity(p):Village.Action(p);
-            if(p.load>0 && p.work!=Work.Hauling)activity+="  ·  "+p.load+" "+p.cargo+" carried";
-            hud.Disk(R(x+345,y+123,10,10),ShadeOf(state));
-            hud.Text(R(x+364,y+110,width-381,36),activity,17,ShadeOf(state),true);
+            Stat(-1,0,"Strength",b.strength,"Raises timber and mineral carrying capacity and work speed.");
+            Stat(-1,1,"Intelligence",b.intelligence,"Improves trip estimates and Scout route selection.");
+            Stat(-1,2,"Leadership",b.leadership,"Helps meet command rank requirements.");
+            Stat(1,0,"Agility",b.agility,"Improves movement and construction speed.");
+            Stat(1,1,"Wisdom",b.wisdom,"Improves berry and grain harvests.");
+            Stat(1,2,"Potential",b.potential,"Inherited aptitude for legendary paths.");
+            if(!Village.founded)
+            {
+                hud.Badge(R(x+584,y+46,78,78),"Camp");
+                hud.Text(R(x+675,y+26,284,37),"Found the campsite first",19,Amber,true,Left,true);
+                hud.Text(R(x+675,y+66,278,88),"Professions become available when the wagon finishes unpacking.",17,Ivory,false,Left,false,true);
+                return;
+            }
+
+            bool miner=p.Role==Job.Miner && !p.Enrolled;
+            float step=miner?59:78;
+            for(int i=0;i<8;i++)
+            {
+                bool course=i==Trades.Length;
+                Job role=course?Job.Idle:Trades[i];
+                string key=course?"Training":"Role/"+(int)role;
+                var r=R(x+578+(i%4)*97.5f,y+12+(i/4)*step,94,step-4);
+                bool assigned=course?p.Enrolled || p.Military:p.Role==role && !p.Enrolled;
+                bool enabled=!b.commanding;
+                bool over=hud.Hot(key,r,enabled);
+                hud.Skin(r,!enabled?"Disabled":assigned?"Selected":over?"Hover":"Button");
+                float size=miner?27:44;
+                var image=R(r.center.x-size*.5f,r.y+4,size,size);
+                if(course)hud.Badge(image,"Leadership",assigned?Night:Brass);
+                else TradeIcon(image,role,assigned?Night:Brass);
+                hud.Text(R(r.x+2,r.yMax-27,r.width-4,25),course?"Training":role.ToString(),16,assigned?Night:Ivory,true,Center);
+                if(assigned)hud.Outline(R(r.x+1,r.y+1,r.width-2,r.height-2),Amber,2);
+                if(over && course)hud.tip="Melee or ranged service. Check facilities, cost and progress.";
+                hud.Focus(key,r);
+            }
+            if(miner)
+            {
+                hud.Text(R(x+581,y+130,88,34),"Priority",16,Amber,true);
+                for(int i=0;i<3;i++)
+                    hud.Button("Mining/"+i,R(x+675+i*98,y+130,94,34),((Mining)i).ToString(),
+                        (int)p.priority==i,!b.commanding,16);
+            }
         }
 
         void MapUI()

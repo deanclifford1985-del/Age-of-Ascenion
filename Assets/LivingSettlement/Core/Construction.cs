@@ -45,9 +45,10 @@ namespace Ascension.Settlers
             return false;
         }
 
-        public string PlotError(int center,bool clearFirst=false,int ignore=-1)
+        public string PlotError(int center,bool clearFirst=false,int ignore=-1,Facility type=Facility.LumberShed)
         {
-            if(!founded)return "Found the campsite before placing a building";
+            string locked=Locked(type);
+            if(locked!="")return locked;
             if((uint)center>=fog.Length || X(center)<1 || X(center)>=map.n-1 ||
                 Z(center)<2 || Z(center)>=map.n-1)return "Choose a site inside the map";
             int door=Door(center);
@@ -81,6 +82,8 @@ namespace Ascension.Settlers
                         occupied="Occupied by a settler";
                 }
             }
+            if(type==Facility.Farm && map.soil[center]<rules.farmFertility)
+                return "Needs soil "+rules.farmFertility+"+  ·  Here "+map.soil[center];
             if(trees>0)return clearFirst?"":$"Clear {trees} trees first";
             return occupied;
         }
@@ -116,9 +119,9 @@ namespace Ascension.Settlers
             WakeWorkers();
         }
 
-        public bool Place(int center,out string reason,bool clearFirst=false)
+        public bool Place(int center,out string reason,bool clearFirst=false,Facility type=Facility.LumberShed)
         {
-            reason=PlotError(center,clearFirst);
+            reason=PlotError(center,clearFirst,type:type);
             if(reason.Length!=0)return false;
             bool waiting=clearFirst && Blockers(center)>0;
             if(!waiting)
@@ -126,7 +129,8 @@ namespace Ascension.Settlers
                 reason=CommitFootprint(center);
                 if(reason.Length!=0)return false;
             }
-            var t=Enqueue(SiteType.Shed,center,0);
+            var t=Enqueue(SiteType.Project,center,0);
+            t.facility=type;
             t.access=Door(center);
             t.contributions=new List<Labour>();
             t.clearing=waiting;
@@ -144,7 +148,7 @@ namespace Ascension.Settlers
             {
                 var t=jobs[id];
                 if(!t.Open || !t.clearing || Blockers(t.cell)>0)continue;
-                t.restriction=PlotError(t.cell,false,id);
+                t.restriction=PlotError(t.cell,false,id,t.facility);
                 if(t.restriction=="")t.restriction=CommitFootprint(t.cell);
                 if(t.restriction!="")continue;
                 t.clearing=false;
@@ -164,11 +168,12 @@ namespace Ascension.Settlers
 
         bool Fund(Ticket t)
         {
-            if (t.paid == ShedCost) return true;
-            if (wood < ShedCost || !t.Open) return false;
-            wood -= ShedCost;
-            heldWood += ShedCost;
-            t.paid = ShedCost;
+            int cost=Price(t.facility);
+            if (t.paid == cost) return true;
+            if (wood < cost || !t.Open) return false;
+            wood -= cost;
+            heldWood += cost;
+            t.paid = cost;
             return true;
         }
 
@@ -200,13 +205,8 @@ namespace Ascension.Settlers
         {
             if ((uint)id >= jobs.Count) return false;
             var t = jobs[id];
-            if (t.type != SiteType.Shed || t.cancelled) return false;
-            if (t.complete)
-            {
-                var store = stores.Find(d => d.id == id+1);
-                if (store == null || !store.active) return false;
-                store.active = false;
-            }
+            if (t.type != SiteType.Project || t.cancelled) return false;
+            if (t.complete) CloseFacility(t);
             else
             {
                 wood += t.paid;
@@ -239,9 +239,9 @@ namespace Ascension.Settlers
                 if(t.clearing){reason=ClearingStatus(t);continue;}
                 if (!searched) { paths.Search(this, p.cell); searched = true; }
                 if (!paths.Found(t.access)) { reason = "Blueprint entrance blocked"; continue; }
-                if (!Fund(t)) { reason = $"Need {ShedCost-wood} more wood"; continue; }
+                if (!Fund(t)) { reason = $"Need {Price(t.facility)-wood} more wood"; continue; }
                 if (!Reserve(p, t, t.access)) { reason = "Entrance in use"; continue; }
-                Log(p, $"Building at {Tile(t.cell)}, {t.paid} wood reserved");
+                Log(p, $"Started work on the {BuildingName(t.facility)}   ·   {t.paid} wood reserved");
                 Travel(p, Work.Approach, t.access, paths);
                 return;
             }
@@ -251,7 +251,7 @@ namespace Ascension.Settlers
         partial void BuildProject(Person p)
         {
             var t = jobs[p.ticket];
-            if (!t.Open || t.owner != p.Id || t.paid != ShedCost || t.access != p.cell || !KnownWalkable(p.cell))
+            if (!t.Open || t.owner != p.Id || t.paid != Price(t.facility) || t.access != p.cell || !KnownWalkable(p.cell))
             { Wait(p, "Blueprint entrance blocked"); return; }
             int units = Min(BuildUnits - t.progress, 8 + p.bio.agility / 20 + p.Skill / 12);
             t.progress += units;
@@ -267,10 +267,10 @@ namespace Ascension.Settlers
             heldWood -= t.paid;
             spentWood += t.paid;
             completedProjects++;
-            stores.Add(new Store { id = t.id + 1, cell = t.cell, door = t.access });
+            OpenFacility(t);
             foreach (var part in t.contributions)
                 Find(part.person).bio.Contribute(Job.Builder, part.units * 60 / BuildUnits, council);
-            Log(p, $"Lumber Shed opened at {Tile(t.cell)}");
+            Log(p, $"{BuildingName(t.facility)} opened at {Tile(t.cell)}");
             ReleaseWork(p);
             p.work = Work.Planning;
             p.due = clock + .2f;

@@ -58,7 +58,7 @@ namespace Ascension.Settlers
                 if (s.choices.Count > 0)
                 {
                     var c = s.choices[0];
-                    if (!s.Resolve(c.site,c.kind == "Ruins" ? 1 : 0)) { Fail("Discovery"); yield break; }
+                    if (!s.Resolve(c.site,c.kind is "Ruins" or "Refugees" ? 1 : 0)) { Fail("Discovery"); yield break; }
                     responses++;
                 }
                 if (Time.realtimeSinceStartup > deadline) { Fail("Timeout"); yield break; }

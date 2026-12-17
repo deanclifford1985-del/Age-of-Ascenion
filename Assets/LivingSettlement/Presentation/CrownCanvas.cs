@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Ascension.Settlers;
 using Object = UnityEngine.Object;
 
 namespace Ascension
@@ -29,6 +30,7 @@ namespace Ascension
         readonly Pool<RawImage> maps=new();
         readonly Pool<CrownIcon> badges=new();
         readonly Pool<Text> words=new();
+        readonly Pool<ExperienceArc> arcs=new();
         readonly List<Copy> cache=new();
         readonly TextGenerator measure=new();
         readonly Dictionary<(string text,int pixels),float> lengths=new();
@@ -128,7 +130,7 @@ namespace Ascension
         }
         internal void End()
         {
-            plates.Finish();maps.Finish();badges.Finish();words.Finish();
+            plates.Finish();maps.Finish();badges.Finish();words.Finish();arcs.Finish();
             if(focus.Length>0 && Find(focus).key==null)focus="";
         }
         public void Dispose()
@@ -138,6 +140,11 @@ namespace Ascension
             foreach(var target in smaller.Values)
                 if(target){target.Release();Object.Destroy(target);}
             smaller.Clear();
+            foreach(var item in blueprints.Values)if(item)Object.Destroy(item);
+            blueprints.Clear();
+            if(rocks)Object.Destroy(rocks);
+            if(farmer)Object.Destroy(farmer);
+            if(miner)Object.Destroy(miner);
             if(canvas) Object.Destroy(canvas.gameObject);
             if(display && display!=body && display.dynamic)Object.Destroy(display);
             if(body && body.name!="LegacyRuntime" && body.dynamic)Object.Destroy(body);
@@ -266,6 +273,33 @@ namespace Ascension
             return source;
         }
 
+        readonly Dictionary<Facility,Texture2D> blueprints=new();
+        Texture2D rocks,farmer,miner;
+        internal void WorkBadge(Rect rect,bool grain,int border)
+        {
+            if(grain && !farmer)farmer=Workshop.Equipment.WorkIcon(true);
+            if(!grain && !miner)miner=Workshop.Equipment.WorkIcon(false);
+            Badge(rect,"",border,grain?farmer:miner,true);
+        }
+        internal void RockBadge(Rect rect)
+        {
+            if(!rocks)
+            {
+                var mound=new Workshop.Sculpt();
+                mound.Bead(new Vector3(-.19f,.08f,.26f),new Vector3(.66f,.84f,.57f),0x8295b1,6,4,Quaternion.Euler(25,38,-25));
+                mound.Bead(new Vector3(.50f,-.17f,-.07f),new Vector3(.57f,.61f,.58f),0x9eaec4,6,4,Quaternion.Euler(-13,33,-9));
+                mound.Bead(new Vector3(-.14f,-.36f,-.39f),new Vector3(.56f,.41f,.47f),0xc8cecf,6,4,Quaternion.Euler(16,30,11));
+                rocks=mound.Icon("Stone");
+            }
+            Badge(rect,"",Brass,rocks,true);
+        }
+        internal void ModelBadge(Rect r,Facility type,int ring=Brass)
+        {
+            if(type==Facility.LumberShed){Badge(r,"Shed",ring);return;}
+            if(!blueprints.TryGetValue(type,out var tex))
+                blueprints.Add(type,tex=Workshop.CrownPlots.Carve(type,2,true).Icon(Settlement.BuildingName(type)));
+            Badge(r,"",ring,tex,true);
+        }
         internal void Badge(Rect r,string key,int ring=Brass,Texture original=null,bool useOriginal=false)
         {
             art.TryGetValue(key,out var icon);
@@ -282,6 +316,13 @@ namespace Ascension
             if(icon && tex==icon.texture)tex=Prefilter(tex,inside.width*U);
             Draw(badges,inside,0xffffff).Set(tex,uv);
         }
+        internal void Experience(Rect r,float value)
+        {
+            float line=Mathf.Max(2.3f,4*U);
+            Draw(arcs,r,0x485576).Set(1,line);
+            Draw(arcs,r,0xffdf28).Set(value,line);
+        }
+
         internal void Meter(Rect r,float progress,int color)
         {
             Fill(r,0x030e1e);

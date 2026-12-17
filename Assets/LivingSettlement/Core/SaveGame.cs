@@ -43,6 +43,7 @@ namespace Ascension.Settlers
             s.RestoreSettings();
             s.MigrateRoster();
             s.Bind(world);
+            s.EnrolLegacyHouseholds();
             s.Validate();
             return s;
         }
@@ -71,14 +72,18 @@ namespace Ascension.Settlers
 
             Require(ticks >= 0 && people.Count >= Names.Length && stores[0].Camp && HomeDoor == Home - 2 * map.n, "founders");
             Require(rosterVersion == RosterSchema && nextPersonId > Names.Length &&
-                nextPersonId == people.Count + 1 && refugees >= 0 && refugees <= int.MaxValue-people.Count &&
+                nextPersonId == people.Count + 1 && refugees==0 &&
                 (!wagon || people.Count == Names.Length && refugees == 0), "resident ledger");
             Require(founded != wagon && (wagon
                 ? nation == Nation.Crown && deploymentTicks >= 0 && deploymentTicks <= DeployDuration &&
-                    stores.Count == 1 && !stores[0].active && !jobs.Exists(t => t.type == SiteType.Shed || t.owner != 0 || t.complete) && projects.Count == 0 &&
+                    stores.Count == 1 && !stores[0].active && !jobs.Exists(t => t.type == SiteType.Project || t.owner != 0 || t.complete) && projects.Count == 0 &&
                     choices.Count == 0 && KnownWalkable(HomeDoor)
                 : deploymentTicks == 0), "founding state");
+            Require(graduated>=0 && (long)graduated*Tuition<=int.MaxValue,"training receipts");
+            int rocks=0, bullion=0;
+            var stations=new HashSet<int>();
             int timber = 0, berries = 0, paid = 0, held = 0, visibleCount = 0;
+            paid=graduated*Tuition;
             var ids = new HashSet<int>();
             var admissions = new HashSet<int>();
             foreach (byte reveal in fog)
@@ -96,16 +101,18 @@ namespace Ascension.Settlers
                 Require(p.Id >= 1 && p.Id < nextPersonId && ids.Add(p.Id) && b.training.Length == 12 &&
                     b.names.Count > 0 && b.history.Count > 0 && b.job == b.history[b.history.Count-1], "person");
                 Require((uint)b.stars <= 4 && (!b.commanding || b.stars>0), "command rank");
-                Require(b.nation==nation && ((uint)b.job<=(uint)Job.Scout || ValidCourse(b.job)),
+                Require(b.nation==nation && (Civilian(b.job) || ValidCourse(b.job)),
                     "current career");
                 bool drill=p.work==Work.Drilling, muster=p.work==Work.Mustering;
                 Require(p.Enrolled
                     ? founded && ValidCourse(p.course) && p.course!=p.Role && !b.dead && !b.commanding &&
-                        p.ticket<0 && p.drillTicks>=0 && p.drillTicks<CourseTicks &&
+                        p.ticket<0 && p.drillTicks>=0 && p.drillTicks<TrainingTicks &&
+                        p.tuition==Tuition && RightYard(p) &&
                         (drill || muster || p.work==Work.Planning || p.work==Work.Waiting ||
                             (p.work==Work.Hauling || p.work==Work.Unloading) && p.load>0)
-                    : p.drillTicks==0 && !muster && !drill, "training course");
-                if(muster||drill) Require(p.load==0 && DrillPlace(p.destination) &&
+                    : p.drillTicks==0 && p.tuition==0 && p.yard==0 && !muster && !drill, "training course");
+                held+=p.tuition;
+                if(muster||drill) Require(p.load==0 && stations.Add(p.destination) && DrillPlace(p,p.destination) &&
                     (drill ? p.cell==p.destination && p.Next<0 : p.Next>=0 &&
                         p.route[p.route.Count-1]==p.destination), "training station");
                 Require(p.work!=Work.Ready || p.Military && !p.Enrolled && !b.commanding && p.Next<0 && p.load==0, "reserve duty");
@@ -114,7 +121,11 @@ namespace Ascension.Settlers
                 Require(p.cell >= 0 && p.cell < fog.Length && fog[p.cell] != 0 && !obstacles[p.cell] &&
                     p.cursor >= 0 && p.cursor <= p.route.Count && p.fraction >= 0 && p.fraction < 1, "position");
                 Require(p.load >= 0 && p.lastPaid >= 0 && p.batch == p.lastPaid + (p.load > 0 ? 1 : 0)
-                    && p.trips == p.lastPaid && (p.load == 0 ? p.cargo == Goods.None : p.cargo == Goods.Wood || p.cargo == Goods.Food),
+                    && p.trips == p.lastPaid && (p.load == 0 ? p.cargo == Goods.None && p.cargoTrade==Job.Idle :
+                        p.liftedTick>=0 && p.liftedTick<=ticks &&
+                        (p.cargo==Goods.Wood && p.cargoTrade==Job.Lumber ||
+                        p.cargo==Goods.Food && p.cargoTrade is Job.Farmer or Job.Gatherer ||
+                        p.cargo is Goods.Stone or Goods.Gold && p.cargoTrade==Job.Miner)),
                     "consignment");
                 Require(p.ticket == -1 || (uint)p.ticket < jobs.Count && jobs[p.ticket].owner == p.Id
                     && jobs[p.ticket].Open && p.load == 0, "assignment");
@@ -126,17 +137,31 @@ namespace Ascension.Settlers
                     Require((uint)target < fog.Length && fog[target] > 0 &&
                         Taxicab(k == p.cursor ? p.cell : p.route[k-1], target) == 1, "route");
                 }
+                Require((uint)p.priority<=(uint)Mining.Gold && p.lifetimeStone>=0 && p.lifetimeGold>=0,"mining");
+                rocks+=p.lifetimeStone;
+                bullion+=p.lifetimeGold;
                 timber += p.lifetimeWood;
                 berries += p.lifetimeFood;
             }
             var unique = new HashSet<int>();
+            int finished=0,depots=0;
             foreach (int id in projects)
-                Require(unique.Add(id) && jobs[id].type == SiteType.Shed, "blueprint");
+                Require(unique.Add(id) && jobs[id].type == SiteType.Project, "blueprint");
             for (int i = 0; i < jobs.Count; i++)
             {
                 var t = jobs[i];
                 Require(t.id == i && fog[t.cell] != 0 && (t.owner == 0 || t.Open && Find(t.owner)?.ticket == i), "reservation");
-                if (t.type != SiteType.Shed)
+                if(t.type==SiteType.Crop)
+                {
+                    Require(t.farm>0 && t.farm<=jobs.Count,"crop origin");
+                    var farm=jobs[t.farm-1];
+                    Require(farm.type==SiteType.Project && farm.facility==Facility.Farm && farm.complete &&
+                        t.cancelled==farm.cancelled && t.cell==farm.cell && t.access==farm.access &&
+                        farm.farm==t.id+1 && !t.complete && t.remaining>=0 && t.remaining<=rules.cropFood &&
+                        t.ripeTick>=0 && (t.remaining==0)==(t.ripeTick==0),"field");
+                    continue;
+                }
+                if (t.type != SiteType.Project)
                 {
                     Require(t.remaining>=0 && (t.remaining==0)==t.complete &&
                         (uint)t.lastAccess<=(uint)AccessReport.Depleted &&
@@ -145,12 +170,22 @@ namespace Ascension.Settlers
                     continue;
                 }
                 Require(!t.clearing || !t.complete && t.progress==0 && t.paid==0 && t.owner==0, "clearing");
-                Require(unique.Contains(i) && t.access == Door(t.cell) && (t.paid == 0 || t.paid == ShedCost)
+                Require((uint)t.facility<=(uint)Facility.ArcheryRange && unique.Contains(i) &&
+                    t.access == Door(t.cell) && (!t.complete && t.paid==0 || t.paid==Price(t.facility))
                     && t.progress >= 0 && t.progress <= BuildUnits && (t.progress == BuildUnits) == t.complete, "construction");
-                if (t.complete) paid += t.paid;
+                if (t.complete)
+                {
+                    paid+=t.paid;
+                    finished++;
+                    if(Depot(t.facility))depots++;
+                    if(t.facility==Facility.Farm)Require(t.farm>0 && t.farm<=jobs.Count &&
+                        Field(t).type==SiteType.Crop && Field(t).farm==t.id+1,"farm");
+                }
                 else if (t.Open) held += t.paid;
             }
-            Require(wood >= 0 && food >= 0 && woodDelivered == timber && foodDelivered == berries && food == berries
+            Require(rocks==stone && rocks==stoneDelivered && goldDelivered==bullion && gold>=0,"minerals");
+            Require(wood >= 0 && food >= 0 && woodDelivered == timber && foodDelivered == berries && FoodBalanced &&
+                mealRemainder>=0 && mealRemainder<600 && shortfall>=0
                 && wood + held + paid == timber && spentWood == paid && heldWood == held, "inventory");
             unique.Clear();
             foreach (var store in stores)
@@ -158,16 +193,18 @@ namespace Ascension.Settlers
                 Require(unique.Add(store.id), "storage ID");
                 if (store.Camp) continue;
                 var t = jobs[store.id-1];
-                Require(t.type == SiteType.Shed && t.complete && t.cancelled != store.active
+                Require(t.type == SiteType.Project && t.complete && Depot(t.facility) && t.facility==store.facility && t.cancelled != store.active
                     && store.door == t.access && store.cell == t.cell, "storage");
             }
-            Require(completedProjects == stores.Count - 1 && paid == completedProjects * ShedCost, "completed sheds");
+            Require(completedProjects==finished && depots==stores.Count-1,"completed structures");
             unique.Clear();
             foreach(var m in orders)
             {
                 Require(m.id>0 && m.id<=lastMarker && unique.Add(m.id) && (uint)m.cell<fog.Length &&
                     (uint)m.goal<=(uint)SurveyGoal.Investigate && m.failures>=0 && m.failures<=3 &&
                     (m.preferred==0 || CanScout(Find(m.preferred))) &&
+                    m.blockedScouts!=null && m.blockedScouts.Count<=people.Count &&
+                    m.blockedScouts.TrueForAll(id=>Find(id) is Person worker && worker.marker!=m.id) &&
                     (m.goal==SurveyGoal.Sweep ? m.radius>=6 && m.radius<=48 && m.mapped>=0 && m.mapped<=m.total :
                         m.radius==0 && AssignedScouts(m)<=1) &&
                     (m.goal!=SurveyGoal.Investigate || (uint)m.site<map.sites.Length &&

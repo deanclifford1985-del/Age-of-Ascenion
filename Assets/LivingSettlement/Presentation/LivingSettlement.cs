@@ -14,6 +14,8 @@ namespace Ascension.Settlers
         public int SelectedId { get; private set; }
         public int Rate { get; private set; } = 1;
         public bool Placing { get; private set; }
+        public Facility Planned { get; private set; }
+        public bool ClearTrees { get; private set; }
         public string Feedback { get; private set; } = "";
         [SerializeField] bool startWithWagon;
         [SerializeField] bool trainingYard;
@@ -22,9 +24,8 @@ namespace Ascension.Settlers
         public bool TrainingScenario => trainingYard || Option("-training");
         public bool WagonScenario => startWithWagon || Option("-wagon");
         internal FirstPlay Review { get; private set; }
-        CampaignSlot Campaign => new(Application.persistentDataPath,WagonScenario,TrainingScenario);
-        public string SavePath => testSlot ?? (Review!=null
-            ? Path.Combine(Application.persistentDataPath,Review.Slot) : Campaign.current);
+        CampaignSlot Campaign => new(Application.persistentDataPath,WagonScenario,TrainingScenario,Review?.east);
+        public string SavePath => testSlot ?? Campaign.current;
         [NonSerialized] internal string testSlot; // Editor replay uses its own temporary save.
         float accumulated, feedbackUntil;
         int feedbackTick;
@@ -71,6 +72,28 @@ namespace Ascension.Settlers
         }
 #endif
 
+        // Optional local trial file, applied at founding only. Keep saved rates,
+        // costs and yields untouched. Never modify files supplied by a player.
+        static PlaytestSettings LocalRules(out bool invalid)
+        {
+            invalid=false;
+            var original=new PlaytestSettings();
+            string file=Path.Combine(Path.GetDirectoryName(Application.dataPath),"Crownmere-trials.json");
+            if(!File.Exists(file))return original;
+            try
+            {
+                var parsed=new PlaytestSettings();
+                JsonUtility.FromJsonOverwrite(File.ReadAllText(file),parsed);
+                return parsed.CheckedCopy();
+            }
+            catch(Exception e)
+            {
+                invalid=true;
+                Debug.LogWarning("Crownmere-trials.json ignored. "+e.Message);
+                return original;
+            }
+        }
+
         internal void Begin(Basin map)
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
@@ -78,7 +101,9 @@ namespace Ascension.Settlers
                 Review ??= new FirstPlay(Option("-east"));
 #endif
             bool reset = Game != null;
-            Adopt(Settlement.Start(map,east:Review?.east==true,wagon:WagonScenario));
+            var settings=LocalRules(out bool invalid);
+            Adopt(Settlement.Start(map,east:Review?.east??Option("-east"),wagon:WagonScenario,settings:settings,practice:TrainingScenario));
+            if(invalid)Notice("Invalid Crownmere-trials.json. Using default playtest values.");
             Review?.Begin(Game,reset ? "Settlement reset" : "Founded camp");
         }
 
@@ -124,14 +149,22 @@ namespace Ascension.Settlers
             return Game.Issue(SelectedId, CivilianOrder.AssignRole, job);
         }
 
-        public void TogglePlacement() => Placing = Game.founded && !Placing;
-        public bool PlaceShed(int cell)
+        public void TogglePlacement(Facility type=Facility.LumberShed,bool clear=false)
         {
-            if (!Placing) return false;
-            if (!Game.Place(cell, out var problem)) { Notice(problem); return false; }
-            Review?.Note(Game,"Lumber Shed planned at "+Game.Tile(cell));
-            Placing = false;
-            Notice("Lumber Shed queued. A Builder will claim the site.");
+            Placing=Game.founded && !Placing && Game.Locked(type)=="";
+            Planned=type;
+            ClearTrees=clear;
+        }
+        public bool PlaceShed(int cell)=>Planned==Facility.LumberShed && PlaceBuilding(cell);
+        public bool PlaceBuilding(int cell)
+        {
+            if(!Placing)return false;
+            if(!Game.Place(cell,out var problem,ClearTrees,Planned)){Notice(problem);return false;}
+            string structure=Settlement.BuildingName(Planned);
+            Review?.Note(Game,structure+" planned at "+Game.Tile(cell));
+            Placing=false;
+            var site=Game.jobs[Game.projects[Game.projects.Count-1]];
+            Notice(structure+"  ·  "+Game.Progress(site));
             return true;
         }
 
@@ -167,13 +200,15 @@ namespace Ascension.Settlers
 
         public bool LoadGame()
         {
-            string path=testSlot!=null || Review!=null ? SavePath : Campaign.ReadPath;
+            string path=testSlot ?? Campaign.ReadPath;
             if (!File.Exists(path)) { Notice("No local save yet."); return false; }
             try
             {
                 var loaded = Settlement.Load(Game.Map,path);
                 if (Review != null && (loaded.east != Review.east || !loaded.founded || loaded.nation != Nation.Crown))
                     throw new InvalidDataException("This save is for a different review start.");
+                if(loaded.originalTerrain && TrainingScenario)loaded.practice=true;
+                if(loaded.practice!=TrainingScenario)throw new InvalidDataException("Use the matching training or settlement save.");
                 Adopt(loaded);
                 Review?.Begin(Game,"Loaded a saved settlement");
                 Notice(path==SavePath?"Restored your saved settlement.":"Earlier save restored. Saving here keeps the original file.");

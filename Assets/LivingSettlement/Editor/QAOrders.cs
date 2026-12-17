@@ -61,6 +61,29 @@ namespace Ascension.Settlers
                 s.Find(5).bio.dead=true;
                 s.Tick();
                 Check(s.Find(5).marker==0 && s.Order(lost)?.preferred==0,"Loss releases the marker");
+
+                // Two trapped volunteers must not rejoin each other indefinitely.
+                var blocked=Settlement.Start(Crownmere(),east:east);
+                foreach(int person in new[]{1,5})
+                {
+                    Assign(blocked,person,Job.Scout);
+                    foreach(int delta in new[]{1,-1,blocked.Map.n,-blocked.Map.n})
+                        blocked.obstacles[blocked.Find(person).cell+delta]=true;
+                }
+                var ring=blocked.Order(blocked.Mark(SurveyGoal.Sweep,blocked.Home+(east?-46:46),1,12));
+                Run(blocked,160);
+                int attempts=blocked.Find(1).plans+blocked.Find(5).plans;
+                log.Add($"MEASURE {Bank(east)} sealed circle failures {ring.failures}, claims {blocked.AssignedScouts(ring)}, plans {attempts}");
+                Check(ring.Inaccessible && blocked.AssignedScouts(ring)==0 && attempts<40,
+                    "Two blocked Scouts reach the retry limit together");
+                blocked.Bind(blocked.Map);
+                Check(blocked.RetryMarker(ring.id),"An explicit retry can restore the pair");
+                for(int n=0;n<2800 && blocked.Order(ring.id)!=null;n++)
+                {
+                    blocked.Tick();
+                    Answer(blocked);
+                }
+                Check(blocked.Order(ring.id)==null,"After the route opens the same circle can finish");
             }
         }
         static void Encounters()

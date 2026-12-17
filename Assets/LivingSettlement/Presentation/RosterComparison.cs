@@ -125,7 +125,7 @@ namespace Ascension
                 for(int i=skill?1:0;i<12;i++)
                 {
                     var job=(Job)i;
-                    if(job>Job.Scout && !Village.people.Exists(p=>p.Role==job ||
+                    if(!Settlement.Civilian(job) && !Village.people.Exists(p=>p.Role==job ||
                         skill && (p.bio.training[i]>0 || p.bio.history.Contains(job))))continue;
                     Option(job.ToString(),job==active,i);
                 }

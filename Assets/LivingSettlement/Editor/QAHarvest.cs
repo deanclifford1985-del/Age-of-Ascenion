@@ -65,11 +65,11 @@ namespace Ascension.Settlers
                 && a.lifetimeWood == batch && a.cell == s.HomeDoor && a.trips == 1,
                 "Actual mid-haul role changes pay the contributing trade once");
             Until(s, () => c.trips >= 2 && b.trips >= 2);
-            Check(s.wood == a.lifetimeWood + b.lifetimeWood && s.food == c.lifetimeFood
+            Check(s.wood == a.lifetimeWood + b.lifetimeWood && s.foodDelivered == c.lifetimeFood && s.FoodBalanced
                 && c.bio.xp == c.lifetimeFood * 2 && b.bio.xp == b.lifetimeWood * 2 && s.haulSteps > 0,
                 "Stock reconciles with physical deliveries of wood and berries");
             Run(s, 2700);
-            Check(s.food == s.jobs.Where(t=>t.type==SiteType.Berries).Sum(t=>s.InitialYield(t.type,t.cell)) && c.load == 0 && c.work == Work.Waiting && c.blocked.StartsWith("Known berries exhausted")
+            Check(s.foodDelivered == s.jobs.Where(t=>t.type==SiteType.Berries).Sum(t=>s.InitialYield(t.type,t.cell)) && c.load == 0 && c.work == Work.Waiting && c.blocked.StartsWith("Known berries exhausted")
                 && s.jobs.Any(t => t.type == SiteType.Tree && t.complete && s.KnownWalkable(t.cell))
                 && b.bio.strength > 55 && c.bio.wisdom > 57, "Finite harvest, exhausted jobs, felled paths and attribute gains");
             s = Settlement.Start(m);

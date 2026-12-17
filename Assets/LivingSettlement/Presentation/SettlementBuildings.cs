@@ -41,8 +41,10 @@ namespace Ascension
                     continue;
                 }
                 if(!yards.TryGetValue(id,out var yard))
-                    yards.Add(id,yard=new CrownYard(transform,w.Pos(t.cell),false));
-                yard.Update(t.complete?Settlement.BuildUnits:t.progress,Settlement.BuildUnits,zoom);
+                    yards.Add(id,yard=new CrownYard(transform,w.Pos(t.cell),false,t.facility));
+                var field=Village.Field(t);
+                int stage=field==null || field.ripeTick==0?0:field.ripeTick>Village.ticks?1:2;
+                yard.Update(t.complete?Settlement.BuildUnits:t.progress,Settlement.BuildUnits,zoom,stage);
             }
         }
     }
