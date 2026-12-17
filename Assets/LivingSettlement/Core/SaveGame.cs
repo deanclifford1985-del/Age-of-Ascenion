@@ -217,8 +217,14 @@ namespace Ascension.Settlers
             foreach (int index in discoveries)
                 Require(unique.Add(index) && fog[map.Site(map.sites[index])] > 0, "encounter");
             foreach (var c in choices)
-                Require(unique.Add(c.site) && map.sites[c.site].k == c.kind && fog[map.Site(map.sites[c.site])] > 0
-                    && Find(c.person) != null, "encounter choice");
+            {
+                Require(c!=null && unique.Add(c.site) && Current(c), "encounter choice");
+                // Older campaigns have neither a timestamp nor a view.
+                Require(c.observedTick>=0 && c.observedTick<=ticks && c.seenSwords>=0 && c.seenBows>=0 &&
+                    (c.observation==null ||
+                    c.observation.Length==0 || c.observation.Length==ViewSide*ViewSide &&
+                    Array.TrueForAll(c.observation,b=>b==0 || b==139 || b==255)), "Scout observation");
+            }
         }
     }
 }

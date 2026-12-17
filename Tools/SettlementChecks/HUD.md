@@ -2,7 +2,17 @@
 
 Use Unity 6000.6.9f1 with Windows x64 support. The input and screenshot probes here belong only in **disposable copies** of the Unity project. Keep the owner's editor and campaign slots separate. The ordinary Windows build includes neither these probes nor the test window resizer.
 
-## Reproduce the comparison
+## Settlement expansion
+
+Use a disposable project matching the [corrections player](../../Review/Production/PlaytestCorrections/README.md). Copy `HudResolution.cs`, `HudSamples.cs`, `HudExercise.cs` and `PlaytestExercise.cs` from this directory into that copy's Assets folder. Build with **Ascension → Build Windows settlement**. Put the historical V1 Comparison.json described below beside this temporary player for the comparison tests. Use a writable output folder. Do not use personal saves.
+
+- Run `-checkCorrections` at 1080p, `-checkCorrections -east -probeSmall` at 720p and `-checkCorrections -probeWide` at 3440 × 1440. Each writes a new Corrections folder with the input checks, screenshots, tree and training records. The test uses production simulation steps, the Unity Input System and an isolated temporary slot. It sets review camera poses while recording.
+- Add `-reportsOnly` to a corrections run for just the report cases. The disposable player queues real Input System events once per rendered frame, scoped to its own test devices. Its controlled setup places two Scouts one step before actual sites. It includes Ada’s 12-food example, deferred terms after a real Cottage and deliveries, prior pause, 4×, blocked input, mixed save states and a partial crypt. Only the test scene supplies a swordsman in sight and an archer behind fog. The shared clock test exercises the local pause switch, without a network session.
+- Use `-hudSamples` and `-hudExercise` as below. The current matrix includes the Scout log, orders and training panels. **Views.txt** also includes any shortened labels at capture time. The long-name case is intentional.
+- In a separate scratch player only, `-checkCorrections -settingsProbe` expects a partial Crownmere-trials.json with campCapacity 6, openingFood 18, welcomePerPerson 11, farmWood 73, traineeWood 28 and trainingSeconds 37. `-checkCorrections -invalidProbe` checks the warning and safe defaults with a negative duration.
+- Use the original source without these four extra scripts to build the distributable player. Run `-verifySettlement` and `-profileSettlement` on a fresh extraction. Keep measured timings separate from accelerated tests.
+
+## Original interface comparison
 
 1. Prepare a clean copy of the project at [25664e8](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/25664e83099ca2735ba76a6bbf2ebf6a56bec1b3) and a separate copy at the player revision in [the review](../../Review/Production/CrownmereUI/README.md). Obtain actual LFS binaries. Check the pinned editor in both. The project package includes a clean default search index.
 2. Copy `HudResolution.cs` and `HudBefore.cs` into the **earlier** copy's Assets directory. Use **Ascension → Build Windows settlement**. Launch the resulting player with `-beforeHud -popupwindow -screen-fullscreen 0 -screen-width 1920 -screen-height 1080`. The player creates an `OldHud-*` directory, including its own `Comparison.json` save, PNGs, panel bounds and camera state.

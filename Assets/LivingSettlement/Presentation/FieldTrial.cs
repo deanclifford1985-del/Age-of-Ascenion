@@ -65,6 +65,7 @@ namespace Ascension
                 AssertTrial(Village.Resolve(c.site,c.kind is "Ruins" or "Refugees" ? 1 : 0),"choice");
                 count++;
             }
+            if(count!=0 && ReportActive)SyncReports();
             return count;
         }
         internal IEnumerator PlayProfile()

@@ -214,31 +214,9 @@ namespace Ascension
                 if(key=="Journal")journalPage=value;
                 return;
             }
-            if(sheet==Sheet.Discovery)
+            if(ReportActive)
             {
-                if(shownDecision==null || !Village.choices.Contains(shownDecision))return;
-                var c=shownDecision;
-                if(key=="ViewChoice")
-                {
-                    follow=false;
-                    focus=w.Pos(w.Site(w.sites[c.site]));
-                    OpenSheet(Sheet.Closed);
-                }
-                else if(key=="Choose")
-                {
-                    bool accepted=Village.Resolve(c.site,value);
-                    if(accepted)
-                    {
-                        living.Review?.Note(Village,c.kind+"   "+(value==0?c.Left:c.Right));
-                        if(c.kind=="Refugees" && value==0)
-                        {
-                            rosterFolded=false;
-                            listStart=Mathf.Max(0,Village.people.Count-visibleRows);
-                        }
-                    }
-                    OpenSheet(Sheet.Closed);
-                    living.Notice(Village.discoveryNote);
-                }
+                if(key=="Choose")ConfirmReport(value);
                 return;
             }
             if(Modal)return;

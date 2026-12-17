@@ -21,7 +21,7 @@ namespace Ascension
                 seenSurveyNote=Village.surveyNote;
                 if(!string.IsNullOrEmpty(seenSurveyNote) && living.Feedback=="")living.Notice(seenSurveyNote);
             }
-            var pending=Village.choices.Find(d=>!d.deferred);
+            var pending=Village.choices.Count>0?Village.choices[0]:null;
             bool banner=pending!=null;
             if(banner)
             {
@@ -29,8 +29,8 @@ namespace Ascension
                 var box=R(right-326,top,326,83);
                 hud.Panel("Decisions",box);
                 string who=Village.Find(c.person).Name;
-                hud.Text(R(box.x+13,top+9,294,27),who+" found "+c.kind,18,Amber,true);
-                hud.Text(R(box.x+13,top+39,137,33),Village.choices.Count+" pending",16,Pale);
+                hud.Text(R(box.x+13,top+9,294,27),who+"  ·  "+ReportSite(c),18,Amber,true);
+                hud.Text(R(box.x+13,top+39,137,33),Village.choices.Count+" saved",16,Pale);
                 hud.Button("Discovery",R(right-166,top+38,153,34),"Review choice",true,true,16);
                 top+=91;
             }
@@ -97,10 +97,7 @@ namespace Ascension
                 case Sheet.OrdersLog:LogUI(Dialog(diagnosticLog?"Planning log":"Settlement activity",804,633));break;
                 case Sheet.Career:CareerUI(Dialog("Career record",932,706));break;
                 case Sheet.Details:DiagnosticsUI(Dialog("Developer details",792,492));break;
-                case Sheet.Discovery:
-                    if(shownDecision.kind=="Refugees")WelcomeUI(Dialog("A family seeks shelter",754,531));
-                    else DiscoveryUI(Dialog("Exploration decision",734,408));
-                    break;
+                case Sheet.Discovery:ReportUI();break;
                 case Sheet.Survey:SurveyMenuUI();break;
                 case Sheet.ScoutLog:SurveyLog(Dialog("Scout log",916,652));break;
                 case Sheet.Training:TrainingUI(Dialog("Training yard",748,574));break;
@@ -184,53 +181,6 @@ namespace Ascension
             hud.Button(key+"/"+(page-1),R(x,y,46,38),"‹",false,page>0,24);
             hud.Text(R(x+49,y,106,38),$"{page+1} of {count}",17,Ivory,true,Center);
             hud.Button(key+"/"+(page+1),R(x+158,y,46,38),"›",false,page+1<count,24);
-        }
-
-        void WelcomeUI(Rect r)
-        {
-            var c=shownDecision;
-            var quote=Village.WelcomeQuote;
-            float x=r.x,y=r.y;
-            hud.Badge(R(x,y,68,68),"Food");
-            hud.Text(R(x+82,y,606,36),Village.Find(c.person).Name+" found "+quote.group+" hungry settlers",23,Ivory,true,Left,true);
-            hud.Text(R(x+82,y+37,604,32),"Each arrival joins the roster, ready for a profession.",17,Pale);
-            void Entry(int i,string label,string value,bool ok=true)
-            {
-                float top=y+82+i*42;
-                hud.Fill(R(x,top,r.width,1),Ice,.67f);
-                hud.Text(R(x+4,top+4,342,36),label,18,Ivory);
-                hud.Text(R(x+345,top+4,346,36),value,18,ok?Sea:Warning,true,Right);
-            }
-            Entry(0,"Population after welcome",quote.after+" of "+quote.capacity+" beds",quote.after<=quote.capacity);
-            Entry(1,"Food in storage",quote.stock+" of "+quote.Required+" required",quote.stock>=quote.Required);
-            Entry(2,"Shared meal",quote.group+" × "+Village.rules.welcomePerPerson+" = "+quote.cost+" food");
-            Entry(3,"Stock after sharing",quote.Remaining<0?"Short "+(-quote.Remaining)+" food":
-                quote.Remaining+" left  ·  "+quote.reserve+" to keep",quote.Remaining>=quote.reserve);
-            Entry(4,"Demand at "+quote.after+" residents",quote.demand+" per min  ·  "+Village.rules.coverageSeconds+" s cover");
-            hud.Text(R(x,y+299,r.width,44),quote.Reason,19,quote.Allowed?Sea:Warning,true,Center);
-            hud.Button("Choose/0",R(x,y+357,265,50),"Welcome",true,quote.Allowed);
-            hud.Button("Later",R(x+274,y+357,203,50),"Later");
-            hud.Button("Choose/1",R(x+486,y+357,215,50),"Decline");
-        }
-
-        void DiscoveryUI(Rect r)
-        {
-            var c=shownDecision;
-            float x=r.x,y=r.y;
-            hud.Text(R(x,y,r.width,44),Village.Find(c.person).Name+" found "+c.kind,24,Ivory,true,Left,true);
-            hud.Text(R(x,y+44,r.width,53),c.Explanation,19,Pale,false,Left,false,true);
-            hud.Text(R(x,y+101,r.width,36),c.deferred?"Saved for later. Answer whenever you are ready.":living.Rate==0?"Time is paused. The Scout resumes after your choice.":"The Scout will continue after you decide.",17,Sea);
-            hud.Button("ViewChoice",R(x,y+160,154,48),"View site");
-            hud.Button("Later",R(x,y+237,154,44),c.deferred?"Saved":"Later",false,!c.deferred);
-            int count=Village.choices.Count;
-            if(count>1)
-            {
-                hud.Button("ChangeChoice/-1",R(x+318,y+237,58,44),"‹",false,true,25);
-                hud.Text(R(x+380,y+237,216,44),$"Decision {Village.choices.IndexOf(c)+1} of {count}",18,Pale,true,Center);
-                hud.Button("ChangeChoice/1",R(x+600,y+237,58,44),"›",false,true,25);
-            }
-            hud.Button("Choose/0",R(x+164,y+160,c.Right==""?468:228,48),c.Left,true);
-            if(c.Right!="")hud.Button("Choose/1",R(x+402,y+160,230,48),c.Right);
         }
 
         void DiagnosticsUI(Rect r)

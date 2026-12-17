@@ -173,6 +173,10 @@ namespace Ascension
             int lod=cam.orthographicSize<8?0:cam.orthographicSize<21?1:2;
             var window=cam.WorldToViewportPoint(point+Vector3.up);
             bool visible=fresh||p.Id==living.SelectedId||window.x>-.14f&&window.x<1.14f&&window.y>-.23f&&window.y<1.23f;
+            // Off-camera Scouts still need a posed body in the discovery frame.
+            if(!visible && p.work==Work.Discovering)
+                foreach(var c in Village.choices)
+                    if(c.person==p.Id && c.needsView){visible=true;lod=0;break;}
             if(u.visible!=visible)
             {
                 u.visible=visible;

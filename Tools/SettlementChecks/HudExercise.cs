@@ -17,6 +17,28 @@ using static Ascension.Workshop.RenderTrial;
 
 namespace Ascension
 {
+    // Some Windows capture frames can be longer than a full Input System
+    // update. Consume the queued device events exactly once before Survey,
+    // regardless of the frame rate. This component is absent from releases.
+    [DefaultExecutionOrder(-10000)]
+    public sealed class HudExercise : MonoBehaviour
+    {
+        Mouse pointer;
+        Keyboard keys;
+        internal void Configure(Mouse mouse,Keyboard keyboard)
+        {
+            pointer=mouse;
+            keys=keyboard;
+            InputSystem.settings.updateMode=InputSettings.UpdateMode.ProcessEventsManually;
+        }
+        void Update()
+        {
+            InputSystem.Update();
+            pointer.MakeCurrent();
+            keys.MakeCurrent();
+        }
+    }
+
     public partial class Survey
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -51,18 +73,30 @@ namespace Ascension
             finally{while(stack.Count>0)(stack.Pop() as IDisposable)?.Dispose();}
         }
 
+        // Let only the Input System's test devices drive this disposable
+        // player. Physical mouse movement must not take Mouse.current in
+        // the middle of a synthesized click. Leave the platform devices on.
+        static void TrialDevices()
+        {
+            foreach(var device in InputSystem.devices.ToArray())
+                if(device.native && (device is Mouse || device is Keyboard))
+                    InputSystem.DisableDevice(device,keepSendingEvents:true);
+        }
+
         IEnumerator PlayHud()
         {
             yield return null;
             using var audit=new RenderTrial("Interactions");
             var end=new WaitForEndOfFrame();
             InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+            TrialDevices();
             var mouse=InputSystem.AddDevice<Mouse>("Test mouse");
             var keyboard=InputSystem.AddDevice<Keyboard>("Test keyboard");
             InputSystem.EnableDevice(mouse);
             InputSystem.EnableDevice(keyboard);
             mouse.MakeCurrent();
             keyboard.MakeCurrent();
+            gameObject.AddComponent<HudExercise>().Configure(mouse,keyboard);
             InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(1,1)});
             AssertTrial(ScaleKey.StartsWith("UIReview.") && FacesKey.StartsWith("UIReview."),"isolated settings only");
             living.testSlot=Path.Combine(audit.folder,"Session.json");
@@ -109,7 +143,12 @@ namespace Ascension
             {
                 MouseState State(Vector2 at)=>new MouseState{position=new Vector2(at.x,Screen.height-at.y)};
                 InputSystem.QueueStateEvent(mouse,State(point).WithButton(button,true));
+                int pressedFrame=Time.frameCount;
                 yield return end;
+                var control=button==MouseButton.Left?mouse.leftButton:mouse.rightButton;
+                AssertTrial(Time.frameCount==pressedFrame+1 && Mouse.current==mouse && control.isPressed &&
+                    Vector2.Distance(TopLeft(mouse),point)<1,"Input press frame "+pressedFrame+" at "+point+
+                    " current "+Time.frameCount+" pointer "+TopLeft(mouse)+" down "+control.isPressed);
                 InputSystem.QueueStateEvent(mouse,State(release??point));
                 yield return DrawFrame();
                 InputSystem.QueueStateEvent(mouse,State(new Vector2(3,3)));
@@ -517,6 +556,9 @@ namespace Ascension
             var choice=Village.choices[0];
             Check(Village.discovered>known,"Fog opens through autonomous exploration");
             yield return DrawFrame();
+            Check(ReportActive && shownDecision==choice && living.Rate==0,"New encounter opens an automatic paused report");
+            yield return Tap("Later");
+            Check(choice.deferred && !Modal && hud.Find("Discovery").key!=null,"Deferred report remains in the inbox");
             yield return Tap("Menu");
             yield return Tap("Scale/110");
             yield return Tap("Close");

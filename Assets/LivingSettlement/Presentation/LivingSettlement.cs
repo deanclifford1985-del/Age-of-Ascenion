@@ -12,7 +12,12 @@ namespace Ascension.Settlers
         public Settlement Game { get; private set; }
         public Person Selected => Game.Find(SelectedId);
         public int SelectedId { get; private set; }
-        public int Rate { get; private set; } = 1;
+        // Pausing a local decision never changes the selected speed, the
+        // previous manual pause or Unity's global time scale.
+        int requestedRate=1;
+        internal bool ReportOpen { get; set; }
+        internal bool SharedClock { get; set; }
+        public int Rate => ReportOpen && !SharedClock ? 0 : requestedRate;
         public bool Placing { get; private set; }
         public Facility Planned { get; private set; }
         public bool ClearTrees { get; private set; }
@@ -43,7 +48,8 @@ namespace Ascension.Settlers
             Game.RoleChanged += Forward;
             Select(Game.people.Find(p=>!p.bio.dead)?.Id ?? 1);
             accumulated = 0;
-            Rate = 1;
+            ReportOpen=false;
+            requestedRate=1;
             Replaced?.Invoke();
         }
 
@@ -170,12 +176,13 @@ namespace Ascension.Settlers
 
         public void SetRate(int rate)
         {
-            if (rate == 0 || rate == 1 || rate == 2 || rate == 4) Rate = rate;
+            if (rate == 0 || rate == 1 || rate == 2 || rate == 4) requestedRate = rate;
         }
 
         internal void Advance(float delta)
         {
             if (Time.unscaledTime > feedbackUntil || Game.ticks >= feedbackTick) Feedback = "";
+            if(Rate==0 || !SharedClock && Game.NextReport!=null)return;
             accumulated += Mathf.Min(delta, .25f) * Rate;
             while (accumulated >= Settlement.Step)
             {
@@ -183,6 +190,13 @@ namespace Ascension.Settlers
                 Game.Tick();
                 Review?.Observe(Game);
                 accumulated -= Settlement.Step;
+                if(!SharedClock && Game.NextReport!=null)
+                {
+                    // Stop at the producing tick even during a 4x catch-up
+                    // frame. Never fast-forward through the decision on resume.
+                    accumulated%=Settlement.Step;
+                    break;
+                }
             }
         }
 

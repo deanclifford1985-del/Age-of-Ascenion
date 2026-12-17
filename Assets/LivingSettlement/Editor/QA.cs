@@ -54,6 +54,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Integration") { Integration(); Rations(); Founding(); }
             if (name == "All" || name == "Orders") Orders();
             if (name == "All" || name == "Encounters") Encounters();
+            if (name == "All" || name == "Reports") Reports();
             if (name == "All" || name == "Knowledge") Knowledge();
             if (name == "All" || name == "Clearing") Clearing();
             if (name == "All" || name == "Production") Production();

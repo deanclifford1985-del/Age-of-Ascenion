@@ -4,11 +4,22 @@
 
 The project owner requests game features and reviews the result. The development chat delivers code via GitHub branches. Local Codex integrates and tests changes on the Windows PC using Unity and, when needed, Blender. Local changes may include valuable work from a previous session.
 
+## Standing M1B workflow
+
+The owner approved the full consolidated cycle at [2de1d17](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2de1d177c0f3adb080ba42d49fe9020f870fafc7/Docs/M1B/PLAYTEST_CORRECTIONS.md). Continue on `m1b-role-based-settlers`. Keep main untouched.
+
+1. At the beginning of every development session and after completing each major phase, fetch `design/crownmere-playtest-corrections` from the verified origin. Read the complete `Docs/M1B/PLAYTEST_CORRECTIONS.md` directly from that branch. Pin the session’s approved SHA and record the document revision checked. Never merge a whole design branch to copy instructions.
+2. Finish the current task safely. Compare any newer authoritative **document** with the pinned revision and the live implementation. Automatically incorporate its requirements into the appropriate phases, update [Task Progress](Task%20Progress.md) and clickable dependencies, record differences and continue without an approval pause. Preserve history, local work, saves, art, task numbers and verified features unless explicitly superseded. Use the next free number in a phase for collisions and record the mapping.
+3. Other design branches are references unless the owner explicitly designates them authoritative. Leave `design/crownmere-openings` at `606775b` historical. Its outside hiring and forecasts are retired. The consolidated Watchtower, Keep and paid settler queue are approved. Unrelated commits do not change the task.
+4. Make routine implementation and trial tuning decisions locally. Only interrupt the owner for an unresolved gameplay conflict, missing authorization, a destructive action or concrete risk of losing work. Continue independent work. Commit verified increments, run the settlement and M1A checks and record observed evidence. No watcher, background sync or deployment.
+
 ## Settlement controls • 17 December 2026
 
 Read [the playtest corrections](Docs/M1B/PLAYTEST_CORRECTIONS.md) first. They supersede older M1B decisions wherever they conflict. Players choose **who does what**. The roster and inspector share a role command. Workers choose routes, tasks, tools, resources, delivery sites and work positions. Players place buildings and designate clearing at settlement level. Never send a civilian directly to move, follow a waypoint, gather from a node or build on command.
 
 **Scouts alone can receive exploration objectives.** Offer a visit, an investigation of a known encounter or a circular search from the terrain or minimap context menu. Prefer a selected eligible Scout. Otherwise queue the marker for a free Scout. Ordinary left-click on the minimap still pans. Preserve fog, reservations, progress and deferred choices. Never reveal hidden content through a menu or silently spend a key, accept a family or choose a reward. Keep safe automatic scouting available after cancellation or completion.
+
+A new player decision opens one automatic Scout Report per site, with a fog-safe observation, a single-player pause and a safe way to defer. Sightings alone never interrupt. Recheck the live terms before confirming. Deferred encounters remain in the Scout log and on the map through saves. Keep the camera, selection and prior speed intact.
 
 The separate M1A exploration sandbox preserves its historical direct controls for regression testing. The owner authorized M1B systems on `m1b-systems` from `m1b-role-based-settlers` with five idle people at a founded camp. Read `Docs/M1B/IMPLEMENTATION.md` and `Docs/M1B/ASCENSION_RULES.md` before changing the settlement.
 

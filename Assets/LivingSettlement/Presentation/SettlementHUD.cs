@@ -40,6 +40,9 @@ namespace Ascension
 
         void ResetPanels()
         {
+            ClearReportViews();
+            living.ReportOpen=false;
+            reportFrame=-1;
             seenSurveyNote=Village.surveyNote;
             surveyCell=-1;
             logPage=0;
@@ -74,13 +77,14 @@ namespace Ascension
             journalPage=historyPage=careerTab=0;
             buildOpen=mapDrag=scrollDrag=false;
             if(living.Placing)living.TogglePlacement();
-            shownDecision=value==Sheet.Discovery && Village.choices.Count>0 ? (Village.choices.Find(c=>!c.deferred)??Village.choices[0]) : null;
+            shownDecision=null;
             ClearConfirmation();
             hud?.ClearInput();
         }
 
         void CancelPanel()
         {
+            if(ReportActive){DeferReport();return;}
             if(confirmation!="" || confirmProject>=0){ClearConfirmation();return;}
             if(picker>=0){picker=-1;hud?.ClearInput();return;}
             if(Modal){OpenSheet(Sheet.Closed);return;}
@@ -141,6 +145,7 @@ namespace Ascension
         }
         bool HudInput(Keyboard k,Mouse mouse)
         {
+            if(reportFrame==Time.frameCount)return true;
             if(hud==null || !hud.Visible || hidePanels)
             {
                 if(living.Placing && k!=null && k.escapeKey.wasPressedThisFrame)living.TogglePlacement();
@@ -152,7 +157,7 @@ namespace Ascension
             if(k!=null)
             {
                 if(k.escapeKey.wasPressedThisFrame){CancelPanel();return true;}
-                if(k.f3Key.wasPressedThisFrame)
+                if(!ReportActive && k.f3Key.wasPressedThisFrame)
                 {
                     OpenSheet(sheet==Sheet.Details ? Sheet.Closed : Sheet.Details);
                     return true;
@@ -178,6 +183,7 @@ namespace Ascension
             if(mouse==null)return blocked;
             if(mouse.rightButton.wasPressedThisFrame)
             {
+                if(ReportActive)return true;
                 if(Modal || living.Placing){CancelPanel();return true;}
                 if(!blocked || hudMap.Contains(q))
                 {
@@ -212,7 +218,7 @@ namespace Ascension
                     if(buildOpen){buildOpen=false;ClearConfirmation();}
                     else WorldPress(point);
                 }
-                else if(Modal && !dialogBounds.Contains(q))CancelPanel();
+                else if(Modal && !ReportActive && !dialogBounds.Contains(q))CancelPanel();
             }
             if((mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame) && !Modal)
             {
@@ -232,6 +238,9 @@ namespace Ascension
 
         void HudCommand(string key)
         {
+            if(ReportActive && (reportFrame==Time.frameCount ||
+                key!="Later" && key!="Choose/0" && key!="Choose/1" &&
+                key!="ChangeChoice/-1" && key!="ChangeChoice/1"))return;
             if(key!="Load" && key!="Reset" && key!="CancelProject")ClearConfirmation();
             switch(key)
             {
@@ -257,7 +266,7 @@ namespace Ascension
                 case "Home":FocusHome();break;
                 case "Follow":if(follow)follow=false;else FollowSelected();break;
                 case "Deselect":ClearSelection();break;
-                case "Discovery":if(Village.choices.Count>0)OpenSheet(Sheet.Discovery);break;
+                case "Discovery":if(Village.choices.Count>0)ShowDecision(Village.NextReport??Village.choices[0]);break;
                 case "Offer":
                     foreach(var p in Village.people)if(p.bio.offer!=Hero.None && !p.bio.dead)
                     { InspectPerson(p.Id,"nomination");OpenSheet(Sheet.Career);careerTab=2;break; }
@@ -288,12 +297,12 @@ namespace Ascension
 
         void DrawSettlement()
         {
+            SyncReports();
+            CollectReportViews();
             if(hidePanels){hud?.Hide();return;}
             Preferences();
             hud??=new CrownCanvas(transform);
             if(!HasPerson && (sheet==Sheet.Career || sheet==Sheet.Training))OpenSheet(Sheet.Closed);
-            if(sheet==Sheet.Discovery && !Village.choices.Contains(shownDecision))
-                OpenSheet(Sheet.Closed);
             if(Time.unscaledTime>=confirmUntil)ClearConfirmation();
             hud.Begin(scalePercent,TopLeft(Mouse.current));
             hud.allowInput=!Modal;

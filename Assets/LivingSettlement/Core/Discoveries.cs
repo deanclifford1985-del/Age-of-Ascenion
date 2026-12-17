@@ -8,6 +8,12 @@ namespace Ascension.Settlers
     public sealed class Decision
     {
         public int site, person;
+        // A site can generate exactly one choice in a settlement. Its ID
+        // survives arbitrary queue order, deferral and every save format.
+        public int Id => site+1;
+        public int observedTick,seenSwords,seenBows;
+        public byte[] observation;
+        [NonSerialized] internal bool needsView;
         public bool deferred;
         public string kind;
         public string Left => kind switch
@@ -65,6 +71,10 @@ namespace Ascension.Settlers
         }
 
         public Decision DecisionAt(int index) => choices.Find(q=>q.site==index);
+        public Decision NextReport => choices.Find(q=>!q.deferred);
+        public bool Current(Decision c) => c!=null && (uint)c.site<map.sites.Length &&
+            DecisionAt(c.site)==c && !discoveries.Contains(c.site) && map.sites[c.site].k==c.kind &&
+            IsEncounter(c.kind) && fog[map.Site(map.sites[c.site])]!=0 && Find(c.person)!=null;
         public IReadOnlyList<int> KnownSites => knownSites;
         public bool Guarded(int index) => map.sites[index].k=="Crypt" && !CryptAvailable && !PendingSite(index);
 
@@ -136,7 +146,7 @@ namespace Ascension.Settlers
                 }
                 if(IsEncounter(site.k))
                 {
-                    choices.Add(new Decision {person=p.Id,site=i,kind=site.k});
+                    choices.Add(ObserveEncounter(p,i));
                     if(Order(p.marker) is {goal:SurveyGoal.Investigate} m && m.site==i)
                         FinishMarker(m,site.k+" reached");
                     stop=true;
@@ -195,7 +205,7 @@ namespace Ascension.Settlers
         public bool Resolve(int index, int option)
         {
             var c = choices.Find(q => q.site == index);
-            if (c == null || discoveries.Contains(index) || option < 0 || option > 1 || option == 1 && c.Right == "") return false;
+            if (!Current(c) || option < 0 || option > 1 || option == 1 && c.Right == "") return false;
             var p = Find(c.person);
             string message;
             switch (c.kind)
@@ -223,7 +233,7 @@ namespace Ascension.Settlers
                     else { gold += 35; message = "Recovered 35 gold"; }
                     break;
                 case "Crypt":
-                    if (keys == 0 || farSight || swiftStep) return false;
+                    if (keys <= 0 || farSight || swiftStep) return false;
                     keys--;
                     farSight = option == 0;
                     swiftStep = option == 1;

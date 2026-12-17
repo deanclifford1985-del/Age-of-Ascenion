@@ -36,9 +36,14 @@ decisions, delays and aggregate frame times. Nothing is sent automatically.
    A new order replaces the selected Scout's current assignment.
    With no Scout, a marker waits. Other workers have no move orders.
 
-4. Review choice opens a discovery. Later saves the decision and lets the
-   Scout continue. For a crypt, take a key from a chest first. The key is
-   spent only when you choose a reward. A family of 3 needs 3 free beds
+4. A Scout Report pauses the game when a choice is ready. Each report
+   shows the site as your Scout saw it. A later report can show the known
+   map instead. A limited view may miss defenders. Decide later or Esc
+   releases the Scout and saves the choice. Use Review choice or Scouts
+   to reopen it. Finish the queue to restore your previous speed or pause.
+
+   Take a key from a chest to enter a guarded crypt. Choosing either relic
+   spends one key. A family of 3 needs 3 free beds
    and, at the first intake, at least 60 stored food. Welcome shares 36 and
    leaves at least a minute of food for 8. Each arrival can work immediately.
    Hover Food to check demand and missed meals. Decline closes that offer.

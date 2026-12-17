@@ -45,7 +45,7 @@ namespace Ascension
             living.Begin(w);
         }
 
-        internal void DisposeHud() { hud?.Dispose();hud=null; }
+        internal void DisposeHud() { ClearReportViews();hud?.Dispose();hud=null; }
 
         void RoleLabel(int id, Job role)
         {
@@ -182,7 +182,7 @@ namespace Ascension
             if (!HasPerson) follow = false;
             halo.position = scout + Vector3.up * .035f;
             halo.localScale = Vector3.one * Mathf.Max(size,cam.orthographicSize * .039f);
-            if (follow) focus = Vector3.Lerp(focus,scout,1-Mathf.Exp(-Time.unscaledDeltaTime*9));
+            if (follow && !ReportActive && Village.NextReport==null && Time.frameCount!=reportFrame) focus = Vector3.Lerp(focus,scout,1-Mathf.Exp(-Time.unscaledDeltaTime*9));
             CameraPose();
             if (cam.orthographicSize < 5)
             {
@@ -217,13 +217,16 @@ namespace Ascension
 #if UNITY_EDITOR || CROWNMERE_ACCEPTANCE
             if(recording)return;
 #endif
+            SyncReports();
+            bool reading=ReportActive;
             var k = Keyboard.current;
             var mouse = Mouse.current;
             float dt = Time.unscaledDeltaTime;
             living.Review?.Frame(Application.isFocused,living.Rate,dt);
             bool activating = hud!=null && hud.focus!="";
             bool handled = HudInput(k, mouse);
-            if (k != null)
+            bool captured=reading || ReportActive || reportFrame==Time.frameCount;
+            if (!captured && k != null)
             {
                 if (k.f8Key.wasPressedThisFrame) living.ExportReview();
                 if (!Modal && k.fKey.wasPressedThisFrame) soil = !soil;
@@ -255,12 +258,12 @@ namespace Ascension
                     focus += Quaternion.Euler(0,yaw,0)*pan.normalized*(dt*cam.orthographicSize*1.6f);
                 }
             }
-            if (mouse != null && !handled && !Modal)
+            if (!captured && mouse != null && !handled && !Modal)
             {
                 float wheel = Mathf.Clamp(mouse.scroll.ReadValue().y,-1,1);
                 cam.orthographicSize = Mathf.Clamp(cam.orthographicSize*Mathf.Pow(.86f,wheel),1.8f,103);
             }
-            living.Advance(dt);
+            if(living.SharedClock || !captured)living.Advance(dt);
             RenderSettlement();
             DrawSettlement();
         }

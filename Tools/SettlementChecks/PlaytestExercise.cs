@@ -39,12 +39,14 @@ namespace Ascension
             using var audit=new RenderTrial("Corrections");
             var end=new WaitForEndOfFrame();
             InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+            TrialDevices();
             var mouse=InputSystem.AddDevice<Mouse>("Test mouse");
             var keyboard=InputSystem.AddDevice<Keyboard>("Test keyboard");
             InputSystem.EnableDevice(mouse);
             InputSystem.EnableDevice(keyboard);
             mouse.MakeCurrent();
             keyboard.MakeCurrent();
+            gameObject.AddComponent<HudExercise>().Configure(mouse,keyboard);
             InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(1,1)});
             AssertTrial(ScaleKey.StartsWith("UIReview.") && FacesKey.StartsWith("UIReview."),"isolated settings only");
             living.testSlot=Path.Combine(audit.folder,"Session.json");
@@ -108,7 +110,12 @@ namespace Ascension
             {
                 MouseState State(Vector2 at)=>new MouseState{position=new Vector2(at.x,Screen.height-at.y)};
                 InputSystem.QueueStateEvent(mouse,State(point).WithButton(button,true));
+                int pressedFrame=Time.frameCount;
                 yield return end;
+                var control=button==MouseButton.Left?mouse.leftButton:mouse.rightButton;
+                AssertTrial(Time.frameCount==pressedFrame+1 && Mouse.current==mouse && control.isPressed &&
+                    Vector2.Distance(TopLeft(mouse),point)<1,"Input press frame "+pressedFrame+" at "+point+
+                    " current "+Time.frameCount+" pointer "+TopLeft(mouse)+" down "+control.isPressed);
                 InputSystem.QueueStateEvent(mouse,State(release??point));
                 yield return DrawFrame();
                 InputSystem.QueueStateEvent(mouse,State(new Vector2(3,3)));
@@ -185,6 +192,7 @@ namespace Ascension
                 Check(blueprint==type && clearFirst==clear,"Set plan "+type);
                 Capture("Plan-"+type);
                 yield return Tap("Place");
+                Check(living.Placing && !buildOpen && living.Planned==type,"Placement mode activated for "+type);
                 int prior=Village.projects.Count;
                 Vector2 spot=World(site);
                 AssertTrial(!hud.Blocks(spot) && Pick(new Vector2(spot.x,Screen.height-spot.y))==site,"visible plot "+type);
@@ -227,6 +235,221 @@ namespace Ascension
                 Check(Village.Capacity==5 && Village.food==8 && Village.TrainingTicks==400 && Village.Tuition==40 &&
                     living.Feedback.Contains("Invalid Crownmere-trials"),"Invalid trial file rejected with explanation");
                 Debug.Log("TRIAL FALLBACK PASS "+checks);
+                yield break;
+            }
+
+            // Only the disposable replay starts actors one step before a site.
+            // Use the real Crownmere geometry, movement, discovery, HUD and disk.
+            int Arrival(int id,string kind)
+            {
+                int index=Array.FindIndex(w.sites,a=>a.k==kind && (a.x>80)==Village.east);
+                var p=Village.Find(id);
+                AssertTrial(Village.Issue(id,CivilianOrder.AssignRole,Job.Scout),"fixture profession");
+                int siteCell=w.Site(w.sites[index]);
+                foreach(int direction in new[]{-w.n,1,-1,w.n})
+                {
+                    int cell=siteCell+2*direction, from=cell+direction;
+                    if(Village.MoveCost(cell)<=0 || Village.MoveCost(from)<=0 ||
+                        (w.Pos(siteCell)-w.Pos(cell)).sqrMagnitude>=4.4f)continue;
+                    p.cell=from;
+                    p.work=Work.Exploring;
+                    p.route.Clear();
+                    p.route.Add(cell);
+                    p.cursor=0;
+                    p.destination=cell;
+                    p.fraction=.98f;
+                    Village.UpdateSight();
+                    return index;
+                }
+                throw new InvalidOperationException("No approach to "+kind);
+            }
+
+            IEnumerator Reports()
+            {
+                Clean();
+                Village.food=Village.openingSupply=12;
+                int camp=Arrival(1,"Refugees"), ruins=Arrival(5,"Ruins");
+                living.Select(3);
+                yield return DrawFrame();
+                Check(!Modal && Village.NextReport==null,"Routine sightings never interrupt the game");
+                var eye=cam.transform.position;
+                var angle=cam.transform.rotation;
+                float zoom=cam.orthographicSize;
+                bool CameraFixed()=>eye==cam.transform.position && angle==cam.transform.rotation &&
+                    zoom==cam.orthographicSize && living.SelectedId==3;
+                living.SetRate(4);
+                living.Advance(.25f);
+                int firstTick=Village.ticks;
+                Check(firstTick==1 && Village.choices.Count==2 && Village.NextReport.site==camp,
+                    "4x catch-up stops on the discovery tick with two different Scouts");
+                // The keystroke already in flight must not answer the report.
+                yield return KeyTap(Key.Enter);
+                var a=Village.DecisionAt(camp);
+                var b=Village.DecisionAt(ruins);
+                Check(ReportActive && shownDecision==a && reportNumber==1 && reportTotal==2 &&
+                    a.person==1 && b.person==5 && !a.deferred && !b.deferred && living.Rate==0 &&
+                    hud.focus=="Later" && CameraFixed(),"One of two opens automatically, keeps focus and ignores the triggering input");
+                var photo=reportViews[b.Id].image;
+                Check(reportViews[a.Id].photo && reportViews[b.Id].photo && photo!=reportViews[a.Id].image,
+                    "Both distinct field views captured on first contact");
+                var quote=Village.WelcomeQuote;
+                Check(hud.Find("Choose/0").key==null && quote.stock==12 && quote.Required==60 &&
+                    quote.cost==36 && quote.reserve==24 && quote.Reason=="Needs 3 more beds and 48 more food",
+                    "Ada, five beds, twelve food and three arrivals, Welcome disabled with exact shortages");
+                Capture("Report-Ada");
+                yield return TapAt(MapAt(Village.Home));
+                yield return TapAt(MapAt(Village.Home),MouseButton.Right);
+                foreach(var key in new[]{Key.P,Key.H,Key.F2,Key.F3,Key.Home,Key.Q})yield return KeyTap(key);
+                living.Advance(.25f);
+                Check(hud.Find("Menu").key==null && shownDecision==a && !a.deferred && Village.ticks==firstTick &&
+                    !hidePanels && !hideTags && CameraFixed() && Village.gold==0 && Village.food==12,
+                    "Backdrop, minimap, camera and gameplay shortcuts cannot click through the report");
+                yield return Tap("Later");
+                Check(shownDecision==b && reportNumber==2 && reportTotal==2 && a.deferred &&
+                    Village.Find(1).work!=Work.Discovering && Village.Find(5).work==Work.Discovering &&
+                    living.Rate==0 && reportViews[b.Id].image==photo,"Two of two retains its original view and the clock stays paused");
+                Capture("Report-Ruins");
+                string snapshot=Village.Snapshot();
+                Check(living.SaveGame() && Settlement.Load(w,living.testSlot).Snapshot()==snapshot,
+                    "Save preserves a deferred and a pending report in the same frame");
+                yield return KeyTap(Key.Escape);
+                yield return DrawFrame(5);
+                Check(!Modal && a.deferred && b.deferred && living.Rate==4 && CameraFixed() &&
+                    Village.food==12 && Village.gold==0 && Village.ticks>firstTick &&
+                    hud.Find("Discovery").key!=null,"Escape releases the Scout and restores 4x without an award");
+                living.SetRate(0);
+                yield return DrawFrame();
+                Check(!Modal && Village.choices.Count==2 && reportViews.Count==2,
+                    "Deferred reports do not reopen on subsequent frames");
+                yield return Tap("Discovery");
+                Check(shownDecision==a && reportViews[a.Id].photo && reportTotal==2,"Inbox reopens the first saved report");
+                yield return Tap("ChangeChoice/1");
+                Check(shownDecision==b && reportViews[b.Id].image==photo,"Inbox can page to the other saved report");
+                yield return Tap("Later");
+                Check(!Modal && living.Rate==0 && Village.choices.Count==2,"A previously paused game remains paused");
+                Check(living.LoadGame(),"Mixed report queue loads from the isolated slot");
+                living.SetRate(0);
+                yield return DrawFrame();
+                Check(Village.Snapshot()==snapshot && shownDecision?.site==ruins &&
+                    Village.DecisionAt(camp).deferred && !reportViews[b.Id].photo && reportViews[b.Id].image,
+                    "Loaded pending case opens once with a known-map fallback and no live camera");
+                Capture("Report-Reload");
+                yield return Tap("Choose/1");
+                Check(!Modal && Village.gold==35 && !Village.Resolve(ruins,1) && living.Rate==0 &&
+                    Village.choices.Single().site==camp,"Ruins pay once while the other Scout's saved choice persists");
+                Check(living.SaveGame(),"Stored the deferred camp alone for both possible outcomes");
+                yield return Tap("Discovery");
+                yield return Tap("Choose/1");
+                Check(Village.gold==35 && Village.food==12 && Village.Population==5 && reportViews.Count==0,
+                    "Only a deliberate decline closes the saved camp without payment");
+
+                Check(living.LoadGame(),"Reopen the undecided branch with five residents and twelve food");
+                living.SetRate(0);
+                yield return DrawFrame();
+                yield return Role(1,Job.Idle);
+                yield return Role(5,Job.Idle);
+                yield return Role(2,Job.Lumber);
+                yield return Role(3,Job.Gatherer);
+                yield return Role(4,Job.Builder);
+                int cottage=Enumerable.Range(0,w.n*w.n).Where(i=>Village.fog[i]>0 &&
+                    Village.Taxicab(Village.Home,i)<12 && Village.PlotError(i,type:Facility.Cottage)=="")
+                    .OrderBy(i=>Village.Taxicab(Village.HomeDoor,i)).First();
+                living.TogglePlacement(Facility.Cottage);
+                Check(living.PlaceBuilding(cottage),"Cottage proposed during deferral without stock grants");
+                AdvanceTo(()=>Village.Capacity==8 && Village.food>=Village.WelcomeQuote.Required,6000,false);
+                yield return DrawFrame();
+                Check(!Modal && Village.NextReport==null && Village.DecisionAt(camp).deferred &&
+                    Village.foodDelivered>0 && Village.Built(Facility.Cottage)==1 &&
+                    Village.welcomeSpent==0,"Real Builders, Lumber and food deliveries meet both requirements without committing a decision");
+                yield return Tap("Discovery");
+                Check(hud.Find("Choose/0").key!=null && shownDecision.site==camp && Village.WelcomeQuote.Allowed,
+                    "The same deferred group now has an enabled Welcome button");
+                Capture("Report-Ready");
+                int before=Village.food;
+                yield return Tap("Choose/0");
+                Check(Village.food==before-36 && Village.Population==8 && Village.welcomeSpent==36 &&
+                    !Village.Resolve(camp,0) && Village.FoodBalanced && residents.Count==8,
+                    "Revalidated live cost shared with exactly three arrivals and no second charge");
+
+                // Two explicit fixture actors live only in this throwaway
+                // scene. One is outside the current visibility mask.
+                Clean();
+                Check(!ReportActive && reportViews.Count==0 && Village.choices.Count==0,"A new settlement clears every report view and ID");
+                Village.keys=1;
+                int tomb=Arrival(1,"Crypt");
+                int crypt=w.Site(w.sites[tomb]);
+                Transform Defender(int cell,SiteDefender.Arm arm)
+                {
+                    var guard=WorkshopLibrary.Child(transform,"Trial defender");
+                    guard.position=w.Pos(cell);
+                    guard.rotation=Quaternion.Euler(0,193,0);
+                    guard.gameObject.AddComponent<SiteDefender>().arm=arm;
+                    var figure=WorkshopLibrary.Child(guard,"Trial figure");
+                    figure.localScale=Vector3.one*1.77f;
+                    var model=new Performer(figure,new Costume(arm==SiteDefender.Arm.Archer?"Longbowman":"Swordsman",2,2),true);
+                    model.Play(new Workshop.Motion(ActionPose.Idle,.3f));
+                    return guard;
+                }
+                int flank=Village.Find(1).destination==crypt+2?-1:1;
+                var sentry=Defender(crypt+2*flank-w.n,SiteDefender.Arm.Swordsman);
+                var archer=Defender(crypt-2*flank+w.n,SiteDefender.Arm.Archer);
+                for(int z=1;z<=5;z++)for(int x=1;x<=5;x++)
+                    Village.fog[crypt+z*w.n-x*flank]=139;
+                Village.Tick();
+                yield return DrawFrame(4);
+                var danger=Village.DecisionAt(tomb);
+                Check(shownDecision==danger && Settlement.Limited(danger) && reportViews[danger.Id].photo &&
+                    danger.seenSwords==1 && danger.seenBows==0 && reportViews[danger.Id].defenders.Contains("1 swordsman") &&
+                    !reportViews[danger.Id].defenders.Contains("archer"),"Partial crypt reports the visible swordsman only");
+                Capture("Report-Crypt");
+                var original=reportViews[danger.Id].image;
+                yield return KeyTap(Key.Escape);
+                Check(!ReportActive && Village.keys==1 && !Village.swiftStep && !Village.farSight &&
+                    danger.deferred && living.Rate==0,"Escape cannot enter a crypt or consume the key");
+                sentry.gameObject.SetActive(false);
+                archer.position=w.Pos(crypt+flank-w.n);
+                yield return Tap("Person/1");
+                yield return Tap("Role/0");
+                living.SetRate(1);
+                for(int j=0;j<150;j++)living.Advance(Settlement.Step);
+                living.SetRate(0);
+                yield return Tap("Discovery");
+                Check(shownDecision==danger && reportViews[danger.Id].image==original &&
+                    danger.seenBows==0 && danger.seenSwords==1 && Village.ticks>danger.observedTick+100,
+                    "Moving an unseen defender never changes the earlier observation");
+                Capture("Report-Stale");
+                Village.keys=0;
+                yield return DrawFrame();
+                Check(hud.Find("Choose/0").key==null && hud.Find("Choose/1").key==null,
+                    "No risk option without a key at confirmation");
+                Village.keys=1;
+                yield return DrawFrame();
+                yield return Tap("Choose/1");
+                Check(Village.swiftStep && !Village.farSight && Village.keys==0 && !Village.Resolve(tomb,0) &&
+                    reportViews.Count==0 && living.Rate==0,"Deliberate risk spends one key, records one relic and retains pause");
+                sentry.gameObject.SetActive(false);
+                archer.gameObject.SetActive(false);
+                Destroy(sentry.gameObject);
+                Destroy(archer.gameObject);
+
+                Clean();
+                Arrival(1,"Chest");
+                living.SharedClock=true;
+                living.SetRate(2);
+                living.Advance(.1f);
+                yield return DrawFrame(8);
+                Check(ReportActive && living.Rate==2 && Village.ticks>2 && Village.gold==0 &&
+                    Village.keys==0,"A shared clock continues while a local decision is open");
+                yield return Tap("Later");
+                living.SharedClock=false;
+                Clean();
+                yield return DrawFrame();
+            }
+
+            yield return Reports();
+            if(ShowcasePlayer.Option("-reportsOnly"))
+            {
+                Debug.Log("TRIAL SCOUT REPORTS PASS "+checks+" checks, "+Screen.width+" x "+Screen.height);
                 yield break;
             }
 
@@ -354,8 +577,8 @@ namespace Ascension
             yield return Tap("Sweep");
             AdvanceTo(()=>Village.DecisionAt(family)!=null,2600,false);
             yield return DrawFrame();
-            yield return Tap("Discovery");
-            Check(shownDecision.site==family,"Family appears in live settlement");
+            Check(ReportActive && shownDecision.site==family && reportViews[family+1].photo,
+                "Family appears automatically with a real site preview");
             Capture("Family");
             int stockBefore=Village.food;
             yield return Tap("Later");
@@ -568,8 +791,8 @@ namespace Ascension
                 Check(Village.Taxicab(Village.Find(5).cell,cell)<=2 && Village.gold==0 &&
                     Village.keys==(kind=="Chest"?0:1) && !Village.farSight && !Village.swiftStep,
                     "Approach "+kind+" without an automatic choice or key spend");
-                yield return Tap("Discovery");
-                Check(shownDecision.site==site,kind+" is the active choice");
+                Check(ReportActive && shownDecision.site==site && reportViews[site+1].photo,
+                    kind+" opens automatically with a real site preview");
                 Capture("Choice-"+kind);
                 int xp=Village.Find(5).bio.xp;
                 if(kind=="Crypt")

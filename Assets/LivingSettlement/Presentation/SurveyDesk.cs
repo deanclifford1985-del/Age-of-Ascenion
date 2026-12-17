@@ -12,6 +12,15 @@ namespace Ascension
         Vector2 targetPoint;
         readonly List<int> openSites=new();
 
+        // Match the landmark geometry for picking, framing and observed size.
+        static Vector3 SiteSize(string kind)=>kind switch
+        {
+            "Chest"=>V(1.45f,1.05f,1.04f),
+            "Refugees"=>V(4,1.8f,2.65f),
+            "Crypt"=>V(2.4f,3.25f,1.6f),
+            _=>V(2.4f,2.25f,1.6f)
+        };
+
         // The height of unknown terrain must not shift a marker or change a menu.
         int SurveyPoint(Vector2 point)
         {
@@ -29,13 +38,7 @@ namespace Ascension
                 var site=w.sites[index];
                 int cell=w.Site(site);
                 if(Village.KnownEncounter(cell)<0)continue;
-                Vector3 size=site.k switch
-                {
-                    "Chest"=>V(1.45f,1.05f,1.04f),
-                    "Refugees"=>V(4,1.8f,2.65f),
-                    "Crypt"=>V(2.4f,3.25f,1.6f),
-                    _=>V(2.4f,2.25f,1.6f)
-                };
+                Vector3 size=SiteSize(site.k);
                 var bounds=new Bounds(w.Pos(cell)+Vector3.up*(size.y*.5f),size);
                 if(bounds.IntersectRay(ray,out float depth) && depth<nearest)
                 {
@@ -60,13 +63,6 @@ namespace Ascension
             surveyCell=cell;
             targetPoint=point;
             OpenSheet(Sheet.Survey);
-        }
-
-        void ShowDecision(Decision decision)
-        {
-            if(decision==null)return;
-            OpenSheet(Sheet.Discovery);
-            shownDecision=decision;
         }
 
         int ScoutChoice => HasPerson && Settlement.CanScout(living.Selected)?living.SelectedId:0;
@@ -188,14 +184,8 @@ namespace Ascension
                 case "Investigate":RequestMarker(SurveyGoal.Investigate,w.Site(w.sites[value]));break;
                 case "RetryOrder":Village.RetryMarker(value);break;
                 case "DropOrder":Village.CancelMarker(value);break;
-                case "Later":
-                    if(shownDecision!=null && (shownDecision.deferred || Village.Later(shownDecision.site)))
-                    {living.Notice("Decision kept in the Scout log");OpenSheet(Sheet.Closed);}
-                    break;
-                case "ChangeChoice":
-                    int count=Village.choices.Count;
-                    if(count>0)ShowDecision(Village.choices[(Village.choices.IndexOf(shownDecision)+count+value)%count]);
-                    break;
+                case "Later":DeferReport();break;
+                case "ChangeChoice":PageReport(value);break;
                 default:return false;
             }
             return true;
