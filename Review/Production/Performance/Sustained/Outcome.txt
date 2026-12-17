@@ -1,0 +1,1 @@
+PASS 6000 live ticks at 1x, 37723 submitted frames including 30 reset and reload cycles, 6 responses, 1390 wood delivered, 1366 free, 144 food, 22679 new cells, each restore matched saved snapshot.

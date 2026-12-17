@@ -149,7 +149,7 @@ The Windows package opens directly into the settlement. The M1A standalone explo
 | 8.7 | <a name="task-8-7"></a>Fix missing forest rendering in the Windows build. Verify gameplay, camera output and snapshot restoration on Direct3D 12 and 11. | Completed | — |
 | 8.8 | <a name="task-8-8"></a>Package the Windows player and source locally. Verify both extractions, seven captures and the test logs. | Completed | — |
 | 8.9 | <a name="task-8-9"></a>Check the Direct3D 12 info-queue diagnostic on another machine. Record whether it affects play. | Not started | — |
-| 8.10 | <a name="task-8-10"></a>Measure [Windows frame times and input at 1×](Review/Production/Performance/README.md). Confirm human interaction and readability in the foreground. | In progress | — |
+| 8.10 | <a name="task-8-10"></a>Measure [Windows frame times and input at 1×](Review/Production/Performance/README.md). The [ten-minute trial](Review/Production/Performance/Sustained/README.md) passed 30 restores. Check foreground controls, readability and the longer frame times during startup and reload. | In progress | — |
 
 <a name="phase-9"></a>
 
@@ -159,7 +159,7 @@ The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. 
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 9.1 | <a name="task-9-1"></a>Ask a player to assign roles and explain blocked work, storage choices and reserved wood using the interface alone. | Not started | — |
+| 9.1 | <a name="task-9-1"></a>Ask a [first-time player](Review/Production/Readability/README.md#offline-player-worksheet) to assign roles and explain blocked work, storage choices and reserved wood using the interface alone. | Not started | — |
 | 9.2 | <a name="task-9-2"></a>Measure wood per minute and loaded steps for eight sites with paired controls on both banks. | Completed | — |
 | 9.3 | <a name="task-9-3"></a>Track full 24-wood recovery, queues and depletion at 180 and 600 seconds. | Completed | — |
 | 9.4 | <a name="task-9-4"></a>Compare single and paired Scouts, first choices, coverage and worker XP on both banks. | Completed | — |

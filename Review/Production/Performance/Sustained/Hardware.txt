@@ -1,0 +1,9 @@
+Unity 6000.6.9f1
+Windows 11  (10.0.26300)
+11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz
+32429 MiB RAM
+NVIDIA GeForce RTX 3070 Laptop GPU
+Direct3D 12 [level 12.2]
+8018 MiB graphics
+1920 x 1080, 24-bit depth, single sample
+VSync 0, target 60

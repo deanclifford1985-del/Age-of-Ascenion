@@ -4,6 +4,8 @@
 
 [Player source 8834698](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/8834698f7414332d61b7772c389bf499661ee032) · [Gameplay](../Acceptance/README.md) · [Recognition](../Readability/README.md) · [Verify recorded data](../../../Tools/SettlementChecks/verify_profiles.py)
 
+The separate [ten-minute test](Sustained/README.md) used a 60 fps target and repeated 30 reset and reload cycles. Every snapshot matched. The results include memory, the first-minute delay and the additional cost of checking each reload.
+
 ## Five workers at normal speed
 
 Four 1× Windows runs each began with an idle crew and one camp. The script assigned two Lumber workers, a Gatherer, a Builder and a Scout, placed a shed at (14, 81) and answered a discovery. Each run completed **55.2 simulation seconds**, delivered 72 wood, retained 48 after construction, collected 40 food, completed one shed and uncovered 4,546 new tiles. The counts are deliberately separate from the [100-second 4× smoke test](../Acceptance/Windows/Release12.txt).

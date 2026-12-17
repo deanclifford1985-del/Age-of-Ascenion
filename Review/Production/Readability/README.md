@@ -32,6 +32,24 @@ Open each sheet at native size, beginning at maximum distance. Record faction an
 
 Unity rendered 1920 × 1080 stills on a neutral stage with a fixed idle pose and facing. Near uses orthographic size 4.75 at 26°, normal uses 9 at 45°, and maximum uses 103 at 45° with the settlement’s 2.1× scale. The test deliberately excludes terrain, movement and all HUD cues. Other shots show [work in the scene](../Acceptance/Gameplay/10-Play.png), [actual routes](../Acceptance/Interface/06-Exploration.png) and [unlabelled Windows views](../Performance/README.md).
 
+## Offline player worksheet
+
+Use **Playtest.html** in the desktop handoff or generate a fresh copy from this checkout with Git LFS present.
+
+```powershell
+python -B Tools/SettlementChecks/package_playtest.py Builds/Playtest.html
+```
+
+The [packager](../../../Tools/SettlementChecks/package_playtest.py) embeds the nine 1080p images in the third shuffle and ten archived M1A views. Open the generated file in a browser. It works on its own. The [template](../../../Tools/SettlementChecks/Playtest.html) needs the images and answer key that the packager supplies.
+
+1. **First play** gives an observer six prompts for tasks 8.10 and 9.1. Start with an uncoached attempt on the Windows player. Record the display setup and controls the player tried.
+2. **Unit recognition** starts at maximum distance. It shows one unlabelled figure alongside its position in the group. The isolated view targets one source pixel per display pixel using the browser’s device pixel ratio. Record any display scaling or pinch zoom. Choose “Unsure” for a guess you cannot make. The page scores faction and exact faction plus role separately after 108 responses. A dropdown and repeat exposure can affect responses. The key is embedded and can be read in the file. This exercise measures recognition in the reviewed stills.
+3. **M1A landscape** pairs the Scout, keep, bridges and clearing for the owner’s separate review under 1.6. The four decisions default to open.
+
+**Save notes** exports the observations to a local text file. Saving a partial session keeps the recorded answers without revealing the key. Reloading starts a new session. The worksheet has no network calls, persistent storage, automatic submission or project approval action.
+
+A scripted browser check exercised all 108 positions, the five image pairs, notes export content and the score for both a perfect key and one deliberate miss. No human answers are included in those checks.
+
 ## What still needs a player
 
 For task 9.1, test a first-time player with the HUD visible and then hidden. Ask which founder is idle, who has a load, what blocks a Builder and which distant person is exploring. Test clutter on top of woods and at two nearby store doors. Check the badge shapes at smaller window sizes and with colour-vision differences. The [interface checks](../Acceptance/Interface/Playtest.txt) verify placement, selection, hiding and order safety. They cannot measure whether a new player understands the symbols.
