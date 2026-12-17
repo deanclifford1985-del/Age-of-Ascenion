@@ -1,0 +1,35 @@
+PASS   Visible target under pointer at 146, 83 ground 13509 target 13509
+PASS   Preview Lumber allowed=True before committing
+PASS   Hover costs no time or work
+PASS   One right click starts a five-minute profession
+PASS   Pause freezes the countdown
+PASS   One quarter second at 4x advances one simulation second
+PASS   Hide the label covering the target with H
+PASS   Visible target under pointer at 142, 84 ground 13666 target 13666
+PASS   Preview Harvester allowed=False before committing
+PASS   Rejected target and roster right click preserve the prior task
+PASS   Training panel shows the lock and no active courses
+PASS   Visible target under pointer at 147, 83 ground 13510 target 13510
+PASS   Preview Lumber allowed=True before committing
+PASS   Same profession replaces first priority without restarting the timer
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Middle of commitment survives menu save and load
+PASS   Idle stays locked at 299.9s
+PASS   Role buttons return at 300.0s
+PASS   Hide the label covering the target with H
+PASS   Visible target under pointer at 142, 84 ground 13666 target 13666
+PASS   Preview Harvester allowed=True before committing
+PASS   Switch jobs with an in-flight load
+PASS   Original trade credited once before the requested berries
+PASS   Visible target under pointer at 112, 100 ground 16212 target 16212
+PASS   Preview Scout allowed=True before committing
+PASS   Unknown ground starts a fog-safe circular survey
+PASS   Minimap still opens the survey desk
+PASS   Shift and right click preserves full survey controls
+PASS   Selected, assigned and dressed 1 Miner
+PASS   Selected, assigned and dressed 2 Miner
+PASS   Selected, assigned and dressed 3 Miner
+PASS   Selected, assigned and dressed 4 Miner
+PASS   Warn before the last worker joins one trade
+PASS   Five same-job commitments are possible without special exceptions

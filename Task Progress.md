@@ -24,15 +24,15 @@
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
 | [7. M1B step 6 · Roster and saves](#phase-7) | 10 | 0 | 0 |
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 2 |
-| [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 6 |
-| [10. Population and settlement expansion](#phase-10) | 13 | 1 | 1 |
+| [9. Crownmere balance and player review](#phase-9) | 4 | 1 | 5 |
+| [10. Population and settlement expansion](#phase-10) | 14 | 0 | 1 |
 | [11. Art and presentation](#phase-11) | 30 | 0 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 5 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **156 tasks** | **129** | **2** | **25** |
+| **156 tasks** | **130** | **2** | **24** |
 
-**Of the 25 tasks yet to start, 18 are waiting on earlier work and 7 have no open prerequisite.**
+**Of the 24 tasks yet to start, 17 are waiting on earlier work and 7 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -183,7 +183,7 @@ The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. 
 | 9.7 | <a name="task-9-7"></a>Review Scout progression and island incentives against exploration choices. | Not started | [9.5](#task-9-5) |
 | 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [9.1](#task-9-1), [9.6](#task-9-6), [9.7](#task-9-7) |
 | 9.9 | <a name="task-9-9"></a>Provide [west and east practice sessions](Review/Production/PlayReview/README.md#first-play), separate saves and optional F8 reports for the offline worksheet. Verify both starts with scripted input. | Completed | — |
-| 9.10 | <a name="task-9-10"></a>Measure six wagon openings and replays without windfalls or refugees. Log legal switches, lock delays, mining, paid intake, training, inherited bonuses, Keep timing and shortages. Compare immediate and delayed enlistment separately. | Not started | [10.12](#task-10-12) |
+| 9.10 | <a name="task-9-10"></a>Measure six wagon openings and reloads plus no-mining and delayed-enrollment controls. Compare one paid resident entering service immediately, working for five minutes or remaining in civilian work. | In progress | — |
 
 <a name="phase-10"></a>
 
@@ -204,7 +204,7 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 10.9 | <a name="task-10-9"></a>Reserve a discovered shore and bring catches to food storage. Verify missing tackle, route loss, competition, exhaustion and partial final catches on both banks. | Completed | — |
 | 10.10 | <a name="task-10-10"></a>Assign a Miner to Auto, Stone or Gold. Exhaust finite deposits and account for delivered stone and treasury gold. | Completed | — |
 | 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
-| 10.12 | <a name="task-10-12"></a>[751 simulation checks](Review/Production/ConsolidatedM1B/Evidence/Service/AllChecks.txt) passed across service, recruitment, vision and civilian work. Recheck the full Windows interface, opening controls and settlement regressions before trials. Retain the original [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt). | In progress | — |
+| 10.12 | <a name="task-10-12"></a>[Cross-bank regression](Review/Production/ConsolidatedM1B/Evidence/Regression/README.md) passed 751 simulation assertions, 32 EditMode tests, both courses, commitment and storage checks. Rechecked all 208 HUD views after repairing a clipped hint. Retain the earlier [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt). | Completed | — |
 | 10.13 | <a name="task-10-13"></a>Future military hiring is separate from rescued families and paid camp settlers. The earlier [606775b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/606775b) forecast is historical. Its automatic purchases and outside hiring rules are retired. | Not started | — |
 | 10.14 | <a name="task-10-14"></a>Verify five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
 | 10.15 | <a name="task-10-15"></a>Use one [Harvester](Docs/M1B/JOB_SKILLS.md) assignment for berries, crops, deer and fish. Preserve method history, XP, routes, claims and load identity under [migration](#food-migration). | Completed | — |

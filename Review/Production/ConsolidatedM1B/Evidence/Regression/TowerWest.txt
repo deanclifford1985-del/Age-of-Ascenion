@@ -1,0 +1,13 @@
+PASS   Tower locked until a Builder is assigned
+PASS   Selected, assigned and dressed 1 Lumber
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Harvester
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Set plan Watchtower
+PASS   Placement mode activated for Watchtower
+PASS   World placement Watchtower at 29, 81 Watchtower  ·  Needs 95 more wood
+PASS   No tower bonus while under construction
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Tower paid once with passive observation only
+PASS   Tower removal retains earned history, restores fog on 440 tiles
