@@ -1,0 +1,9 @@
+PASS Recorded a chest and left an offer pending
+PASS Completed a script reload
+PASS Same Crownmere bank and position
+PASS Restored elevation and retained a single camera
+PASS Exact exploration mask retained
+PASS Used site and pending offer still attached to their map entries
+PASS One settlement response and no duplicate reward
+PASS Original map restart still works
+COMPLETE

@@ -52,6 +52,17 @@ namespace Ascension.Settlers
             Workshop.WorkshopLibrary.Clear();
         }
 
+#if UNITY_EDITOR
+        // The existing selection, pause state, placement and partial tick survive
+        // script recompilation. Reconnect the simulation without a new opening.
+        internal void ResumeAfterReload(Basin map, string json, string slot)
+        {
+            Game = Settlement.Restore(map, json);
+            Game.RoleChanged += Forward;
+            testSlot = string.IsNullOrEmpty(slot) ? null : slot;
+        }
+#endif
+
         internal void Begin(Basin map) => Adopt(Settlement.Start(map,wagon:WagonScenario));
         internal void Notice(string text)
         {

@@ -39,6 +39,24 @@ namespace Ascension.Workshop
         bool paused;
         Transform assembly;
 
+#if UNITY_EDITOR
+        void OnEnable()
+        {
+            // After a script reload the transforms survive, but the managed
+            // performers and their pose clocks need to be attached again.
+            if (!Application.IsPlaying(this) || !Lens || actors.Count != 0) return;
+            var position = Lens.transform.position;
+            var facing = Lens.transform.rotation;
+            var zoom = Lens.orthographicSize;
+            int group = Group;
+            Assemble();
+            Group = group;
+            Lens.transform.SetPositionAndRotation(position, facing);
+            Lens.orthographicSize = zoom;
+            Sample(time);
+        }
+#endif
+
         void Start()
         {
 #if CROWNMERE_ACCEPTANCE && UNITY_STANDALONE_WIN && !UNITY_EDITOR

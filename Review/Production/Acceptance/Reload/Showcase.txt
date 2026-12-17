@@ -1,0 +1,8 @@
+PASS Showcase opened with all 144 variants
+PASS Focused on the four Ancient Treewalkers
+PASS Completed a script reload
+PASS Recovered all variants and kept the focused role
+PASS Single camera, angle, action and label settings
+PASS Retained all four skinned ranks at middle detail
+PASS All ranks visible on return
+COMPLETE
