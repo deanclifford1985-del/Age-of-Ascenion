@@ -10,7 +10,7 @@ Players decide **who does what**. Each person chooses how to do the job. This ap
 
 The separate M1A exploration sandbox preserves its historical direct controls for regression testing. The owner authorized M1B systems on `m1b-systems` from `m1b-role-based-settlers` with five idle people at a founded camp. Read `Docs/M1B/IMPLEMENTATION.md` and `Docs/M1B/ASCENSION_RULES.md` before changing the settlement.
 
-**Art hold on `m1b-systems`.** The owner's systems-only instruction governs this branch. Keep the existing in-game visuals and temporary role labels. Do not run the roster importer or bring art assets into Unity. Presentation subscribes to stable person IDs and role changes.
+**Visual production approved.** Task 1.8 authorizes Phase 11. Review the current Task Progress.md and UNIT_ASSET_STATUS.md before production. The M1A environment decision remains open under 1.6. Presentation subscribes to stable person IDs and role changes.
 
 ## Before a requested build or playtest
 
@@ -25,4 +25,4 @@ This is an instruction for requested work. It does not install a watcher or back
 
 ## Approved visual direction • 16 December 2026
 
-The development branch records [these references](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts) as approved. When the owner authorizes visual work here, read ART_DIRECTION.md and inspect the relevant PNG sheets first. Preserve existing scene references and unit identity. Never reintroduce the retired pack from older branches.
+The development branch records [these references](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts) as approved. The twelve sheets at the linked commit are the permanent visual foundation. Read ART_DIRECTION.md and inspect the relevant PNG sheets first. Grove cavalry are Centaurs and ranged infantry are Dryads. Preserve existing scene references and unit identity. Never reintroduce the retired pack from older branches.

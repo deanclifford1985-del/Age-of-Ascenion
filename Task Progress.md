@@ -2,17 +2,17 @@
 
 **Age of Ascension** · Legacy Defined Games · Updated 16 December 2026 · Unity 6000.6.9f1
 
-**Crownmere is playable locally.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
+**Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
 - **In progress** · [1.6](#task-1-6) Crownmere visual review, [9.2](#task-9-2) Lumber Shed balance and [9.4](#task-9-4) Scout progression.
 - **Next playtest** · [9.1](#task-9-1) Check whether players understand worker decisions. [9.3](#task-9-3) Measure how quickly a new shed earns back its cost.
-- **Art on hold** · Visual production awaits the owner’s go-ahead under [1.8](#task-1-8). Gameplay testing can continue with the existing units and role labels.
+- **Phase 11** · [1.8](#task-1-8) is approved. [11.3](#task-11-3) starts with the Crown workforce. [1.6](#task-1-6) remains open for environment review.
 
 ## Phase summary
 
 | Phase | Completed | In progress | Not started |
 | --- | ---: | ---: | ---: |
-| [1. M1A exploration and Crownmere](#phase-1) | 5 | 1 | 7 |
+| [1. M1A exploration and Crownmere](#phase-1) | 6 | 1 | 6 |
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
 | [3. M1B step 2 · Jobs and movement](#phase-3) | 5 | 0 | 0 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
@@ -22,16 +22,16 @@
 | [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 0 | 2 | 6 |
 | [10. Population and settlement expansion](#phase-10) | 0 | 0 | 12 |
-| [11. Art and presentation](#phase-11) | 1 | 0 | 7 |
+| [11. Art and presentation](#phase-11) | 2 | 1 | 5 |
 | [12. Military careers and Field Generals](#phase-12) | 1 | 0 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **100 tasks** | **51** | **3** | **46** |
+| **100 tasks** | **53** | **4** | **43** |
 
-**Of the 46 tasks yet to start, 33 are waiting on earlier work and 13 have no open prerequisite.**
+**Of the 43 tasks yet to start, 30 are waiting on earlier work and 13 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
-Sections 2–7 follow the six M1B steps in order. Section 8 covers testing. Sections 9–13 group the proposed follow-up work and any foundations already built. The numbers identify tasks in this document. Only M1A and M1B are milestone names.
+Sections 2–7 follow the six M1B steps in order. Section 8 covers testing. Sections 9–13 include the authorized visual pass and proposed follow-up work. The numbers identify tasks in this document. Only M1A and M1B are milestone names.
 
 <a name="phase-1"></a>
 
@@ -48,8 +48,8 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 1.5 | <a name="task-1-5"></a>Capture matched views and Editor timings. Verify all 12 crossing cases under fog and full reveal. | Completed | — |
 | 1.6 | <a name="task-1-6"></a>Review the keep, Scout scale, bridges and clearing. The comparison views are ready for the owner’s decision on changes. | In progress | — |
 | 1.7 | <a name="task-1-7"></a>Reproduce the historical Editor reload and indexing errors. Record a fix or a clean repeat test. | Not started | — |
-| 1.8 | <a name="task-1-8"></a>Obtain the owner’s go-ahead for visual production. The systems branch remains on art hold. | Not started | — |
-| 1.9 | <a name="task-1-9"></a>Resolve the Scout’s visual overlap with the keep and check fog edges without changing crossing costs. | Not started | [1.6](#task-1-6), [1.8](#task-1-8) |
+| 1.8 | <a name="task-1-8"></a>Owner authorized visual production and unit integration on 16 December 2026. | Completed | — |
+| 1.9 | <a name="task-1-9"></a>Resolve the Scout’s visual overlap with the keep and check fog edges without changing crossing costs. | Not started | [1.6](#task-1-6) |
 | 1.10 | <a name="task-1-10"></a>Apply approved terrain and landmark changes across the map set. | Not started | [1.9](#task-1-9) |
 | 1.11 | <a name="task-1-11"></a>Replay every map from both starts after the visual pass and record all 24 results. | Not started | [1.10](#task-1-10) |
 | 1.12 | <a name="task-1-12"></a>Build the standalone M1A exploration player and measure frame times and map transitions. | Not started | [1.10](#task-1-10) |
@@ -191,17 +191,17 @@ The current build tracks delivered food and population. Food consumption, popula
 
 ## 11. Art and presentation
 
-The art branch contains reference sheets. Production changes remain on hold under [1.8](#task-1-8). The retired preview pack stays out of the game.
+[Production status](UNIT_ASSET_STATUS.md) tracks all 36 roles and 144 variants, including the approved source row and column. The retired pack stays out of production.
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 11.1 | <a name="task-11-1"></a>Record the 12 Crown and Grove concept sheets as references and retire the former preview pack and importer. | Completed | — |
-| 11.2 | <a name="task-11-2"></a>Select the first production references by sheet, row and column for each role. | Not started | [1.8](#task-1-8) |
-| 11.3 | <a name="task-11-3"></a>Test the Crown civilian, Lumber, Gatherer, Builder and Ranger-based Scout designs in isolation. | Not started | [11.2](#task-11-2) |
+| 11.2 | <a name="task-11-2"></a>Inspect all 12 reference sheets and record the approved sheet, row and column for all 144 variants. | Completed | — |
+| 11.3 | <a name="task-11-3"></a>Build and test the five Crown professions in isolation, starting with Rank I. Compare with the original artwork. | In progress | — |
 | 11.4 | <a name="task-11-4"></a>Test Grove silhouettes and team recognition alongside the Crown roles. | Not started | [11.3](#task-11-3) |
 | 11.5 | <a name="task-11-5"></a>Prepare and test idle, walk, carry, chop, gather and construction animations. | Not started | [11.3](#task-11-3) |
 | 11.6 | <a name="task-11-6"></a>Replace temporary unit visuals through the existing ID and role events. Verify careers and routes survive swaps. | Not started | [11.4](#task-11-4), [11.5](#task-11-5) |
-| 11.7 | <a name="task-11-7"></a>Replace the temporary shed marker and review building, portrait and interface consistency. | Not started | [1.8](#task-1-8) |
+| 11.7 | <a name="task-11-7"></a>Replace the temporary shed marker and review building, portrait and interface consistency. | Not started | — |
 | 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | Not started | [11.6](#task-11-6), [11.7](#task-11-7) |
 
 <a name="phase-12"></a>
@@ -218,7 +218,7 @@ The career model supports rank changes. Playable command and advanced combat rem
 | 12.4 | <a name="task-12-4"></a>Expose one-to-four-star promotions in the roster. Verify that taking command suspends routine labor. | Not started | [12.3](#task-12-3) |
 | 12.5 | <a name="task-12-5"></a>Add strategic objectives, force selection, route, rally time and retreat thresholds. Let Generals choose timing and composition. | Not started | [12.4](#task-12-4) |
 | 12.6 | <a name="task-12-6"></a>Add leadership meetings, loyalty warnings, recall, retreat and regrouping after a commander is lost. | Not started | [12.5](#task-12-5) |
-| 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five centaurs, five elven archers and a treewalker. | Not started | [12.6](#task-12-6) |
+| 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker. | Not started | [12.6](#task-12-6) |
 
 <a name="phase-13"></a>
 
@@ -240,7 +240,7 @@ The current build supports nominations and saved offers. Playable hero abilities
 
 ## Verification notes
 
-**Local build** · Branch `m1b-systems` · systems `ee19cd7` · development update `11c1217` integrated at `4ce62f0` · verification records `ffbea1a`. The M1B gameplay source, Windows package and seven captures remain local. This GitHub document reports those results.
+**M1B baseline** · Systems `ee19cd7` · [measurements and seven captures](Review/M1B/README.md) · [launch guide](Docs/M1B/SYSTEMS.md).
 
 | Controlled test | Result |
 | --- | --- |

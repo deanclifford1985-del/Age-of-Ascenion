@@ -1,13 +1,13 @@
 # Age of Ascension | Current M1B handoff
 
-The owner authorized the five-founder systems slice on `m1b-systems`. The [current status](PROJECT_STATUS.md), [playtest guide](../Docs/M1B/SYSTEMS.md) and [verification record](../Review/M1B/README.md) cover the Windows and Editor runs. Keep the separate M1A sandbox available for regression testing. The current art hold supersedes the model and importer instructions in earlier briefs.
+The owner authorized the five-founder systems slice on `m1b-systems`. The [current status](PROJECT_STATUS.md), [playtest guide](../Docs/M1B/SYSTEMS.md) and [verification record](../Review/M1B/README.md) cover the Windows and Editor runs. Keep the separate M1A sandbox available for regression testing. Task 1.8 is approved. Follow [Phase 11](../Task%20Progress.md#phase-11) and [unit production](../UNIT_ASSET_STATUS.md). Keep the retired art pack out of Unity.
 
 ## Recommended next review
 
 1. Play the five-person opening on the west bank. Compare assigning roles through the roster and clicking a person. Check whether a player can explain blocked actions, the difference between reserved and available wood, and the reason a worker chose a store.
 2. Before tuning the 24-wood cost, repeat timed runs on both banks with several shed positions. Measure construction payback, unloading queues and depletion across longer matches. The current benchmark isolates haul distance at one location.
 3. Check coverage and time to discovery with different Scout pairs. Review how early Scout XP compares with economic roles. Keep revisits and duplicate choices unrewarded.
-4. Under a future population brief, define food demand, recruitment and save migration before expanding the five-person workforce. Keep professional progression, appointments and hero eligibility separate. Leave new artwork and advanced combat deferred.
+4. Under a future population brief, define food demand, recruitment and save migration before expanding the five-person workforce. Keep professional progression, appointments and hero eligibility separate. Advanced combat remains deferred.
 
 ---
 

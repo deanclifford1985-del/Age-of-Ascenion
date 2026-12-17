@@ -57,7 +57,7 @@ The Direct3D 12 log includes `failed to query info queue interface (0x80004002)`
 
 ## Current limits
 
-- Art is on hold. Characters share the existing Crownmere body and use role labels. The finished shed uses an existing chest and flag. No roster art is in the build.
+- This historical systems build predates the Phase 11 authorization. Characters share the existing Crownmere body and use role labels. The finished shed uses an existing chest and flag. No roster art is in the build.
 - Food counts deposits. No consumption, starvation or population growth loop runs yet. Welcoming refugees increases population while the five founders remain the active workforce.
 - Career and promotion records are live. Advanced combat, general AI and title-specific abilities are deferred. The [systems guide](../../Docs/M1B/SYSTEMS.md) describes extension points and save constraints.
 

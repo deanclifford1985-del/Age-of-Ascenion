@@ -2,14 +2,14 @@
 
 **16 December 2026 · Windows x64 and Unity 6000.6.9f1**
 
-The active desktop project is `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension` on **m1b-systems**. The Windows player was built from the systems sources at `ee19cd7`. Work started from `93b5bf5`. The development branch advanced while the build ran. Merge `4ce62f0` includes `origin/m1b-role-based-settlers` at `11c1217`, which retired the preview pack and moved the reference hero helper. Assets, Packages, ProjectSettings and Tools match the tested commit. The evidence commit changes only reports, captures and handoff notes. The work is local. Main, the M1A scene, the other working copies and their local changes are preserved.
+The active desktop project is `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension` on **m1b-systems**. The Windows player was built from the systems sources at `ee19cd7`. Work started from `93b5bf5`. The development branch advanced while the build ran. Merge `4ce62f0` includes `origin/m1b-role-based-settlers` at `11c1217`, which retired the preview pack and moved the reference hero helper. Assets, Packages, ProjectSettings and Tools match the tested commit. The evidence commit changes only reports, captures and handoff notes. The systems source and evidence are integrated on the development branch. Main, the M1A scene, the other working copies and their local changes are preserved.
 
 Use **Ascension → Open living settlement** and press Play. The Windows package is in `Builds/M1B/Age-of-Ascension-M1B-Windows-x64.zip` on this machine. Extract the entire folder. Run **Age of Ascension.exe**. See [controls and system details](../Docs/M1B/SYSTEMS.md) and [measured results, logs and seven captures](../Review/M1B/README.md).
 
 - Crownmere opens with a campsite and five idle people. Roles assigned from the roster or an individual inspection run autonomously. The settlement accepts blueprints. Civilian movement and direct work orders are disabled.
 - Stable identities, progression, reservations, finite resources, deliveries, building sites, exploration, decisions and saves are working. A completed Lumber Shed at (14, 81) raised delivery from 72 to 144 wood/min in a controlled three-minute comparison. Mean loaded distance fell from 9.74 to 2.54 tiles.
 - All six Edit Mode cases covering 65 checks, 30 Play mode checks, a 20-minute simulated stress run and the M1A regression fixtures passed. The Windows build reported zero warnings and errors. Both graphics backends passed. Direct3D 12 logged an info queue diagnostic. Direct3D 11 ran without it.
-- The art hold remains active. Previous local art experiments are isolated outside Assets and excluded from the branch. Use the existing presentation and role labels. Food consumption, expanding the workforce and advanced combat remain open. See [next steps](NEXT_PHASE.md).
+- The owner approved Task 1.8. [Phase 11](../Task%20Progress.md#phase-11) is under way. Previous local art experiments are isolated outside Assets and excluded from the branch. Use the 12 approved sheets as the permanent visual foundation. Food consumption, expanding the workforce and advanced combat remain open. See [next steps](NEXT_PHASE.md).
 
 ---
 

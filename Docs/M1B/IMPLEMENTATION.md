@@ -22,7 +22,7 @@ Preserve each person from civilian through army service and command. Award XP fo
 ## Follow-on sequence
 
 - Expand population, food consumption, founding, Keep, soil-driven farming, fishing, mining and storage. Sort roster by level, rank, Strength, speed and skills.
-- Add melee, ranged and caster training, one to four star promotions, Field Generals, leadership meetings, loyalty and delegation. Players give strategic objectives. Generals choose timing and composition. Preview five swordsmen, five archers and an archmage against five centaurs, five elven archers and a treewalker.
+- Add melee, ranged and caster training, one to four star promotions, Field Generals, leadership meetings, loyalty and delegation. Players give strategic objectives. Generals choose timing and composition. Preview five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker.
 - Preserve refugees, abandoned settlements, chests, guarded crypts, relics, rich fishing and rare island opportunities as exploration goals.
 
 ## Acceptance evidence
