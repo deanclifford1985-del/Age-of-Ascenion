@@ -1,0 +1,296 @@
+"""Blender to Unity character pipeline. Run from the Unity project root in a fresh
+background Blender process. One source per body, independent of equipment and title.
+The bind convention is metres relative to character height. Unity uses +Z forward.
+"""
+import sys, math, struct, json, hashlib, shutil, os
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import bpy, bmesh, numpy as np
+from mathutils import Vector, Matrix
+from studio import reset,load_source,render
+
+WD=Path('Builds/Production')
+OUT=Path('Assets/LivingSettlement/Resources/Workshop')
+ART=WD/'Blender'
+OUT.mkdir(exist_ok=True,parents=True)
+ART.mkdir(exist_ok=True,parents=True)
+def S(lo,hi,x):
+    u=np.clip((x-lo)/(hi-lo),0,1)
+    return u*u*(3-2*u)
+def X(v): return (-v.x,v.z,-v.y)
+def B(v): return Vector((-v[0],-v[2],v[1]))
+def points(ob):return np.array([X(v.co) for v in ob.data.vertices])
+def tuples(v):return tuple(round(float(x),4) for x in v)
+
+def normalize(ob,heading=None):
+    mesh=ob.data
+    v=points(ob)
+    if heading is None:
+        axis=0 if np.ptp(v[:,0])<np.ptp(v[:,2]) else 2
+        boot=v[v[:,1]<v[:,1].min()+np.ptp(v[:,1])*.05]
+        shin=v[(v[:,1]<v[:,1].min()+np.ptp(v[:,1])*.20)&(v[:,1]>v[:,1].min()+np.ptp(v[:,1])*.14)]
+        direction=1 if np.median(boot[:,axis])>np.median(shin[:,axis]) else -1
+        heading=({1:90,-1:-90} if axis==0 else {1:0,-1:180})[direction]
+    mesh.transform(Matrix.Rotation(math.radians(heading),4,'Z'))
+    v=points(ob)
+    h=np.ptp(v[:,1])
+    off=Vector(((v[:,0].min()+v[:,0].max())*.5,v[:,1].min(),(v[:,2].min()+v[:,2].max())*.5))
+    mesh.transform(Matrix.Scale(1/h,4)@Matrix.Translation(-B(off)))
+    bm=bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.000008)
+    bmesh.ops.triangulate(bm,faces=list(bm.faces))
+    loose=[v for v in bm.verts if not v.link_faces]
+    if loose:bmesh.ops.delete(bm,geom=loose,context='VERTS')
+    bm.to_mesh(mesh)
+    bm.free()
+    for p in mesh.polygons:p.use_smooth=True
+    mesh.update()
+    return heading
+
+class Frame:
+    def __init__(self):
+        self.names=[];self.bind=[];self.parents=[]
+    def add(self,n,p,parent):
+        self.names.append(n);self.bind.append(Vector(p));self.parents.append(parent)
+        return len(self.names)-1
+    def index(self,n):return self.names.index(n)
+    def bone(self,n):return self.bind[self.index(n)]
+
+def human(v,name):
+    # Joints follow transverse contours. Arms have open space on the medial side.
+    # Keep long skirts on the pelvis with a soft response to both thighs.
+    dress=name.split('-')[0] in ['Gatherer','Nymph','Cleric','GroveTender','Dryad','Archmage','Druid','GroveWarden']
+    female=dress or name.startswith(('SettlerF','RangerF','Elf','WoodElf','Sprite'))
+    x,y,z=v.T
+    def mid(t):
+        return (np.percentile(t,10)+np.percentile(t,90))/2
+    def axis(h,limit,default=0):
+        q=z[(abs(y-h)<.025)&(abs(x)<limit)]
+        return mid(q) if len(q)>10 else default
+    def limb(s,h,edge):
+        j=(abs(y-h)<.022)&(x*s>edge)
+        if np.sum(j)<5:raise RuntimeError(f'Check limb {name} {s} {h}')
+        return Vector((mid(x[j]),h,mid(z[j])))
+    f=Frame()
+    hip=.523 if female else .505
+    shoulder=.784 if female else .748
+    ht=.855 if female else .816
+    f.add("Pelvis",(0,hip,axis(hip,.09)),-1)
+    f.add("Spine",(0,hip+.068,axis(hip+.068,.08)),0)
+    f.add("Chest",(0,shoulder-.08,axis(shoulder-.08,.078)),1)
+    f.add("Neck",(0,ht-.028,axis(ht-.028,.045)),2)
+    f.add("Head",(0,ht,axis(ht+.026,.065)),3)
+    for s,side in [(1,'R'),(-1,'L')]:
+        so=Vector(((.089 if female else .111)*s,shoulder,axis(shoulder,.11)))
+        elbow=limb(s,.655 if female else .625,.120 if female else .151)
+        wrist=limb(s,.572 if female else .527,.19 if female else .23)
+        fingers=limb(s,.505 if female else .455,.195 if female else .245)
+        ankle=limb(s,.082,.021)
+        knee=limb(s,.242,.025)
+        knee.z=max(knee.z,.008)
+        leg=Vector((s*min(.076,abs(knee.x)*.74),hip-.044,axis(hip-.04,.08)))
+        foot=ankle.copy();foot.z+=.071;foot.y=.029
+        i=f.add('UpperArm.'+side,so,2)
+        f.add('Forearm.'+side,elbow,i)
+        f.add('Hand.'+side,wrist,i+1)
+        f.add('Fingers.'+side,fingers,i+2)
+        f.add('Thigh.'+side,leg,0)
+        f.add('Shin.'+side,knee,i+4)
+        f.add('Foot.'+side,ankle,i+5)
+        f.add('Toe.'+side,foot,i+6)
+    return f,dress
+
+def segment(v,a,b):
+    axis=np.array(b)-a
+    return ((v-a)@axis)/max(axis@axis,1e-8)
+
+def human_weights(ob,f,dress,skirt=False):
+    v=points(ob);x,y,z=v.T;ax=abs(x)
+    hip=f.bind[0].y
+    arm=f.bind[5].y
+    neck=f.bind[3].y
+    head=f.bind[4].y
+    w=np.zeros((len(v),len(f.names)))
+    # Right and left masks are independent of a character's role and body proportions.
+    forewidth=np.mean([abs(f.bind[6].x),abs(f.bind[14].x)])
+    wrist=np.mean([abs(f.bind[7].x),abs(f.bind[15].x)])
+    minor=forewidth<.17
+    cuts=[.34,.46,.54,.61,arm-.073,arm-.036,arm,arm+.04,arm+.07]
+    widths=[wrist*.79,wrist*.775,wrist*.74,forewidth*.72,
+            forewidth*.65,.105 if minor else .123,.095 if minor else .115,.105 if minor else .121,.15]
+    border=np.interp(y,cuts,widths)
+    blur=np.interp(y,[.56,.667,arm],[.009,.014,.043])
+    hands=S(border-blur,border+blur,ax)*(1-S(arm+.01,arm+.08,y))*S(.426 if dress else .341,.455 if dress else .387,y)
+    legs=(1-hands)*(1-S(hip-.114 if dress else hip-.12,hip+.009,y))
+    trunk=1-hands-legs
+    t1=S(hip+.022,hip+.127,y);t2=S(arm-.12,arm-.012,y)
+    t3=S(neck-.02,neck+.035,y);t4=S(head-.014,head+.032,y)
+    w[:,0]=trunk*(1-t1);w[:,1]=trunk*t1*(1-t2)
+    w[:,2]=trunk*t1*t2*(1-t3);w[:,3]=trunk*t1*t2*t3*(1-t4);w[:,4]=trunk*t1*t2*t3*t4
+    for i,s in [(5,1),(13,-1)]:
+        a,b,c,d,h,k,j,toe=[np.array(p) for p in f.bind[i:i+8]]
+        a1=S(.76,1.22,segment(v,a,b))
+        a2=S(.82,1.16,segment(v,b,c))
+        a3=S(.8,1.19,segment(v,c,d))
+        l1=S(k[1]+.047,k[1]-.038,y)
+        l2=S(j[1]+.038,j[1]-.023,y)
+        l3=S(toe[2]-.014,toe[2]+.028,z)
+        parts=hands*(x*s>=0)
+        w[:,i]=parts*(1-a1);w[:,i+1]=parts*a1*(1-a2)
+        w[:,i+2]=parts*a1*a2*(1-a3);w[:,i+3]=parts*a1*a2*a3
+        width=np.interp(y,[.20,.28,.4,.46],[.018,.041,.067,.08]) if dress else .034
+        if skirt:
+            # The hem is a single panel. The lower edge must never be selected
+            # by fingers or bound to one shin because of a fold at its side.
+            panel=S(.235,.304,y)*(1-S(.407,.485,y))
+            width=width*(1-panel)+.167*panel
+            l1*=1-panel
+        part=legs*S(-width,width,x*s)
+        w[:,i+4]=part*(1-l1);w[:,i+5]=part*l1*(1-l2)
+        w[:,i+6]=part*l1*l2*(1-l3);w[:,i+7]=part*l1*l2*l3
+    # Laplacian relaxation across connected geometry, never from arm to nearby pouch.
+    pairs=np.array([e.vertices[:] for e in ob.data.edges])
+    l,r=np.concatenate([pairs,pairs[:,::-1]]).T
+    neighbours=np.bincount(l,minlength=len(v)).clip(1)
+    for iteration in range(3):
+        avg=np.zeros_like(w)
+        np.add.at(avg,l,w[r])
+        w=w*.62+avg*(.38/neighbours[:,None])
+    return w
+
+def select(ob):
+    bpy.ops.object.select_all(action='DESELECT')
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active=ob
+
+def skin(ob,fr,w):
+    assert np.min(w)>-.00001 and np.max(abs(w.sum(axis=1)-1))<.00001
+    groups=[ob.vertex_groups.new(name=n) for n in fr.names]
+    for vid,row in enumerate(w):
+        ids=row.argsort()[::-1][:4]
+        weights=row[ids]
+        weights[weights<.003]=0
+        weights/=weights.sum()
+        for i,q in zip(ids,weights):
+            if q>0:groups[i].add([vid],float(q),'REPLACE')
+
+def armature(ob,f,name):
+    data=bpy.data.armatures.new(name+' rig')
+    arm=bpy.data.objects.new(name+' rig',data)
+    bpy.context.collection.objects.link(arm)
+    select(arm)
+    bpy.ops.object.mode_set(mode='EDIT')
+    bones=[]
+    for i,(p,par,n) in enumerate(zip(f.bind,f.parents,f.names)):
+        b=data.edit_bones.new(n)
+        b.head=B(p)
+        b.tail=B(f.bind[i+1]) if i+1<len(f.names) and f.parents[i+1]==i else B(p)+Vector((0,0,.033))
+        if (b.tail-b.head).length<.0001:b.tail=b.head+Vector((0,0,.025))
+        if par>=0:b.parent=bones[par]
+        bones.append(b)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    data.display_type='STICK'
+    ob.parent=arm
+    ob.modifiers.new('Pose','ARMATURE').object=arm
+    return arm
+
+def reduce(ob,n):
+    m=ob.copy()
+    m.data=ob.data.copy()
+    bpy.context.collection.objects.link(m)
+    select(m)
+    if len(ob.data.polygons)>n:
+        collapse=m.modifiers.new('Quadric','DECIMATE')
+        collapse.use_collapse_triangulate=True
+        collapse.ratio=n/len(ob.data.polygons)
+        bpy.ops.object.modifier_apply(modifier=collapse.name)
+    m.data.update()
+    return m
+
+def write_lod(file,ob,frame):
+    # Blender stores texture coordinates per corner. Split UV seams but retain
+    # the smoothed geometry normal on both sides of the seam.
+    m=ob.data
+    m.calc_loop_triangles()
+    stream=bytearray()
+    lookup={}
+    indices=[]
+    uv=m.uv_layers.active.data
+    groups=[frame.index(g.name) for g in ob.vertex_groups]
+    for tri in m.loop_triangles:
+        for li in reversed(tri.loops):
+            vi=m.loops[li].vertex_index
+            uv0=tuple(uv[li].uv)
+            key=(vi,*uv0)
+            if key not in lookup:
+                v=m.vertices[vi]
+                entries=sorted(((g.weight,groups[g.group]) for g in v.groups if g.weight>0),reverse=True)
+                entries=(entries+[(0,0)]*4)[:4]
+                ws,bs=zip(*entries)
+                total=sum(ws)
+                if total<=0:raise ValueError('Missing skin weights')
+                lookup[key]=len(lookup)
+                stream+=struct.pack('<8f4B4f',*X(v.co),*X(v.normal),*uv0,*bs,*(w/total for w in ws))
+            indices.append(lookup[key])
+    file.write(struct.pack('<II',len(lookup),len(indices)))
+    file.write(stream)
+    file.write(np.array(indices,dtype='<u4').tobytes())
+    return len(lookup),len(indices)//3
+
+def export(name,ob,fr,limits=(7200,1850)):
+    with (OUT/(name+'.aoa')).open('wb') as file:
+        file.write(struct.pack('<4sII',b'AOR1',len(fr.names),len(limits)+1))
+        for n,p,b in zip(fr.names,fr.parents,fr.bind):
+            label=n.encode('ascii')
+            file.write(struct.pack('<B',len(label))+label+struct.pack('<i3f',p,*b))
+        counts=[write_lod(file,ob,fr)]
+        for target in limits:
+            lod=reduce(ob,target)
+            counts.append(write_lod(file,lod,fr))
+            mesh=lod.data
+            bpy.data.objects.remove(lod,do_unlink=True)
+            bpy.data.meshes.remove(mesh)
+    print(name,'triangles',*[x[1] for x in counts],'uv splits',*[x[0] for x in counts])
+    return counts
+
+def textures(name,ob):
+    # Keep source PBR maps packed at full size in the Blender file. Downsample
+    # texture data using Blender's color-space-aware filtering for the game.
+    for node in ob.data.materials[0].node_tree.nodes:
+        if node.type!='TEX_IMAGE':continue
+        im=node.image
+        normal=im.name.startswith('Normal')
+        packed=im.name.startswith('ORM')
+        size=512 if packed else 1024 if normal else 2048
+        path=OUT/(name+('_n' if normal else '_orm' if packed else '_d')+'.jpg')
+        tex=im.copy()
+        tex.scale(size,size)
+        tex.file_format='JPEG'
+        tex.filepath_raw=str(path.resolve())
+        tex.save(quality=95)
+        bpy.data.images.remove(tex)
+
+def process(name):
+    reset()
+    path=WD/'Incoming'/(name+'.glb')
+    if not path.exists():path=Path('ArtSource')/('Grove' if name.startswith('Grove-') else 'Crown')/(name+'.glb')
+    ob=load_source(path)
+    ob.name=name
+    heading=normalize(ob)
+    fr,dress=human(points(ob),name)
+    w=human_weights(ob,fr,dress,name.startswith(('Gatherer','Grove-Gatherer')))
+    skin(ob,fr,w)
+    counts=export(name,ob,fr)
+    textures(name,ob)
+    arm=armature(ob,fr,name)
+    arm['SourceSHA256']=hashlib.sha256(path.read_bytes()).hexdigest()
+    arm['SourceYaw']=heading
+    arm['LODs']=str(counts)
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str((ART/(name+'.blend')).resolve()),compress=True)
+    return ob,arm,fr
+
+if __name__=='__main__':
+    for name in sys.argv[sys.argv.index('--')+1:]:
+        process(name)

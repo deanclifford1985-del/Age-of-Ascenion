@@ -6,7 +6,7 @@
 
 - **In progress** · [1.6](#task-1-6) Crownmere visual review, [9.2](#task-9-2) Lumber Shed balance and [9.4](#task-9-4) Scout progression.
 - **Next playtest** · [9.1](#task-9-1) Check whether players understand worker decisions. [9.3](#task-9-3) Measure how quickly a new shed earns back its cost.
-- **Phase 11** · [1.8](#task-1-8) is approved. [11.3](#task-11-3) starts with the Crown workforce. [1.6](#task-1-6) remains open for environment review.
+- **Phase 11** · [1.8](#task-1-8) is approved. [Rank I body and equipment checks](Review/Production/Crown/README.md) are available. Further ranks, animation and Grove production are in progress. [1.6](#task-1-6) remains open for environment review.
 
 ## Phase summary
 
@@ -22,12 +22,12 @@
 | [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 0 | 2 | 6 |
 | [10. Population and settlement expansion](#phase-10) | 0 | 0 | 12 |
-| [11. Art and presentation](#phase-11) | 2 | 1 | 5 |
+| [11. Art and presentation](#phase-11) | 3 | 6 | 7 |
 | [12. Military careers and Field Generals](#phase-12) | 1 | 0 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **100 tasks** | **53** | **4** | **43** |
+| **108 tasks** | **54** | **9** | **45** |
 
-**Of the 43 tasks yet to start, 30 are waiting on earlier work and 13 have no open prerequisite.**
+**Of the 45 tasks yet to start, 32 are waiting on earlier work and 13 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -198,11 +198,19 @@ The current build tracks delivered food and population. Food consumption, popula
 | 11.1 | <a name="task-11-1"></a>Record the 12 Crown and Grove concept sheets as references and retire the former preview pack and importer. | Completed | — |
 | 11.2 | <a name="task-11-2"></a>Inspect all 12 reference sheets and record the approved sheet, row and column for all 144 variants. | Completed | — |
 | 11.3 | <a name="task-11-3"></a>Build and test the five Crown professions in isolation, starting with Rank I. Compare with the original artwork. | In progress | — |
-| 11.4 | <a name="task-11-4"></a>Test Grove silhouettes and team recognition alongside the Crown roles. | Not started | [11.3](#task-11-3) |
-| 11.5 | <a name="task-11-5"></a>Prepare and test idle, walk, carry, chop, gather and construction animations. | Not started | [11.3](#task-11-3) |
+| 11.4 | <a name="task-11-4"></a>Check Grove silhouettes and team recognition alongside the Crown roles. | In progress | — |
+| 11.5 | <a name="task-11-5"></a>Test idle, walk, run, carry, chop, gather, lift, deposit, build, scout, turn and wait poses. | In progress | — |
 | 11.6 | <a name="task-11-6"></a>Replace temporary unit visuals through the existing ID and role events. Verify careers and routes survive swaps. | Not started | [11.4](#task-11-4), [11.5](#task-11-5) |
 | 11.7 | <a name="task-11-7"></a>Replace the temporary shed marker and review building, portrait and interface consistency. | Not started | — |
 | 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | Not started | [11.6](#task-11-6), [11.7](#task-11-7) |
+| 11.9 | <a name="task-11-9"></a>Review Rank I body silhouettes, gear sockets and all 15 body LOD imports in the isolated Unity scene. | Completed | — |
+| 11.10 | <a name="task-11-10"></a>Model and check the five Crown civilian professions at visual ranks II to IV. | In progress | — |
+| 11.11 | <a name="task-11-11"></a>Check the seven priority Grove designs, including four-legged Centaurs and the Ancient Treewalker IV. | In progress | — |
+| 11.12 | <a name="task-11-12"></a>Produce Crown military, command, siege and resource variants for the full showcase. | Not started | [11.10](#task-11-10) |
+| 11.13 | <a name="task-11-13"></a>Produce remaining Grove command, infantry and worker variants for the full showcase. | Not started | [11.11](#task-11-11) |
+| 11.14 | <a name="task-11-14"></a>Create a navigable gallery with all 144 entries, label toggle, action playback and LOD controls. | In progress | — |
+| 11.15 | <a name="task-11-15"></a>Measure 50, 100, 250 and 500 visible models, including mixed armies. | Not started | [11.14](#task-11-14) |
+| 11.16 | <a name="task-11-16"></a>Check the Windows player, record action demonstrations and publish playable evidence. | Not started | [11.6](#task-11-6), [11.7](#task-11-7) |
 
 <a name="phase-12"></a>
 
