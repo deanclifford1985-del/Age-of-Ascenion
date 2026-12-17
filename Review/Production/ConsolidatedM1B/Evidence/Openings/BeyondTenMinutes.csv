@@ -1,0 +1,7 @@
+bank,policy,limit_s,keep_started_s,keep_finished_s,first_soldier_s,arrivals,soldiers,food,unmet,wood,held,gold,structures,replay
+West,Balanced,1200.0,996.0,1084.9,515.3,2,2,121,0,131,0,88,7,identical
+West,Aggressive,1200.0,1119.1,NA,389.0,3,4,54,0,51,360,48,6,identical
+West,Conservative,1200.0,676.1,768.2,977.9,1,1,184,0,171,0,128,7,identical
+East,Balanced,1200.0,NA,NA,534.3,2,2,17,0,291,0,88,6,identical
+East,Aggressive,1200.0,NA,NA,386.9,2,3,17,0,251,0,88,6,identical
+East,Conservative,1200.0,952.9,1044.5,NA,1,0,90,0,11,140,128,6,identical

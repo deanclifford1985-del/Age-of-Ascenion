@@ -227,6 +227,77 @@ namespace Ascension
                 Check(exact,"Loaded snapshot identical at replacement");
             }
 
+            if(ShowcasePlayer.Option("-openingProbe"))
+            {
+                string bank=Village.east?"East":"West";
+                string input=Path.Combine(Path.GetDirectoryName(Application.dataPath),"States");
+                foreach(int minute in new[]{10,20})
+                foreach(string plan in new[]{"Balanced","Aggressive","Conservative"})
+                {
+                    string key=bank+"-"+plan+"-"+minute;
+                    string file=Path.Combine(input,key+".json");
+                    var source=Settlement.Load(w,file);
+                    Check(source.east==Village.east && source.founded && !source.wagon && source.ticks==Settlement.DeployDuration+600*minute &&
+                        source.paidArrivals>0 && source.Population==5+source.paidArrivals && source.Welcomed==0 &&
+                        source.otherGold==0 && source.shortfall==0 && source.GoldBalanced && source.FoodBalanced,key+" measured scenario");
+                    living.testSlot=Path.Combine(audit.folder,key+".json");
+                    File.Copy(file,living.testSlot);
+                    bool exact=false;
+                    void Freeze()
+                    {
+                        living.SetRate(0);
+                        exact=Village.Snapshot()==source.Snapshot();
+                    }
+                    living.Replaced+=Freeze;
+                    yield return Tap("Menu");
+                    yield return Tap("Load");
+                    yield return Tap("Load");
+                    living.Replaced-=Freeze;
+                    Check(exact && living.Rate==0 && source.ticks==Village.ticks,key+" UI load at exact measured tick");
+                    living.Notice("");
+                    follow=false;
+                    hideTags=false;
+                    yield return DrawFrame(4);
+                    yield return Tap("Person/"+(plan=="Aggressive"?5:4));
+                    Check(Village.people.All(p=>residents.ContainsKey(p.Id)) && Village.Find(2).Role==Job.Miner &&
+                        Village.Find(5).Military==(plan=="Aggressive"),key+" worker identity and Scout service");
+                    NonOverlapping();
+                    Capture(key);
+                    hideTags=true;
+                    cam.orthographicSize=12.4f;
+                    yaw=11*d;
+                    focus=w.Pos(Village.Home)+new Vector3(0,0,Village.east?3.9f:-2.25f);
+                    yield return DrawFrame(4);
+                    Capture(key+"-Overview");
+                    hideTags=false;
+                    if(plan=="Aggressive" && minute==10)
+                    {
+                        yield return Tap("Career");
+                        yield return Tap("CareerTab/1");
+                        yield return Tap("Graduation");
+                        var award=source.Find(5).bio.graduation;
+                        Check(reviewRecord && sheet==Sheet.Promotion && forecast.bonus.SequenceEqual(award.bonus) &&
+                            hud.Find("BeginTraining").key==null,key+" veteran cannot collect twice");
+                        Capture(key+"-Linn");
+                        yield return Tap("CancelPromotion");
+                        yield return Tap("Close");
+                    }
+                    // Resume real production, including any cargo or drill that
+                    // crossed the cutoff. Check a separate copy at the same tick.
+                    int goal=Village.ticks+150;
+                    AdvanceTo(()=>Village.ticks>=goal,200);
+                    while(source.ticks<goal)
+                    {
+                        source.Tick();
+                        while(source.NextReport!=null)
+                            if(!source.Later(source.NextReport.site))throw new InvalidOperationException("Defer");
+                    }
+                    Check(source.Snapshot()==Village.Snapshot(),key+" identical 150-tick continuation");
+                    yield return SaveAndLoad();
+                }
+                Debug.Log("TRIAL OPENING REPLAY PASS "+checks+" checks on "+bank);
+                yield break;
+            }
             if(ShowcasePlayer.Option("-promotionProbe"))
             {
                 IEnumerator Yard(Facility facility)

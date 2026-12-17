@@ -1,0 +1,1012 @@
+bank,policy,seconds,population,beds,food,missed,wood,held_wood,stone,gold,gold_delivered,tiles,food_delivered,buildings,trainees,soldiers,bram_lock_s,camp_tier,event
+West,Balanced,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+West,Balanced,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 14, 81"
+West,Balanced,4.3,5,5,7,0,0,0,0,0,0,810,0,0,0,0,295.7,1,First known accessible gold
+West,Balanced,10.0,5,5,6,0,0,0,0,0,0,1050,0,0,0,0,290,1,Sample
+West,Balanced,10.7,5,5,14,0,0,0,0,0,0,1050,8,0,0,0,289.3,1,First food
+West,Balanced,18.9,5,5,12,0,16,0,0,0,0,1445,8,0,0,0,281.1,1,Deferred Chest
+West,Balanced,20.0,5,5,11,0,16,0,0,0,0,1447,8,0,0,0,280,1,Sample
+West,Balanced,30.0,5,5,17,0,8,24,0,0,0,2440,16,0,0,0,270,1,Sample
+West,Balanced,30.3,5,5,17,0,8,24,0,0,0,2481,16,0,0,0,269.7,1,Deferred Ruins
+West,Balanced,34.7,5,5,24,0,8,24,0,0,0,2973,24,0,0,0,265.3,1,First tree felled
+West,Balanced,40.0,5,5,22,0,16,24,0,0,0,3501,24,0,0,0,260,1,Sample
+West,Balanced,40.7,5,5,22,0,16,0,0,0,0,3570,24,1,0,0,259.3,1,Completed LumberShed
+West,Balanced,41.0,5,5,22,0,16,0,0,0,0,3616,24,1,0,0,259,1,"Placed Cottage at 27, 83"
+West,Balanced,50.0,5,5,28,0,24,0,0,0,0,4430,32,1,0,0,250,1,Sample
+West,Balanced,60.0,5,5,33,0,56,0,0,0,0,5488,40,1,0,0,240,1,Sample
+West,Balanced,62.8,5,5,33,0,56,0,0,0,0,5741,40,1,0,0,237.2,1,First bush depleted
+West,Balanced,70.0,5,5,39,0,72,0,0,0,0,6451,48,1,0,0,230,1,Sample
+West,Balanced,80.0,5,5,44,0,8,80,0,0,0,6930,56,1,0,0,220,1,Sample
+West,Balanced,90.0,5,5,50,0,32,80,0,0,0,7302,64,1,0,0,210,1,Sample
+West,Balanced,100.0,5,5,47,0,56,80,0,0,0,8369,64,1,0,0,200,1,Sample
+West,Balanced,107.6,5,8,54,0,64,0,0,0,0,9076,72,2,0,0,192.4,1,Completed Cottage
+West,Balanced,108.0,5,8,53,0,64,0,0,0,0,9098,72,2,0,0,192,1,"Placed Farm at 20, 75"
+West,Balanced,110.0,5,8,53,0,72,0,0,0,0,9303,72,2,0,0,190,1,Sample
+West,Balanced,120.0,5,8,58,0,88,0,0,0,0,10371,80,2,0,0,180,1,Sample
+West,Balanced,130.0,5,8,64,0,104,0,0,0,0,11324,88,2,0,0,170,1,Sample
+West,Balanced,140.0,5,8,69,0,0,120,0,0,0,12296,96,2,0,0,160,1,Sample
+West,Balanced,145.2,5,8,68,0,16,120,0,0,0,12965,96,2,0,0,154.8,1,Deferred Ruins
+West,Balanced,150.0,5,8,75,0,16,120,0,0,0,13490,104,2,0,0,150,1,Sample
+West,Balanced,156.8,5,8,73,0,32,120,0,0,0,14083,104,2,0,0,143.2,1,Deferred Chest
+West,Balanced,160.0,5,8,72,0,32,120,0,0,0,14224,104,2,0,0,140,1,Sample
+West,Balanced,170.0,5,8,78,0,56,120,0,0,0,15114,112,2,0,0,130,1,Sample
+West,Balanced,171.8,5,8,78,0,64,120,0,0,0,15315,112,2,0,0,128.2,1,Deferred Refugees
+West,Balanced,180.0,5,8,83,0,72,120,0,0,0,16261,120,2,0,0,120,1,Sample
+West,Balanced,180.3,5,8,83,0,72,0,0,0,0,16286,120,3,0,0,119.7,1,Completed Farm
+West,Balanced,181.0,5,8,83,0,72,0,0,0,0,16361,120,3,0,0,119,1,"Placed Excavation at 1, 80"
+West,Balanced,190.0,5,8,89,0,88,0,0,0,0,17028,128,3,0,0,110,1,Sample
+West,Balanced,200.0,5,8,94,0,14,90,0,0,0,17273,136,3,0,0,100,1,Sample
+West,Balanced,203.8,5,8,94,0,22,90,0,0,0,17450,136,3,0,0,96.2,1,Starting berry patch depleted
+West,Balanced,210.0,5,8,100,0,38,90,0,0,0,17659,144,3,0,0,90,1,Sample
+West,Balanced,220.0,5,8,97,0,54,90,0,0,0,17677,144,3,0,0,80,1,Sample
+West,Balanced,225.5,5,8,96,0,54,0,0,0,0,17844,144,4,0,0,74.5,1,Completed Excavation
+West,Balanced,226.0,5,8,104,0,54,0,0,0,0,17860,152,4,0,0,74,1,"Placed TrainingGrounds at 30, 83"
+West,Balanced,230.0,5,8,103,0,70,0,0,0,0,18326,152,4,0,0,70,1,Sample
+West,Balanced,230.5,5,8,103,0,70,0,0,0,0,18383,152,4,0,0,69.5,1,Deferred Refugees
+West,Balanced,240.0,5,8,100,0,86,0,0,0,0,19437,152,4,0,0,60,1,Sample
+West,Balanced,250.0,5,8,106,0,102,0,0,0,0,20044,160,4,0,0,50,1,Sample
+West,Balanced,260.0,5,8,103,0,118,0,0,0,0,20341,160,4,0,0,40,1,Sample
+West,Balanced,270.0,5,8,109,0,126,0,0,0,0,20657,168,4,0,0,30,1,Sample
+West,Balanced,280.0,5,8,106,0,2,140,0,0,0,20718,168,4,0,0,20,1,Sample
+West,Balanced,290.0,5,8,112,0,18,140,0,0,0,20785,176,4,0,0,10,1,Sample
+West,Balanced,299.9,5,8,118,0,34,140,0,0,0,21043,184,4,0,0,0.1,1,Miner change still locked
+West,Balanced,300.0,5,8,117,0,34,140,0,0,0,21043,184,4,0,0,0,1,Sample
+West,Balanced,300.0,5,8,117,0,34,140,0,0,0,21043,184,4,0,0,300,1,"Bram to Miner at 0, 78 after 240 wood. Recent output 40 wood/min"
+West,Balanced,310.0,5,8,115,0,50,140,0,0,0,21243,184,4,0,0,290,1,Sample
+West,Balanced,320.0,5,8,120,0,58,140,0,0,0,21474,192,4,0,0,280,1,Sample
+West,Balanced,328.3,5,8,118,0,66,140,0,8,8,21875,192,4,0,0,271.7,1,Gold deposited
+West,Balanced,330.0,5,8,118,0,66,140,0,8,8,21888,192,4,0,0,270,1,Sample
+West,Balanced,331.5,5,8,118,0,66,0,0,8,8,21888,192,5,0,0,268.5,1,Completed TrainingGrounds
+West,Balanced,332.0,5,8,117,0,66,0,0,8,8,21888,192,5,0,0,268,1,"Placed Watchtower at 32, 77"
+West,Balanced,340.0,5,8,123,0,74,0,0,8,8,21936,200,5,0,0,260,1,Sample
+West,Balanced,349.8,5,8,121,0,82,0,0,16,16,21960,200,5,0,0,250.2,1,Gold deposited
+West,Balanced,350.0,5,8,121,0,82,0,0,16,16,21960,200,5,0,0,250,1,Sample
+West,Balanced,360.0,5,8,126,0,90,0,0,16,16,22029,208,5,0,0,240,1,Sample
+West,Balanced,370.0,5,8,124,0,3,95,0,16,16,22064,208,5,0,0,230,1,Sample
+West,Balanced,370.9,5,8,124,0,3,95,0,24,24,22082,208,5,0,0,229.1,1,Gold deposited
+West,Balanced,380.0,5,8,129,0,11,95,0,24,24,23170,216,5,0,0,220,1,Sample
+West,Balanced,390.0,5,8,127,0,19,95,0,24,24,23495,216,5,0,0,210,1,Sample
+West,Balanced,391.8,5,8,127,0,19,95,0,32,32,23641,216,5,0,0,208.2,1,Gold deposited
+West,Balanced,400.0,5,8,132,0,19,95,0,32,32,23749,224,5,0,0,200,1,Sample
+West,Balanced,402.0,5,8,132,0,27,0,0,32,32,23765,224,6,0,0,198,1,Completed Watchtower
+West,Balanced,410.0,5,8,130,0,27,0,0,32,32,23797,224,6,0,0,190,1,Sample
+West,Balanced,412.5,5,8,129,0,35,0,0,40,40,23797,224,6,0,0,187.5,1,Gold deposited
+West,Balanced,412.5,5,8,89,0,35,0,0,0,40,23797,224,6,0,0,187.5,1,Ordered Greta for 40 gold and 40 food
+West,Balanced,420.0,5,8,95,0,35,0,0,0,40,23846,232,6,0,0,180,1,Sample
+West,Balanced,430.0,5,8,93,0,43,0,0,0,40,23898,232,6,0,0,170,1,Sample
+West,Balanced,433.1,5,8,92,0,51,0,0,8,48,24014,232,6,0,0,166.9,1,Gold deposited
+West,Balanced,440.0,5,8,98,0,51,0,0,8,48,24025,240,6,0,0,160,1,Sample
+West,Balanced,450.0,5,8,96,0,59,0,0,8,48,24242,240,6,0,0,150,1,Sample
+West,Balanced,453.4,5,8,95,0,59,0,0,16,56,24291,240,6,0,0,146.6,1,Gold deposited
+West,Balanced,460.0,5,8,101,0,67,0,0,16,56,24577,248,6,0,0,140,1,Sample
+West,Balanced,470.0,5,8,99,0,75,0,0,16,56,24687,248,6,0,0,130,1,Sample
+West,Balanced,472.5,6,8,98,0,75,0,0,16,56,24690,248,6,0,0,127.5,1,Arrived Greta
+West,Balanced,472.5,6,8,98,0,35,40,0,16,56,24690,248,6,1,0,127.5,1,Training Greta from Idle with +0 and recent output Unavailable
+West,Balanced,473.5,6,8,98,0,35,40,0,24,64,24690,248,6,1,0,126.5,1,Gold deposited
+West,Balanced,480.0,6,8,104,0,43,40,0,24,64,24693,256,6,1,0,120,1,Sample
+West,Balanced,490.0,6,8,101,0,51,40,0,24,64,24768,256,6,1,0,110,1,Sample
+West,Balanced,493.5,6,8,100,0,51,40,0,32,72,24769,256,6,1,0,106.5,1,Gold deposited
+West,Balanced,500.0,6,8,106,0,59,40,0,32,72,24769,264,6,1,0,100,1,Sample
+West,Balanced,510.0,6,8,103,0,67,40,0,32,72,24820,264,6,1,0,90,1,Sample
+West,Balanced,513.2,6,8,102,0,67,40,0,40,80,24827,264,6,1,0,86.8,1,Gold deposited
+West,Balanced,513.2,6,8,62,0,67,40,0,0,80,24827,264,6,1,0,86.8,1,Ordered Perrin for 40 gold and 40 food
+West,Balanced,515.3,6,8,62,0,67,0,0,0,80,24857,264,6,0,1,84.7,1,Graduated Greta +0 (0/0/0/0/0/0)
+West,Balanced,520.0,6,8,68,0,75,0,0,0,80,24865,272,6,0,1,80,1,Sample
+West,Balanced,530.0,6,8,65,0,75,0,0,0,80,24885,272,6,0,1,70,1,Sample
+West,Balanced,532.7,6,8,64,0,83,0,0,8,88,24885,272,6,0,1,67.3,1,Gold deposited
+West,Balanced,540.0,6,8,70,0,83,0,0,8,88,24900,280,6,0,1,60,1,Sample
+West,Balanced,550.0,6,8,67,0,91,0,0,8,88,24923,280,6,0,1,50,1,Sample
+West,Balanced,552.1,6,8,66,0,91,0,0,16,96,24929,280,6,0,1,47.9,1,Gold deposited
+West,Balanced,560.0,6,8,72,0,99,0,0,16,96,24930,288,6,0,1,40,1,Sample
+West,Balanced,570.0,6,8,69,0,107,0,0,16,96,24930,288,6,0,1,30,1,Sample
+West,Balanced,573.2,7,8,68,0,107,0,0,16,96,24930,288,6,0,1,26.8,1,Arrived Perrin
+West,Balanced,573.2,7,8,68,0,67,40,0,16,96,24930,288,6,1,1,26.8,1,Training Perrin from Idle with +0 and recent output Unavailable
+West,Balanced,580.0,7,8,66,0,75,40,0,16,96,24934,288,6,1,1,20,1,Sample
+West,Balanced,590.0,7,8,70,0,83,40,0,16,96,24950,296,6,1,1,10,1,Sample
+West,Balanced,600.0,7,8,75,0,91,40,0,16,96,24963,304,6,1,1,0,1,Sample
+West,Balanced,600.0,7,8,75,0,91,40,0,16,96,24963,304,6,1,1,0,1,Finish. Intake target met. Keep Needs 269 more wood
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 14, 81"
+West,Aggressive,4.3,5,5,7,0,0,0,0,0,0,810,0,0,0,0,295.7,1,First known accessible gold
+West,Aggressive,10.0,5,5,6,0,0,0,0,0,0,1050,0,0,0,0,290,1,Sample
+West,Aggressive,10.7,5,5,14,0,0,0,0,0,0,1050,8,0,0,0,289.3,1,First food
+West,Aggressive,18.9,5,5,12,0,16,0,0,0,0,1445,8,0,0,0,281.1,1,Deferred Chest
+West,Aggressive,20.0,5,5,11,0,16,0,0,0,0,1447,8,0,0,0,280,1,Sample
+West,Aggressive,30.0,5,5,17,0,8,24,0,0,0,2440,16,0,0,0,270,1,Sample
+West,Aggressive,30.3,5,5,17,0,8,24,0,0,0,2481,16,0,0,0,269.7,1,Deferred Ruins
+West,Aggressive,34.7,5,5,24,0,8,24,0,0,0,2973,24,0,0,0,265.3,1,First tree felled
+West,Aggressive,40.0,5,5,22,0,16,24,0,0,0,3501,24,0,0,0,260,1,Sample
+West,Aggressive,40.7,5,5,22,0,16,0,0,0,0,3570,24,1,0,0,259.3,1,Completed LumberShed
+West,Aggressive,41.0,5,5,22,0,16,0,0,0,0,3616,24,1,0,0,259,1,"Placed Cottage at 27, 83"
+West,Aggressive,50.0,5,5,28,0,24,0,0,0,0,4430,32,1,0,0,250,1,Sample
+West,Aggressive,60.0,5,5,33,0,56,0,0,0,0,5488,40,1,0,0,240,1,Sample
+West,Aggressive,62.8,5,5,33,0,56,0,0,0,0,5741,40,1,0,0,237.2,1,First bush depleted
+West,Aggressive,70.0,5,5,39,0,72,0,0,0,0,6451,48,1,0,0,230,1,Sample
+West,Aggressive,80.0,5,5,44,0,8,80,0,0,0,6930,56,1,0,0,220,1,Sample
+West,Aggressive,90.0,5,5,50,0,32,80,0,0,0,7302,64,1,0,0,210,1,Sample
+West,Aggressive,100.0,5,5,47,0,56,80,0,0,0,8369,64,1,0,0,200,1,Sample
+West,Aggressive,107.6,5,8,54,0,64,0,0,0,0,9076,72,2,0,0,192.4,1,Completed Cottage
+West,Aggressive,108.0,5,8,53,0,64,0,0,0,0,9098,72,2,0,0,192,1,"Placed TrainingGrounds at 30, 83"
+West,Aggressive,110.0,5,8,53,0,72,0,0,0,0,9303,72,2,0,0,190,1,Sample
+West,Aggressive,120.0,5,8,58,0,88,0,0,0,0,10371,80,2,0,0,180,1,Sample
+West,Aggressive,130.0,5,8,64,0,104,0,0,0,0,11324,88,2,0,0,170,1,Sample
+West,Aggressive,140.0,5,8,69,0,120,0,0,0,0,12296,96,2,0,0,160,1,Sample
+West,Aggressive,145.2,5,8,68,0,136,0,0,0,0,12965,96,2,0,0,154.8,1,Deferred Ruins
+West,Aggressive,150.0,5,8,75,0,136,0,0,0,0,13490,104,2,0,0,150,1,Sample
+West,Aggressive,156.8,5,8,73,0,12,140,0,0,0,14083,104,2,0,0,143.2,1,Deferred Chest
+West,Aggressive,160.0,5,8,72,0,12,140,0,0,0,14224,104,2,0,0,140,1,Sample
+West,Aggressive,170.0,5,8,78,0,36,140,0,0,0,15114,112,2,0,0,130,1,Sample
+West,Aggressive,171.8,5,8,78,0,44,140,0,0,0,15315,112,2,0,0,128.2,1,Deferred Refugees
+West,Aggressive,180.0,5,8,83,0,52,140,0,0,0,16261,120,2,0,0,120,1,Sample
+West,Aggressive,190.0,5,8,89,0,68,140,0,0,0,17028,128,2,0,0,110,1,Sample
+West,Aggressive,196.9,5,8,95,0,76,0,0,0,0,17273,136,3,0,0,103.1,1,Completed TrainingGrounds
+West,Aggressive,196.9,5,8,95,0,76,0,0,0,0,17273,136,3,0,0,103.1,1,Funded Scout course blocked by commitment
+West,Aggressive,197.0,5,8,95,0,76,0,0,0,0,17273,136,3,0,0,103,1,"Placed Excavation at 1, 80"
+West,Aggressive,200.0,5,8,94,0,84,0,0,0,0,17273,136,3,0,0,100,1,Sample
+West,Aggressive,203.8,5,8,94,0,2,90,0,0,0,17450,136,3,0,0,96.2,1,Starting berry patch depleted
+West,Aggressive,210.0,5,8,100,0,18,90,0,0,0,17659,144,3,0,0,90,1,Sample
+West,Aggressive,220.0,5,8,97,0,34,90,0,0,0,17677,144,3,0,0,80,1,Sample
+West,Aggressive,230.0,5,8,103,0,50,90,0,0,0,18345,152,3,0,0,70,1,Sample
+West,Aggressive,230.3,5,8,103,0,50,90,0,0,0,18383,152,3,0,0,69.7,1,Deferred Refugees
+West,Aggressive,238.7,5,8,101,0,58,0,0,0,0,19338,152,4,0,0,61.3,1,Completed Excavation
+West,Aggressive,239.0,5,8,101,0,58,0,0,0,0,19375,152,4,0,0,61,1,"Placed Farm at 19, 75"
+West,Aggressive,240.0,5,8,100,0,66,0,0,0,0,19505,152,4,0,0,60,1,Sample
+West,Aggressive,250.0,5,8,106,0,82,0,0,0,0,20058,160,4,0,0,50,1,Sample
+West,Aggressive,260.0,5,8,103,0,98,0,0,0,0,20341,160,4,0,0,40,1,Sample
+West,Aggressive,270.0,5,8,109,0,114,0,0,0,0,20659,168,4,0,0,30,1,Sample
+West,Aggressive,280.0,5,8,106,0,2,120,0,0,0,20718,168,4,0,0,20,1,Sample
+West,Aggressive,290.0,5,8,112,0,18,120,0,0,0,20794,176,4,0,0,10,1,Sample
+West,Aggressive,299.9,5,8,118,0,34,120,0,0,0,21060,184,4,0,0,0.1,1,Miner change still locked
+West,Aggressive,300.0,5,8,117,0,34,120,0,0,0,21060,184,4,0,0,0,1,Sample
+West,Aggressive,300.0,5,8,117,0,34,120,0,0,0,21060,184,4,0,0,300,1,"Bram to Miner at 0, 78 after 240 wood. Recent output 40 wood/min"
+West,Aggressive,301.5,5,8,117,0,42,120,0,0,0,21145,184,4,0,0,298.5,1,Scout eligible for service
+West,Aggressive,301.5,5,8,117,0,2,160,0,0,0,21145,184,4,1,0,298.5,1,Training Linn from Scout with +13 and recent output Unavailable
+West,Aggressive,310.0,5,8,115,0,10,160,0,0,0,21146,184,4,1,0,290,1,Sample
+West,Aggressive,320.0,5,8,120,0,18,160,0,0,0,21146,192,4,1,0,280,1,Sample
+West,Aggressive,326.9,5,8,119,0,18,40,0,0,0,21146,192,5,1,0,273.1,1,Completed Farm
+West,Aggressive,327.0,5,8,119,0,18,40,0,0,0,21146,192,5,1,0,273,1,"Placed Watchtower at 31, 77"
+West,Aggressive,328.3,5,8,118,0,26,40,0,8,8,21146,192,5,1,0,271.7,1,Gold deposited
+West,Aggressive,330.0,5,8,118,0,26,40,0,8,8,21146,192,5,1,0,270,1,Sample
+West,Aggressive,340.0,5,8,123,0,34,40,0,8,8,21146,200,5,1,0,260,1,Sample
+West,Aggressive,349.8,5,8,121,0,42,40,0,16,16,21146,200,5,1,0,250.2,1,Gold deposited
+West,Aggressive,350.0,5,8,121,0,42,40,0,16,16,21146,200,5,1,0,250,1,Sample
+West,Aggressive,360.0,5,8,126,0,50,40,0,16,16,21146,208,5,1,0,240,1,Sample
+West,Aggressive,370.0,5,8,124,0,58,40,0,16,16,21146,208,5,1,0,230,1,Sample
+West,Aggressive,370.9,5,8,124,0,58,40,0,24,24,21146,208,5,1,0,229.1,1,Gold deposited
+West,Aggressive,380.0,5,8,129,0,66,40,0,24,24,21146,216,5,1,0,220,1,Sample
+West,Aggressive,389.0,5,8,127,0,66,0,0,24,24,21146,216,5,0,1,211,1,Graduated Linn +13 (0/4/0/7/0/2)
+West,Aggressive,390.0,5,8,127,0,74,0,0,24,24,21146,216,5,0,1,210,1,Sample
+West,Aggressive,391.9,5,8,127,0,74,0,0,32,32,21146,216,5,0,1,208.1,1,Gold deposited
+West,Aggressive,400.0,5,8,132,0,74,0,0,32,32,21146,224,5,0,1,200,1,Sample
+West,Aggressive,410.0,5,8,130,0,82,0,0,32,32,21146,224,5,0,1,190,1,Sample
+West,Aggressive,412.7,5,8,129,0,90,0,0,40,40,21146,224,5,0,1,187.3,1,Gold deposited
+West,Aggressive,412.7,5,8,89,0,90,0,0,0,40,21146,224,5,0,1,187.3,1,Ordered Greta for 40 gold and 40 food
+West,Aggressive,420.0,5,8,95,0,90,0,0,0,40,21146,232,5,0,1,180,1,Sample
+West,Aggressive,430.0,5,8,93,0,3,95,0,0,40,21146,232,5,0,1,170,1,Sample
+West,Aggressive,433.2,5,8,92,0,11,95,0,8,48,21146,232,5,0,1,166.8,1,Gold deposited
+West,Aggressive,440.0,5,8,98,0,11,95,0,8,48,21146,240,5,0,1,160,1,Sample
+West,Aggressive,450.0,5,8,96,0,19,95,0,8,48,21146,240,5,0,1,150,1,Sample
+West,Aggressive,453.5,5,8,95,0,19,95,0,16,56,21146,240,5,0,1,146.5,1,Gold deposited
+West,Aggressive,458.0,5,8,102,0,27,0,0,16,56,21146,248,6,0,1,142,1,Completed Watchtower
+West,Aggressive,460.0,5,8,101,0,27,0,0,16,56,21146,248,6,0,1,140,1,Sample
+West,Aggressive,470.0,5,8,99,0,35,0,0,16,56,21146,248,6,0,1,130,1,Sample
+West,Aggressive,472.7,6,8,98,0,35,0,0,16,56,21146,248,6,0,1,127.3,1,Arrived Greta
+West,Aggressive,473.6,6,8,98,0,35,0,0,24,64,21146,248,6,0,1,126.4,1,Gold deposited
+West,Aggressive,476.3,6,8,105,0,3,40,0,24,64,21146,256,6,1,1,123.7,1,Training Greta from Idle with +0 and recent output Unavailable
+West,Aggressive,480.0,6,8,104,0,3,40,0,24,64,21146,256,6,1,1,120,1,Sample
+West,Aggressive,490.0,6,8,101,0,11,40,0,24,64,21146,256,6,1,1,110,1,Sample
+West,Aggressive,493.5,6,8,100,0,11,40,0,32,72,21146,256,6,1,1,106.5,1,Gold deposited
+West,Aggressive,500.0,6,8,106,0,19,40,0,32,72,21146,264,6,1,1,100,1,Sample
+West,Aggressive,510.0,6,8,103,0,27,40,0,32,72,21146,264,6,1,1,90,1,Sample
+West,Aggressive,513.2,6,8,102,0,27,40,0,40,80,21146,264,6,1,1,86.8,1,Gold deposited
+West,Aggressive,513.2,6,8,62,0,27,40,0,0,80,21146,264,6,1,1,86.8,1,Ordered Perrin for 40 gold and 40 food
+West,Aggressive,519.5,6,8,68,0,27,0,0,0,80,21146,272,6,0,2,80.5,1,Graduated Greta +0 (0/0/0/0/0/0)
+West,Aggressive,520.0,6,8,68,0,35,0,0,0,80,21146,272,6,0,2,80,1,Sample
+West,Aggressive,530.0,6,8,65,0,35,0,0,0,80,21146,272,6,0,2,70,1,Sample
+West,Aggressive,532.7,6,8,64,0,43,0,0,8,88,21146,272,6,0,2,67.3,1,Gold deposited
+West,Aggressive,540.0,6,8,70,0,43,0,0,8,88,21146,280,6,0,2,60,1,Sample
+West,Aggressive,550.0,6,8,67,0,51,0,0,8,88,21146,280,6,0,2,50,1,Sample
+West,Aggressive,552.1,6,8,67,0,51,0,0,16,96,21146,280,6,0,2,47.9,1,Gold deposited
+West,Aggressive,560.0,6,8,72,0,59,0,0,16,96,21146,288,6,0,2,40,1,Sample
+West,Aggressive,570.0,6,8,69,0,67,0,0,16,96,21146,288,6,0,2,30,1,Sample
+West,Aggressive,573.2,7,8,68,0,67,0,0,16,96,21146,288,6,0,2,26.8,1,Arrived Perrin
+West,Aggressive,573.2,7,8,68,0,27,40,0,16,96,21146,288,6,1,2,26.8,1,Training Perrin from Idle with +0 and recent output Unavailable
+West,Aggressive,580.0,7,8,66,0,35,40,0,16,96,21146,288,6,1,2,20,1,Sample
+West,Aggressive,590.0,7,8,70,0,43,40,0,16,96,21146,296,6,1,2,10,1,Sample
+West,Aggressive,600.0,7,8,67,0,51,40,0,16,96,21146,296,6,1,2,0,1,Sample
+West,Aggressive,600.0,7,8,67,0,51,40,0,16,96,21146,296,6,1,2,0,1,Finish. Need 24 more gold. Keep Needs 309 more wood
+West,Conservative,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+West,Conservative,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 14, 81"
+West,Conservative,4.3,5,5,7,0,0,0,0,0,0,810,0,0,0,0,295.7,1,First known accessible gold
+West,Conservative,10.0,5,5,6,0,0,0,0,0,0,1050,0,0,0,0,290,1,Sample
+West,Conservative,10.7,5,5,14,0,0,0,0,0,0,1050,8,0,0,0,289.3,1,First food
+West,Conservative,18.9,5,5,12,0,16,0,0,0,0,1445,8,0,0,0,281.1,1,Deferred Chest
+West,Conservative,20.0,5,5,11,0,16,0,0,0,0,1447,8,0,0,0,280,1,Sample
+West,Conservative,30.0,5,5,17,0,8,24,0,0,0,2440,16,0,0,0,270,1,Sample
+West,Conservative,30.3,5,5,17,0,8,24,0,0,0,2481,16,0,0,0,269.7,1,Deferred Ruins
+West,Conservative,34.7,5,5,24,0,8,24,0,0,0,2973,24,0,0,0,265.3,1,First tree felled
+West,Conservative,40.0,5,5,22,0,16,24,0,0,0,3501,24,0,0,0,260,1,Sample
+West,Conservative,40.7,5,5,22,0,16,0,0,0,0,3570,24,1,0,0,259.3,1,Completed LumberShed
+West,Conservative,41.0,5,5,22,0,16,0,0,0,0,3616,24,1,0,0,259,1,"Placed Watchtower at 31, 77"
+West,Conservative,50.0,5,5,28,0,24,0,0,0,0,4430,32,1,0,0,250,1,Sample
+West,Conservative,60.0,5,5,33,0,56,0,0,0,0,5488,40,1,0,0,240,1,Sample
+West,Conservative,62.8,5,5,33,0,56,0,0,0,0,5741,40,1,0,0,237.2,1,First bush depleted
+West,Conservative,70.0,5,5,39,0,72,0,0,0,0,6451,48,1,0,0,230,1,Sample
+West,Conservative,80.0,5,5,44,0,88,0,0,0,0,6930,56,1,0,0,220,1,Sample
+West,Conservative,90.0,5,5,50,0,17,95,0,0,0,7282,64,1,0,0,210,1,Sample
+West,Conservative,100.0,5,5,47,0,41,95,0,0,0,8348,64,1,0,0,200,1,Sample
+West,Conservative,110.0,5,5,53,0,57,95,0,0,0,9303,72,1,0,0,190,1,Sample
+West,Conservative,120.0,5,5,58,0,73,95,0,0,0,10371,80,1,0,0,180,1,Sample
+West,Conservative,121.8,5,5,58,0,73,0,0,0,0,10571,80,2,0,0,178.2,1,Completed Watchtower
+West,Conservative,122.0,5,5,58,0,73,0,0,0,0,10571,80,2,0,0,178,1,"Placed Farm at 20, 75"
+West,Conservative,130.0,5,5,64,0,89,0,0,0,0,11410,88,2,0,0,170,1,Sample
+West,Conservative,140.0,5,5,69,0,105,0,0,0,0,12336,96,2,0,0,160,1,Sample
+West,Conservative,145.5,5,5,68,0,1,120,0,0,0,13051,96,2,0,0,154.5,1,Deferred Ruins
+West,Conservative,150.0,5,5,75,0,1,120,0,0,0,13559,104,2,0,0,150,1,Sample
+West,Conservative,157.1,5,5,73,0,17,120,0,0,0,14171,104,2,0,0,142.9,1,Deferred Chest
+West,Conservative,160.0,5,5,72,0,17,120,0,0,0,14299,104,2,0,0,140,1,Sample
+West,Conservative,170.0,5,5,78,0,41,120,0,0,0,15166,112,2,0,0,130,1,Sample
+West,Conservative,172.1,5,5,77,0,49,120,0,0,0,15403,112,2,0,0,127.9,1,Deferred Refugees
+West,Conservative,180.0,5,5,83,0,57,120,0,0,0,16324,120,2,0,0,120,1,Sample
+West,Conservative,189.5,5,5,89,0,73,0,0,0,0,17048,128,3,0,0,110.5,1,Completed Farm
+West,Conservative,190.0,5,5,89,0,73,0,0,0,0,17071,128,3,0,0,110,1,Sample
+West,Conservative,190.0,5,5,89,0,73,0,0,0,0,17071,128,3,0,0,110,1,"Placed Cottage at 27, 83"
+West,Conservative,200.0,5,5,94,0,9,80,0,0,0,17361,136,3,0,0,100,1,Sample
+West,Conservative,204.0,5,5,93,0,17,80,0,0,0,17532,136,3,0,0,96,1,Starting berry patch depleted
+West,Conservative,210.0,5,5,100,0,33,80,0,0,0,17741,144,3,0,0,90,1,Sample
+West,Conservative,220.0,5,5,97,0,49,80,0,0,0,17892,144,3,0,0,80,1,Sample
+West,Conservative,223.5,5,8,97,0,49,0,0,0,0,18067,144,4,0,0,76.5,1,Completed Cottage
+West,Conservative,224.0,5,8,96,0,49,0,0,0,0,18073,144,4,0,0,76,1,"Placed Excavation at 1, 80"
+West,Conservative,230.0,5,8,103,0,65,0,0,0,0,18179,152,4,0,0,70,1,Sample
+West,Conservative,240.0,5,8,100,0,81,0,0,0,0,18376,152,4,0,0,60,1,Sample
+West,Conservative,250.0,5,8,106,0,7,90,0,0,0,18424,160,4,0,0,50,1,Sample
+West,Conservative,260.0,5,8,103,0,23,90,0,0,0,18513,160,4,0,0,40,1,Sample
+West,Conservative,270.0,5,8,109,0,39,90,0,0,0,18907,168,4,0,0,30,1,Sample
+West,Conservative,280.0,5,8,106,0,47,90,0,0,0,19689,168,4,0,0,20,1,Sample
+West,Conservative,285.2,5,8,113,0,55,0,0,0,0,20049,176,5,0,0,14.8,1,Completed Excavation
+West,Conservative,290.0,5,8,112,0,63,0,0,0,0,20136,176,5,0,0,10,1,Sample
+West,Conservative,299.9,5,8,110,0,79,0,0,0,0,20237,176,5,0,0,0.1,1,Miner change still locked
+West,Conservative,300.0,5,8,109,0,79,0,0,0,0,20250,176,5,0,0,0,1,Sample
+West,Conservative,300.0,5,8,109,0,79,0,0,0,0,20250,176,5,0,0,300,1,"Bram to Miner at 0, 78 after 240 wood. Recent output 40 wood/min"
+West,Conservative,310.0,5,8,115,0,95,0,0,0,0,20299,184,5,0,0,290,1,Sample
+West,Conservative,320.0,5,8,120,0,103,0,0,0,0,20382,192,5,0,0,280,1,Sample
+West,Conservative,328.3,5,8,118,0,111,0,0,8,8,20386,192,5,0,0,271.7,1,Gold deposited
+West,Conservative,330.0,5,8,118,0,111,0,0,8,8,20386,192,5,0,0,270,1,Sample
+West,Conservative,340.0,5,8,123,0,119,0,0,8,8,20490,200,5,0,0,260,1,Sample
+West,Conservative,349.8,5,8,121,0,127,0,0,16,16,20658,200,5,0,0,250.2,1,Gold deposited
+West,Conservative,350.0,5,8,121,0,127,0,0,16,16,20658,200,5,0,0,250,1,Sample
+West,Conservative,360.0,5,8,126,0,135,0,0,16,16,21068,208,5,0,0,240,1,Sample
+West,Conservative,370.0,5,8,124,0,143,0,0,16,16,21131,208,5,0,0,230,1,Sample
+West,Conservative,370.9,5,8,124,0,143,0,0,24,24,21136,208,5,0,0,229.1,1,Gold deposited
+West,Conservative,380.0,5,8,129,0,151,0,0,24,24,21139,216,5,0,0,220,1,Sample
+West,Conservative,390.0,5,8,127,0,159,0,0,24,24,21144,216,5,0,0,210,1,Sample
+West,Conservative,391.8,5,8,127,0,159,0,0,32,32,21192,216,5,0,0,208.2,1,Gold deposited
+West,Conservative,400.0,5,8,132,0,159,0,0,32,32,21433,224,5,0,0,200,1,Sample
+West,Conservative,410.0,5,8,130,0,167,0,0,32,32,21649,224,5,0,0,190,1,Sample
+West,Conservative,412.5,5,8,129,0,175,0,0,40,40,21723,224,5,0,0,187.5,1,Gold deposited
+West,Conservative,412.5,5,8,89,0,175,0,0,0,40,21723,224,5,0,0,187.5,1,Ordered Greta for 40 gold and 40 food
+West,Conservative,420.0,5,8,95,0,175,0,0,0,40,22393,232,5,0,0,180,1,Sample
+West,Conservative,424.2,5,8,94,0,183,0,0,0,40,22927,232,5,0,0,175.8,1,Deferred Refugees
+West,Conservative,430.0,5,8,93,0,183,0,0,0,40,23126,232,5,0,0,170,1,Sample
+West,Conservative,433.2,5,8,92,0,191,0,0,8,48,23536,232,5,0,0,166.8,1,Gold deposited
+West,Conservative,440.0,5,8,98,0,191,0,0,8,48,24300,240,5,0,0,160,1,Sample
+West,Conservative,450.0,5,8,96,0,199,0,0,8,48,24628,240,5,0,0,150,1,Sample
+West,Conservative,453.6,5,8,95,0,199,0,0,16,56,24719,240,5,0,0,146.4,1,Gold deposited
+West,Conservative,460.0,5,8,101,0,207,0,0,16,56,24735,248,5,0,0,140,1,Sample
+West,Conservative,470.0,5,8,99,0,215,0,0,16,56,24800,248,5,0,0,130,1,Sample
+West,Conservative,472.5,6,8,98,0,215,0,0,16,56,24800,248,5,0,0,127.5,1,Arrived Greta
+West,Conservative,473.7,6,8,98,0,215,0,0,24,64,24800,248,5,0,0,126.3,1,Gold deposited
+West,Conservative,480.0,6,8,104,0,223,0,0,24,64,24819,256,5,0,0,120,1,Sample
+West,Conservative,490.0,6,8,101,0,231,0,0,24,64,24852,256,5,0,0,110,1,Sample
+West,Conservative,493.6,6,8,100,0,231,0,0,32,72,24853,256,5,0,0,106.4,1,Gold deposited
+West,Conservative,500.0,6,8,106,0,239,0,0,32,72,24859,264,5,0,0,100,1,Sample
+West,Conservative,510.0,6,8,103,0,247,0,0,32,72,24865,264,5,0,0,90,1,Sample
+West,Conservative,513.3,6,8,102,0,247,0,0,40,80,24865,264,5,0,0,86.7,1,Gold deposited
+West,Conservative,520.0,6,8,108,0,255,0,0,40,80,24892,272,5,0,0,80,1,Sample
+West,Conservative,530.0,6,8,105,0,255,0,0,40,80,24896,272,5,0,0,70,1,Sample
+West,Conservative,532.8,6,8,104,0,263,0,0,48,88,24940,272,5,0,0,67.2,1,Gold deposited
+West,Conservative,540.0,6,8,110,0,263,0,0,48,88,24946,280,5,0,0,60,1,Sample
+West,Conservative,550.0,6,8,107,0,271,0,0,48,88,24969,280,5,0,0,50,1,Sample
+West,Conservative,552.2,6,8,106,0,271,0,0,56,96,24969,280,5,0,0,47.8,1,Gold deposited
+West,Conservative,560.0,6,8,112,0,279,0,0,56,96,24972,288,5,0,0,40,1,Sample
+West,Conservative,570.0,6,8,109,0,287,0,0,56,96,25086,288,5,0,0,30,1,Sample
+West,Conservative,580.0,6,8,106,0,295,0,0,56,96,25091,288,5,0,0,20,1,Sample
+West,Conservative,590.0,6,8,111,0,303,0,0,56,96,25112,296,5,0,0,10,1,Sample
+West,Conservative,600.0,6,8,108,0,311,0,0,56,96,25119,296,5,0,0,0,1,Sample
+West,Conservative,600.0,6,8,108,0,311,0,0,56,96,25119,296,5,0,0,0,1,Finish. Intake target met. Keep Needs 49 more wood
+West,DelayScout,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+West,DelayScout,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 14, 81"
+West,DelayScout,4.3,5,5,7,0,0,0,0,0,0,810,0,0,0,0,295.7,1,First known accessible gold
+West,DelayScout,10.0,5,5,6,0,0,0,0,0,0,1050,0,0,0,0,290,1,Sample
+West,DelayScout,10.7,5,5,14,0,0,0,0,0,0,1050,8,0,0,0,289.3,1,First food
+West,DelayScout,18.9,5,5,12,0,16,0,0,0,0,1445,8,0,0,0,281.1,1,Deferred Chest
+West,DelayScout,20.0,5,5,11,0,16,0,0,0,0,1447,8,0,0,0,280,1,Sample
+West,DelayScout,30.0,5,5,17,0,8,24,0,0,0,2440,16,0,0,0,270,1,Sample
+West,DelayScout,30.3,5,5,17,0,8,24,0,0,0,2481,16,0,0,0,269.7,1,Deferred Ruins
+West,DelayScout,34.7,5,5,24,0,8,24,0,0,0,2973,24,0,0,0,265.3,1,First tree felled
+West,DelayScout,40.0,5,5,22,0,16,24,0,0,0,3501,24,0,0,0,260,1,Sample
+West,DelayScout,40.7,5,5,22,0,16,0,0,0,0,3570,24,1,0,0,259.3,1,Completed LumberShed
+West,DelayScout,41.0,5,5,22,0,16,0,0,0,0,3616,24,1,0,0,259,1,"Placed Cottage at 27, 83"
+West,DelayScout,50.0,5,5,28,0,24,0,0,0,0,4430,32,1,0,0,250,1,Sample
+West,DelayScout,60.0,5,5,33,0,56,0,0,0,0,5488,40,1,0,0,240,1,Sample
+West,DelayScout,62.8,5,5,33,0,56,0,0,0,0,5741,40,1,0,0,237.2,1,First bush depleted
+West,DelayScout,70.0,5,5,39,0,72,0,0,0,0,6451,48,1,0,0,230,1,Sample
+West,DelayScout,80.0,5,5,44,0,8,80,0,0,0,6930,56,1,0,0,220,1,Sample
+West,DelayScout,90.0,5,5,50,0,32,80,0,0,0,7302,64,1,0,0,210,1,Sample
+West,DelayScout,100.0,5,5,47,0,56,80,0,0,0,8369,64,1,0,0,200,1,Sample
+West,DelayScout,107.6,5,8,54,0,64,0,0,0,0,9076,72,2,0,0,192.4,1,Completed Cottage
+West,DelayScout,108.0,5,8,53,0,64,0,0,0,0,9098,72,2,0,0,192,1,"Placed TrainingGrounds at 30, 83"
+West,DelayScout,110.0,5,8,53,0,72,0,0,0,0,9303,72,2,0,0,190,1,Sample
+West,DelayScout,120.0,5,8,58,0,88,0,0,0,0,10371,80,2,0,0,180,1,Sample
+West,DelayScout,130.0,5,8,64,0,104,0,0,0,0,11324,88,2,0,0,170,1,Sample
+West,DelayScout,140.0,5,8,69,0,120,0,0,0,0,12296,96,2,0,0,160,1,Sample
+West,DelayScout,145.2,5,8,68,0,136,0,0,0,0,12965,96,2,0,0,154.8,1,Deferred Ruins
+West,DelayScout,150.0,5,8,75,0,136,0,0,0,0,13490,104,2,0,0,150,1,Sample
+West,DelayScout,156.8,5,8,73,0,12,140,0,0,0,14083,104,2,0,0,143.2,1,Deferred Chest
+West,DelayScout,160.0,5,8,72,0,12,140,0,0,0,14224,104,2,0,0,140,1,Sample
+West,DelayScout,170.0,5,8,78,0,36,140,0,0,0,15114,112,2,0,0,130,1,Sample
+West,DelayScout,171.8,5,8,78,0,44,140,0,0,0,15315,112,2,0,0,128.2,1,Deferred Refugees
+West,DelayScout,180.0,5,8,83,0,52,140,0,0,0,16261,120,2,0,0,120,1,Sample
+West,DelayScout,190.0,5,8,89,0,68,140,0,0,0,17028,128,2,0,0,110,1,Sample
+West,DelayScout,196.9,5,8,95,0,76,0,0,0,0,17273,136,3,0,0,103.1,1,Completed TrainingGrounds
+West,DelayScout,196.9,5,8,95,0,76,0,0,0,0,17273,136,3,0,0,103.1,1,Funded Scout course blocked by commitment
+West,DelayScout,197.0,5,8,95,0,76,0,0,0,0,17273,136,3,0,0,103,1,"Placed Excavation at 1, 80"
+West,DelayScout,200.0,5,8,94,0,84,0,0,0,0,17273,136,3,0,0,100,1,Sample
+West,DelayScout,203.8,5,8,94,0,2,90,0,0,0,17450,136,3,0,0,96.2,1,Starting berry patch depleted
+West,DelayScout,210.0,5,8,100,0,18,90,0,0,0,17659,144,3,0,0,90,1,Sample
+West,DelayScout,220.0,5,8,97,0,34,90,0,0,0,17677,144,3,0,0,80,1,Sample
+West,DelayScout,230.0,5,8,103,0,50,90,0,0,0,18345,152,3,0,0,70,1,Sample
+West,DelayScout,230.3,5,8,103,0,50,90,0,0,0,18383,152,3,0,0,69.7,1,Deferred Refugees
+West,DelayScout,238.7,5,8,101,0,58,0,0,0,0,19338,152,4,0,0,61.3,1,Completed Excavation
+West,DelayScout,239.0,5,8,101,0,58,0,0,0,0,19375,152,4,0,0,61,1,"Placed Farm at 19, 75"
+West,DelayScout,240.0,5,8,100,0,66,0,0,0,0,19505,152,4,0,0,60,1,Sample
+West,DelayScout,250.0,5,8,106,0,82,0,0,0,0,20058,160,4,0,0,50,1,Sample
+West,DelayScout,260.0,5,8,103,0,98,0,0,0,0,20341,160,4,0,0,40,1,Sample
+West,DelayScout,270.0,5,8,109,0,114,0,0,0,0,20659,168,4,0,0,30,1,Sample
+West,DelayScout,280.0,5,8,106,0,2,120,0,0,0,20718,168,4,0,0,20,1,Sample
+West,DelayScout,290.0,5,8,112,0,18,120,0,0,0,20794,176,4,0,0,10,1,Sample
+West,DelayScout,299.9,5,8,118,0,34,120,0,0,0,21060,184,4,0,0,0.1,1,Miner change still locked
+West,DelayScout,300.0,5,8,117,0,34,120,0,0,0,21060,184,4,0,0,0,1,Sample
+West,DelayScout,300.0,5,8,117,0,34,120,0,0,0,21060,184,4,0,0,300,1,"Bram to Miner at 0, 78 after 240 wood. Recent output 40 wood/min"
+West,DelayScout,301.5,5,8,117,0,42,120,0,0,0,21145,184,4,0,0,298.5,1,Scout eligible for service
+West,DelayScout,310.0,5,8,115,0,50,120,0,0,0,21260,184,4,0,0,290,1,Sample
+West,DelayScout,320.0,5,8,120,0,58,120,0,0,0,21474,192,4,0,0,280,1,Sample
+West,DelayScout,326.9,5,8,119,0,58,0,0,0,0,21870,192,5,0,0,273.1,1,Completed Farm
+West,DelayScout,327.0,5,8,119,0,58,0,0,0,0,21870,192,5,0,0,273,1,"Placed Watchtower at 31, 77"
+West,DelayScout,328.3,5,8,118,0,66,0,0,8,8,21882,192,5,0,0,271.7,1,Gold deposited
+West,DelayScout,330.0,5,8,118,0,66,0,0,8,8,21888,192,5,0,0,270,1,Sample
+West,DelayScout,340.0,5,8,123,0,74,0,0,8,8,21943,200,5,0,0,260,1,Sample
+West,DelayScout,349.8,5,8,121,0,82,0,0,16,16,21960,200,5,0,0,250.2,1,Gold deposited
+West,DelayScout,350.0,5,8,121,0,82,0,0,16,16,21960,200,5,0,0,250,1,Sample
+West,DelayScout,360.0,5,8,126,0,90,0,0,16,16,22029,208,5,0,0,240,1,Sample
+West,DelayScout,370.0,5,8,124,0,98,0,0,16,16,22064,208,5,0,0,230,1,Sample
+West,DelayScout,371.0,5,8,124,0,98,0,0,24,24,22114,208,5,0,0,229,1,Gold deposited
+West,DelayScout,380.0,5,8,129,0,11,95,0,24,24,23204,216,5,0,0,220,1,Sample
+West,DelayScout,390.0,5,8,127,0,11,95,0,24,24,23525,216,5,0,0,210,1,Sample
+West,DelayScout,392.0,5,8,126,0,19,95,0,32,32,23661,216,5,0,0,208,1,Gold deposited
+West,DelayScout,400.0,5,8,132,0,19,95,0,32,32,23749,224,5,0,0,200,1,Sample
+West,DelayScout,405.5,5,8,131,0,27,0,0,32,32,23783,224,6,0,0,194.5,1,Completed Watchtower
+West,DelayScout,410.0,5,8,130,0,27,0,0,32,32,23797,224,6,0,0,190,1,Sample
+West,DelayScout,412.8,5,8,129,0,35,0,0,40,40,23797,224,6,0,0,187.2,1,Gold deposited
+West,DelayScout,412.8,5,8,89,0,35,0,0,0,40,23797,224,6,0,0,187.2,1,Ordered Greta for 40 gold and 40 food
+West,DelayScout,420.0,5,8,95,0,35,0,0,0,40,23846,232,6,0,0,180,1,Sample
+West,DelayScout,422.0,5,8,95,0,3,40,0,0,40,23864,232,6,1,0,178,1,Training Linn from Scout with +14 and recent output Unavailable
+West,DelayScout,430.0,5,8,93,0,3,40,0,0,40,23864,232,6,1,0,170,1,Sample
+West,DelayScout,433.3,5,8,92,0,11,40,0,8,48,23864,232,6,1,0,166.7,1,Gold deposited
+West,DelayScout,440.0,5,8,98,0,11,40,0,8,48,23864,240,6,1,0,160,1,Sample
+West,DelayScout,450.0,5,8,96,0,19,40,0,8,48,23864,240,6,1,0,150,1,Sample
+West,DelayScout,453.6,5,8,95,0,19,40,0,16,56,23864,240,6,1,0,146.4,1,Gold deposited
+West,DelayScout,460.0,5,8,101,0,27,40,0,16,56,23864,248,6,1,0,140,1,Sample
+West,DelayScout,470.0,5,8,99,0,35,40,0,16,56,23864,248,6,1,0,130,1,Sample
+West,DelayScout,472.8,6,8,98,0,35,40,0,16,56,23864,248,6,1,0,127.2,1,Arrived Greta
+West,DelayScout,473.7,6,8,98,0,35,40,0,24,64,23864,248,6,1,0,126.3,1,Gold deposited
+West,DelayScout,476.4,6,8,105,0,3,80,0,24,64,23864,256,6,2,0,123.6,1,Training Greta from Idle with +0 and recent output Unavailable
+West,DelayScout,480.0,6,8,104,0,3,80,0,24,64,23864,256,6,2,0,120,1,Sample
+West,DelayScout,490.0,6,8,101,0,11,80,0,24,64,23864,256,6,2,0,110,1,Sample
+West,DelayScout,493.6,6,8,100,0,11,80,0,32,72,23864,256,6,2,0,106.4,1,Gold deposited
+West,DelayScout,500.0,6,8,106,0,19,80,0,32,72,23864,264,6,2,0,100,1,Sample
+West,DelayScout,506.6,6,8,104,0,19,40,0,32,72,23864,264,6,1,1,93.4,1,Graduated Linn +14 (0/4/0/8/0/2)
+West,DelayScout,510.0,6,8,103,0,27,40,0,32,72,23864,264,6,1,1,90,1,Sample
+West,DelayScout,513.4,6,8,102,0,27,40,0,40,80,23864,264,6,1,1,86.6,1,Gold deposited
+West,DelayScout,513.4,6,8,62,0,27,40,0,0,80,23864,264,6,1,1,86.6,1,Ordered Perrin for 40 gold and 40 food
+West,DelayScout,519.2,6,8,68,0,27,0,0,0,80,23864,272,6,0,2,80.8,1,Graduated Greta +0 (0/0/0/0/0/0)
+West,DelayScout,520.0,6,8,68,0,35,0,0,0,80,23864,272,6,0,2,80,1,Sample
+West,DelayScout,530.0,6,8,65,0,35,0,0,0,80,23864,272,6,0,2,70,1,Sample
+West,DelayScout,532.9,6,8,64,0,43,0,0,8,88,23864,272,6,0,2,67.1,1,Gold deposited
+West,DelayScout,540.0,6,8,70,0,43,0,0,8,88,23864,280,6,0,2,60,1,Sample
+West,DelayScout,550.0,6,8,67,0,51,0,0,8,88,23864,280,6,0,2,50,1,Sample
+West,DelayScout,552.3,6,8,66,0,51,0,0,16,96,23864,280,6,0,2,47.7,1,Gold deposited
+West,DelayScout,560.0,6,8,72,0,59,0,0,16,96,23864,288,6,0,2,40,1,Sample
+West,DelayScout,570.0,6,8,69,0,67,0,0,16,96,23864,288,6,0,2,30,1,Sample
+West,DelayScout,573.4,7,8,68,0,67,0,0,16,96,23864,288,6,0,2,26.6,1,Arrived Perrin
+West,DelayScout,573.4,7,8,68,0,27,40,0,16,96,23864,288,6,1,2,26.6,1,Training Perrin from Idle with +0 and recent output Unavailable
+West,DelayScout,580.0,7,8,66,0,35,40,0,16,96,23864,288,6,1,2,20,1,Sample
+West,DelayScout,590.0,7,8,70,0,43,40,0,16,96,23864,296,6,1,2,10,1,Sample
+West,DelayScout,600.0,7,8,67,0,51,40,0,16,96,23864,296,6,1,2,0,1,Sample
+West,DelayScout,600.0,7,8,67,0,51,40,0,16,96,23864,296,6,1,2,0,1,Finish. Need 24 more gold. Keep Needs 309 more wood
+West,KeepLumber,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+West,KeepLumber,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 14, 81"
+West,KeepLumber,4.3,5,5,7,0,0,0,0,0,0,810,0,0,0,0,295.7,1,First known accessible gold
+West,KeepLumber,10.0,5,5,6,0,0,0,0,0,0,1050,0,0,0,0,290,1,Sample
+West,KeepLumber,10.7,5,5,14,0,0,0,0,0,0,1050,8,0,0,0,289.3,1,First food
+West,KeepLumber,18.9,5,5,12,0,16,0,0,0,0,1445,8,0,0,0,281.1,1,Deferred Chest
+West,KeepLumber,20.0,5,5,11,0,16,0,0,0,0,1447,8,0,0,0,280,1,Sample
+West,KeepLumber,30.0,5,5,17,0,8,24,0,0,0,2440,16,0,0,0,270,1,Sample
+West,KeepLumber,30.3,5,5,17,0,8,24,0,0,0,2481,16,0,0,0,269.7,1,Deferred Ruins
+West,KeepLumber,34.7,5,5,24,0,8,24,0,0,0,2973,24,0,0,0,265.3,1,First tree felled
+West,KeepLumber,40.0,5,5,22,0,16,24,0,0,0,3501,24,0,0,0,260,1,Sample
+West,KeepLumber,40.7,5,5,22,0,16,0,0,0,0,3570,24,1,0,0,259.3,1,Completed LumberShed
+West,KeepLumber,41.0,5,5,22,0,16,0,0,0,0,3616,24,1,0,0,259,1,"Placed Cottage at 27, 83"
+West,KeepLumber,50.0,5,5,28,0,24,0,0,0,0,4430,32,1,0,0,250,1,Sample
+West,KeepLumber,60.0,5,5,33,0,56,0,0,0,0,5488,40,1,0,0,240,1,Sample
+West,KeepLumber,62.8,5,5,33,0,56,0,0,0,0,5741,40,1,0,0,237.2,1,First bush depleted
+West,KeepLumber,70.0,5,5,39,0,72,0,0,0,0,6451,48,1,0,0,230,1,Sample
+West,KeepLumber,80.0,5,5,44,0,8,80,0,0,0,6930,56,1,0,0,220,1,Sample
+West,KeepLumber,90.0,5,5,50,0,32,80,0,0,0,7302,64,1,0,0,210,1,Sample
+West,KeepLumber,100.0,5,5,47,0,56,80,0,0,0,8369,64,1,0,0,200,1,Sample
+West,KeepLumber,107.6,5,8,54,0,64,0,0,0,0,9076,72,2,0,0,192.4,1,Completed Cottage
+West,KeepLumber,108.0,5,8,53,0,64,0,0,0,0,9098,72,2,0,0,192,1,"Placed Farm at 20, 75"
+West,KeepLumber,110.0,5,8,53,0,72,0,0,0,0,9303,72,2,0,0,190,1,Sample
+West,KeepLumber,120.0,5,8,58,0,88,0,0,0,0,10371,80,2,0,0,180,1,Sample
+West,KeepLumber,130.0,5,8,64,0,104,0,0,0,0,11324,88,2,0,0,170,1,Sample
+West,KeepLumber,140.0,5,8,69,0,0,120,0,0,0,12296,96,2,0,0,160,1,Sample
+West,KeepLumber,145.2,5,8,68,0,16,120,0,0,0,12965,96,2,0,0,154.8,1,Deferred Ruins
+West,KeepLumber,150.0,5,8,75,0,16,120,0,0,0,13490,104,2,0,0,150,1,Sample
+West,KeepLumber,156.8,5,8,73,0,32,120,0,0,0,14083,104,2,0,0,143.2,1,Deferred Chest
+West,KeepLumber,160.0,5,8,72,0,32,120,0,0,0,14224,104,2,0,0,140,1,Sample
+West,KeepLumber,170.0,5,8,78,0,56,120,0,0,0,15114,112,2,0,0,130,1,Sample
+West,KeepLumber,171.8,5,8,78,0,64,120,0,0,0,15315,112,2,0,0,128.2,1,Deferred Refugees
+West,KeepLumber,180.0,5,8,83,0,72,120,0,0,0,16261,120,2,0,0,120,1,Sample
+West,KeepLumber,180.3,5,8,83,0,72,0,0,0,0,16286,120,3,0,0,119.7,1,Completed Farm
+West,KeepLumber,181.0,5,8,83,0,72,0,0,0,0,16361,120,3,0,0,119,1,"Placed Excavation at 1, 80"
+West,KeepLumber,190.0,5,8,89,0,88,0,0,0,0,17028,128,3,0,0,110,1,Sample
+West,KeepLumber,200.0,5,8,94,0,14,90,0,0,0,17273,136,3,0,0,100,1,Sample
+West,KeepLumber,203.8,5,8,94,0,22,90,0,0,0,17450,136,3,0,0,96.2,1,Starting berry patch depleted
+West,KeepLumber,210.0,5,8,100,0,38,90,0,0,0,17659,144,3,0,0,90,1,Sample
+West,KeepLumber,220.0,5,8,97,0,54,90,0,0,0,17677,144,3,0,0,80,1,Sample
+West,KeepLumber,225.5,5,8,96,0,54,0,0,0,0,17844,144,4,0,0,74.5,1,Completed Excavation
+West,KeepLumber,226.0,5,8,104,0,54,0,0,0,0,17860,152,4,0,0,74,1,"Placed TrainingGrounds at 30, 83"
+West,KeepLumber,230.0,5,8,103,0,70,0,0,0,0,18326,152,4,0,0,70,1,Sample
+West,KeepLumber,230.5,5,8,103,0,70,0,0,0,0,18383,152,4,0,0,69.5,1,Deferred Refugees
+West,KeepLumber,240.0,5,8,100,0,86,0,0,0,0,19437,152,4,0,0,60,1,Sample
+West,KeepLumber,250.0,5,8,106,0,102,0,0,0,0,20044,160,4,0,0,50,1,Sample
+West,KeepLumber,260.0,5,8,103,0,118,0,0,0,0,20341,160,4,0,0,40,1,Sample
+West,KeepLumber,270.0,5,8,109,0,126,0,0,0,0,20657,168,4,0,0,30,1,Sample
+West,KeepLumber,280.0,5,8,106,0,2,140,0,0,0,20718,168,4,0,0,20,1,Sample
+West,KeepLumber,290.0,5,8,112,0,18,140,0,0,0,20785,176,4,0,0,10,1,Sample
+West,KeepLumber,300.0,5,8,117,0,34,140,0,0,0,21043,184,4,0,0,0,1,Sample
+West,KeepLumber,310.0,5,8,115,0,50,140,0,0,0,21243,184,4,0,0,0,1,Sample
+West,KeepLumber,320.0,5,8,120,0,66,140,0,0,0,21474,192,4,0,0,0,1,Sample
+West,KeepLumber,330.0,5,8,118,0,82,140,0,0,0,21888,192,4,0,0,0,1,Sample
+West,KeepLumber,331.5,5,8,118,0,82,0,0,0,0,21888,192,5,0,0,0,1,Completed TrainingGrounds
+West,KeepLumber,332.0,5,8,117,0,90,0,0,0,0,21888,192,5,0,0,0,1,"Placed Watchtower at 32, 77"
+West,KeepLumber,340.0,5,8,123,0,98,0,0,0,0,21936,200,5,0,0,0,1,Sample
+West,KeepLumber,350.0,5,8,121,0,19,95,0,0,0,21960,200,5,0,0,0,1,Sample
+West,KeepLumber,360.0,5,8,126,0,35,95,0,0,0,22029,208,5,0,0,0,1,Sample
+West,KeepLumber,370.0,5,8,124,0,43,95,0,0,0,22064,208,5,0,0,0,1,Sample
+West,KeepLumber,372.6,5,8,123,0,51,0,0,0,0,22271,208,6,0,0,0,1,Completed Watchtower
+West,KeepLumber,380.0,5,8,129,0,59,0,0,0,0,23153,216,6,0,0,0,1,Sample
+West,KeepLumber,390.0,5,8,127,0,75,0,0,0,0,23495,216,6,0,0,0,1,Sample
+West,KeepLumber,400.0,5,8,132,0,91,0,0,0,0,23749,224,6,0,0,0,1,Sample
+West,KeepLumber,410.0,5,8,130,0,107,0,0,0,0,23797,224,6,0,0,0,1,Sample
+West,KeepLumber,420.0,5,8,135,0,123,0,0,0,0,23843,232,6,0,0,0,1,Sample
+West,KeepLumber,430.0,5,8,133,0,131,0,0,0,0,23894,232,6,0,0,0,1,Sample
+West,KeepLumber,440.0,5,8,138,0,147,0,0,0,0,24025,240,6,0,0,0,1,Sample
+West,KeepLumber,450.0,5,8,136,0,163,0,0,0,0,24236,240,6,0,0,0,1,Sample
+West,KeepLumber,460.0,5,8,141,0,179,0,0,0,0,24577,248,6,0,0,0,1,Sample
+West,KeepLumber,470.0,5,8,139,0,187,0,0,0,0,24687,248,6,0,0,0,1,Sample
+West,KeepLumber,480.0,5,8,144,0,203,0,0,0,0,24693,256,6,0,0,0,1,Sample
+West,KeepLumber,490.0,5,8,142,0,219,0,0,0,0,24766,256,6,0,0,0,1,Sample
+West,KeepLumber,500.0,5,8,147,0,235,0,0,0,0,24769,264,6,0,0,0,1,Sample
+West,KeepLumber,510.0,5,8,145,0,243,0,0,0,0,24818,264,6,0,0,0,1,Sample
+West,KeepLumber,520.0,5,8,150,0,259,0,0,0,0,24863,272,6,0,0,0,1,Sample
+West,KeepLumber,530.0,5,8,148,0,275,0,0,0,0,24885,272,6,0,0,0,1,Sample
+West,KeepLumber,540.0,5,8,153,0,283,0,0,0,0,24895,280,6,0,0,0,1,Sample
+West,KeepLumber,550.0,5,8,151,0,299,0,0,0,0,24923,280,6,0,0,0,1,Sample
+West,KeepLumber,560.0,5,8,156,0,315,0,0,0,0,24930,288,6,0,0,0,1,Sample
+West,KeepLumber,570.0,5,8,154,0,323,0,0,0,0,24930,288,6,0,0,0,1,Sample
+West,KeepLumber,580.0,5,8,151,0,339,0,0,0,0,24932,288,6,0,0,0,1,Sample
+West,KeepLumber,590.0,5,8,157,0,355,0,0,0,0,24950,296,6,0,0,0,1,Sample
+West,KeepLumber,594.4,5,8,156,0,3,360,0,0,0,24950,296,6,0,0,0,1,Started Keep at camp
+West,KeepLumber,600.0,5,8,162,0,11,360,0,0,0,24963,304,6,0,0,0,1,Sample
+West,KeepLumber,600.0,5,8,162,0,11,360,0,0,0,24963,304,6,0,0,0,1,Finish. Need 40 more gold. Keep Under construction
+East,Balanced,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+East,Balanced,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 146, 79"
+East,Balanced,4.1,5,5,7,0,0,0,0,0,0,788,0,0,0,0,295.9,1,First known accessible gold
+East,Balanced,10.0,5,5,6,0,0,0,0,0,0,1018,0,0,0,0,290,1,Sample
+East,Balanced,12.7,5,5,13,0,0,0,0,0,0,1030,8,0,0,0,287.3,1,First food
+East,Balanced,18.1,5,5,12,0,16,0,0,0,0,1467,8,0,0,0,281.9,1,Deferred Chest
+East,Balanced,20.0,5,5,11,0,16,0,0,0,0,1559,8,0,0,0,280,1,Sample
+East,Balanced,28.8,5,5,17,0,16,0,0,0,0,2437,16,0,0,0,271.2,1,Deferred Ruins
+East,Balanced,30.0,5,5,17,0,16,0,0,0,0,2574,16,0,0,0,270,1,Sample
+East,Balanced,40.0,5,5,14,0,8,24,0,0,0,3625,16,0,0,0,260,1,Sample
+East,Balanced,41.7,5,5,14,0,8,24,0,0,0,3790,16,0,0,0,258.3,1,First tree felled
+East,Balanced,48.6,5,5,20,0,16,0,0,0,0,4349,24,1,0,0,251.4,1,Completed LumberShed
+East,Balanced,49.0,5,5,20,0,16,0,0,0,0,4384,24,1,0,0,251,1,"Placed Cottage at 133, 81"
+East,Balanced,50.0,5,5,20,0,16,0,0,0,0,4481,24,1,0,0,250,1,Sample
+East,Balanced,60.0,5,5,25,0,24,0,0,0,0,5174,32,1,0,0,240,1,Sample
+East,Balanced,70.0,5,5,23,0,40,0,0,0,0,5921,32,1,0,0,230,1,Sample
+East,Balanced,80.0,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,220,1,Sample
+East,Balanced,80.3,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,219.7,1,First bush depleted
+East,Balanced,90.0,5,5,34,0,72,0,0,0,0,6721,48,1,0,0,210,1,Sample
+East,Balanced,100.0,5,5,31,0,8,80,0,0,0,7179,48,1,0,0,200,1,Sample
+East,Balanced,110.0,5,5,37,0,16,80,0,0,0,8106,56,1,0,0,190,1,Sample
+East,Balanced,120.0,5,5,42,0,32,80,0,0,0,8343,64,1,0,0,180,1,Sample
+East,Balanced,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,Completed Cottage
+East,Balanced,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,"Placed Farm at 141, 89"
+East,Balanced,130.0,5,8,40,0,40,0,0,0,0,9450,64,2,0,0,170,1,Sample
+East,Balanced,140.0,5,8,45,0,56,0,0,0,0,10269,72,2,0,0,160,1,Sample
+East,Balanced,150.0,5,8,51,0,72,0,0,0,0,10921,80,2,0,0,150,1,Sample
+East,Balanced,160.0,5,8,48,0,88,0,0,0,0,11976,80,2,0,0,140,1,Sample
+East,Balanced,170.0,5,8,54,0,104,0,0,0,0,12923,88,2,0,0,130,1,Sample
+East,Balanced,180.0,5,8,59,0,112,0,0,0,0,14009,96,2,0,0,120,1,Sample
+East,Balanced,184.4,5,8,58,0,0,120,0,0,0,14573,96,2,0,0,115.6,1,Deferred Ruins
+East,Balanced,190.0,5,8,57,0,8,120,0,0,0,15243,96,2,0,0,110,1,Sample
+East,Balanced,195.7,5,8,64,0,16,120,0,0,0,15689,104,2,0,0,104.3,1,Deferred Chest
+East,Balanced,200.0,5,8,62,0,16,120,0,0,0,16000,104,2,0,0,100,1,Sample
+East,Balanced,208.5,5,8,68,0,32,120,0,0,0,16918,112,2,0,0,91.5,1,Deferred Refugees
+East,Balanced,210.0,5,8,68,0,32,120,0,0,0,17074,112,2,0,0,90,1,Sample
+East,Balanced,220.0,5,8,65,0,48,120,0,0,0,18261,112,2,0,0,80,1,Sample
+East,Balanced,229.0,5,8,71,0,56,0,0,0,0,18616,120,3,0,0,71,1,Completed Farm
+East,Balanced,229.0,5,8,71,0,56,0,0,0,0,18616,120,3,0,0,71,1,"Placed Excavation at 159, 84"
+East,Balanced,230.0,5,8,71,0,56,0,0,0,0,18660,120,3,0,0,70,1,Sample
+East,Balanced,240.0,5,8,76,0,72,0,0,0,0,18927,128,3,0,0,60,1,Sample
+East,Balanced,250.0,5,8,74,0,80,0,0,0,0,19194,128,3,0,0,50,1,Sample
+East,Balanced,260.0,5,8,79,0,6,90,0,0,0,19249,136,3,0,0,40,1,Sample
+East,Balanced,263.3,5,8,79,0,6,90,0,0,0,19297,136,3,0,0,36.7,1,Starting berry patch depleted
+East,Balanced,270.0,5,8,85,0,22,90,0,0,0,19458,144,3,0,0,30,1,Sample
+East,Balanced,280.0,5,8,82,0,30,90,0,0,0,19496,144,3,0,0,20,1,Sample
+East,Balanced,290.0,5,8,80,0,46,90,0,0,0,19514,144,3,0,0,10,1,Sample
+East,Balanced,290.1,5,8,80,0,46,0,0,0,0,19514,144,4,0,0,9.9,1,Completed Excavation
+East,Balanced,291.0,5,8,88,0,46,0,0,0,0,19515,152,4,0,0,9,1,"Placed TrainingGrounds at 130, 81"
+East,Balanced,299.9,5,8,86,0,54,0,0,0,0,19854,152,4,0,0,0.1,1,Miner change still locked
+East,Balanced,300.0,5,8,85,0,54,0,0,0,0,19855,152,4,0,0,0,1,Sample
+East,Balanced,300.0,5,8,85,0,54,0,0,0,0,19855,152,4,0,0,300,1,"Bram to Miner at 160, 82 after 184 wood. Recent output 40 wood/min"
+East,Balanced,310.0,5,8,83,0,62,0,0,0,0,20157,152,4,0,0,290,1,Sample
+East,Balanced,320.0,5,8,88,0,70,0,0,0,0,20358,160,4,0,0,280,1,Sample
+East,Balanced,329.9,5,8,86,0,78,0,0,8,8,20513,160,4,0,0,270.1,1,Gold deposited
+East,Balanced,330.0,5,8,86,0,78,0,0,8,8,20522,160,4,0,0,270,1,Sample
+East,Balanced,340.0,5,8,91,0,86,0,0,8,8,20802,168,4,0,0,260,1,Sample
+East,Balanced,350.0,5,8,89,0,86,0,0,8,8,20873,168,4,0,0,250,1,Sample
+East,Balanced,351.4,5,8,89,0,94,0,0,16,16,20873,168,4,0,0,248.6,1,Gold deposited
+East,Balanced,360.0,5,8,94,0,94,0,0,16,16,20886,176,4,0,0,240,1,Sample
+East,Balanced,370.0,5,8,92,0,102,0,0,16,16,20886,176,4,0,0,230,1,Sample
+East,Balanced,372.5,5,8,91,0,102,0,0,24,24,20895,176,4,0,0,227.5,1,Gold deposited
+East,Balanced,380.0,5,8,97,0,110,0,0,24,24,20912,184,4,0,0,220,1,Sample
+East,Balanced,390.0,5,8,95,0,118,0,0,24,24,21272,184,4,0,0,210,1,Sample
+East,Balanced,393.5,5,8,94,0,118,0,0,32,32,21672,184,4,0,0,206.5,1,Gold deposited
+East,Balanced,398.2,5,8,93,0,118,0,0,32,32,22270,184,4,0,0,201.8,1,Deferred Refugees
+East,Balanced,400.0,5,8,92,0,118,0,0,32,32,22373,184,4,0,0,200,1,Sample
+East,Balanced,410.0,5,8,98,0,126,0,0,32,32,23134,192,4,0,0,190,1,Sample
+East,Balanced,414.3,5,8,97,0,126,0,0,40,40,23654,192,4,0,0,185.7,1,Gold deposited
+East,Balanced,414.3,5,8,57,0,126,0,0,0,40,23654,192,4,0,0,185.7,1,Ordered Greta for 40 gold and 40 food
+East,Balanced,420.0,5,8,55,0,134,0,0,0,40,23834,192,4,0,0,180,1,Sample
+East,Balanced,430.0,5,8,61,0,2,140,0,0,40,24146,200,4,0,0,170,1,Sample
+East,Balanced,434.8,5,8,60,0,2,140,0,8,48,24150,200,4,0,0,165.2,1,Gold deposited
+East,Balanced,440.0,5,8,58,0,2,140,0,8,48,24167,200,4,0,0,160,1,Sample
+East,Balanced,450.0,5,8,64,0,10,140,0,8,48,24232,208,4,0,0,150,1,Sample
+East,Balanced,455.1,5,8,63,0,18,140,0,16,56,24234,208,4,0,0,144.9,1,Gold deposited
+East,Balanced,460.0,5,8,61,0,18,140,0,16,56,24299,208,4,0,0,140,1,Sample
+East,Balanced,470.0,5,8,67,0,26,140,0,16,56,24343,216,4,0,0,130,1,Sample
+East,Balanced,474.3,6,8,66,0,26,140,0,16,56,24375,216,4,0,0,125.7,1,Arrived Greta
+East,Balanced,475.2,6,8,66,0,26,140,0,24,64,24383,216,4,0,0,124.8,1,Gold deposited
+East,Balanced,480.0,6,8,64,0,34,140,0,24,64,24397,216,4,0,0,120,1,Sample
+East,Balanced,481.7,6,8,64,0,34,0,0,24,64,24397,216,5,0,0,118.3,1,Completed TrainingGrounds
+East,Balanced,482.0,6,8,64,0,34,0,0,24,64,24397,216,5,0,0,118,1,"Placed Watchtower at 129, 87"
+East,Balanced,490.0,6,8,61,0,34,0,0,24,64,24528,216,5,0,0,110,1,Sample
+East,Balanced,491.5,6,8,69,0,2,40,0,24,64,24528,224,5,1,0,108.5,1,Training Greta from Idle with +0 and recent output Unavailable
+East,Balanced,495.1,6,8,68,0,2,40,0,32,72,24610,224,5,1,0,104.9,1,Gold deposited
+East,Balanced,500.0,6,8,66,0,2,40,0,32,72,24665,224,5,1,0,100,1,Sample
+East,Balanced,510.0,6,8,63,0,10,40,0,32,72,24715,224,5,1,0,90,1,Sample
+East,Balanced,514.8,6,8,70,0,10,40,0,40,80,24715,232,5,1,0,85.2,1,Gold deposited
+East,Balanced,514.8,6,8,30,0,10,40,0,0,80,24715,232,5,1,0,85.2,1,Ordered Perrin for 40 gold and 40 food
+East,Balanced,520.0,6,8,28,0,18,40,0,0,80,24868,232,5,1,0,80,1,Sample
+East,Balanced,530.0,6,8,25,0,18,40,0,0,80,24880,232,5,1,0,70,1,Sample
+East,Balanced,534.3,6,8,24,0,26,0,0,8,88,24880,232,5,0,1,65.7,1,Gold deposited
+East,Balanced,534.3,6,8,24,0,26,0,0,8,88,24880,232,5,0,1,65.7,1,Graduated Greta +0 (0/0/0/0/0/0)
+East,Balanced,540.0,6,8,30,0,26,0,0,8,88,24976,240,5,0,1,60,1,Sample
+East,Balanced,550.0,6,8,27,0,34,0,0,8,88,25035,240,5,0,1,50,1,Sample
+East,Balanced,553.8,6,8,26,0,34,0,0,16,96,25035,240,5,0,1,46.2,1,Gold deposited
+East,Balanced,560.0,6,8,24,0,42,0,0,16,96,25052,240,5,0,1,40,1,Sample
+East,Balanced,570.0,6,8,29,0,50,0,0,16,96,25052,248,5,0,1,30,1,Sample
+East,Balanced,574.8,7,8,28,0,50,0,0,16,96,25056,248,5,0,1,25.2,1,Arrived Perrin
+East,Balanced,574.8,7,8,28,0,10,40,0,16,96,25056,248,5,1,1,25.2,1,Training Perrin from Idle with +0 and recent output Unavailable
+East,Balanced,580.0,7,8,26,0,10,40,0,16,96,25059,248,5,1,1,20,1,Sample
+East,Balanced,590.0,7,8,30,0,18,40,0,16,96,25059,256,5,1,1,10,1,Sample
+East,Balanced,600.0,7,8,27,0,26,40,0,16,96,25095,256,5,1,1,0,1,Sample
+East,Balanced,600.0,7,8,27,0,26,40,0,16,96,25095,256,5,1,1,0,1,Finish. Intake target met. Watchtower Waiting for wood
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 146, 79"
+East,Aggressive,4.1,5,5,7,0,0,0,0,0,0,788,0,0,0,0,295.9,1,First known accessible gold
+East,Aggressive,10.0,5,5,6,0,0,0,0,0,0,1018,0,0,0,0,290,1,Sample
+East,Aggressive,12.7,5,5,13,0,0,0,0,0,0,1030,8,0,0,0,287.3,1,First food
+East,Aggressive,18.1,5,5,12,0,16,0,0,0,0,1467,8,0,0,0,281.9,1,Deferred Chest
+East,Aggressive,20.0,5,5,11,0,16,0,0,0,0,1559,8,0,0,0,280,1,Sample
+East,Aggressive,28.8,5,5,17,0,16,0,0,0,0,2437,16,0,0,0,271.2,1,Deferred Ruins
+East,Aggressive,30.0,5,5,17,0,16,0,0,0,0,2574,16,0,0,0,270,1,Sample
+East,Aggressive,40.0,5,5,14,0,8,24,0,0,0,3625,16,0,0,0,260,1,Sample
+East,Aggressive,41.7,5,5,14,0,8,24,0,0,0,3790,16,0,0,0,258.3,1,First tree felled
+East,Aggressive,48.6,5,5,20,0,16,0,0,0,0,4349,24,1,0,0,251.4,1,Completed LumberShed
+East,Aggressive,49.0,5,5,20,0,16,0,0,0,0,4384,24,1,0,0,251,1,"Placed Cottage at 133, 81"
+East,Aggressive,50.0,5,5,20,0,16,0,0,0,0,4481,24,1,0,0,250,1,Sample
+East,Aggressive,60.0,5,5,25,0,24,0,0,0,0,5174,32,1,0,0,240,1,Sample
+East,Aggressive,70.0,5,5,23,0,40,0,0,0,0,5921,32,1,0,0,230,1,Sample
+East,Aggressive,80.0,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,220,1,Sample
+East,Aggressive,80.3,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,219.7,1,First bush depleted
+East,Aggressive,90.0,5,5,34,0,72,0,0,0,0,6721,48,1,0,0,210,1,Sample
+East,Aggressive,100.0,5,5,31,0,8,80,0,0,0,7179,48,1,0,0,200,1,Sample
+East,Aggressive,110.0,5,5,37,0,16,80,0,0,0,8106,56,1,0,0,190,1,Sample
+East,Aggressive,120.0,5,5,42,0,32,80,0,0,0,8343,64,1,0,0,180,1,Sample
+East,Aggressive,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,Completed Cottage
+East,Aggressive,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,"Placed TrainingGrounds at 130, 81"
+East,Aggressive,130.0,5,8,40,0,40,0,0,0,0,9450,64,2,0,0,170,1,Sample
+East,Aggressive,140.0,5,8,45,0,56,0,0,0,0,10269,72,2,0,0,160,1,Sample
+East,Aggressive,150.0,5,8,51,0,72,0,0,0,0,10921,80,2,0,0,150,1,Sample
+East,Aggressive,160.0,5,8,48,0,88,0,0,0,0,11976,80,2,0,0,140,1,Sample
+East,Aggressive,170.0,5,8,54,0,104,0,0,0,0,12923,88,2,0,0,130,1,Sample
+East,Aggressive,180.0,5,8,59,0,112,0,0,0,0,14009,96,2,0,0,120,1,Sample
+East,Aggressive,184.4,5,8,58,0,120,0,0,0,0,14573,96,2,0,0,115.6,1,Deferred Ruins
+East,Aggressive,190.0,5,8,57,0,128,0,0,0,0,15221,96,2,0,0,110,1,Sample
+East,Aggressive,195.8,5,8,64,0,136,0,0,0,0,15689,104,2,0,0,104.2,1,Deferred Chest
+East,Aggressive,200.0,5,8,62,0,136,0,0,0,0,15978,104,2,0,0,100,1,Sample
+East,Aggressive,208.6,5,8,68,0,12,140,0,0,0,16918,112,2,0,0,91.4,1,Deferred Refugees
+East,Aggressive,210.0,5,8,68,0,12,140,0,0,0,17065,112,2,0,0,90,1,Sample
+East,Aggressive,220.0,5,8,65,0,28,140,0,0,0,18236,112,2,0,0,80,1,Sample
+East,Aggressive,230.0,5,8,71,0,36,140,0,0,0,18660,120,2,0,0,70,1,Sample
+East,Aggressive,240.0,5,8,76,0,52,140,0,0,0,18927,128,2,0,0,60,1,Sample
+East,Aggressive,247.4,5,8,75,0,60,0,0,0,0,19188,128,3,0,0,52.6,1,Completed TrainingGrounds
+East,Aggressive,247.4,5,8,75,0,60,0,0,0,0,19188,128,3,0,0,52.6,1,Funded Scout course blocked by commitment
+East,Aggressive,248.0,5,8,74,0,60,0,0,0,0,19191,128,3,0,0,52,1,"Placed Excavation at 159, 84"
+East,Aggressive,250.0,5,8,74,0,60,0,0,0,0,19194,128,3,0,0,50,1,Sample
+East,Aggressive,260.0,5,8,79,0,76,0,0,0,0,19249,136,3,0,0,40,1,Sample
+East,Aggressive,263.3,5,8,79,0,76,0,0,0,0,19297,136,3,0,0,36.7,1,Starting berry patch depleted
+East,Aggressive,270.0,5,8,85,0,2,90,0,0,0,19458,144,3,0,0,30,1,Sample
+East,Aggressive,280.0,5,8,82,0,10,90,0,0,0,19496,144,3,0,0,20,1,Sample
+East,Aggressive,290.0,5,8,80,0,26,90,0,0,0,19514,144,3,0,0,10,1,Sample
+East,Aggressive,299.9,5,8,86,0,34,90,0,0,0,19854,152,3,0,0,0.1,1,Miner change still locked
+East,Aggressive,300.0,5,8,85,0,34,90,0,0,0,19855,152,3,0,0,0,1,Sample
+East,Aggressive,300.0,5,8,85,0,34,90,0,0,0,19855,152,3,0,0,300,1,"Bram to Miner at 160, 82 after 184 wood. Recent output 40 wood/min"
+East,Aggressive,301.1,5,8,85,0,42,90,0,0,0,19855,152,3,0,0,298.9,1,Scout eligible for service
+East,Aggressive,301.1,5,8,85,0,2,130,0,0,0,19855,152,3,1,0,298.9,1,Training Linn from Scout with +13 and recent output Unavailable
+East,Aggressive,306.5,5,8,84,0,2,40,0,0,0,19855,152,4,1,0,293.5,1,Completed Excavation
+East,Aggressive,307.0,5,8,84,0,2,40,0,0,0,19855,152,4,1,0,293,1,"Placed Farm at 141, 89"
+East,Aggressive,310.0,5,8,83,0,2,40,0,0,0,19855,152,4,1,0,290,1,Sample
+East,Aggressive,320.0,5,8,88,0,10,40,0,0,0,19856,160,4,1,0,280,1,Sample
+East,Aggressive,329.9,5,8,86,0,18,40,0,8,8,19856,160,4,1,0,270.1,1,Gold deposited
+East,Aggressive,330.0,5,8,86,0,18,40,0,8,8,19856,160,4,1,0,270,1,Sample
+East,Aggressive,340.0,5,8,91,0,26,40,0,8,8,19856,168,4,1,0,260,1,Sample
+East,Aggressive,350.0,5,8,89,0,26,40,0,8,8,19856,168,4,1,0,250,1,Sample
+East,Aggressive,351.4,5,8,89,0,34,40,0,16,16,19856,168,4,1,0,248.6,1,Gold deposited
+East,Aggressive,360.0,5,8,94,0,34,40,0,16,16,19856,176,4,1,0,240,1,Sample
+East,Aggressive,370.0,5,8,92,0,42,40,0,16,16,19856,176,4,1,0,230,1,Sample
+East,Aggressive,372.5,5,8,91,0,42,40,0,24,24,19856,176,4,1,0,227.5,1,Gold deposited
+East,Aggressive,380.0,5,8,97,0,50,40,0,24,24,19856,184,4,1,0,220,1,Sample
+East,Aggressive,386.9,5,8,96,0,50,0,0,24,24,19856,184,4,0,1,213.1,1,Graduated Linn +13 (0/4/0/7/0/2)
+East,Aggressive,390.0,5,8,95,0,58,0,0,24,24,19856,184,4,0,1,210,1,Sample
+East,Aggressive,393.4,5,8,94,0,58,0,0,32,32,19856,184,4,0,1,206.6,1,Gold deposited
+East,Aggressive,400.0,5,8,100,0,58,0,0,32,32,19856,192,4,0,1,200,1,Sample
+East,Aggressive,410.0,5,8,98,0,66,0,0,32,32,19856,192,4,0,1,190,1,Sample
+East,Aggressive,414.2,5,8,97,0,66,0,0,40,40,19856,192,4,0,1,185.8,1,Gold deposited
+East,Aggressive,414.2,5,8,57,0,66,0,0,0,40,19856,192,4,0,1,185.8,1,Ordered Greta for 40 gold and 40 food
+East,Aggressive,420.0,5,8,55,0,74,0,0,0,40,19856,192,4,0,1,180,1,Sample
+East,Aggressive,430.0,5,8,61,0,82,0,0,0,40,19856,200,4,0,1,170,1,Sample
+East,Aggressive,434.7,5,8,60,0,82,0,0,8,48,19856,200,4,0,1,165.3,1,Gold deposited
+East,Aggressive,440.0,5,8,58,0,82,0,0,8,48,19856,200,4,0,1,160,1,Sample
+East,Aggressive,450.0,5,8,64,0,90,0,0,8,48,19856,208,4,0,1,150,1,Sample
+East,Aggressive,455.0,5,8,63,0,98,0,0,16,56,19856,208,4,0,1,145,1,Gold deposited
+East,Aggressive,460.0,5,8,61,0,98,0,0,16,56,19856,208,4,0,1,140,1,Sample
+East,Aggressive,470.0,5,8,67,0,106,0,0,16,56,19856,216,4,0,1,130,1,Sample
+East,Aggressive,474.2,6,8,66,0,106,0,0,16,56,19856,216,4,0,1,125.8,1,Arrived Greta
+East,Aggressive,474.2,6,8,66,0,66,40,0,16,56,19856,216,4,1,1,125.8,1,Training Greta from Idle with +0 and recent output Unavailable
+East,Aggressive,475.1,6,8,66,0,66,40,0,24,64,19856,216,4,1,1,124.9,1,Gold deposited
+East,Aggressive,480.0,6,8,64,0,74,40,0,24,64,19856,216,4,1,1,120,1,Sample
+East,Aggressive,490.0,6,8,61,0,74,40,0,24,64,19856,216,4,1,1,110,1,Sample
+East,Aggressive,495.0,6,8,68,0,82,40,0,32,72,19856,224,4,1,1,105,1,Gold deposited
+East,Aggressive,500.0,6,8,66,0,82,40,0,32,72,19856,224,4,1,1,100,1,Sample
+East,Aggressive,510.0,6,8,63,0,90,40,0,32,72,19856,224,4,1,1,90,1,Sample
+East,Aggressive,514.7,6,8,70,0,90,40,0,40,80,19856,232,4,1,1,85.3,1,Gold deposited
+East,Aggressive,514.7,6,8,30,0,90,40,0,0,80,19856,232,4,1,1,85.3,1,Ordered Perrin for 40 gold and 40 food
+East,Aggressive,517.0,6,8,29,0,90,0,0,0,80,19856,232,4,0,2,83,1,Graduated Greta +0 (0/0/0/0/0/0)
+East,Aggressive,520.0,6,8,28,0,98,0,0,0,80,19856,232,4,0,2,80,1,Sample
+East,Aggressive,530.0,6,8,25,0,98,0,0,0,80,19856,232,4,0,2,70,1,Sample
+East,Aggressive,534.2,6,8,24,0,106,0,0,8,88,19856,232,4,0,2,65.8,1,Gold deposited
+East,Aggressive,540.0,6,8,30,0,106,0,0,8,88,19856,240,4,0,2,60,1,Sample
+East,Aggressive,550.0,6,8,27,0,114,0,0,8,88,19856,240,4,0,2,50,1,Sample
+East,Aggressive,553.6,6,8,26,0,114,0,0,16,96,19856,240,4,0,2,46.4,1,Gold deposited
+East,Aggressive,560.0,6,8,24,0,2,120,0,16,96,19856,240,4,0,2,40,1,Sample
+East,Aggressive,570.0,6,8,29,0,10,120,0,16,96,19856,248,4,0,2,30,1,Sample
+East,Aggressive,574.7,7,8,28,0,10,120,0,16,96,19856,248,4,0,2,25.3,1,Arrived Perrin
+East,Aggressive,580.0,7,8,26,0,10,120,0,16,96,19856,248,4,0,2,20,1,Sample
+East,Aggressive,590.0,7,8,30,0,18,120,0,16,96,19856,256,4,0,2,10,1,Sample
+East,Aggressive,600.0,7,8,27,0,26,120,0,16,96,19856,256,4,0,2,0,1,Sample
+East,Aggressive,600.0,7,8,27,0,26,120,0,16,96,19856,256,4,0,2,0,1,Finish. Need 24 more gold and 37 more food. Farm Under construction
+East,Conservative,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+East,Conservative,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 146, 79"
+East,Conservative,4.1,5,5,7,0,0,0,0,0,0,788,0,0,0,0,295.9,1,First known accessible gold
+East,Conservative,10.0,5,5,6,0,0,0,0,0,0,1018,0,0,0,0,290,1,Sample
+East,Conservative,12.7,5,5,13,0,0,0,0,0,0,1030,8,0,0,0,287.3,1,First food
+East,Conservative,18.1,5,5,12,0,16,0,0,0,0,1467,8,0,0,0,281.9,1,Deferred Chest
+East,Conservative,20.0,5,5,11,0,16,0,0,0,0,1559,8,0,0,0,280,1,Sample
+East,Conservative,28.8,5,5,17,0,16,0,0,0,0,2437,16,0,0,0,271.2,1,Deferred Ruins
+East,Conservative,30.0,5,5,17,0,16,0,0,0,0,2574,16,0,0,0,270,1,Sample
+East,Conservative,40.0,5,5,14,0,8,24,0,0,0,3625,16,0,0,0,260,1,Sample
+East,Conservative,41.7,5,5,14,0,8,24,0,0,0,3790,16,0,0,0,258.3,1,First tree felled
+East,Conservative,48.6,5,5,20,0,16,0,0,0,0,4349,24,1,0,0,251.4,1,Completed LumberShed
+East,Conservative,49.0,5,5,20,0,16,0,0,0,0,4384,24,1,0,0,251,1,"Placed Watchtower at 129, 87"
+East,Conservative,50.0,5,5,20,0,16,0,0,0,0,4481,24,1,0,0,250,1,Sample
+East,Conservative,60.0,5,5,25,0,24,0,0,0,0,5174,32,1,0,0,240,1,Sample
+East,Conservative,70.0,5,5,23,0,40,0,0,0,0,5921,32,1,0,0,230,1,Sample
+East,Conservative,80.0,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,220,1,Sample
+East,Conservative,80.3,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,219.7,1,First bush depleted
+East,Conservative,90.0,5,5,34,0,72,0,0,0,0,6721,48,1,0,0,210,1,Sample
+East,Conservative,100.0,5,5,31,0,88,0,0,0,0,7179,48,1,0,0,200,1,Sample
+East,Conservative,110.0,5,5,37,0,1,95,0,0,0,8106,56,1,0,0,190,1,Sample
+East,Conservative,120.0,5,5,42,0,17,95,0,0,0,8356,64,1,0,0,180,1,Sample
+East,Conservative,130.0,5,5,40,0,25,95,0,0,0,9450,64,1,0,0,170,1,Sample
+East,Conservative,140.0,5,5,45,0,41,95,0,0,0,10268,72,1,0,0,160,1,Sample
+East,Conservative,149.7,5,5,51,0,57,0,0,0,0,11056,80,2,0,0,150.3,1,Completed Watchtower
+East,Conservative,150.0,5,5,51,0,57,0,0,0,0,11075,80,2,0,0,150,1,Sample
+East,Conservative,150.0,5,5,51,0,57,0,0,0,0,11075,80,2,0,0,150,1,"Placed Farm at 141, 89"
+East,Conservative,160.0,5,5,48,0,73,0,0,0,0,12130,80,2,0,0,140,1,Sample
+East,Conservative,170.0,5,5,54,0,81,0,0,0,0,13077,88,2,0,0,130,1,Sample
+East,Conservative,180.0,5,5,59,0,97,0,0,0,0,14163,96,2,0,0,120,1,Sample
+East,Conservative,184.4,5,5,58,0,105,0,0,0,0,14727,96,2,0,0,115.6,1,Deferred Ruins
+East,Conservative,190.0,5,5,57,0,113,0,0,0,0,15375,96,2,0,0,110,1,Sample
+East,Conservative,195.8,5,5,64,0,121,0,0,0,0,15843,104,2,0,0,104.2,1,Deferred Chest
+East,Conservative,200.0,5,5,62,0,1,120,0,0,0,16132,104,2,0,0,100,1,Sample
+East,Conservative,208.7,5,5,68,0,17,120,0,0,0,17072,112,2,0,0,91.3,1,Deferred Refugees
+East,Conservative,210.0,5,5,68,0,17,120,0,0,0,17219,112,2,0,0,90,1,Sample
+East,Conservative,220.0,5,5,65,0,33,120,0,0,0,18390,112,2,0,0,80,1,Sample
+East,Conservative,230.0,5,5,71,0,41,120,0,0,0,18807,120,2,0,0,70,1,Sample
+East,Conservative,240.0,5,5,76,0,57,120,0,0,0,19064,128,2,0,0,60,1,Sample
+East,Conservative,240.9,5,5,76,0,57,0,0,0,0,19154,128,3,0,0,59.1,1,Completed Farm
+East,Conservative,241.0,5,5,76,0,57,0,0,0,0,19154,128,3,0,0,59,1,"Placed Cottage at 133, 81"
+East,Conservative,250.0,5,5,74,0,65,0,0,0,0,19348,128,3,0,0,50,1,Sample
+East,Conservative,260.0,5,5,79,0,1,80,0,0,0,19403,136,3,0,0,40,1,Sample
+East,Conservative,263.2,5,5,79,0,1,80,0,0,0,19436,136,3,0,0,36.8,1,Starting berry patch depleted
+East,Conservative,270.0,5,5,85,0,17,80,0,0,0,19606,144,3,0,0,30,1,Sample
+East,Conservative,280.0,5,5,82,0,25,80,0,0,0,19639,144,3,0,0,20,1,Sample
+East,Conservative,287.8,5,8,81,0,33,0,0,0,0,19668,144,4,0,0,12.2,1,Completed Cottage
+East,Conservative,288.0,5,8,80,0,33,0,0,0,0,19668,144,4,0,0,12,1,"Placed Excavation at 159, 84"
+East,Conservative,290.0,5,8,80,0,41,0,0,0,0,19668,144,4,0,0,10,1,Sample
+East,Conservative,299.9,5,8,86,0,49,0,0,0,0,20006,152,4,0,0,0.1,1,Miner change still locked
+East,Conservative,300.0,5,8,85,0,49,0,0,0,0,20008,152,4,0,0,0,1,Sample
+East,Conservative,300.0,5,8,85,0,49,0,0,0,0,20008,152,4,0,0,300,1,"Bram to Miner at 160, 82 after 184 wood. Recent output 40 wood/min"
+East,Conservative,310.0,5,8,83,0,57,0,0,0,0,20289,152,4,0,0,290,1,Sample
+East,Conservative,320.0,5,8,88,0,65,0,0,0,0,20501,160,4,0,0,280,1,Sample
+East,Conservative,330.0,5,8,86,0,73,0,0,0,0,20667,160,4,0,0,270,1,Sample
+East,Conservative,340.0,5,8,91,0,81,0,0,0,0,20956,168,4,0,0,260,1,Sample
+East,Conservative,341.4,5,8,91,0,81,0,0,8,8,20969,168,4,0,0,258.6,1,Gold deposited
+East,Conservative,350.0,5,8,89,0,81,0,0,8,8,21027,168,4,0,0,250,1,Sample
+East,Conservative,360.0,5,8,94,0,89,0,0,8,8,21040,176,4,0,0,240,1,Sample
+East,Conservative,370.0,5,8,92,0,7,90,0,8,8,21040,176,4,0,0,230,1,Sample
+East,Conservative,380.0,5,8,97,0,15,90,0,8,8,21066,184,4,0,0,220,1,Sample
+East,Conservative,384.7,5,8,96,0,15,90,0,16,16,21109,184,4,0,0,215.3,1,Gold deposited
+East,Conservative,390.0,5,8,95,0,23,90,0,16,16,21402,184,4,0,0,210,1,Sample
+East,Conservative,398.5,5,8,93,0,23,90,0,16,16,22424,184,4,0,0,201.5,1,Deferred Refugees
+East,Conservative,399.7,5,8,93,0,23,0,0,16,16,22451,184,5,0,0,200.3,1,Completed Excavation
+East,Conservative,400.0,5,8,92,0,23,0,0,16,16,22454,184,5,0,0,200,1,Sample
+East,Conservative,410.0,5,8,98,0,31,0,0,16,16,23494,192,5,0,0,190,1,Sample
+East,Conservative,416.1,5,8,96,0,39,0,0,24,24,23824,192,5,0,0,183.9,1,Gold deposited
+East,Conservative,420.0,5,8,95,0,39,0,0,24,24,23905,192,5,0,0,180,1,Sample
+East,Conservative,430.0,5,8,101,0,47,0,0,24,24,24140,200,5,0,0,170,1,Sample
+East,Conservative,437.0,5,8,99,0,47,0,0,32,32,24158,200,5,0,0,163,1,Gold deposited
+East,Conservative,440.0,5,8,98,0,55,0,0,32,32,24214,200,5,0,0,160,1,Sample
+East,Conservative,450.0,5,8,104,0,55,0,0,32,32,24265,208,5,0,0,150,1,Sample
+East,Conservative,457.7,5,8,102,0,63,0,0,40,40,24301,208,5,0,0,142.3,1,Gold deposited
+East,Conservative,457.7,5,8,62,0,63,0,0,0,40,24301,208,5,0,0,142.3,1,Ordered Greta for 40 gold and 40 food
+East,Conservative,460.0,5,8,61,0,63,0,0,0,40,24318,208,5,0,0,140,1,Sample
+East,Conservative,470.0,5,8,67,0,71,0,0,0,40,24387,216,5,0,0,130,1,Sample
+East,Conservative,478.2,5,8,65,0,71,0,0,8,48,24538,216,5,0,0,121.8,1,Gold deposited
+East,Conservative,480.0,5,8,64,0,79,0,0,8,48,24579,216,5,0,0,120,1,Sample
+East,Conservative,490.0,5,8,62,0,79,0,0,8,48,24587,216,5,0,0,110,1,Sample
+East,Conservative,498.5,5,8,68,0,87,0,0,16,56,24635,224,5,0,0,101.5,1,Gold deposited
+East,Conservative,500.0,5,8,67,0,87,0,0,16,56,24639,224,5,0,0,100,1,Sample
+East,Conservative,510.0,5,8,65,0,95,0,0,16,56,24801,224,5,0,0,90,1,Sample
+East,Conservative,517.7,6,8,71,0,103,0,0,16,56,24802,232,5,0,0,82.3,1,Arrived Greta
+East,Conservative,518.6,6,8,71,0,103,0,0,24,64,24805,232,5,0,0,81.4,1,Gold deposited
+East,Conservative,520.0,6,8,70,0,103,0,0,24,64,24818,232,5,0,0,80,1,Sample
+East,Conservative,530.0,6,8,67,0,103,0,0,24,64,24953,232,5,0,0,70,1,Sample
+East,Conservative,538.5,6,8,73,0,111,0,0,32,72,24956,240,5,0,0,61.5,1,Gold deposited
+East,Conservative,540.0,6,8,72,0,111,0,0,32,72,24956,240,5,0,0,60,1,Sample
+East,Conservative,550.0,6,8,69,0,119,0,0,32,72,24973,240,5,0,0,50,1,Sample
+East,Conservative,558.3,6,8,67,0,127,0,0,40,80,24980,240,5,0,0,41.7,1,Gold deposited
+East,Conservative,560.0,6,8,66,0,127,0,0,40,80,24980,240,5,0,0,40,1,Sample
+East,Conservative,570.0,6,8,71,0,135,0,0,40,80,24980,248,5,0,0,30,1,Sample
+East,Conservative,577.9,6,8,69,0,135,0,0,48,88,24980,248,5,0,0,22.1,1,Gold deposited
+East,Conservative,580.0,6,8,68,0,135,0,0,48,88,24989,248,5,0,0,20,1,Sample
+East,Conservative,590.0,6,8,73,0,143,0,0,48,88,25023,256,5,0,0,10,1,Sample
+East,Conservative,597.3,6,8,71,0,151,0,0,56,96,25026,256,5,0,0,2.7,1,Gold deposited
+East,Conservative,600.0,6,8,70,0,151,0,0,56,96,25026,256,5,0,0,0,1,Sample
+East,Conservative,600.0,6,8,70,0,151,0,0,56,96,25026,256,5,0,0,0,1,Finish. Intake target met. Keep Needs 209 more wood
+East,DelayScout,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+East,DelayScout,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 146, 79"
+East,DelayScout,4.1,5,5,7,0,0,0,0,0,0,788,0,0,0,0,295.9,1,First known accessible gold
+East,DelayScout,10.0,5,5,6,0,0,0,0,0,0,1018,0,0,0,0,290,1,Sample
+East,DelayScout,12.7,5,5,13,0,0,0,0,0,0,1030,8,0,0,0,287.3,1,First food
+East,DelayScout,18.1,5,5,12,0,16,0,0,0,0,1467,8,0,0,0,281.9,1,Deferred Chest
+East,DelayScout,20.0,5,5,11,0,16,0,0,0,0,1559,8,0,0,0,280,1,Sample
+East,DelayScout,28.8,5,5,17,0,16,0,0,0,0,2437,16,0,0,0,271.2,1,Deferred Ruins
+East,DelayScout,30.0,5,5,17,0,16,0,0,0,0,2574,16,0,0,0,270,1,Sample
+East,DelayScout,40.0,5,5,14,0,8,24,0,0,0,3625,16,0,0,0,260,1,Sample
+East,DelayScout,41.7,5,5,14,0,8,24,0,0,0,3790,16,0,0,0,258.3,1,First tree felled
+East,DelayScout,48.6,5,5,20,0,16,0,0,0,0,4349,24,1,0,0,251.4,1,Completed LumberShed
+East,DelayScout,49.0,5,5,20,0,16,0,0,0,0,4384,24,1,0,0,251,1,"Placed Cottage at 133, 81"
+East,DelayScout,50.0,5,5,20,0,16,0,0,0,0,4481,24,1,0,0,250,1,Sample
+East,DelayScout,60.0,5,5,25,0,24,0,0,0,0,5174,32,1,0,0,240,1,Sample
+East,DelayScout,70.0,5,5,23,0,40,0,0,0,0,5921,32,1,0,0,230,1,Sample
+East,DelayScout,80.0,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,220,1,Sample
+East,DelayScout,80.3,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,219.7,1,First bush depleted
+East,DelayScout,90.0,5,5,34,0,72,0,0,0,0,6721,48,1,0,0,210,1,Sample
+East,DelayScout,100.0,5,5,31,0,8,80,0,0,0,7179,48,1,0,0,200,1,Sample
+East,DelayScout,110.0,5,5,37,0,16,80,0,0,0,8106,56,1,0,0,190,1,Sample
+East,DelayScout,120.0,5,5,42,0,32,80,0,0,0,8343,64,1,0,0,180,1,Sample
+East,DelayScout,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,Completed Cottage
+East,DelayScout,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,"Placed TrainingGrounds at 130, 81"
+East,DelayScout,130.0,5,8,40,0,40,0,0,0,0,9450,64,2,0,0,170,1,Sample
+East,DelayScout,140.0,5,8,45,0,56,0,0,0,0,10269,72,2,0,0,160,1,Sample
+East,DelayScout,150.0,5,8,51,0,72,0,0,0,0,10921,80,2,0,0,150,1,Sample
+East,DelayScout,160.0,5,8,48,0,88,0,0,0,0,11976,80,2,0,0,140,1,Sample
+East,DelayScout,170.0,5,8,54,0,104,0,0,0,0,12923,88,2,0,0,130,1,Sample
+East,DelayScout,180.0,5,8,59,0,112,0,0,0,0,14009,96,2,0,0,120,1,Sample
+East,DelayScout,184.4,5,8,58,0,120,0,0,0,0,14573,96,2,0,0,115.6,1,Deferred Ruins
+East,DelayScout,190.0,5,8,57,0,128,0,0,0,0,15221,96,2,0,0,110,1,Sample
+East,DelayScout,195.8,5,8,64,0,136,0,0,0,0,15689,104,2,0,0,104.2,1,Deferred Chest
+East,DelayScout,200.0,5,8,62,0,136,0,0,0,0,15978,104,2,0,0,100,1,Sample
+East,DelayScout,208.6,5,8,68,0,12,140,0,0,0,16918,112,2,0,0,91.4,1,Deferred Refugees
+East,DelayScout,210.0,5,8,68,0,12,140,0,0,0,17065,112,2,0,0,90,1,Sample
+East,DelayScout,220.0,5,8,65,0,28,140,0,0,0,18236,112,2,0,0,80,1,Sample
+East,DelayScout,230.0,5,8,71,0,36,140,0,0,0,18660,120,2,0,0,70,1,Sample
+East,DelayScout,240.0,5,8,76,0,52,140,0,0,0,18927,128,2,0,0,60,1,Sample
+East,DelayScout,247.4,5,8,75,0,60,0,0,0,0,19188,128,3,0,0,52.6,1,Completed TrainingGrounds
+East,DelayScout,247.4,5,8,75,0,60,0,0,0,0,19188,128,3,0,0,52.6,1,Funded Scout course blocked by commitment
+East,DelayScout,248.0,5,8,74,0,60,0,0,0,0,19191,128,3,0,0,52,1,"Placed Excavation at 159, 84"
+East,DelayScout,250.0,5,8,74,0,60,0,0,0,0,19194,128,3,0,0,50,1,Sample
+East,DelayScout,260.0,5,8,79,0,76,0,0,0,0,19249,136,3,0,0,40,1,Sample
+East,DelayScout,263.3,5,8,79,0,76,0,0,0,0,19297,136,3,0,0,36.7,1,Starting berry patch depleted
+East,DelayScout,270.0,5,8,85,0,2,90,0,0,0,19458,144,3,0,0,30,1,Sample
+East,DelayScout,280.0,5,8,82,0,10,90,0,0,0,19496,144,3,0,0,20,1,Sample
+East,DelayScout,290.0,5,8,80,0,26,90,0,0,0,19514,144,3,0,0,10,1,Sample
+East,DelayScout,299.9,5,8,86,0,34,90,0,0,0,19854,152,3,0,0,0.1,1,Miner change still locked
+East,DelayScout,300.0,5,8,85,0,34,90,0,0,0,19855,152,3,0,0,0,1,Sample
+East,DelayScout,300.0,5,8,85,0,34,90,0,0,0,19855,152,3,0,0,300,1,"Bram to Miner at 160, 82 after 184 wood. Recent output 40 wood/min"
+East,DelayScout,301.1,5,8,85,0,42,90,0,0,0,19855,152,3,0,0,298.9,1,Scout eligible for service
+East,DelayScout,306.5,5,8,84,0,42,0,0,0,0,19911,152,4,0,0,293.5,1,Completed Excavation
+East,DelayScout,307.0,5,8,84,0,42,0,0,0,0,19973,152,4,0,0,293,1,"Placed Farm at 141, 89"
+East,DelayScout,310.0,5,8,83,0,42,0,0,0,0,20157,152,4,0,0,290,1,Sample
+East,DelayScout,320.0,5,8,88,0,50,0,0,0,0,20358,160,4,0,0,280,1,Sample
+East,DelayScout,329.9,5,8,86,0,58,0,0,8,8,20513,160,4,0,0,270.1,1,Gold deposited
+East,DelayScout,330.0,5,8,86,0,58,0,0,8,8,20522,160,4,0,0,270,1,Sample
+East,DelayScout,340.0,5,8,91,0,66,0,0,8,8,20802,168,4,0,0,260,1,Sample
+East,DelayScout,350.0,5,8,89,0,66,0,0,8,8,20873,168,4,0,0,250,1,Sample
+East,DelayScout,351.4,5,8,89,0,74,0,0,16,16,20873,168,4,0,0,248.6,1,Gold deposited
+East,DelayScout,360.0,5,8,94,0,74,0,0,16,16,20886,176,4,0,0,240,1,Sample
+East,DelayScout,370.0,5,8,92,0,82,0,0,16,16,20886,176,4,0,0,230,1,Sample
+East,DelayScout,372.5,5,8,91,0,82,0,0,24,24,20895,176,4,0,0,227.5,1,Gold deposited
+East,DelayScout,380.0,5,8,97,0,90,0,0,24,24,20912,184,4,0,0,220,1,Sample
+East,DelayScout,390.0,5,8,95,0,98,0,0,24,24,21272,184,4,0,0,210,1,Sample
+East,DelayScout,393.4,5,8,94,0,98,0,0,32,32,21647,184,4,0,0,206.6,1,Gold deposited
+East,DelayScout,398.3,5,8,93,0,98,0,0,32,32,22270,184,4,0,0,201.7,1,Deferred Refugees
+East,DelayScout,400.0,5,8,100,0,98,0,0,32,32,22360,192,4,0,0,200,1,Sample
+East,DelayScout,410.0,5,8,98,0,106,0,0,32,32,23134,192,4,0,0,190,1,Sample
+East,DelayScout,414.2,5,8,97,0,106,0,0,40,40,23629,192,4,0,0,185.8,1,Gold deposited
+East,DelayScout,414.2,5,8,57,0,106,0,0,0,40,23629,192,4,0,0,185.8,1,Ordered Greta for 40 gold and 40 food
+East,DelayScout,420.0,5,8,55,0,114,0,0,0,40,23834,192,4,0,0,180,1,Sample
+East,DelayScout,421.1,5,8,55,0,74,40,0,0,40,23840,192,4,1,0,178.9,1,Training Linn from Scout with +14 and recent output Unavailable
+East,DelayScout,430.0,5,8,61,0,82,40,0,0,40,23840,200,4,1,0,170,1,Sample
+East,DelayScout,434.7,5,8,60,0,82,40,0,8,48,23840,200,4,1,0,165.3,1,Gold deposited
+East,DelayScout,440.0,5,8,58,0,82,40,0,8,48,23840,200,4,1,0,160,1,Sample
+East,DelayScout,450.0,5,8,64,0,90,40,0,8,48,23840,208,4,1,0,150,1,Sample
+East,DelayScout,455.0,5,8,63,0,98,40,0,16,56,23840,208,4,1,0,145,1,Gold deposited
+East,DelayScout,460.0,5,8,61,0,98,40,0,16,56,23840,208,4,1,0,140,1,Sample
+East,DelayScout,470.0,5,8,59,0,106,40,0,16,56,23840,208,4,1,0,130,1,Sample
+East,DelayScout,474.2,6,8,58,0,106,40,0,16,56,23840,208,4,1,0,125.8,1,Arrived Greta
+East,DelayScout,474.2,6,8,58,0,66,80,0,16,56,23840,208,4,2,0,125.8,1,Training Greta from Idle with +0 and recent output Unavailable
+East,DelayScout,475.1,6,8,58,0,66,80,0,24,64,23840,208,4,2,0,124.9,1,Gold deposited
+East,DelayScout,480.0,6,8,56,0,74,80,0,24,64,23840,208,4,2,0,120,1,Sample
+East,DelayScout,486.7,6,8,54,0,74,40,0,24,64,23840,208,4,1,1,113.3,1,Graduated Linn +14 (0/4/0/8/0/2)
+East,DelayScout,490.0,6,8,53,0,74,40,0,24,64,23840,208,4,1,1,110,1,Sample
+East,DelayScout,495.0,6,8,60,0,82,40,0,32,72,23840,216,4,1,1,105,1,Gold deposited
+East,DelayScout,500.0,6,8,58,0,82,40,0,32,72,23840,216,4,1,1,100,1,Sample
+East,DelayScout,510.0,6,8,55,0,90,40,0,32,72,23840,216,4,1,1,90,1,Sample
+East,DelayScout,514.7,6,8,54,0,90,40,0,40,80,23840,216,4,1,1,85.3,1,Gold deposited
+East,DelayScout,516.2,6,8,21,0,90,40,0,0,80,23840,224,4,1,1,83.8,1,Ordered Perrin for 40 gold and 40 food
+East,DelayScout,517.0,6,8,21,0,90,0,0,0,80,23840,224,4,0,2,83,1,Graduated Greta +0 (0/0/0/0/0/0)
+East,DelayScout,520.0,6,8,20,0,98,0,0,0,80,23840,224,4,0,2,80,1,Sample
+East,DelayScout,530.0,6,8,17,0,98,0,0,0,80,23840,224,4,0,2,70,1,Sample
+East,DelayScout,534.2,6,8,16,0,106,0,0,8,88,23840,224,4,0,2,65.8,1,Gold deposited
+East,DelayScout,540.0,6,8,22,0,106,0,0,8,88,23840,232,4,0,2,60,1,Sample
+East,DelayScout,550.0,6,8,19,0,114,0,0,8,88,23840,232,4,0,2,50,1,Sample
+East,DelayScout,553.6,6,8,18,0,114,0,0,16,96,23840,232,4,0,2,46.4,1,Gold deposited
+East,DelayScout,560.0,6,8,16,0,2,120,0,16,96,23840,232,4,0,2,40,1,Sample
+East,DelayScout,570.0,6,8,21,0,10,120,0,16,96,23840,240,4,0,2,30,1,Sample
+East,DelayScout,580.0,6,8,18,0,10,120,0,16,96,23840,240,4,0,2,20,1,Sample
+East,DelayScout,585.3,7,8,25,0,18,120,0,16,96,23840,248,4,0,2,14.7,1,Arrived Perrin
+East,DelayScout,590.0,7,8,23,0,18,120,0,16,96,23840,248,4,0,2,10,1,Sample
+East,DelayScout,600.0,7,8,19,0,26,120,0,16,96,23840,248,4,0,2,0,1,Sample
+East,DelayScout,600.0,7,8,19,0,26,120,0,16,96,23840,248,4,0,2,0,1,Finish. Need 24 more gold and 45 more food. Farm Under construction
+East,KeepLumber,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,0,1,Founded on tick 24 with 3 known bushes
+East,KeepLumber,0.0,5,5,8,0,0,0,0,0,0,373,0,0,0,0,300,1,"Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 146, 79"
+East,KeepLumber,4.1,5,5,7,0,0,0,0,0,0,788,0,0,0,0,295.9,1,First known accessible gold
+East,KeepLumber,10.0,5,5,6,0,0,0,0,0,0,1018,0,0,0,0,290,1,Sample
+East,KeepLumber,12.7,5,5,13,0,0,0,0,0,0,1030,8,0,0,0,287.3,1,First food
+East,KeepLumber,18.1,5,5,12,0,16,0,0,0,0,1467,8,0,0,0,281.9,1,Deferred Chest
+East,KeepLumber,20.0,5,5,11,0,16,0,0,0,0,1559,8,0,0,0,280,1,Sample
+East,KeepLumber,28.8,5,5,17,0,16,0,0,0,0,2437,16,0,0,0,271.2,1,Deferred Ruins
+East,KeepLumber,30.0,5,5,17,0,16,0,0,0,0,2574,16,0,0,0,270,1,Sample
+East,KeepLumber,40.0,5,5,14,0,8,24,0,0,0,3625,16,0,0,0,260,1,Sample
+East,KeepLumber,41.7,5,5,14,0,8,24,0,0,0,3790,16,0,0,0,258.3,1,First tree felled
+East,KeepLumber,48.6,5,5,20,0,16,0,0,0,0,4349,24,1,0,0,251.4,1,Completed LumberShed
+East,KeepLumber,49.0,5,5,20,0,16,0,0,0,0,4384,24,1,0,0,251,1,"Placed Cottage at 133, 81"
+East,KeepLumber,50.0,5,5,20,0,16,0,0,0,0,4481,24,1,0,0,250,1,Sample
+East,KeepLumber,60.0,5,5,25,0,24,0,0,0,0,5174,32,1,0,0,240,1,Sample
+East,KeepLumber,70.0,5,5,23,0,40,0,0,0,0,5921,32,1,0,0,230,1,Sample
+East,KeepLumber,80.0,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,220,1,Sample
+East,KeepLumber,80.3,5,5,28,0,56,0,0,0,0,6429,40,1,0,0,219.7,1,First bush depleted
+East,KeepLumber,90.0,5,5,34,0,72,0,0,0,0,6721,48,1,0,0,210,1,Sample
+East,KeepLumber,100.0,5,5,31,0,8,80,0,0,0,7179,48,1,0,0,200,1,Sample
+East,KeepLumber,110.0,5,5,37,0,16,80,0,0,0,8106,56,1,0,0,190,1,Sample
+East,KeepLumber,120.0,5,5,42,0,32,80,0,0,0,8343,64,1,0,0,180,1,Sample
+East,KeepLumber,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,Completed Cottage
+East,KeepLumber,129.0,5,8,40,0,40,0,0,0,0,9325,64,2,0,0,171,1,"Placed Farm at 141, 89"
+East,KeepLumber,130.0,5,8,40,0,40,0,0,0,0,9450,64,2,0,0,170,1,Sample
+East,KeepLumber,140.0,5,8,45,0,56,0,0,0,0,10269,72,2,0,0,160,1,Sample
+East,KeepLumber,150.0,5,8,51,0,72,0,0,0,0,10921,80,2,0,0,150,1,Sample
+East,KeepLumber,160.0,5,8,48,0,88,0,0,0,0,11976,80,2,0,0,140,1,Sample
+East,KeepLumber,170.0,5,8,54,0,104,0,0,0,0,12923,88,2,0,0,130,1,Sample
+East,KeepLumber,180.0,5,8,59,0,112,0,0,0,0,14009,96,2,0,0,120,1,Sample
+East,KeepLumber,184.4,5,8,58,0,0,120,0,0,0,14573,96,2,0,0,115.6,1,Deferred Ruins
+East,KeepLumber,190.0,5,8,57,0,8,120,0,0,0,15243,96,2,0,0,110,1,Sample
+East,KeepLumber,195.7,5,8,64,0,16,120,0,0,0,15689,104,2,0,0,104.3,1,Deferred Chest
+East,KeepLumber,200.0,5,8,62,0,16,120,0,0,0,16000,104,2,0,0,100,1,Sample
+East,KeepLumber,208.5,5,8,68,0,32,120,0,0,0,16918,112,2,0,0,91.5,1,Deferred Refugees
+East,KeepLumber,210.0,5,8,68,0,32,120,0,0,0,17074,112,2,0,0,90,1,Sample
+East,KeepLumber,220.0,5,8,65,0,48,120,0,0,0,18261,112,2,0,0,80,1,Sample
+East,KeepLumber,229.0,5,8,71,0,56,0,0,0,0,18616,120,3,0,0,71,1,Completed Farm
+East,KeepLumber,229.0,5,8,71,0,56,0,0,0,0,18616,120,3,0,0,71,1,"Placed Excavation at 159, 84"
+East,KeepLumber,230.0,5,8,71,0,56,0,0,0,0,18660,120,3,0,0,70,1,Sample
+East,KeepLumber,240.0,5,8,76,0,72,0,0,0,0,18927,128,3,0,0,60,1,Sample
+East,KeepLumber,250.0,5,8,74,0,80,0,0,0,0,19194,128,3,0,0,50,1,Sample
+East,KeepLumber,260.0,5,8,79,0,6,90,0,0,0,19249,136,3,0,0,40,1,Sample
+East,KeepLumber,263.3,5,8,79,0,6,90,0,0,0,19297,136,3,0,0,36.7,1,Starting berry patch depleted
+East,KeepLumber,270.0,5,8,85,0,22,90,0,0,0,19458,144,3,0,0,30,1,Sample
+East,KeepLumber,280.0,5,8,82,0,30,90,0,0,0,19496,144,3,0,0,20,1,Sample
+East,KeepLumber,290.0,5,8,80,0,46,90,0,0,0,19514,144,3,0,0,10,1,Sample
+East,KeepLumber,290.1,5,8,80,0,46,0,0,0,0,19514,144,4,0,0,9.9,1,Completed Excavation
+East,KeepLumber,291.0,5,8,88,0,46,0,0,0,0,19515,152,4,0,0,9,1,"Placed TrainingGrounds at 130, 81"
+East,KeepLumber,300.0,5,8,85,0,54,0,0,0,0,19855,152,4,0,0,0,1,Sample
+East,KeepLumber,310.0,5,8,83,0,70,0,0,0,0,20157,152,4,0,0,0,1,Sample
+East,KeepLumber,320.0,5,8,88,0,86,0,0,0,0,20358,160,4,0,0,0,1,Sample
+East,KeepLumber,330.0,5,8,86,0,94,0,0,0,0,20522,160,4,0,0,0,1,Sample
+East,KeepLumber,340.0,5,8,91,0,110,0,0,0,0,20802,168,4,0,0,0,1,Sample
+East,KeepLumber,350.0,5,8,89,0,118,0,0,0,0,20873,168,4,0,0,0,1,Sample
+East,KeepLumber,360.0,5,8,94,0,134,0,0,0,0,20886,176,4,0,0,0,1,Sample
+East,KeepLumber,370.0,5,8,92,0,2,140,0,0,0,20886,176,4,0,0,0,1,Sample
+East,KeepLumber,380.0,5,8,97,0,18,140,0,0,0,20912,184,4,0,0,0,1,Sample
+East,KeepLumber,390.0,5,8,95,0,26,140,0,0,0,21272,184,4,0,0,0,1,Sample
+East,KeepLumber,398.2,5,8,93,0,42,140,0,0,0,22270,184,4,0,0,0,1,Deferred Refugees
+East,KeepLumber,400.0,5,8,92,0,42,140,0,0,0,22373,184,4,0,0,0,1,Sample
+East,KeepLumber,410.0,5,8,98,0,58,140,0,0,0,23134,192,4,0,0,0,1,Sample
+East,KeepLumber,418.9,5,8,96,0,66,0,0,0,0,23834,192,5,0,0,0,1,Completed TrainingGrounds
+East,KeepLumber,419.0,5,8,96,0,66,0,0,0,0,23834,192,5,0,0,0,1,"Placed Watchtower at 129, 87"
+East,KeepLumber,420.0,5,8,95,0,66,0,0,0,0,23834,192,5,0,0,0,1,Sample
+East,KeepLumber,430.0,5,8,101,0,74,0,0,0,0,24146,200,5,0,0,0,1,Sample
+East,KeepLumber,440.0,5,8,98,0,90,0,0,0,0,24167,200,5,0,0,0,1,Sample
+East,KeepLumber,450.0,5,8,104,0,11,95,0,0,0,24232,208,5,0,0,0,1,Sample
+East,KeepLumber,460.0,5,8,101,0,19,95,0,0,0,24299,208,5,0,0,0,1,Sample
+East,KeepLumber,470.0,5,8,107,0,35,95,0,0,0,24343,216,5,0,0,0,1,Sample
+East,KeepLumber,476.8,5,8,105,0,43,0,0,0,0,24395,216,6,0,0,0,1,Completed Watchtower
+East,KeepLumber,480.0,5,8,104,0,43,0,0,0,0,24397,216,6,0,0,0,1,Sample
+East,KeepLumber,490.0,5,8,102,0,59,0,0,0,0,24528,216,6,0,0,0,1,Sample
+East,KeepLumber,500.0,5,8,107,0,67,0,0,0,0,24665,224,6,0,0,0,1,Sample
+East,KeepLumber,510.0,5,8,105,0,83,0,0,0,0,24715,224,6,0,0,0,1,Sample
+East,KeepLumber,520.0,5,8,110,0,91,0,0,0,0,24868,232,6,0,0,0,1,Sample
+East,KeepLumber,530.0,5,8,108,0,107,0,0,0,0,24880,232,6,0,0,0,1,Sample
+East,KeepLumber,540.0,5,8,113,0,115,0,0,0,0,24976,240,6,0,0,0,1,Sample
+East,KeepLumber,550.0,5,8,111,0,131,0,0,0,0,25035,240,6,0,0,0,1,Sample
+East,KeepLumber,560.0,5,8,108,0,139,0,0,0,0,25052,240,6,0,0,0,1,Sample
+East,KeepLumber,570.0,5,8,114,0,155,0,0,0,0,25052,248,6,0,0,0,1,Sample
+East,KeepLumber,580.0,5,8,111,0,163,0,0,0,0,25059,248,6,0,0,0,1,Sample
+East,KeepLumber,590.0,5,8,117,0,179,0,0,0,0,25059,256,6,0,0,0,1,Sample
+East,KeepLumber,600.0,5,8,114,0,187,0,0,0,0,25095,256,6,0,0,0,1,Sample
+East,KeepLumber,600.0,5,8,114,0,187,0,0,0,0,25095,256,6,0,0,0,1,Finish. Need 40 more gold. Keep Needs 173 more wood

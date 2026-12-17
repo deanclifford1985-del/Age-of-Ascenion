@@ -1,0 +1,7 @@
+bank,case,founding_to_arrival_s,from_arrival_to_course_s,from_arrival_to_soldier_s,military_s,worker_wood,all_wood_delivered,wood_left,held,spent_since_arrival,food_left,additional_shortage,xp,chopping,award,total,estimate_before,refreshed,replay
+West,Immediate,472.7,3.6,46.8,373.2,0,296,291,0,40,148,0,0,0,0/0/0/0/0/0,0,Unavailable,0,identical
+West,Lumber300,472.7,300.0,348.9,71.1,204,480,475,0,40,148,0,408,31,4/2/1/0/0/0,7,42 wood/min,0,identical
+West,KeepWorking,472.7,NA,NA,0.0,282,556,591,0,0,148,0,564,40,NA,0,Unavailable,0,identical
+East,Immediate,474.2,0.0,42.8,377.2,0,256,202,0,160,84,0,0,0,0/0/0/0/0/0,0,Unavailable,0,identical
+East,Lumber300,474.2,300.0,349.4,70.6,178,426,372,0,160,84,0,356,27,3/2/1/0/0/0,6,34 wood/min,0,identical
+East,KeepWorking,474.2,NA,NA,0.0,242,490,476,0,120,84,0,484,35,NA,0,Unavailable,0,identical

@@ -1,0 +1,37 @@
+PASS   East-Balanced-10 measured scenario
+PASS   East-Balanced-10 UI load at exact measured tick
+PASS   East-Balanced-10 worker identity and Scout service
+PASS   East-Balanced-10 identical 150-tick continuation
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   East-Aggressive-10 measured scenario
+PASS   East-Aggressive-10 UI load at exact measured tick
+PASS   East-Aggressive-10 worker identity and Scout service
+PASS   East-Aggressive-10 veteran cannot collect twice
+PASS   East-Aggressive-10 identical 150-tick continuation
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   East-Conservative-10 measured scenario
+PASS   East-Conservative-10 UI load at exact measured tick
+PASS   East-Conservative-10 worker identity and Scout service
+PASS   East-Conservative-10 identical 150-tick continuation
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   East-Balanced-20 measured scenario
+PASS   East-Balanced-20 UI load at exact measured tick
+PASS   East-Balanced-20 worker identity and Scout service
+PASS   East-Balanced-20 identical 150-tick continuation
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   East-Aggressive-20 measured scenario
+PASS   East-Aggressive-20 UI load at exact measured tick
+PASS   East-Aggressive-20 worker identity and Scout service
+PASS   East-Aggressive-20 identical 150-tick continuation
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   East-Conservative-20 measured scenario
+PASS   East-Conservative-20 UI load at exact measured tick
+PASS   East-Conservative-20 worker identity and Scout service
+PASS   East-Conservative-20 identical 150-tick continuation
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
