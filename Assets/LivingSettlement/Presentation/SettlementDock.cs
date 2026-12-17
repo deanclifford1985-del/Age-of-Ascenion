@@ -209,7 +209,7 @@ namespace Ascension
             hud.Button("Log",R(x+147,hudList.yMax-46,136,35),"Activity log");
         }
 
-        string DisplayedRole(Person p)=>residents.TryGetValue(p.Id,out var view)?view.role:p.Role.ToString();
+        string DisplayedRole(Person p)=>residents.TryGetValue(p.Id,out var view)?view.role:Career.Profession(p.Role);
 
         void DockUI()
         {
@@ -283,12 +283,12 @@ namespace Ascension
 
             bool miner=p.Role==Job.Miner && !p.Enrolled;
             float step=miner?59:78;
-            for(int i=0;i<8;i++)
+            for(int i=0;i<=Trades.Length;i++)
             {
                 bool course=i==Trades.Length;
                 Job role=course?Job.Idle:Trades[i];
                 string key=course?"Training":"Role/"+(int)role;
-                var r=R(x+578+(i%4)*97.5f,y+12+(i/4)*step,94,step-4);
+                var r=R(x+578+(i%4)*97.5f,y+12+(i/4)*step,course?191.5f:94,step-4);
                 bool assigned=course?p.Enrolled || p.Military:p.Role==role && !p.Enrolled;
                 bool enabled=!b.commanding;
                 bool over=hud.Hot(key,r,enabled);
@@ -297,7 +297,7 @@ namespace Ascension
                 var image=R(r.center.x-size*.5f,r.y+4,size,size);
                 if(course)hud.Badge(image,"Leadership",assigned?Night:Brass);
                 else TradeIcon(image,role,assigned?Night:Brass);
-                hud.Text(R(r.x+2,r.yMax-27,r.width-4,25),course?"Training":role.ToString(),16,assigned?Night:Ivory,true,Center);
+                hud.Text(R(r.x+2,r.yMax-27,r.width-4,25),course?"Training":Career.Profession(role),16,assigned?Night:Ivory,true,Center);
                 if(assigned)hud.Outline(R(r.x+1,r.y+1,r.width-2,r.height-2),Amber,2);
                 if(over && course)hud.tip="Melee or ranged service. Check facilities, cost and progress.";
                 hud.Focus(key,r);

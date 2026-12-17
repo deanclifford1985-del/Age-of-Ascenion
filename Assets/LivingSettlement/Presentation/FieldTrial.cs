@@ -45,7 +45,7 @@ namespace Ascension
         }
         void AssignCrew()
         {
-            var roles=new[]{Job.Lumber,Job.Lumber,Job.Gatherer,Job.Builder,Job.Scout};
+            var roles=new[]{Job.Lumber,Job.Lumber,Job.Harvester,Job.Builder,Job.Scout};
             AssertTrial(Village.people.Count==5&&Village.stores.Count==1&&Village.people.TrueForAll(p=>p.Role==Job.Idle),"opening");
             foreach(var p in Village.people)
             {

@@ -44,7 +44,7 @@ namespace Ascension.Settlers
             var c = s.Find(3);
             Assign(s, 1, Job.Lumber);
             Assign(s, 2, Job.Lumber);
-            Assign(s, 3, Job.Gatherer);
+            Assign(s, 3, Job.Harvester);
             Run(s, 3);
             Check(a.ticket >= 0 && b.ticket >= 0 && a.ticket != b.ticket && s.jobs[a.ticket].access != s.jobs[b.ticket].access
                 && m.tiles[s.jobs[a.ticket].cell] == 1 && s.jobs[c.ticket].type == SiteType.Berries && s.fruitCells.Contains(s.jobs[c.ticket].cell)
@@ -58,10 +58,10 @@ namespace Ascension.Settlers
             int batch = a.load;
             Check(wood.remaining == supply - batch && a.bio.xp == 0 && a.lifetimeWood == 0 && wood.owner != 1,
                 "Cutting debits a real node but pays no XP or wood");
-            Assign(s, 1, Job.Gatherer);
+            Assign(s, 1, Job.Harvester);
             Assign(s, 1, Job.Idle);
             Until(s, () => a.work == Work.Idle);
-            Check(a.bio.training[(int)Job.Lumber] == batch*2 && a.bio.training[(int)Job.Gatherer] == 0
+            Check(a.bio.training[(int)Job.Lumber] == batch*2 && a.bio.FoodCredit == 0
                 && a.lifetimeWood == batch && a.cell == s.HomeDoor && a.trips == 1,
                 "Actual mid-haul role changes pay the contributing trade once");
             Until(s, () => c.trips >= 2 && b.trips >= 2);
@@ -69,7 +69,7 @@ namespace Ascension.Settlers
                 && c.bio.xp == c.lifetimeFood * 2 && b.bio.xp == b.lifetimeWood * 2 && s.haulSteps > 0,
                 "Stock reconciles with physical deliveries of wood and berries");
             Run(s, 2700);
-            Check(s.foodDelivered == s.jobs.Where(t=>t.type==SiteType.Berries).Sum(t=>s.InitialYield(t.type,t.cell)) && c.load == 0 && c.work == Work.Waiting && c.blocked.StartsWith("Known berries exhausted")
+            Check(s.foodDelivered == s.jobs.Where(t=>t.type==SiteType.Berries).Sum(t=>s.InitialYield(t.type,t.cell)) && c.load == 0 && c.work == Work.Waiting && c.blocked.StartsWith("Known food exhausted")
                 && s.jobs.Any(t => t.type == SiteType.Tree && t.complete && s.KnownWalkable(t.cell))
                 && b.bio.strength > 55 && c.bio.wisdom > 57, "Finite harvest, exhausted jobs, felled paths and attribute gains");
             s = Settlement.Start(m);

@@ -6,7 +6,7 @@ using static AgeOfAscension.Progression.HeroOffers;
 namespace Ascension.Settlers
 {
     // Values are persisted in saved matches. Keep the numeric values stable across careers and saved matches.
-    public enum Job { Idle, Lumber, Gatherer, Builder, Scout, Farmer, Fisher, Miner, Melee, Archer, Caster, Centaur }
+    public enum Job { Idle, Lumber, Gatherer, Builder, Scout, Farmer, Fisher, Miner, Melee, Archer, Caster, Centaur, Harvester, Hunter }
     public enum Nation { Crown, Grove }
     public enum Hero { None, Mira, Michael, Elara, Orin, Thorn, Ilyon }
     public enum Deed { Discovery, Hold, Interrupt, Escort, ProtectGrove, Save, Objective }
@@ -20,14 +20,14 @@ namespace Ascension.Settlers
     }
 
     [Serializable]
-    public sealed class Career
+    public sealed partial class Career
     {
         public int id, potential, xp, strength, agility, wisdom, intelligence, leadership, constitution,
             dexterity, willpower, loyalty = 75, stars, scoutRemainder;
         public string name;
         public Nation nation;
         public Job job;
-        public int[] training = new int[12];
+        public int[] training = new int[TradeCount];
         public List<string> names = new List<string>();
         public List<string> deeds = new List<string>();
         public List<Job> history = new List<Job>();
@@ -41,6 +41,9 @@ namespace Ascension.Settlers
         public int LevelXp => xp%XpPerLevel;
         public int Skill(Job role) => Min(100, training[(int)role] / 8);
         public int SkillNow => Skill(job);
+        // Hero thresholds still use earned practice, including historical
+        // grants. Natural aptitude cannot unlock a promotion.
+        public int EligibilitySkill => job==Job.Harvester?Max(SkillNow,BestFoodPractice):SkillNow;
         public string DisplayName => title == Hero.None ? name : Council.Name(title);
         public int Capacity => commanding ? Seats[stars] : 0;
         static readonly int[] Seats = { 0, 8, 16, 24, 36 };
@@ -85,10 +88,10 @@ namespace Ascension.Settlers
 
         public void Contribute(Job trade, int amount, Council council)
         {
-            if (dead || trade == Job.Idle || amount <= 0) return;
+            // Food credit must identify a method so a delivery can never be counted twice.
+            if (dead || trade is Job.Idle or Job.Harvester || (uint)trade>=TradeCount || amount <= 0) return;
             int originalLevel = Level;
-            int prior = training[(int)trade];
-            training[(int)trade] += amount;
+            int prior = CreditPractice(trade,amount);
             xp += amount;
             int gain = (prior + amount) / 54 - prior / 54;
             switch (trade)
@@ -99,6 +102,7 @@ namespace Ascension.Settlers
                 case Job.Scout:    intelligence += gain; break;
                 case Job.Farmer:   wisdom += gain; constitution += gain; break;
                 case Job.Fisher:   dexterity += gain; wisdom += gain; break;
+                case Job.Hunter:   agility += gain; dexterity += gain; break;
                 case Job.Miner:    strength += gain; constitution += gain; break;
             }
             strength = Min(strength, 100);
@@ -172,7 +176,7 @@ namespace Ascension.Settlers
                 Hero.Elara => p.constitution, Hero.Michael => p.leadership, Hero.Orin => p.wisdom,
                 Hero.Ilyon => p.intelligence, _ => p.agility
             };
-            return ChanceBasisPoints(legendary, luck, development, p.SkillNow, p.potential, a, b,
+            return ChanceBasisPoints(legendary, luck, development, p.EligibilitySkill, p.potential, a, b,
                 ranked ? 0 : legendary ? p.legendaryFailures : p.epicFailures);
         }
 
@@ -185,13 +189,13 @@ namespace Ascension.Settlers
             if (identities.Contains(h)) return "Already appeared this match";
             if (slots[index] != 0 || pendingFor[index] != 0 || ranked && offered[index]) return "Slot taken";
             bool legend = Legendary(h);
-            if (!MeetsTraining(legend, threshold > 0 ? threshold : p.Level, p.SkillNow, p.potential))
+            if (!MeetsTraining(legend, threshold > 0 ? threshold : p.Level, p.EligibilitySkill, p.potential))
                 return legend ? "Needs Lv 10, skill 60, potential 55" : "Needs Lv 5, skill 35, potential 30";
             switch (h)
             {
                 case Hero.Mira:
-                    if (p.job != Job.Scout && p.job != Job.Gatherer && p.job != Job.Builder && p.job != Job.Fisher)
-                        return "Scout, gather, build or fish";
+                    if (p.job != Job.Scout && p.job != Job.Harvester && p.job != Job.Builder)
+                        return "Scout, harvest or build";
                     if (p.Count(Deed.Discovery) < 3) return "Resolve three discovery types";
                     break;
                 case Hero.Michael:

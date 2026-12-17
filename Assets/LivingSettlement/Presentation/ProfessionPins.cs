@@ -76,7 +76,7 @@ namespace Ascension.Settlers
         {
             int tool=job switch
             {
-                Job.Lumber=>1,Job.Gatherer=>2,Job.Builder=>3,Job.Scout=>4,
+                Job.Lumber=>1,Job.Harvester or Job.Gatherer=>2,Job.Builder=>3,Job.Scout=>4,
                 Job.Melee=>5,Job.Archer=>6,Job.Caster=>7,Job.Farmer=>8,Job.Miner=>9,_=>0
             };
             int slot=tool+(selected?10:0);

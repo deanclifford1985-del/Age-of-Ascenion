@@ -91,15 +91,15 @@ namespace Ascension
             detailedBerries.Clear();
             foreach(var site in w.sites)
             {
-                if(site.k is not ("Stone" or "Gold"))continue;
+                if(site.k is not ("Stone" or "Gold" or "Deer" or "Fish"))continue;
                 int id=w.Site(site);
-                if(Village.Node(id)?.complete!=false)continue;
+                if(Village.Node(id)?.complete!=false || Village.Node(id).availableTick>Village.ticks)continue;
                 draw.anchor=new Vector2(site.x,site.z);
                 BuildSite(site);
             }
             foreach(int id in Village.fruitCells)
             {
-                if(Village.Node(id)?.complete!=false)continue;
+                if(Village.Node(id)?.complete!=false || Village.Node(id).availableTick>Village.ticks)continue;
                 if(near&&Village.fog[id]==255)
                 {
                     detailedBerries.Add(id);

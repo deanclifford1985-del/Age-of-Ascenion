@@ -122,7 +122,7 @@ namespace Ascension.Settlers
             return null;
         }
 
-        public static bool Civilian(Job trade) => (uint)trade <= (uint)Job.Farmer || trade==Job.Miner;
+        public static bool Civilian(Job trade) => trade is Job.Idle or Job.Harvester or Job.Lumber or Job.Builder or Job.Scout or Job.Miner;
 
         // Assign responsibilities here. Only ScoutOrders.Mark accepts a survey objective.
         public bool Issue(int id, CivilianOrder order, Job role = Job.Idle)

@@ -95,8 +95,8 @@ namespace Ascension.Settlers
                 && loaded.Find(1).bio.xp == before + 24, "Saved chest choice spends one decision and pays one discovery");
             Until(loaded, () => loaded.Find(1).work == Work.Exploring);
             Check(loaded.Find(1).Next >= 0 && loaded.choices.Count == 0, "Scout automatically resumes after a decision");
-            Assign(s, 1, Job.Gatherer);
-            Check(s.Resolve(choice.site,0) && s.gold == 50 && s.Find(1).Role == Job.Gatherer && s.discoveries.Count == 1,
+            Assign(s, 1, Job.Harvester);
+            Check(s.Resolve(choice.site,0) && s.gold == 50 && s.Find(1).Role == Job.Harvester && s.discoveries.Count == 1,
                 "Role change preserves unresolved discoveries and credits their author");
             s = Beside("Crypt");
             Check(s.choices.Count == 0 && s.guarded.Count == 1 && !s.farSight && !s.swiftStep, "Guarded crypt offers no reward without a key");

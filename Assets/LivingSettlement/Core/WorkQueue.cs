@@ -15,6 +15,7 @@ namespace Ascension.Settlers
         public SiteType type;
         public AccessReport lastAccess;
         public Facility facility;
+        public int attempts, availableTick;
         public int farm, ripeTick; // Crop links to project ID + 1, zero means no planting.
         public int id, cell, access = -1, owner, remaining, paid;
         public bool cancelled, complete, clearing;
@@ -57,6 +58,7 @@ namespace Ascension.Settlers
         public Job cargoTrade;
         public Mining priority;
         public int lifetimeStone, lifetimeGold, liftedTick;
+        public Job lastFoodMethod;
         public bool reconsider;
         public int load, batch, lastPaid, carriedSteps, lifetimeWood, lifetimeFood, trips;
         public List<int> route = new List<int>();
@@ -97,7 +99,7 @@ namespace Ascension.Settlers
         public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false,
             PlaytestSettings settings=null,bool practice=false)
         {
-            var s = new Settlement { seed = map.seed, expansion=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
+            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
             s.practice=practice;
             s.food=s.openingSupply=s.rules.openingFood;
             if (wagon)
@@ -364,7 +366,8 @@ namespace Ascension.Settlers
             p.cargo = goods;
             p.liftedTick=ticks;
             p.cargoTrade=goods==Goods.Wood?Job.Lumber:goods!=Goods.Food?Job.Miner:
-                p.Role==Job.Farmer?Job.Farmer:Job.Gatherer;
+                p.ticket>=0?Method(jobs[p.ticket].type):Job.Gatherer;
+            if(goods==Goods.Food)p.lastFoodMethod=p.cargoTrade;
             p.load = quantity;
             p.carriedSteps = 0;
             p.batch++;
@@ -542,9 +545,8 @@ namespace Ascension.Settlers
             switch (p.Role)
             {
                 case Job.Lumber:
-                case Job.Miner:
-                case Job.Gatherer: PlanWorker(p); break;
-                case Job.Farmer: PlanFarmer(p); break;
+                case Job.Miner: PlanWorker(p); break;
+                case Job.Harvester: PlanFood(p); break;
                 case Job.Builder: PlanBuilder(p); break;
                 case Job.Scout: PlanScout(p); break;
             }
@@ -595,8 +597,7 @@ namespace Ascension.Settlers
         {
             string reason=p.blocked;
             if (p.work!=Work.Waiting || p.Enrolled || p.load>0 || string.IsNullOrEmpty(reason)) return reason;
-            if (p.Role==Job.Farmer && (reason.StartsWith("Growing",StringComparison.Ordinal) ||
-                reason=="All fields in use" || reason=="Needs a completed Farm")) return FieldWait();
+            if (p.Role==Job.Harvester && reason.StartsWith("Growing",StringComparison.Ordinal)) return FieldWait();
             if (p.Role!=Job.Builder || !(reason.StartsWith("Need ",StringComparison.Ordinal) ||
                 reason.StartsWith("Clearing  ·",StringComparison.Ordinal) ||
                 reason.StartsWith("Needs Lumber  ·",StringComparison.Ordinal) ||
@@ -628,16 +629,15 @@ namespace Ascension.Settlers
             Work.Drilling => "Training "+p.course+"   "+p.drillTicks*100/TrainingTicks+"%",
             Work.Ready => "On reserve duty",
             Work.Planning when p.Role == Job.Lumber => "Searching for timber",
-            Work.Planning when p.Role == Job.Gatherer => "Searching for berries",
+            Work.Planning when p.Role == Job.Harvester => "Comparing food sources",
             Work.Planning when p.Role==Job.Miner => "Looking for deposits",
-            Work.Planning when p.Role==Job.Farmer => "Checking fields",
             Work.Planning => "Considering next task",
             Work.Waiting => WaitReason(p),
             Work.Approach when p.Role == Job.Builder => "Walking to blueprint",
-            Work.Approach when p.Role==Job.Farmer => "Walking to field",
+            Work.Approach when p.Role==Job.Harvester => FoodAction(jobs[p.ticket],true),
             Work.Approach when p.Role==Job.Miner => "Walking to "+jobs[p.ticket].type,
             Work.Approach => p.Role == Job.Lumber ? "Walking to timber" : "Walking to berries",
-            Work.Harvesting when p.Role==Job.Farmer => jobs[p.ticket].ripeTick==0?"Planting":"Harvesting grain",
+            Work.Harvesting when p.Role==Job.Harvester => FoodAction(jobs[p.ticket],false),
             Work.Harvesting when p.Role==Job.Miner => "Mining "+jobs[p.ticket].type,
             Work.Harvesting => p.Role == Job.Lumber ? "Cutting timber" : "Gathering berries",
             Work.Hauling => $"Delivering {p.load} {p.cargo} to " + (stores.Find(d=>d.id==p.store)?.Name??"storage"),

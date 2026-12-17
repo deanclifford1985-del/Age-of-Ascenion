@@ -122,7 +122,7 @@ namespace Ascension.Settlers
             var four=s.Find(4);var five=s.Find(5);
             int opening=s.discovered;
             LumberCrew(s,false);
-            Assign(s,3,Job.Gatherer);
+            Assign(s,3,Job.Harvester);
             if(mode!=0)Assign(s,4,Job.Scout);
             if(mode!=1)Assign(s,5,Job.Scout);
             if(mode==3)five.bio.training[(int)Job.Scout]=600;

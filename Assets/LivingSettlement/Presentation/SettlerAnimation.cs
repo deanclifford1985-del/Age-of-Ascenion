@@ -18,7 +18,7 @@ namespace Ascension
             int skill=p.Skill;
             if(p.Role==Job.Idle)
             {
-                for(int n=1;n<Wardrobe.Length;n++)skill=Max(skill,p.bio.Skill((Job)n));
+                foreach(var trade in Trades)skill=Max(skill,p.bio.Skill(trade));
             }
             return skill>=75?4:skill>=50?3:skill>=25?2:1;
         }
@@ -31,7 +31,7 @@ namespace Ascension
             public Rect label;
             public Performer actor;
             public int previousTick=-1, shownRank;
-            public Job dressed;
+            public Job dressed,equipment;
             public Vector3 before,last,stance;
             public bool positioned;
             public float lastTime=-1,phase,poseDue,receiving=-1;
@@ -58,12 +58,24 @@ namespace Ascension
                 }
         }
 
+        Job Equipment(Person p)
+        {
+            if(p.work==Work.Drilling)return p.course;
+            if(p.Role!=Job.Harvester)return p.Role;
+            Job method=p.load>0?p.cargoTrade:p.ticket>=0?Settlement.Method(Village.jobs[p.ticket].type):p.lastFoodMethod;
+            return method switch
+            {
+                Job.Fisher or Job.Farmer=>method,Job.Hunter=>Job.Scout,_=>Job.Gatherer
+            };
+        }
+
         void FitRole(Person p,PersonView view)
         {
             var trade=p.work==Work.Drilling?p.course:p.Role;
             int tier=trade==p.Role?VisualRank(p):Clamp(1+p.bio.Skill(trade)/25,1,4);
             bool grove=p.bio.nation==Nation.Grove;
-            string gear=trade switch
+            view.equipment=Equipment(p);
+            string gear=view.equipment switch
             {
                 Job.Melee=>grove?"Wood Elf Warrior":"Swordsman",
                 Job.Archer=>grove?"Dryad":"Longbowman",
@@ -71,14 +83,14 @@ namespace Ascension
                 Job.Centaur=>"Centaur",
                 Job.Idle when grove=>"Grove Tender",
                 Job.Scout when grove=>"Sprite",
-                _=>(uint)trade<Wardrobe.Length?Wardrobe[(int)trade]:Wardrobe[0]
+                _=>(uint)view.equipment<Wardrobe.Length?Wardrobe[(int)view.equipment]:Wardrobe[0]
             };
             // Extra residents reuse an existing look until recruitment art is
             // approved. Identity, selection and all subscriptions use p.Id.
             int look=1+(p.Id-1)%5;
             var costume=new Costume(gear,tier,look,grove);
             view.dressed=trade;
-            view.role=p.work==Work.Drilling?"Training":p.Role.ToString();
+            view.role=p.work==Work.Drilling?"Training":Career.Profession(p.Role);
             view.shownRank=tier;
             if(view.actor==null)
             {
@@ -96,7 +108,7 @@ namespace Ascension
         void PoseResident(PersonView u,Person p,float size)
         {
             bool drill=p.work==Work.Drilling;
-            if((drill?p.course:p.Role)!=u.dressed || !drill && (VisualRank(p)!=u.shownRank||u.role=="Training"))FitRole(p,u);
+            if((drill?p.course:p.Role)!=u.dressed || Equipment(p)!=u.equipment || !drill && (VisualRank(p)!=u.shownRank||u.role=="Training"))FitRole(p,u);
             float now=living.PresentationClock;
             bool fresh=!u.positioned||now<u.lastTime;
             float dt=fresh?0:Min(.25f,now-u.lastTime);

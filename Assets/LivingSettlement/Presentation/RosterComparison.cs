@@ -122,12 +122,12 @@ namespace Ascension
                 bool skill=id==TradePicker;
                 var active=skill?roster.trade:roster.role;
                 Option(skill?"Current role":"All roles",!active.HasValue,-1);
-                for(int i=skill?1:0;i<12;i++)
+                for(int i=skill?1:0;i<Career.TradeCount;i++)
                 {
                     var job=(Job)i;
-                    if(!Settlement.Civilian(job) && !Village.people.Exists(p=>p.Role==job ||
+                    if(!Settlement.Civilian(job) && !(skill && Career.FoodMethod(job)) && !Village.people.Exists(p=>p.Role==job ||
                         skill && (p.bio.training[i]>0 || p.bio.history.Contains(job))))continue;
-                    Option(job.ToString(),job==active,i);
+                    Option(skill?Career.SkillLabel(job):Career.Profession(job),job==active,i);
                 }
             }
             else if(id==(int)Column.Eligibility)

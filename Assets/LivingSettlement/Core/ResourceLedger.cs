@@ -86,6 +86,7 @@ namespace Ascension.Settlers
         {
             SiteType.Tree=>originalTerrain?56+(cell*73%5)*8:rules.treeWood,
             SiteType.Berries=>originalTerrain?128:rules.bushFood, SiteType.Stone=>rules.stoneYield, SiteType.Gold=>rules.goldYield,
+            SiteType.Fish=>rules.fishFood, SiteType.Deer=>rules.deerFood,
             _=>1
         };
 
@@ -93,14 +94,14 @@ namespace Ascension.Settlers
         {
             if(nodeAt.ContainsKey(cell))return;
             Enqueue(kind,cell,InitialYield(kind,cell));
-            if(kind==SiteType.Berries || kind==SiteType.Gold || kind==SiteType.Stone)visualRevision++;
+            if(kind!=SiteType.Tree)visualRevision++;
             WakeWorkers();
         }
 
         void WakeWorkers()
         {
             foreach(var p in people)
-                if(p.work==Work.Waiting && (p.load>0 || p.Role is Job.Lumber or Job.Gatherer or Job.Miner or Job.Farmer))
+                if(p.work==Work.Waiting && (p.load>0 || p.Role is Job.Lumber or Job.Harvester or Job.Miner))
                     p.due=clock;
         }
 
@@ -148,8 +149,7 @@ namespace Ascension.Settlers
         {
             if((uint)cell>=fog.Length || fog[cell]==0 || Node(cell) is not Ticket t)return "";
             string source=t.type switch { SiteType.Tree=>"Timber",SiteType.Fish=>"Fish shoal",_=>t.type.ToString() };
-            string amount=t.type is SiteType.Deer or SiteType.Fish?"Recorded only":
-                t.complete?"Depleted":t.remaining+" remaining";
+            string amount=t.complete?"Depleted":t.availableTick>ticks?"Herd scattered":t.remaining+" remaining";
             string prefix=fog[cell]==255?"":"Last seen  ·  ";
             string state=t.owner>0?"  ·  "+Find(t.owner).bio.name:
                 t.lastAccess==AccessReport.Blocked?"  ·  No known approach":"";

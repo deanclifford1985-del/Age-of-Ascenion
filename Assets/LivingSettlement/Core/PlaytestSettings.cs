@@ -10,6 +10,9 @@ namespace Ascension.Settlers
     {
         public int campCapacity=5, cottageCapacity=3;
         public int openingFood=8, foodPerMinute=3, welcomePerPerson=12, coverageSeconds=60;
+        public int fishFood=144, deerFood=64, escapeEvery=5;
+        public int fishSeconds=8, huntSeconds=9;
+        public bool noFishingTackle, noHuntingKit;
         public int treeWood=24, bushFood=48, stoneYield=144, goldYield=96;
         public int granaryWood=60, excavationWood=90, farmWood=120, cottageWood=80;
         public int groundsWood=140, rangeWood=140, traineeWood=40, trainingSeconds=40;
@@ -20,10 +23,10 @@ namespace Ascension.Settlers
         {
             foreach(int value in new[]{campCapacity,cottageCapacity,treeWood,bushFood,stoneYield,goldYield,
                 granaryWood,excavationWood,farmWood,cottageWood,groundsWood,rangeWood,
-                trainingSeconds,plantingSeconds,growingSeconds,cropFood})
+                trainingSeconds,plantingSeconds,growingSeconds,cropFood,fishFood,deerFood,fishSeconds,huntSeconds})
                 if(value<1||value>10000)throw new InvalidDataException("Expected positive trial settings up to 10000");
             foreach(int value in new[]{openingFood,foodPerMinute,welcomePerPerson,coverageSeconds,traineeWood,
-                cottagesForGrounds,cottagesForRange,shedsForRange})
+                cottagesForGrounds,cottagesForRange,shedsForRange,escapeEvery})
                 if(value<0||value>10000)throw new InvalidDataException("Expected non-negative trial settings up to 10000");
             if(farmFertility<0||farmFertility>100)throw new InvalidDataException("Fertility is a percentage");
             return (PlaytestSettings)MemberwiseClone();
@@ -34,6 +37,19 @@ namespace Ascension.Settlers
     {
         public PlaytestSettings rules;
         public bool originalTerrain;
+        public int foodSchema;
+
+        void MigrateFood()
+        {
+            if(foodSchema==1)return;
+            if(foodSchema!=0)throw new InvalidDataException("Unsupported food ledger");
+            foreach(var p in people)p.bio.UnifyFood();
+            // Until V4 an observed shoal or herd was a one-bit record.
+            // It could never be harvested by a worker.
+            foreach(var job in jobs)if(job.type is SiteType.Fish or SiteType.Deer && !job.complete)
+                job.remaining=InitialYield(job.type,job.cell);
+            foodSchema=1;
+        }
 
         void RestoreSettings()
         {
@@ -50,7 +66,20 @@ namespace Ascension.Settlers
                     }
             }
             else if(expansion!=1 || rules==null)throw new InvalidDataException("Unsupported settlement settings");
-            else rules=rules.CheckedCopy();
+            else
+            {
+                if(foodSchema==0)
+                {
+                    // JsonUtility initializes absent fields as zero.
+                    var defaults=new PlaytestSettings();
+                    rules.fishFood=defaults.fishFood;
+                    rules.deerFood=defaults.deerFood;
+                    rules.fishSeconds=defaults.fishSeconds;
+                    rules.huntSeconds=defaults.huntSeconds;
+                    rules.escapeEvery=defaults.escapeEvery;
+                }
+                rules=rules.CheckedCopy();
+            }
         }
     }
 }

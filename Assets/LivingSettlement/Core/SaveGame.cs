@@ -36,12 +36,13 @@ namespace Ascension.Settlers
         {
             if (string.IsNullOrWhiteSpace(json)) throw new InvalidDataException("Empty settlement file");
             var s = ReadJson<Settlement>(json);
-            if (s?.version == DiskVersion || s?.version==2) s = Expand(world, ReadJson<DiskSave>(json));
+            if (s?.version == DiskVersion || s?.version==3 || s?.version==2) s = Expand(world, ReadJson<DiskSave>(json));
             if (s == null || s.version != Version || s.founded == s.wagon || s.seed != world.seed
                 || s.stores == null || s.stores.Count == 0 || s.stores[0].cell != world.StartCell(s.east))
                 throw new InvalidDataException("This save is not a matching Crownmere settlement");
             s.RestoreSettings();
             s.MigrateRoster();
+            s.MigrateFood();
             s.Bind(world);
             s.EnrolLegacyHouseholds();
             s.Validate();
@@ -71,7 +72,7 @@ namespace Ascension.Settlers
             }
 
             Require(ticks >= 0 && people.Count >= Names.Length && stores[0].Camp && HomeDoor == Home - 2 * map.n, "founders");
-            Require(rosterVersion == RosterSchema && nextPersonId > Names.Length &&
+            Require(foodSchema==1 && rosterVersion == RosterSchema && nextPersonId > Names.Length &&
                 nextPersonId == people.Count + 1 && refugees==0 &&
                 (!wagon || people.Count == Names.Length && refugees == 0), "resident ledger");
             Require(founded != wagon && (wagon
@@ -98,7 +99,7 @@ namespace Ascension.Settlers
                 var b = p.bio;
                 Require(p.Id <= Names.Length ? p.admissionKey == 0 && !p.fromHousehold :
                     p.admissionKey > 0 && admissions.Add(p.admissionKey), "admission key");
-                Require(p.Id >= 1 && p.Id < nextPersonId && ids.Add(p.Id) && b.training.Length == 12 &&
+                Require(p.Id >= 1 && p.Id < nextPersonId && ids.Add(p.Id) && b.ValidPractice() &&
                     b.names.Count > 0 && b.history.Count > 0 && b.job == b.history[b.history.Count-1], "person");
                 Require((uint)b.stars <= 4 && (!b.commanding || b.stars>0), "command rank");
                 Require(b.nation==nation && (Civilian(b.job) || ValidCourse(b.job)),
@@ -124,7 +125,7 @@ namespace Ascension.Settlers
                     && p.trips == p.lastPaid && (p.load == 0 ? p.cargo == Goods.None && p.cargoTrade==Job.Idle :
                         p.liftedTick>=0 && p.liftedTick<=ticks &&
                         (p.cargo==Goods.Wood && p.cargoTrade==Job.Lumber ||
-                        p.cargo==Goods.Food && p.cargoTrade is Job.Farmer or Job.Gatherer ||
+                        p.cargo==Goods.Food && Career.FoodMethod(p.cargoTrade) ||
                         p.cargo is Goods.Stone or Goods.Gold && p.cargoTrade==Job.Miner)),
                     "consignment");
                 Require(p.ticket == -1 || (uint)p.ticket < jobs.Count && jobs[p.ticket].owner == p.Id

@@ -11,7 +11,7 @@ namespace Ascension.Settlers
 
         public float WorkSeconds(Goods goods, int amount)
         {
-            var role = goods==Goods.Wood?Job.Lumber:goods!=Goods.Food?Job.Miner:Role==Job.Farmer?Job.Farmer:Job.Gatherer;
+            var role = goods==Goods.Wood?Job.Lumber:goods!=Goods.Food?Job.Miner:Job.Harvester;
             float aptitude = goods != Goods.Food ? bio.strength : bio.wisdom;
             float rate = (role==Job.Miner?1.05f:goods == Goods.Wood ? 1.3f : 1.55f)
                 + aptitude * .012f + bio.Skill(role) * .019f;
@@ -141,6 +141,7 @@ namespace Ascension.Settlers
             p.workDone += Step;
             if (p.workDone + .0001f < p.workNeeded) return;
             if(t.type==SiteType.Crop){WorkField(p,t);return;}
+            if(t.type==SiteType.Deer && HerdEscaped(p,t))return;
             var cargo=Product(t);
             int amount=Batch(p,t);
             t.remaining -= amount;
@@ -150,6 +151,7 @@ namespace Ascension.Settlers
                 t.complete = true;
                 if (t.type == SiteType.Tree) cleared[t.cell] = true;
                 t.access=-1;
+                WakeWorkers();
                 QueueApproaches(t.cell);
                 RefreshApproaches();
                 revision++;

@@ -10,8 +10,8 @@ namespace Ascension.Settlers
     // the compact format. A corrupt current slot must surface an error.
     internal readonly struct CampaignSlot
     {
-        internal readonly string current, previous, compact;
-        internal string ReadPath => File.Exists(current)?current:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
+        internal readonly string current, previous, compact, expanded;
+        internal string ReadPath => File.Exists(current)?current:File.Exists(expanded)?expanded:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
         internal CampaignSlot(string root,bool wagon,bool training,bool? reviewEast=null)
         {
             string name=reviewEast.HasValue ? (reviewEast.Value?"Crownmere-Review-East.json":"Crownmere-Review-West.json") :
@@ -19,15 +19,16 @@ namespace Ascension.Settlers
                 wagon ? "Crownmere-Wagon.json" : "Crownmere-M1B.json";
             previous=Path.Combine(root,name);
             compact=Path.Combine(root,"Crownmere-v2",name);
-            current=Path.Combine(root,"Crownmere-v3",name);
+            expanded=Path.Combine(root,"Crownmere-v3",name);
+            current=Path.Combine(root,"Crownmere-v4",name);
         }
     }
 
     public sealed partial class Settlement
     {
-        // The third disk envelope also carries observed availability and extended jobs.
+        // V4 separates consolidated trade ledgers from earlier playtest slots.
         // Preserve version 1 simulation IDs and the original order of discovery.
-        internal const int DiskVersion = 3;
+        internal const int DiskVersion = 4;
         const int RecordBytes = 8;
 
         [Serializable]
@@ -89,7 +90,7 @@ namespace Ascension.Settlers
             var s = file.state;
             int cells = world.cost.Length;
             InvalidDataException Corrupt() => new InvalidDataException("Damaged settlement map or job list");
-            if (file.version != DiskVersion && file.version!=2 || s == null || s.version != Version || s.seed != world.seed ||
+            if (file.version != DiskVersion && file.version!=3 && file.version!=2 || s == null || s.version != Version || s.seed != world.seed ||
                 s.jobs == null || s.fog == null || s.fog.Length != 0 || string.IsNullOrEmpty(file.map) ||
                 file.map.Length > 4*((cells*(1+RecordBytes)+2)/3)) throw Corrupt();
 

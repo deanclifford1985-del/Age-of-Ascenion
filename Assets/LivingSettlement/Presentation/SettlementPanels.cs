@@ -56,7 +56,7 @@ namespace Ascension
         {
             if (p.store < 0 || p.reconsider) return null;
             Goods goods = p.load > 0 ? p.cargo : p.Role == Job.Lumber ? Goods.Wood :
-                p.Role is Job.Gatherer or Job.Farmer ? Goods.Food : p.Role==Job.Miner && p.ticket>=0?
+                p.Role==Job.Harvester ? Goods.Food : p.Role==Job.Miner && p.ticket>=0?
                 Village.jobs[p.ticket].type==SiteType.Gold?Goods.Gold:Goods.Stone:Goods.None;
             if (goods != Goods.None)
                 foreach (var store in Village.stores)

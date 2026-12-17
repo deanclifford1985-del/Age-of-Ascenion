@@ -351,7 +351,7 @@ namespace Ascension
             BuildBridges();
             foreach (var site in w.sites)
             {
-                if (living && site.k is "Berries" or "Stone" or "Gold") continue; // Depletable sites use a separate batch.
+                if (living && site.k is "Berries" or "Stone" or "Gold" or "Deer" or "Fish") continue; // Depletable sites use a separate batch.
                 draw.anchor = new Vector2(site.x,site.z);
                 BuildSite(site);
             }

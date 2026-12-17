@@ -13,7 +13,7 @@ namespace Ascension.Settlers
             var s = Settlement.Start(map);
             Opening(s);
             RequestShed(s,14,81);
-            var roles = new[] { Job.Lumber, Job.Lumber, Job.Gatherer, Job.Builder, Job.Scout };
+            var roles = new[] { Job.Lumber, Job.Lumber, Job.Harvester, Job.Builder, Job.Scout };
             int saves = 0, assignments = 0, removals = 0, placed = 1, resolved = 0;
             var rand = new Random(719);
             const int end = 12000;
@@ -55,7 +55,7 @@ namespace Ascension.Settlers
                 foreach (var t in s.jobs)
                 {
                     if (t.type == SiteType.Tree) trees += s.InitialYield(t.type,t.cell)-t.remaining;
-                    if (t.type == SiteType.Berries) fruit += s.InitialYield(t.type,t.cell)-t.remaining;
+                    if (t.type is SiteType.Berries or SiteType.Fish or SiteType.Deer) fruit += s.InitialYield(t.type,t.cell)-t.remaining;
                 }
                 foreach (var p in s.people)
                 {
@@ -64,7 +64,7 @@ namespace Ascension.Settlers
                 }
                 if (trees != s.woodDelivered || fruit != s.foodDelivered ||
                     s.people.Sum(p => p.bio.training[(int)Job.Lumber]) != 2*trees ||
-                    s.people.Sum(p => p.bio.training[(int)Job.Gatherer]) != 2*fruit)
+                    s.people.Sum(p => p.bio.FoodCredit) != 2*fruit)
                     throw new Exception("Resource ledger diverged at tick " + tick);
             }
             if (s.woodDelivered < 300 || s.foodDelivered < 100 || s.completedProjects < 2 || saves < 10)

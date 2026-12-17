@@ -21,7 +21,7 @@ namespace Ascension.Settlers
         static Goods Product(Ticket t)=>t.type switch
         {
             SiteType.Tree=>Goods.Wood, SiteType.Stone=>Goods.Stone, SiteType.Gold=>Goods.Gold,
-            SiteType.Berries or SiteType.Crop=>Goods.Food,
+            SiteType.Berries or SiteType.Crop or SiteType.Deer or SiteType.Fish=>Goods.Food,
             _=>throw new InvalidOperationException("No harvest for "+t.type)
         };
 
@@ -65,11 +65,18 @@ namespace Ascension.Settlers
                 if(next==null || crop.ripeTick<next.ripeTick)next=crop;
             }
             if(next!=null)return FieldReport(next);
-            return hasFarm?"All fields in use":"Needs a completed Farm";
+            return hasFarm?"All fields in use":"No completed Farm";
         }
 
         void AdvanceCrops()
         {
+            if(nextHerdTick>0 && nextHerdTick<=ticks)
+            {
+                nextHerdTick=0;
+                foreach(var t in jobs)if(t.availableTick>ticks && (nextHerdTick==0 || t.availableTick<nextHerdTick))nextHerdTick=t.availableTick;
+                visualRevision++;
+                WakeWorkers();
+            }
             foreach(int id in projects)
             {
                 var farm=jobs[id];
@@ -83,42 +90,8 @@ namespace Ascension.Settlers
             }
         }
 
-        void PlanFarmer(Person p)
-        {
-            Ticket chosen=null;
-            float best=float.MaxValue;
-            int total=0,inUse=0,growing=0,earliest=int.MaxValue;
-            paths.Search(this,p.cell);
-            foreach(int id in projects)
-            {
-                var farm=jobs[id];
-                if(farm.facility!=Facility.Farm || farm.cancelled || !farm.complete)continue;
-                var field=jobs[farm.farm-1];
-                total++;
-                if(field.owner!=0){inUse++;continue;}
-                if(field.ripeTick>ticks){growing++;earliest=Min(earliest,field.ripeTick);continue;}
-                if(!paths.Found(farm.access))continue;
-                if(Nearest(farm.access,Goods.Food,out int haul,p)==null)continue;
-                float certainty=p.bio.intelligence*.01f;
-                float distance=certainty*(paths.Cost(farm.access)+haul)+(1-certainty)*Taxicab(p.cell,farm.access)*11;
-                if(field.ripeTick==0)distance+=rules.growingSeconds*p.Speed;
-                if(distance>=best)continue;
-                best=distance;
-                chosen=field;
-            }
-            if(chosen==null || !Reserve(p,chosen,chosen.access))
-            {
-                if(!ClearEntrance(p))Wait(p,total==0?"Needs a completed Farm":inUse==total?"All fields in use":
-                    growing+inUse==total?"Growing  ·  "+((earliest-ticks+9)/10)+"s":"Field or store inaccessible");
-                return;
-            }
-            p.workNeeded=chosen.ripeTick==0?rules.plantingSeconds/(1+p.Skill*.008f):
-                p.WorkSeconds(Goods.Food,Batch(p,chosen));
-            Travel(p,Work.Approach,chosen.access,paths);
-        }
-
         // The crop is not inventory. A completed planting starts the growth timer.
-        // Another Farmer can bring in the harvest if the planter changed jobs.
+        // Another Harvester can bring in the harvest if the planter changed jobs.
         void WorkField(Person p,Ticket t)
         {
             if(t.ripeTick==0)

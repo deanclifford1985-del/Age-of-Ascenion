@@ -23,7 +23,7 @@ namespace Ascension.Settlers
             Until(s,()=>p.work==Work.Drilling);
             Check(p.trips==1 && p.lastPaid==first && p.load==0 && s.wood==load && s.FoodBalanced && s.foodDelivered==0 &&
                 p.bio.training[(int)Job.Lumber]==load*2 && !s.Deposit(p) && p.cell!=s.HomeDoor,
-                "A trainee delivers once, receives only the Lumber XP and clears the unloading lane");
+                $"A trainee delivers once, receives only the Lumber XP and clears the unloading lane ({p.trips}, {p.lastPaid} vs {first}, load {p.load} carry {load}, wood {s.wood}, food {s.foodDelivered}, balance {s.FoodBalanced}, XP {p.bio.training[(int)Job.Lumber]}, at {p.cell} vs {s.HomeDoor})");
             for(int i=0;i<25;i++)s.Tick();
             int left=Settlement.CourseTicks-p.drillTicks;
             Check(left>0 && left<Settlement.CourseTicks && p.Role==Job.Lumber,

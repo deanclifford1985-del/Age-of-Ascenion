@@ -29,7 +29,7 @@ namespace Ascension.Settlers
             q.minimum[(int)Column.Skill]=35;
             Check(IDs()=="2","Profession and minimum skill intersect");
             q.role=null;
-            q.trade=Job.Gatherer;
+            q.trade=Job.Harvester;
             Check(IDs()=="3","Trade filter reads the requested career");
             q.Clear();
             q.eligibility=Eligible.Command;
@@ -66,8 +66,8 @@ namespace Ascension.Settlers
             }
             Check(before==s.Snapshot(),"All 18 sort directions retain planner order, routes, hero checks and inventory");
             q.Clear();
-            Assign(s,2,Job.Gatherer);
-            q.role=Job.Gatherer;
+            Assign(s,2,Job.Harvester);
+            q.role=Job.Harvester;
             q.trade=Job.Lumber;
             q.minimum[(int)Column.Skill]=35;
             Check(IDs()=="2","Former Lumber experience is searchable after reassignment");

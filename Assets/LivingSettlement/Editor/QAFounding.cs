@@ -38,7 +38,7 @@ namespace Ascension.Settlers
                     depot.Accepts(Goods.Wood) && depot.Accepts(Goods.Food),side+" deployment opens the original door, inventory and careers intact");
                 s=Settlement.Restore(world,s.Snapshot());
                 Assign(s,2,Job.Lumber);
-                Assign(s,3,Job.Gatherer);
+                Assign(s,3,Job.Harvester);
                 Until(s,()=>s.foodDelivered>0 && s.wood>0);
                 Check(s.stores.Count==1 && s.FoodBalanced && s.wood==s.woodDelivered &&
                     s.gold==23 && !s.DeployWagon(),side+" saved camp accepts physical deliveries through the same door");

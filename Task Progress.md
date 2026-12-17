@@ -7,7 +7,7 @@
 - **Windows playtest** · [Launch guide and evidence](Review/Production/PlaytestCorrections/README.md) · [Live settlement](Review/Production/PlaytestCorrections/Gameplay/Settlement.png) · [Opening results](Review/Production/PlaytestCorrections/README.md#opening-results) · [Current controls](Docs/M1B/SYSTEMS.md)
 - **Current directive** · [Consolidated M1B at 2de1d17](Docs/M1B/PLAYTEST_CORRECTIONS.md) extends [Phase 14](#phase-14). The first playtest records retain their original rules, including the separate food jobs and family-based opening trials.
 - **Tracker mapping** · The earlier openings proposal already occupied 10.13 locally. Its outside hiring rules are retired. The approved Harvester work uses the next free row after the new Cottage task, [10.15](#task-10-15). All other assigned numbers match the consolidated directive.
-- **Presentation** · [Asset tracker](UNIT_ASSET_STATUS.md) covers 36 roles and 144 rank variants in the [gallery](Review/Production/Gallery/README.md). Seven civilian choices and two military courses are available in the normal settlement.
+- **Presentation** · [Asset tracker](UNIT_ASSET_STATUS.md) covers 36 roles and 144 rank variants in the [gallery](Review/Production/Gallery/README.md). The consolidated settlement offers Idle, five jobs and two military courses.
 - **Open review** · [1.6](#task-1-6) needs the owner’s M1A environment decision. [9.1](#task-9-1) and [9.5](#task-9-5) need independent players. [8.9](#task-8-9) needs another Windows machine.
 
 ## Phase summary
@@ -16,21 +16,21 @@
 | --- | ---: | ---: | ---: |
 | [1. M1A exploration and Crownmere](#phase-1) | 7 | 1 | 5 |
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
-| [3. M1B step 2 · Jobs and movement](#phase-3) | 5 | 0 | 1 |
+| [3. M1B step 2 · Jobs and movement](#phase-3) | 5 | 1 | 0 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
 | [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 0 | 1 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
 | [7. M1B step 6 · Roster and saves](#phase-7) | 8 | 0 | 1 |
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 6 |
-| [10. Population and settlement expansion](#phase-10) | 8 | 4 | 3 |
+| [10. Population and settlement expansion](#phase-10) | 11 | 2 | 2 |
 | [11. Art and presentation](#phase-11) | 28 | 1 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **151 tasks** | **113** | **8** | **30** |
+| **151 tasks** | **116** | **7** | **28** |
 
-**Of the 30 tasks yet to start, 21 are waiting on earlier work and 9 have no open prerequisite.**
+**Of the 28 tasks yet to start, 20 are waiting on earlier work and 8 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -82,7 +82,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 3.3 | <a name="task-3-3"></a>Track each cargo batch, check storage compatibility and queue arrivals at the unloading point. | Completed | — |
 | 3.4 | <a name="task-3-4"></a>Release reservations on cancellation or reassignment. Deliver outstanding cargo once for the original trade. | Completed | — |
 | 3.5 | <a name="task-3-5"></a>Expose the worker’s action, destination, cargo and reason for waiting. | Completed | — |
-| 3.6 | <a name="task-3-6"></a>Use permanent attributes and earned practice to calculate job skills. Apply them to work, capacity, Scout speed, fog and route estimates. Compare matched trials and verify XP conservation. | Not started | [10.15](#task-10-15) |
+| 3.6 | <a name="task-3-6"></a>Use permanent attributes and earned practice to calculate job skills. Apply them to work, capacity, Scout speed, fog and route estimates. Compare matched trials and verify XP conservation. | In progress | — |
 
 <a name="phase-4"></a>
 
@@ -195,14 +195,14 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 10.5 | <a name="task-10-5"></a>[Deploy the Crown wagon](Review/Production/Founding/README.md) with one workforce, stock and entrance. Preserve the campsite quick start. | Completed | — |
 | 10.6 | <a name="task-10-6"></a>Upgrade B02 to B03 in place at settlement level 3. Keep the depot open, preserve existing recruitment quotes and apply the lower price to future orders. Require Builder labor. | Not started | [5.6](#task-5-6), [10.4](#task-10-4) |
 | 10.7 | <a name="task-10-7"></a>Accept compatible loads at camp, Lumber Shed, Granary or Excavation Site. Check storage opening, removal, loaded rerouting and a single credit. | Completed | — |
-| 10.8 | <a name="task-10-8"></a>Farms already require fertile land and real deliveries. Integrate planting and harvest into automatic Harvester selection and preserve fixed growth. | In progress | — |
-| 10.9 | <a name="task-10-9"></a>Reserve discovered fishing access, bring real catches to a compatible store and verify access loss and exhaustion. | Not started | — |
+| 10.8 | <a name="task-10-8"></a>Plant a fertile Farm, work elsewhere while crops grow, return for harvest and physically deliver grain. Preserve the field timer and carried grain through reload or Farm loss. | Completed | — |
+| 10.9 | <a name="task-10-9"></a>Reserve a discovered shore and bring catches to food storage. Verify missing tackle, route loss, competition, exhaustion and partial final catches on both banks. | Completed | — |
 | 10.10 | <a name="task-10-10"></a>Assign a Miner to Auto, Stone or Gold. Exhaust finite deposits and account for delivered stone and treasury gold. | Completed | — |
 | 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
-| 10.12 | <a name="task-10-12"></a>The first cross-bank expansion passed. Repeat settlement tests for job skills, ranking, unified food, housing, payment, vision, Keep and both training facilities. | In progress | [7.9](#task-7-9), [10.6](#task-10-6), [10.15](#task-10-15), [11.29](#task-11-29), [12.8](#task-12-8), [12.9](#task-12-9) |
+| 10.12 | <a name="task-10-12"></a>The first cross-bank expansion passed. Repeat settlement tests for job skills, ranking, unified food, housing, payment, vision, Keep and both training facilities. | In progress | [7.9](#task-7-9), [10.6](#task-10-6), [11.29](#task-11-29), [12.8](#task-12-8), [12.9](#task-12-9) |
 | 10.13 | <a name="task-10-13"></a>Future military hiring is separate from rescued families and paid camp settlers. The earlier [606775b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/606775b) forecast is historical. Its automatic purchases and outside hiring rules are retired. | Not started | — |
 | 10.14 | <a name="task-10-14"></a>Verify five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
-| 10.15 | <a name="task-10-15"></a>Unify Gathering, Farming, Hunting and Fishing in [Harvester](Docs/M1B/JOB_SKILLS.md). Preserve old job IDs, profession history, skill credit, active work and sealed cargo. | In progress | [10.8](#task-10-8), [10.9](#task-10-9) |
+| 10.15 | <a name="task-10-15"></a>Use one [Harvester](Docs/M1B/JOB_SKILLS.md) assignment for berries, crops, deer and fish. Preserve method history, XP, routes, claims and load identity under [migration](#food-migration). | Completed | — |
 
 <a name="phase-11"></a>
 
@@ -304,6 +304,8 @@ The Scout work depended on the existing roles, job queue and fog. Shared observa
 | 14.14 | <a name="task-14-14"></a>Build the Windows player from [bdc2dfd](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/bdc2dfd97bedc65a039c30851c71b09d9e3772dc). Verify the extracted ZIP, graphics backends, screenshots and [trial settings](Tools/SettlementChecks/Crownmere-trials.example.json). | Completed | — |
 
 ## Verification notes
+
+<a name="food-migration"></a>**Food migration** · [Harvester tests](Assets/LivingSettlement/Editor/QAFood.cs) cover two banks, four methods and one XP at a time. The [older-save checks](Tools/SettlementChecks/LegacyTrials.cs) used four V2 campaigns and two V3 campaigns generated with 9870aa3. The six-person V3 settlements kept all 144 west and 112 east food XP. Both kept a Gatherer reservation and paid a Farmer’s eight grain once after reassignment. The new V4 slot leaves older slots intact.
 
 **Current player** · [Build bdc2dfd](Review/Production/PlaytestCorrections/README.md#windows-playtest) · `Builds/Crownmere-Playtest/Windows/Age of Ascension/Age of Ascension.exe` · [Gameplay and logs](Review/Production/PlaytestCorrections/README.md#verification)
 

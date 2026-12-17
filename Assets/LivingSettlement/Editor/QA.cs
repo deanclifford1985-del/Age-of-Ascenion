@@ -58,6 +58,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Knowledge") Knowledge();
             if (name == "All" || name == "Clearing") Clearing();
             if (name == "All" || name == "Production") Production();
+            if (name == "All" || name == "Food") Food();
             if (name == "All" || name == "Facilities") Facilities();
             if (name == "All" || name == "Welcome") Welcome();
             if (name == "All" || name == "Courses") Courses();
@@ -92,7 +93,7 @@ namespace Ascension.Settlers
             var b = s.Find(1).bio;
             int potential = b.potential;
             b.Contribute(Job.Lumber, 110, s.council);
-            Assign(s, 1, Job.Gatherer);
+            Assign(s, 1, Job.Harvester);
             b.Contribute(Job.Gatherer, 54, s.council);
             Assign(s, 1, Job.Builder);
             b.Contribute(Job.Builder, 54, s.council);

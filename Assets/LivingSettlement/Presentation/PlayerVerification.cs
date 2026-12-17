@@ -36,7 +36,7 @@ namespace Ascension.Settlers
             { Fail("Unexpected opening"); yield break; }
             Debug.Log($"M1B START  Unity {Application.unityVersion}, {Screen.width} x {Screen.height}, " +
                 $"{SystemInfo.graphicsDeviceName}, five idle founders");
-            var roles = new[] { Job.Lumber, Job.Lumber, Job.Gatherer, Job.Builder, Job.Scout };
+            var roles = new[] { Job.Lumber, Job.Lumber, Job.Harvester, Job.Builder, Job.Scout };
             foreach (var p in s.people)
             {
                 controller.Select(p.Id);

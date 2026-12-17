@@ -19,7 +19,7 @@ namespace Ascension.Settlers
                 s.refugees=1;
                 Assign(s,1,Job.Lumber);
                 Until(s,()=>s.Find(1).trips>0 && s.Find(1).load>0 && s.Find(1).fraction>0);
-                Assign(s,1,Job.Gatherer);
+                Assign(s,1,Job.Harvester);
                 s.Find(1).bio.names.Add("Adele");
                 s.Find(1).bio.name="Adele";
                 var current=s.Snapshot();
@@ -50,7 +50,7 @@ namespace Ascension.Settlers
                 var joined=s.Snapshot();
                 Check(!s.TryAdmit(1001,"Again",false,out _) && joined==s.Snapshot(),
                     side+" duplicate admission cannot convert a household member into another arrival");
-                Assign(s,sixth,Job.Gatherer);
+                Assign(s,sixth,Job.Harvester);
                 Until(s,()=>s.Find(6).load>0 && s.Find(6).fraction>0);
                 int trips=s.Find(6).trips;
                 Assign(s,6,Job.Idle);
@@ -103,7 +103,7 @@ namespace Ascension.Settlers
             {
                 var versions=new[]{slot,new CampaignSlot(root,true,false),new CampaignSlot(root,false,true),new CampaignSlot(root,true,true),
                     new CampaignSlot(root,false,false,false),new CampaignSlot(root,false,false,true)};
-                Check(versions.SelectMany(v=>new[]{v.current,v.compact,v.previous}).Distinct().Count()==18 &&
+                Check(versions.SelectMany(v=>new[]{v.current,v.expanded,v.compact,v.previous}).Distinct().Count()==24 &&
                     versions.All(v=>v.ReadPath==v.current),"Six independent scenario slots in each generation");
                 Check(versions[4].previous==Path.Combine(root,"Crownmere-Review-West.json") &&
                     versions[5].previous==Path.Combine(root,"Crownmere-Review-East.json"),

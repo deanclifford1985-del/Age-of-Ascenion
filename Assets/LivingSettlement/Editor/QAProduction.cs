@@ -12,13 +12,13 @@ namespace Ascension.Settlers
             {
                 var s=Settlement.Start(Crownmere(),east:east,settings:new PlaytestSettings{stoneYield=15,goldYield=13});
                 Assign(s,1,Job.Miner);
-                Assign(s,2,Job.Farmer);
+                Assign(s,2,Job.Harvester);
                 Check(!s.Issue(3,CivilianOrder.AssignRole,Job.Fisher) && !s.Prefer(2,Mining.Gold) &&
-                    s.Prefer(1,Mining.Stone),"Only miners set priorities. Fishing stays locked");
+                    s.Prefer(1,Mining.Stone),"Only miners set priorities. Fishing uses Harvester");
                 Run(s,20);
                 var miner=s.Find(1);
-                Check(miner.blocked.Contains("No known stone") && s.Action(s.Find(2)).Contains("completed Farm") &&
-                    miner.bio.xp==0 && s.Find(2).bio.xp==0,Bank(east)+" miners and farmers wait for work without pay");
+                Check(miner.blocked.Contains("No known stone") && s.Find(2).work is Work.Approach or Work.Harvesting &&
+                    miner.bio.xp==0 && s.Find(2).bio.xp==0,Bank(east)+" miner waits while Harvester starts work, no credit before delivery");
                 Assign(s,5,Job.Scout);
                 int stone=s.Map.Site(s.Map.sites.First(a=>a.k=="Stone" && a.x>80==east));
                 int mission=s.Mark(SurveyGoal.Visit,stone,5);
@@ -28,12 +28,12 @@ namespace Ascension.Settlers
                 int load=miner.load;
                 Check(miner.cargo==Goods.Stone && s.stone==0 && miner.bio.xp==0 && s.Node(stone).remaining==15-load &&
                     s.Prefer(1,Mining.Gold),"One physical stone batch debited. Changing priority keeps the cargo");
-                Assign(s,1,Job.Farmer);
+                Assign(s,1,Job.Harvester);
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());
                 miner=s.Find(1);
                 Until(s,()=>miner.load==0);
                 Check(s.stone==load && miner.priority==Mining.Gold && miner.bio.training[(int)Job.Miner]==2*load &&
-                    miner.bio.training[(int)Job.Farmer]==0 && !s.Deposit(miner),"Miner credit survives a change to Farmer and reload");
+                    miner.bio.FoodCredit==0 && !s.Deposit(miner),"Miner credit survives a change to Harvester and reload");
                 Assign(s,1,Job.Miner);
                 int ore=s.Map.Site(s.Map.sites.Where(a=>a.k=="Gold").OrderBy(a=>s.Taxicab(s.Home,s.Map.Site(a))).First());
                 // Fixed visible corridor isolates the mining economy from encounter choices.

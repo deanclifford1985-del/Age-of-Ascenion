@@ -19,7 +19,7 @@ namespace Ascension.Settlers
                 "Five mouths accrue integer demand independently of frame grouping");
             Check(game.Forecast(0,10,8,7).Remainder==7 && game.Snapshot()==before,
                 "Pause and forecast leave stock, clock, people and the save unchanged");
-            Assign(game,3,Job.Gatherer);
+            Assign(game,3,Job.Harvester);
             Until(game,()=>game.Find(3).load>0);
             Check(game.Forecast(10,10,10).Available==0,"A full basket cannot fund growth in transit");
             Until(game,()=>game.food>=8);

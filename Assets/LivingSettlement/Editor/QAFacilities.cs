@@ -64,7 +64,7 @@ namespace Ascension.Settlers
                 {
                     var branch=Settlement.Restore(s.Map,s.DiskSnapshot());
                     if(!active)branch.CancelProject(gid);
-                    Assign(branch,3,Job.Gatherer);
+                    Assign(branch,3,Job.Harvester);
                     Until(branch,()=>branch.foodTrips==12,4000);
                     return (branch.foodHaulSteps/12.0,branch.foodHaulTicks/120.0,branch.foodDelivered);
                 }
@@ -74,7 +74,7 @@ namespace Ascension.Settlers
                 Check(after.steps<before.steps && after.seconds<before.seconds && before.units==after.units,
                     "Granary shortens actual steps and pickup-to-deposit time across the same number of loads");
                 var lost=Settlement.Restore(s.Map,s.DiskSnapshot());
-                Assign(lost,3,Job.Gatherer);
+                Assign(lost,3,Job.Harvester);
                 var carrier=lost.Find(3);
                 Until(lost,()=>carrier.load>0 && carrier.store>0);
                 int amount=carrier.load;
@@ -90,7 +90,10 @@ namespace Ascension.Settlers
                 var farm=Construct(s,Facility.Farm,granary.access);
                 var field=s.Field(farm);
                 Rest(s);
-                Assign(s,3,Job.Farmer);
+                // Isolate the field timer. A separate mixed test works
+                // wild food while the same field is growing.
+                ExhaustWild(s);
+                Assign(s,3,Job.Harvester);
                 Until(s,()=>field.ripeTick>0);
                 int fid=farm.id;
                 Check(s.foodDelivered==0 && field.owner==0 && field.ripeTick>s.ticks &&
@@ -105,21 +108,21 @@ namespace Ascension.Settlers
                     if(planter.work==Work.Waiting)
                     {
                         if(timer.Action(planter)!=timer.FieldReport(crop))
-                            throw new InvalidOperationException("Stale Farmer countdown at "+timer.ticks+": "+
+                            throw new InvalidOperationException("Stale Harvester countdown at "+timer.ticks+": "+
                                 timer.Action(planter)+" instead of "+timer.FieldReport(crop));
                         samples++;
                     }
                     timer.Tick();
                 }
                 Check(samples>100 && !timer.Action(planter).StartsWith("Growing") && timer.foodDelivered==0,
-                    Bank(east)+" waiting Farmer shows the field countdown each tick through ripening without prepayment");
+                    Bank(east)+" waiting Harvester shows the field countdown each tick through ripening without prepayment");
                 Assign(s,3,Job.Idle);
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());
                 Run(s,320);
                 Check(s.foodDelivered==0 && s.Field(s.jobs[fid]).remaining==16,"Unattended crops wait, including across reload");
-                Assign(s,3,Job.Farmer);Assign(s,5,Job.Farmer);
+                Assign(s,3,Job.Harvester);Assign(s,5,Job.Harvester);
                 Until(s,()=>s.foodDelivered>=32,3000);
-                Check(s.foodDelivered==32 && s.people.Sum(p=>p.bio.training[(int)Job.Farmer])==64 &&
+                Check(s.foodDelivered==32 && s.people.Sum(p=>p.bio.FoodCredit)==64 &&
                     s.journal.Any(line=>line.Contains("Food to Granary")),"Farm repeats with one exclusive field and local food delivery");
                 Until(s,()=>s.people.Any(p=>p.load>0));
                 var farmer=s.people.First(p=>p.load>0);

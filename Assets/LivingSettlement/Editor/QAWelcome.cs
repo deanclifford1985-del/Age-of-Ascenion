@@ -15,7 +15,7 @@ namespace Ascension.Settlers
                 foreach(int food in new[]{0,8})
                 {
                     var start=Settlement.Start(w,east:east,settings:new PlaytestSettings{openingFood=food});
-                    Assign(start,3,Job.Gatherer);
+                    Assign(start,3,Job.Harvester);
                     Until(start,()=>start.foodDelivered>0);
                     log.Add($"MEASURE {side} pantry {food}, first food {start.clock:F1}s, consumed {start.foodEaten}, missed {start.shortfall}");
                     Check(start.FoodBalanced && start.foodDelivered==8 && (food==0?start.shortfall>0:start.shortfall==0),
@@ -34,7 +34,7 @@ namespace Ascension.Settlers
                     empty.FoodBalanced,"Exactly fifteen servings for five residents over a minute");
 
                 var s=Settlement.Start(w,east:east);
-                Assign(s,1,Job.Lumber);Assign(s,2,Job.Lumber);Assign(s,3,Job.Gatherer);
+                Assign(s,1,Job.Lumber);Assign(s,2,Job.Lumber);Assign(s,3,Job.Harvester);
                 Assign(s,4,Job.Builder);Assign(s,5,Job.Scout);
                 var cottage=SiteAt(s,Facility.Cottage,s.Home+4);
                 int group=Array.FindIndex(w.sites,a=>a.k=="Refugees" && a.x>80==east);
@@ -81,13 +81,13 @@ namespace Ascension.Settlers
                     "Eight mouths count once without background XP");
                 int changes=0;
                 s.RoleChanged+=(person,role)=>{if(person>5)changes++;};
-                Assign(s,6,Job.Lumber);Assign(s,7,Job.Gatherer);Assign(s,8,Job.Scout);
+                Assign(s,6,Job.Lumber);Assign(s,7,Job.Harvester);Assign(s,8,Job.Scout);
                 Until(s,()=>s.Find(6).lifetimeWood>0 && s.Find(7).lifetimeFood>0 && s.Find(8).bio.xp>0,3000);
                 Check(changes==3 && s.CancelProject(id) && !s.WelcomeQuote.Allowed && s.Population==8 &&
                     s.Capacity==5 && s.people.Count==8,"New people work immediately. Lost housing prevents intake without eviction");
                 s=Settlement.Restore(w,s.DiskSnapshot());
                 Check(s.welcomeSpent==36 && s.Welcomed==3 && s.Population==8 && s.FoodBalanced &&
-                    s.Find(6).Role==Job.Lumber && s.Find(7).Role==Job.Gatherer && s.Find(8).Role==Job.Scout,
+                    s.Find(6).Role==Job.Lumber && s.Find(7).Role==Job.Harvester && s.Find(8).Role==Job.Scout,
                     "Expanded roster and career choices survive reload after housing loss");
                 log.Add($"MEASURE {side} group {group}, stock {held} to {held-36}, 8 residents, 8 controllable, 24 meals over 60 s, 3 new careers");
             }

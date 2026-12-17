@@ -33,8 +33,12 @@ namespace Ascension
             if(p.Enrolled)return "Training yard";
             if(p.work==Work.Building || p.Role==Job.Builder && p.work==Work.Approach)return Settlement.BuildingName(Village.jobs[p.ticket].facility)+" site";
             if(p.work==Work.Harvesting || p.work==Work.Approach)
-                return p.Role switch{Job.Gatherer=>"Berry bushes", Job.Miner=>Village.jobs[p.ticket].type+" deposit",
-                    Job.Farmer=>"Farm", _=>"Timber stand"};
+                return Village.jobs[p.ticket].type switch
+                {
+                    SiteType.Berries=>"Berry bushes",SiteType.Crop=>"Farm",
+                    SiteType.Deer=>"Deer herd",SiteType.Fish=>"Fishing shore",
+                    SiteType.Gold=>"Gold deposit",SiteType.Stone=>"Stone deposit",_=>"Timber stand"
+                };
             if(p.work==Work.Exploring)return Village.Direction(p.destination)+" frontier";
             if(p.work==Work.Returning)return "Campsite";
             if(p.work==Work.Discovering)return "Discovery site";
@@ -67,7 +71,7 @@ namespace Ascension
                 var job=Trades[j];
                 float top=y+42+43*(j-1);
                 TradeIcon(R(col,top+1,36,36),job);
-                hud.Text(R(col+47,top,125,26),job.ToString(),17,Ivory,true);
+                hud.Text(R(col+47,top,125,26),Career.Profession(job),17,Ivory,true);
                 hud.Text(R(col+172,top,110,26),b.training[(int)job]+" XP",16,Pale,false,Right);
                 hud.Text(R(col+283,top,105,26),b.Skill(job)+" / 100",17,Sea,true,Right);
                 hud.Meter(R(col+47,top+29,340,5),b.Skill(job)/100f,Sea);

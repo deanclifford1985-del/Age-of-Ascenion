@@ -40,9 +40,9 @@ namespace Ascension.Settlers
         public string Purpose(Facility type)=> type switch
         {
             Facility.LumberShed=>"Stores wood near a forest",
-            Facility.Granary=>"Stores berries and grain",
+            Facility.Granary=>"Stores gathered, farmed, hunted and fished food",
             Facility.Excavation=>"Stores stone and gold",
-            Facility.Farm=>"Farmer  ·  Soil "+rules.farmFertility+"+",
+            Facility.Farm=>"Harvester  ·  Soil "+rules.farmFertility+"+",
             Facility.Cottage=>"Room for "+rules.cottageCapacity+" residents",
             Facility.TrainingGrounds=>"Trains melee soldiers",
             Facility.ArcheryRange=>"Trains archers",
