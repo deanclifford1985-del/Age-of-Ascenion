@@ -175,7 +175,8 @@ namespace Ascension
             }
             Bar(new Rect(x,y+55,324,1),Rule);
             TextAt(x,y+60,324,"ASSIGN ROLE",12,Muted,true);
-            RoleSelector(x-1,y+87);
+            if(Village.founded)RoleSelector(x-1,y+87);
+            else TextAt(x,y+91,324,"Roles open when the camp is founded.",14,Muted);
             var action = Village.Action(p);
             TextAt(x,y+130,324,action,16,p.work == Work.Waiting ? Alert : Aqua,true);
             string cargo = p.load > 0 ? $"{p.load} {p.cargo}" : "Empty";
@@ -212,7 +213,7 @@ namespace Ascension
             RosterUI();
             InspectorUI();
             ProjectUI();
-            if (Button(HomePanel, "Center on camp")) FocusHome();
+            if (Button(HomePanel, Village.wagon ? "Center on wagon" : "Center on camp")) FocusHome();
             Minimap();
             NotesUI();
             if (sheet != Sheet.Closed) MiddleUI();

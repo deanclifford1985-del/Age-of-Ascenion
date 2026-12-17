@@ -48,8 +48,8 @@ namespace Ascension.Workshop
             if(!token)return;
             var q=Quaternion.Inverse(root.rotation)*joints[4].rotation;
             var p=root.InverseTransformPoint(joints[4].position);
-            var offset=outfit.female?V(.063f,.074f,.065f):
-                outfit.role=="Ranger"?V(.083f,.082f,.086f):V(.067f,.115f,.055f);
+            var offset=outfit.female?V(.059f,.074f,.061f):
+                outfit.role=="Ranger"?V(.068f,.079f,.072f):V(.054f,.125f,.048f);
             token.SetLocalPositionAndRotation(p+q*offset,q*Q(0,36,-14));
         }
     }

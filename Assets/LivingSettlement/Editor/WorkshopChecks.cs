@@ -23,7 +23,7 @@ namespace Ascension.Workshop
                 "Grove/Grove Tender","Grove/Sprite","Grove/Dryad","Grove/Centaur",
                 "Grove/Elder Centaur","Grove/Treewalker","Grove/Ancient Treewalker"};
             var report=new StringBuilder();
-            report.AppendLine("role,rank,joints,closeTris,midTris,farTris,poses,samples,pelvisRange,ankleRange");
+            report.AppendLine("role,rank,joints,closeTris,midTris,farTris,poses,samples,rootOrArmRange,footOrWinchRange");
             int models=0,tests=0;
             try
             {
@@ -37,12 +37,12 @@ namespace Ascension.Workshop
                         var artist=new Performer(body,new Costume(role,rank,0,grove));
                         var rig=artist.Rig;
                         Require(rig.detail.Length==3,key+" must have three mesh densities");
-                        Require(rig.bind.Length>=21,key+" missing skeleton");
+                        Require(artist.Mechanism?rig.bind.Length==6:rig.bind.Length>=21,key+" missing skeleton");
                         Require(rig.detail[0].vertexCount>rig.detail[1].vertexCount&&rig.detail[1].vertexCount>rig.detail[2].vertexCount,key+" LOD order");
                         var mat=artist.Skin.sharedMaterial;
                         Require(mat.GetTexture("_BaseMap")&&mat.GetTexture("_NormalMap")&&mat.GetTexture("_Surface"),key+" missing maps");
                         Require(!ShaderUtil.ShaderHasError(mat.shader),key+" character shader failed");
-                        int actions=!grove&&Array.IndexOf(keys,key)<5?12:3;
+                        int actions=!grove&&(role is "Settler" or "Lumberjack" or "Gatherer" or "Builder" or "Ranger")?12:3;
                         int start=tests;
                         float hipLow=1,hipHigh=0,ankleLow=1,ankleHigh=0;
                         for(int i=0;i<actions;i++)
@@ -58,10 +58,13 @@ namespace Ascension.Workshop
                                     Vector3 p=bone.position;
                                     Require(float.IsFinite(p.sqrMagnitude)&&p.sqrMagnitude<3&&p.y>-.35f,key+" invalid joint at "+i+"/"+frame);
                                 }
-                                var foot=artist.Bones[11].position;
-                                hipLow=Mathf.Min(hipLow,artist.Bones[0].position.y);
-                                hipHigh=Mathf.Max(hipHigh,artist.Bones[0].position.y);
-                                ankleLow=Mathf.Min(ankleLow,foot.y);ankleHigh=Mathf.Max(ankleHigh,foot.y);
+                                // Engine chassis stays planted. Check hinge travel in degrees
+                                // instead of measuring a pelvis and foot in units of height.
+                                float a=artist.Mechanism?Quaternion.Angle(Quaternion.identity,artist.Bones[1].localRotation):artist.Bones[0].position.y;
+                                float b=artist.Mechanism?Quaternion.Angle(Quaternion.identity,artist.Bones[4].localRotation):artist.Bones[11].position.y;
+                                hipLow=Mathf.Min(hipLow,a);
+                                hipHigh=Mathf.Max(hipHigh,a);
+                                ankleLow=Mathf.Min(ankleLow,b);ankleHigh=Mathf.Max(ankleHigh,b);
                                 tests++;
                             }
                         }

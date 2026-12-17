@@ -4,7 +4,7 @@
 
 **Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
-- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Infantry, command and cavalry](Review/Production/Command/README.md) bring the gallery to 100 variations. The [production tracker](UNIT_ASSET_STATUS.md) records evidence and open work for each rank.
+- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Infantry, command and cavalry](Review/Production/Command/README.md) and [siege engines](Review/Production/Siege/README.md) bring the gallery to 108 variations. The [production tracker](UNIT_ASSET_STATUS.md) records evidence and open work for each rank.
 - **Measured** · [Lumber and Scout results](Review/Production/Balance/README.md) cover eight sites and both banks. The price and progression rates remain unchanged.
 - **Review** · [1.6](#task-1-6) still needs the owner’s environment decision. [9.1](#task-9-1) needs independent player feedback.
 
@@ -21,13 +21,13 @@
 | [7. M1B step 6 · Roster and saves](#phase-7) | 7 | 0 | 0 |
 | [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 3 | 0 | 5 |
-| [10. Population and settlement expansion](#phase-10) | 1 | 1 | 10 |
+| [10. Population and settlement expansion](#phase-10) | 2 | 0 | 10 |
 | [11. Art and presentation](#phase-11) | 10 | 4 | 2 |
-| [12. Military careers and Field Generals](#phase-12) | 1 | 0 | 6 |
+| [12. Military careers and Field Generals](#phase-12) | 1 | 1 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **108 tasks** | **65** | **6** | **37** |
+| **108 tasks** | **66** | **6** | **36** |
 
-**Of the 37 tasks yet to start, 24 are waiting on earlier work and 13 have no open prerequisite.**
+**Of the 36 tasks yet to start, 23 are waiting on earlier work and 13 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -178,8 +178,8 @@ The current build tracks delivered food and population. Food consumption, popula
 | 10.2 | <a name="task-10-2"></a>Migrate five-founder saves so new people can join without changing existing IDs or careers. | Not started | — |
 | 10.3 | <a name="task-10-3"></a>Consume stored food over time and show demand, reserves and shortage effects. | Not started | — |
 | 10.4 | <a name="task-10-4"></a>Add recruitment and population growth. Test new workers and older saves together. | Not started | [10.2](#task-10-2), [10.3](#task-10-3) |
-| 10.5 | <a name="task-10-5"></a>Add wagon-to-camp founding for the wider scenario without duplicating settlers or replacing the quick start. | In progress | — |
-| 10.6 | <a name="task-10-6"></a>Let the camp develop into a functional Keep and preserve storage access through the upgrade. | Not started | [10.5](#task-10-5) |
+| 10.5 | <a name="task-10-5"></a>[Deploy the Crown wagon](Review/Production/Founding/README.md) with one workforce, stock and entrance. Preserve the campsite quick start. | Completed | — |
+| 10.6 | <a name="task-10-6"></a>Let the camp develop into a functional Keep and preserve storage access through the upgrade. | Not started | — |
 | 10.7 | <a name="task-10-7"></a>Define storage rules for additional resources and test delivery when a store closes. | Not started | — |
 | 10.8 | <a name="task-10-8"></a>Use soil fertility for farming and connect yields to food storage. | Not started | [10.7](#task-10-7) |
 | 10.9 | <a name="task-10-9"></a>Turn discovered fisheries into autonomous fishing jobs with physical deliveries. | Not started | [10.7](#task-10-7) |
@@ -221,7 +221,7 @@ The career model supports rank changes. Playable command and advanced combat rem
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 12.1 | <a name="task-12-1"></a>Implement separate command rank, leadership thresholds, capacity, recall and stand-down rules in the career model. | Completed | — |
-| 12.2 | <a name="task-12-2"></a>Train melee, ranged and caster units while retaining their civilian identity, trade skills and history. | Not started | — |
+| 12.2 | <a name="task-12-2"></a>Train melee, ranged and caster units while retaining their civilian identity, trade skills and history. | In progress | — |
 | 12.3 | <a name="task-12-3"></a>Validate effective contributions and award each contested objective or combat deed once. | Not started | [12.2](#task-12-2) |
 | 12.4 | <a name="task-12-4"></a>Expose one-to-four-star promotions in the roster. Verify that taking command suspends routine labor. | Not started | [12.3](#task-12-3) |
 | 12.5 | <a name="task-12-5"></a>Add strategic objectives, force selection, route, rally time and retreat thresholds. Let Generals choose timing and composition. | Not started | [12.4](#task-12-4) |

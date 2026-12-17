@@ -50,10 +50,39 @@ namespace Ascension.Settlers
         static readonly int[] Potential = { 78, 52, 65, 48, 86 };
         static readonly int[] Intelligence = { 81, 56, 72, 62, 84 };
 
-        // The demo starts founded. A future wagon can call the same idempotent entry point.
+        // Default saves with no wagon fields remain founded. The optional Crown
+        // start reserves the same footprint and door from arrival through B02.
+        public bool wagon;
+        public int deploymentTicks;
+        public const int DeployDuration = 24;
         public bool Found(Nation faction, bool onEastBank)
         {
-            if (founded || people.Count != 0) return false;
+            if (founded || wagon || people.Count != 0) return false;
+            CreateFounders(faction,onEastBank);
+            founded = true;
+            return true;
+        }
+
+        public bool DeployWagon()
+        {
+            if (!wagon || founded || deploymentTicks != 0 || !KnownWalkable(HomeDoor)) return false;
+            deploymentTicks = DeployDuration;
+            return true;
+        }
+
+        void Unpack()
+        {
+            if (deploymentTicks == 0 || --deploymentTicks > 0) return;
+            wagon = false;
+            founded = true;
+            stores[0].active = true;
+            UpdateSight();
+            visualRevision++;
+            Log(people[0],"Campsite founded");
+        }
+
+        void CreateFounders(Nation faction, bool onEastBank)
+        {
             nation = faction;
             east = onEastBank;
             for (int i = 0; i < Names.Length; i++)
@@ -69,8 +98,6 @@ namespace Ascension.Settlers
                 bio.history.Add(Job.Idle);
                 people.Add(new Person { bio = bio });
             }
-            founded = true;
-            return true;
         }
 
         public Person Find(int id)
@@ -84,7 +111,7 @@ namespace Ascension.Settlers
         // coordinate on this API. A blueprint belongs to the settlement, not a worker.
         public bool Issue(int id, CivilianOrder order, Job role = Job.Idle)
         {
-            if (order != CivilianOrder.AssignRole || (uint)role > (uint)Job.Scout) return false;
+            if (!founded || order != CivilianOrder.AssignRole || (uint)role > (uint)Job.Scout) return false;
             var p = Find(id);
             if (p == null || p.bio.dead || p.bio.commanding || p.Role == role) return false;
             ReleaseWork(p);
@@ -103,7 +130,7 @@ namespace Ascension.Settlers
         public bool ChangeCommand(int id, bool standDown, bool advance)
         {
             var p = Find(id);
-            if (p == null || p.bio.dead) return false;
+            if (!founded || p == null || p.bio.dead) return false;
             if (!(standDown ? p.bio.StandDown() : advance ? p.bio.Appoint() : p.bio.Recall())) return false;
             ReleaseWork(p);
             p.work = p.bio.commanding ? Work.Command : Work.Planning;

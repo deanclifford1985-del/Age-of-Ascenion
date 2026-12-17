@@ -46,7 +46,8 @@ namespace Ascension.Workshop
             int ranks=allRanks?4:1;
             columns=Mathf.Max(1,columns);
             rows=Mathf.CeilToInt((float)(roles.Length*ranks)/columns);
-            span=columns*1.82f;
+            float spacing=System.Array.Exists(roles,k=>k is "Catapult" or "Trebuchet" or "Royal Paladin" or "Mounted Knight")?2.38f:1.82f;
+            span=columns*spacing;
             for(int n=0;n<roles.Length*ranks;n++)
             {
                 string key=roles[n/ranks];
@@ -54,9 +55,9 @@ namespace Ascension.Workshop
                 bool grove=key.StartsWith("Grove/");
                 string role=grove?key.Substring(6):key;
                 var t=Child(assembly,key+" "+rank);
-                t.localPosition=V((n%columns-(columns-1)*.5f)*1.82f,0,((rows-1)*.5f-n/columns)*2.85f);
+                t.localPosition=V((n%columns-(columns-1)*.5f)*spacing,0,((rows-1)*.5f-n/columns)*2.85f);
                 t.localRotation=Q(0,Angle);
-                t.localScale=Vector3.one*(role=="Sprite"?1.21f:role.Contains("Treewalker")?1.93f:role is "Mounted Knight" or "Royal Paladin"?1.92f:1.8f);
+                t.localScale=Vector3.one*(role=="Sprite"?1.21f:role is "Catapult" or "Trebuchet"?1.48f:role.Contains("Treewalker")?1.93f:role is "Mounted Knight" or "Royal Paladin"?1.92f:1.8f);
                 Footing.Create(t);
                 actors.Add(new Performer(t,new Costume(role,rank,0,grove)));
             }

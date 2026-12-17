@@ -101,14 +101,14 @@ Crown keeps the lion, blue, ivory and gold. Keep the idle Settler’s hands free
 
 | Faction | Unit | Rank | Approved reference | Mesh | Texture | Rig | Animation | Unity | Performance | Open issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Crown | Catapult | I | [Crown-Siege · 1/I](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
-| Crown | Catapult | II | [Crown-Siege · 1/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
-| Crown | Catapult | III | [Crown-Siege · 1/III](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
-| Crown | Catapult | IV | [Crown-Siege · 1/IV](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
-| Crown | Trebuchet | I | [Crown-Siege · 2/I](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
-| Crown | Trebuchet | II | [Crown-Siege · 2/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
-| Crown | Trebuchet | III | [Crown-Siege · 2/III](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
-| Crown | Trebuchet | IV | [Crown-Siege · 2/IV](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | — | — | — | — | — | — | Awaiting model |
+| Crown | Catapult | I | [Crown-Siege · 1/I](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | Tension rehearsal only |
+| Crown | Catapult | II | [Crown-Siege · 1/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | Tension rehearsal only |
+| Crown | Catapult | III | [Crown-Siege · 1/III](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | Tension rehearsal only |
+| Crown | Catapult | IV | [Crown-Siege · 1/IV](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | Tension rehearsal only |
+| Crown | Trebuchet | I | [Crown-Siege · 2/I](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | No projectile or damage |
+| Crown | Trebuchet | II | [Crown-Siege · 2/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | No projectile or damage |
+| Crown | Trebuchet | III | [Crown-Siege · 2/III](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | No projectile or damage |
+| Crown | Trebuchet | IV | [Crown-Siege · 2/IV](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Siege.png) | 3 LODs | Shared PBR | 6 joints | Hinges checked | Gallery | Pending | No projectile or damage |
 
 ## Grove · Foundations
 

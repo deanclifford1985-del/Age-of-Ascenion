@@ -112,7 +112,7 @@ namespace Ascension
                     float half = Mathf.Clamp(210/cam.orthographicSize,12,40);
                     occupied.Add(Rect.MinMaxRect(ground.x-half,top.y,ground.x+half,ground.y));
                 }
-                Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),"Campsite · Storage",148,Gold);
+                Tag(ToUI(w.Pos(Village.Home)+Vector3.up*2.84f),Village.wagon?"Settlement Wagon":"Campsite · Storage",148,Gold);
                 foreach (int i in Village.projects)
                 {
                     var t = Village.jobs[i];

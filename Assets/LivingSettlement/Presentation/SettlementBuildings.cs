@@ -7,10 +7,13 @@ namespace Ascension
     public partial class Survey
     {
         CrownYard homeYard;
+        SettlementWagon caravan;
         readonly Dictionary<int,CrownYard> yards=new();
 
         void ClearYards()
         {
+            caravan?.Release();
+            caravan=null;
             homeYard?.Release();
             homeYard=null;
             foreach(var yard in yards.Values)yard.Release();
@@ -20,6 +23,13 @@ namespace Ascension
         void RenderBuildings()
         {
             float zoom=cam.orthographicSize;
+            if(Village.wagon)
+            {
+                caravan??=new SettlementWagon(transform,w.Pos(Village.Home));
+                caravan.Update(Village.deploymentTicks,living.PresentationClock,zoom);
+                return;
+            }
+            if(caravan!=null){caravan.Release(); caravan=null;}
             homeYard??=new CrownYard(transform,w.Pos(Village.Home),true);
             homeYard.Update(1,1,zoom);
             foreach(int id in Village.projects)

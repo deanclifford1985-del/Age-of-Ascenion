@@ -14,7 +14,7 @@ namespace Ascension
         {
             internal Matrix4x4[] transforms=new Matrix4x4[384];
             internal int count, fade;
-            internal Mesh mesh;
+            internal Mesh mesh,shadow;
             internal void Push(Matrix4x4 instance)
             {
                 if(count==transforms.Length)System.Array.Resize(ref transforms,count*2);
@@ -29,6 +29,16 @@ namespace Ascension
                     int n=Min(500,count-offset);
                     if(SystemInfo.supportsInstancing) Graphics.RenderMeshInstanced(settings,mesh,0,transforms,n,offset);
                     else for(int i=offset;i<offset+n;i++)Graphics.RenderMesh(settings,mesh,0,transforms[i]);
+                }
+                if(shadow&&Sunlight.Ink)
+                {
+                    settings.material=Sunlight.Ink;
+                    for(int offset=0;offset<count;offset+=500)
+                    {
+                        int n=Min(500,count-offset);
+                        if(SystemInfo.supportsInstancing)Graphics.RenderMeshInstanced(settings,shadow,0,transforms,n,offset);
+                        else for(int i=offset;i<offset+n;i++)Graphics.RenderMesh(settings,shadow,0,transforms[i]);
+                    }
                 }
                 count=0;
             }
@@ -45,7 +55,8 @@ namespace Ascension
         void Brush(int kind,Matrix4x4 matrix,bool low,int fade=0)
         {
             var key=kind+(low?6:0)+12*fade;
-            var batch=woodland[key]??=new ForestBatch {mesh=Woodland.Mesh(kind,low),fade=fade};
+            var batch=woodland[key]??=new ForestBatch {mesh=Woodland.Mesh(kind,low),fade=fade,
+                shadow=kind==Woodland.Roots?null:Woodland.Mesh(kind,true)};
             batch.Push(matrix);
         }
 

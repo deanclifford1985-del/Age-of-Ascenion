@@ -14,7 +14,10 @@ namespace Ascension.Settlers
         public int Rate { get; private set; } = 1;
         public bool Placing { get; private set; }
         public string Feedback { get; private set; } = "";
-        public string SavePath => testSlot ?? Path.Combine(Application.persistentDataPath, "Crownmere-M1B.json");
+        [SerializeField] bool startWithWagon;
+        public bool WagonScenario => startWithWagon || Array.IndexOf(Environment.GetCommandLineArgs(),"-wagon")>=0;
+        public string SavePath => testSlot ?? Path.Combine(Application.persistentDataPath,
+            WagonScenario ? "Crownmere-Wagon.json" : "Crownmere-M1B.json");
         [NonSerialized] internal string testSlot; // Editor replay uses its own temporary save.
         float accumulated, feedbackUntil;
         int feedbackTick;
@@ -44,7 +47,7 @@ namespace Ascension.Settlers
             Workshop.WorkshopLibrary.Clear();
         }
 
-        internal void Begin(Basin map) => Adopt(Settlement.Start(map));
+        internal void Begin(Basin map) => Adopt(Settlement.Start(map,wagon:WagonScenario));
         internal void Notice(string text)
         {
             Feedback = text;
@@ -55,7 +58,7 @@ namespace Ascension.Settlers
         public void ResetSettlement()
         {
             Begin(Game.Map);
-            Notice("New settlement founded. Your disk save is unchanged.");
+            Notice(Game.wagon ? "New wagon at the clearing. Your disk save is unchanged." : "New settlement founded. Your disk save is unchanged.");
         }
 
         public void Select(int id)
@@ -71,7 +74,7 @@ namespace Ascension.Settlers
             return Game.Issue(SelectedId, CivilianOrder.AssignRole, job);
         }
 
-        public void TogglePlacement() => Placing = !Placing;
+        public void TogglePlacement() => Placing = Game.founded && !Placing;
         public bool PlaceShed(int cell)
         {
             if (!Placing) return false;

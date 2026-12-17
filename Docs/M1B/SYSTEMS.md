@@ -48,6 +48,6 @@ The Windows and Editor save location is `Application.persistentDataPath/Crownmer
 
 `Career.training`, `Career.stars` and `Career.title` are independent. Command appointments, recall and standing down use `Settlement.ChangeCommand`. Active command suspends routine work. Future objective systems must supply verified, distinct deed identifiers through `Council.Record`. Nominees can pursue a qualifying title at career thresholds. Match seed, potential, Luck, Development, checks, failures, offers and decisions travel with the save. The supplied odds helper remains separate from job execution. The combat-specific paths are data and eligibility hooks. No combat training, command AI, new hero visuals or signature powers are enabled by this slice.
 
-Future founding should hand the existing identity set to the idempotent founding path. An expanded workforce needs new IDs and a versioned migration of the five-founder save checks. Food currently tracks delivered stock. Growth, consumption, starvation, farming, mining and fishing work are follow-on systems.
+The [optional wagon opening](../../Review/Production/Founding/README.md) preserves the existing people, stock, plot and delivery entrance. An expanded workforce needs new IDs and a versioned migration of the five-founder save checks. Food currently tracks delivered stock. Growth, consumption, starvation, farming, mining and fishing work are follow-on systems.
 
 See the [measured results, captures and replay instructions](../../Review/M1B/README.md).

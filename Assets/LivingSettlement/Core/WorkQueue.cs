@@ -79,14 +79,20 @@ namespace Ascension.Settlers
         public int Home => stores[0].cell;
         public int HomeDoor => stores[0].door;
 
-        public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false)
+        public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false)
         {
             var s = new Settlement { seed = map.seed };
-            s.Found(faction, east);
+            if (wagon)
+            {
+                if (faction != Nation.Crown) throw new ArgumentException("The settlement wagon belongs to the Crown");
+                s.wagon = true;
+                s.CreateFounders(faction,east);
+            }
+            else s.Found(faction, east);
             int camp = map.StartCell(east);
             int[] offsets = { -4 - map.n, -2 - 3*map.n, -3*map.n, 3 - 2*map.n, 4 };
             for (int i = 0; i < s.people.Count; i++) s.people[i].cell = camp + (east ? -1 : 1) * offsets[i];
-            s.stores.Add(new Store { cell = camp, door = camp - map.n*2 });
+            s.stores.Add(new Store { cell = camp, door = camp - map.n*2, active = !wagon });
             s.fog = new byte[map.cost.Length];
             s.Bind(map);
             s.UpdateSight();
@@ -485,6 +491,7 @@ namespace Ascension.Settlers
         public void Tick()
         {
             ticks++;
+            if (wagon) { Unpack(); return; }
             plannedThisTick = false;
             council.Tick(clock);
             foreach (var p in people)
@@ -511,6 +518,7 @@ namespace Ascension.Settlers
         public string Action(Person p) => p.work switch
         {
             _ when p.Next >= 0 && !string.IsNullOrEmpty(p.blocked) => p.blocked,
+            _ when wagon => deploymentTicks == 0 ? "Ready to make camp" : "Unpacking the wagon",
             Work.Idle => "Awaiting a role",
             Work.Planning when p.load > 0 => "Finding storage",
             Work.Planning when p.Role == Job.Lumber => "Searching for timber",

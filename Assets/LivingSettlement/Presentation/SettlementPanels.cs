@@ -24,6 +24,27 @@ namespace Ascension
             var r = ProjectsPanel;
             float x = r.x + 14, y = r.y + 9;
             Frame(r);
+            if(Village.wagon)
+            {
+                TextAt(x,y,310,"SETTLEMENT WAGON",15,Gold,true);
+                if(Village.deploymentTicks==0)
+                {
+                    if(Button(new Rect(x,y+35,324,35),"Found campsite"))
+                    {
+                        Village.DeployWagon();
+                        FocusHome();
+                    }
+                }
+                else
+                {
+                    TextAt(x,y+33,324,living.Rate==0 ? "Resume to finish making camp" : "Making camp",16,Cream,true);
+                    Meter(x,y+62,324,1-Village.deploymentTicks/(float)Settlement.DeployDuration);
+                }
+                TextAt(x,y+85,324,"Five founders at " + Village.Tile(Village.Home),16,Cream,true);
+                TextAt(x,y+112,324,"Unpack here to open camp storage.",14,Muted);
+                TextAt(x,y+140,324,"Your people and supplies stay with you.",14,Jade);
+                return;
+            }
             TextAt(x,y,225,"CONSTRUCTION",15,Gold,true);
             int active = 0;
             foreach (int index in Village.projects) if (!Village.jobs[index].cancelled) active++;
@@ -97,13 +118,14 @@ namespace Ascension
                 return;
             }
             string status = living.Feedback != "" ? living.Feedback
+                : Village.wagon ? Village.deploymentTicks==0 ? "Found your campsite in the clearing to begin." : "The founders are setting up camp."
                 : living.Placing ? "Click a legal site to queue a shed. Esc cancels placement."
                 : living.Selected.bio.offer != Hero.None ? "A hero offer is waiting in Career."
                 : Village.discoveryNote != "" ? Village.discoveryNote
                 : "Select a person or roster row, then assign a role.";
             Label(new Rect(r.x+8,r.y+6,r.width-16,27),status,15,Gold,true);
             Label(new Rect(r.x+8,r.y+31,r.width-16,25),
-                "WASD  Pan      Q / E  Rotate      Wheel  Zoom      Space  Follow      F  Soil      P  Pause",13,Muted);
+                "WASD  Pan      Q / E  Rotate      Wheel  Zoom      Space  Follow      H  Labels      F2  HUD      F  Soil      P  Pause",13,Muted);
         }
 
         void MiddleUI()

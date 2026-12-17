@@ -20,6 +20,7 @@ namespace Ascension.Settlers
 
         public string PlotError(int center)
         {
+            if (!founded) return "Found the campsite before placing a building";
             if (center < 0 || X(center) < 1 || X(center) >= map.n-1 || Z(center) < 2 || Z(center) >= map.n-1)
                 return "Choose a site inside the map";
             for (int dz = -1; dz <= 1; dz++)

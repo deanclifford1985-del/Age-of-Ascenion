@@ -32,6 +32,7 @@ namespace Ascension
             Destroy(heraldLegs.gameObject);
             halo.name = "Selected settler";
             Build();
+            Workshop.Sunlight.SetTerrain(w,fog);
             campBatch = MakeMesh("Settlement and berry sites");
             living.BeforeStep += RememberPositions;
             living.Replaced += ResetView;

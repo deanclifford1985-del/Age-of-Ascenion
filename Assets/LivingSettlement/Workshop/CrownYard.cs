@@ -10,7 +10,7 @@ namespace Ascension.Workshop
     {
         const int Finished=6;
         readonly Transform root;
-        readonly MeshFilter frame;
+        readonly MeshFilter frame,shadow;
         readonly MeshRenderer surface;
         readonly Transform shading;
         readonly bool camp;
@@ -24,6 +24,7 @@ namespace Ascension.Workshop
             shading=Footing.Create(root,true,2.38f);
             frame=Attach(root,"Carpentry",false,null);
             surface=frame.GetComponent<MeshRenderer>();
+            shadow=Sunlight.Project(frame.transform);
         }
         internal void Release()
         {
@@ -43,6 +44,7 @@ namespace Ascension.Workshop
                 var reference=Get(id);
                 var size=reference.detail[0].bounds.size;
                 frame.sharedMesh=reference.detail[tier];
+                shadow.sharedMesh=tier<2?reference.detail[2]:null;
                 frame.transform.localScale=Vector3.one*(2.96f/Max(size.x,size.z));
                 frame.transform.localRotation=Q(0,180);
                 surface.sharedMaterial=Cloth(id);
@@ -54,6 +56,7 @@ namespace Ascension.Workshop
                 frame.transform.localRotation=Quaternion.identity;
                 frame.sharedMesh=WorkshopLibrary.Object("Construction "+stage+(low?" far":""),
                     ()=>Frame(stage,low));
+                shadow.sharedMesh=stage>0&&tier<2?frame.sharedMesh:null;
                 surface.sharedMaterial=Accessories(false);
             }
         }

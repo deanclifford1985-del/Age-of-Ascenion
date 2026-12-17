@@ -28,7 +28,7 @@ namespace Ascension.Settlers
 #else
             var s = JsonSerializer.Deserialize<Settlement>(json, new JsonSerializerOptions { IncludeFields = true });
 #endif
-            if (s == null || s.version != Version || !s.founded || s.seed != world.seed
+            if (s == null || s.version != Version || s.founded == s.wagon || s.seed != world.seed
                 || s.stores == null || s.stores.Count == 0 || s.stores[0].cell != world.StartCell(s.east))
                 throw new InvalidDataException("This save is not a matching Crownmere settlement");
             s.Bind(world);
@@ -59,6 +59,11 @@ namespace Ascension.Settlers
             }
 
             Require(ticks >= 0 && people.Count == 5 && stores[0].Camp && HomeDoor == Home - 2 * map.n, "founders");
+            Require(founded != wagon && (wagon
+                ? nation == Nation.Crown && deploymentTicks >= 0 && deploymentTicks <= DeployDuration &&
+                    stores.Count == 1 && !stores[0].active && !jobs.Exists(t => t.type == SiteType.Shed || t.owner != 0 || t.complete) && projects.Count == 0 &&
+                    choices.Count == 0 && KnownWalkable(HomeDoor)
+                : deploymentTicks == 0), "founding state");
             int timber = 0, berries = 0, paid = 0, held = 0, visibleCount = 0;
             var ids = new HashSet<int>();
             foreach (byte reveal in fog)
@@ -72,6 +77,8 @@ namespace Ascension.Settlers
                 var b = p.bio;
                 Require(p.Id >= 1 && p.Id <= 5 && ids.Add(p.Id) && b.training.Length == 12 &&
                     b.names.Count > 0 && b.history.Count > 0 && b.job == b.history[b.history.Count-1], "person");
+                if (wagon) Require(b.job == Job.Idle && !b.commanding && p.work == Work.Idle &&
+                    p.ticket < 0 && p.load == 0 && p.Next < 0, "wagon passenger");
                 Require(p.cell >= 0 && p.cell < fog.Length && fog[p.cell] != 0 && !obstacles[p.cell] &&
                     p.cursor >= 0 && p.cursor <= p.route.Count && p.fraction >= 0 && p.fraction < 1, "position");
                 Require(p.load >= 0 && p.lastPaid >= 0 && p.batch == p.lastPaid + (p.load > 0 ? 1 : 0)

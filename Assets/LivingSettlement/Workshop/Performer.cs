@@ -27,6 +27,7 @@ namespace Ascension.Workshop
         public readonly Transform root;
         readonly bool live;
         readonly SkinnedMeshRenderer body;
+        SkinnedMeshRenderer projection;
         public SkinnedMeshRenderer Skin=>body;
         public int Detail { get; private set; }=-1;
         public Costume outfit { get; private set; }
@@ -73,13 +74,19 @@ namespace Ascension.Workshop
                     rot[i]=Quaternion.identity;
                 }
                 body.bones=joints; body.rootBone=joints[0];
+                if(live&&Sunlight.Ink)
+                {
+                    if(projection)Drop(projection.gameObject);
+                    projection=Sunlight.Project(root,joints,next.detail[2]);
+                }
                 last=-1;
             }
             rig=next;
             bind=next.bind;
             for(int i=0;i<joints.Length;++i)
                 joints[i].localPosition=bind[i]-(i==0?O:bind[rig.parents[i]]);
-            body.sharedMaterial=Cloth(next.name);
+            if(projection)projection.sharedMesh=next.detail[2];
+            body.sharedMaterial=Cloth(Mechanism?"Crown-Workshop":next.name);
             body.SetPropertyBlock(costume.Palette(live));
             body.localBounds=new Bounds(Y*.48f,V(1.6f,1.7f,1.8f));
             Detail=-1;
@@ -154,11 +161,17 @@ namespace Ascension.Workshop
                 bool accessoriesChanged=Detail<0 || (Detail==2)!=(lod==2) || cargo!=m.load;
                 Detail=lod;
                 body.sharedMesh=rig.detail[lod];
+                if(projection)projection.enabled=lod<2;
                 body.localBounds=new Bounds(Y*.48f,V(1.7f,1.8f,2));
                 body.quality=lod==2?SkinQuality.Bone2:SkinQuality.Bone4;
                 cargo=m.load;
-                if(accessoriesChanged)Equip();
+                if(accessoriesChanged)
+                {
+                    if(!Mechanism) Equip();
+                    else if(accessories){accessories.gameObject.SetActive(false); Drop(accessories.gameObject); accessories=null;}
+                }
             }
+            if(Mechanism){Action=m.action;Rehearse(m);return;}
             if(last>=0 && m.time>last && m.time-last<.23f && Action!=m.action)
             {
                 for(int j=0;j<joints.Length;j++)from[j]=joints[j].localRotation;
