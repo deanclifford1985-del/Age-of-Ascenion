@@ -2,6 +2,10 @@
 
 Implement in the active M1B Unity project. This owner feedback supersedes conflicting earlier design rules. Read AGENTS.md, Task Progress.md, Docs/M1B/POPULATION.md, Docs/M1B/SERVICE.md and Docs/Production/BUILDINGS.md. Inspect local changes and branch divergence first. Preserve ongoing work, scene GUIDs, existing saves, the five-founder opening and separate M1A sandbox. No reset, force push or main changes. Work in the normal playable settlement, not just test flags or an isolated demo.
 
+## Job skills update
+
+Read [Job skills and the Harvester](JOB_SKILLS.md) before implementation. It governs job names, automatic food sourcing, progression, hauling and one-click skill ranking. Gathering and Farming are specialties under Harvester.
+
 ## 1. Scout directives and missed encounters
 
 Update AGENTS.md, the command layer, UI and tests for the new exception to tasks 6 and 7.2. Keep role assignment and autonomous execution. No direct movement or harvesting orders for other civilian jobs.
@@ -24,8 +28,8 @@ Every newly prompted player choice must open a centered modal automatically. The
 ## 2. Shared discoveries and real depletion
 
 - Scouts record observed forests, berries, fish, deer, stone and gold deposits in persistent faction knowledge. Store location, type, last observed availability and access state. Show discovered resources on the map with tooltips. Respect fog and stale information. Do not expose undiscovered nodes or give workers omniscience.
-- Eligible workers use shared knowledge to calculate the best reachable source and compatible store by complete delivery trip. Replan when a source runs dry, a Scout finds another patch, a store opens or a path changes. If none exists show the actual reason, e.g. “No known berries — scouting needed.” Automatically wake waiting workers. Recording fish and deer does not unlock fishing or hunting early.
-- Generate new berry patches as three separate finite bushes close together on valid, reachable ground. Start with one accessible trio on each opening side. Preserve old map saves and depletion. Test that a waiting Gatherer restarts without reassignment after discovering another trio.
+- Eligible workers use shared knowledge to calculate the best reachable source and compatible store by complete delivery trip. Replan when a source runs dry, a Scout finds another patch, a store opens or a path changes. If none exists show the actual reason, e.g. “No known food — scouting needed.” Automatically wake waiting workers. A Harvester may use discovered fishing spots and deer when reachable and eligible.
+- Generate new berry patches as three separate finite bushes close together on valid, reachable ground. Start with one accessible trio on each opening side. Preserve old map saves and depletion. Test that a waiting Harvester restarts without reassignment after discovering another trio.
 - Reopen task 4.1 as a regression. Trace actual tree ID, amount harvested, remaining yield, render instances at every zoom, colliders, navigation and placement occupancy. Reduce stock at harvest, credit only delivered cargo. A finished tree must visibly disappear from all render paths and remain gone after reload. Clear its path and footprint. Decorative stumps must not block placement. Retire stale reservations without losing carried goods. Exhaust berries and deposits consistently. Check partial harvest and simultaneous workers.
 - Make land clearing intentional. Let the player designate a settlement clearing area or propose a blocked blueprint with a clear-first option. Lumber workers autonomously fell trees and deliver wood. No instant free bulldozing. Show remaining blockers. Revalidate the whole footprint, doorway, access and unrelated terrain restrictions before construction. Prove a previously tree-blocked legal site can be built on afterward.
 
@@ -35,14 +39,14 @@ Complete storage compatibility and delivery changes under 10.7. Keep the existin
 
 | Building | Playable result |
 |---|---|
-| B09 Granary | Near berries or farms, accepts food locally. Gatherers and Farmers choose it where efficient. Camp remains fallback. Compare haul time before and after. |
+| B09 Granary | Near berries or farms, accepts food locally. Harvesters choose it where efficient. Camp remains fallback. Compare haul time before and after. |
 | B11 Excavation Site | Use the Mining Camp slot for the initial site serving both stone and gold. Show deposit access at placement. Accept local mineral deliveries. Preserve a later Quarry specialization. |
-| B08 Farm | Implement Farmer assignment, fertile soil, planting, growth, harvest, repeat production and physical food deliveries. No passive free food. |
+| B08 Farm | Implement automatic Harvester farm work, fertile soil, planting, growth, harvest, repeat production and physical food deliveries. No passive free food. |
 | B17 Cottage / House | Increases population capacity only when finished. Show current and maximum population. Losing housing blocks new intake without deleting existing people. |
 | B19 Training Grounds | Unlock and construct a melee training facility. Connect to existing military career logic. |
 | B21 Archery Range | Unlock and construct a separate ranged training facility. Connect to archer careers. |
 
-Add Miner and Farmer to both roster and inspector through the shared role system. Miner priorities are Auto, Stone and Gold. Route, extract, carry, deposit and earn trade XP. Track stone separately. Gold joins the existing treasury once. Preserve Intelligence, role proficiency, cargo, storage loss handling and save compatibility. No manual node clicking required. Keep the role strip readable using an expanded role menu if needed.
+Add Miner and Harvester to both roster and inspector through the shared role system. Miner priorities are Auto, Stone and Gold. Route, extract, carry, deposit and earn trade XP. Track stone separately. Gold joins the existing treasury once. Preserve Intelligence, role proficiency, cargo, storage loss handling and save compatibility. No manual node clicking required. Keep the role strip readable using an expanded role menu if needed.
 
 ## 4. Welcoming hungry settlers
 
