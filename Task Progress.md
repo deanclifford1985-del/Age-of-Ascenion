@@ -1,0 +1,255 @@
+# Task Progress
+
+**Age of Ascension** · Legacy Defined Games · Updated 16 December 2026 · Unity 6000.6.9f1
+
+**Crownmere is playable locally.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
+
+- **In progress** · [1.6](#task-1-6) Crownmere visual review, [9.2](#task-9-2) Lumber Shed balance and [9.4](#task-9-4) Scout progression.
+- **Next playtest** · [9.1](#task-9-1) Check whether players understand worker decisions. [9.3](#task-9-3) Measure how quickly a new shed earns back its cost.
+- **Art on hold** · Visual production awaits the owner’s go-ahead under [1.8](#task-1-8). Gameplay testing can continue with the existing units and role labels.
+
+## Phase summary
+
+| Phase | Completed | In progress | Not started |
+| --- | ---: | ---: | ---: |
+| [1. M1A exploration and Crownmere](#phase-1) | 5 | 1 | 7 |
+| [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
+| [3. M1B step 2 · Jobs and movement](#phase-3) | 5 | 0 | 0 |
+| [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
+| [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 0 | 0 |
+| [6. M1B step 5 · Autonomous Scouts](#phase-6) | 5 | 0 | 0 |
+| [7. M1B step 6 · Roster and saves](#phase-7) | 7 | 0 | 0 |
+| [8. M1B playtests and Windows build](#phase-8) | 8 | 0 | 2 |
+| [9. Crownmere balance and player review](#phase-9) | 0 | 2 | 6 |
+| [10. Population and settlement expansion](#phase-10) | 0 | 0 | 12 |
+| [11. Art and presentation](#phase-11) | 1 | 0 | 7 |
+| [12. Military careers and Field Generals](#phase-12) | 1 | 0 | 6 |
+| [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
+| **100 tasks** | **51** | **3** | **46** |
+
+**Of the 46 tasks yet to start, 33 are waiting on earlier work and 13 have no open prerequisite.**
+
+**Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
+
+Sections 2–7 follow the six M1B steps in order. Section 8 covers testing. Sections 9–13 group the proposed follow-up work and any foundations already built. The numbers identify tasks in this document. Only M1A and M1B are milestone names.
+
+<a name="phase-1"></a>
+
+## 1. M1A exploration and Crownmere
+
+M1A keeps its original direct Scout controls in a separate sandbox. M1B systems work was authorized separately. The M1A visual review and standalone sign-off remain open.
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 1.1 | <a name="task-1-1"></a>Recover the original work, preserve local changes and retain the separate exploration scene. | Completed | — |
+| 1.2 | <a name="task-1-2"></a>Audit all 12 maps for reachability, resource placement and route costs from both banks. | Completed | — |
+| 1.3 | <a name="task-1-3"></a>Implement terrain navigation, fog, the minimap, discovery choices and one-time rewards. | Completed | — |
+| 1.4 | <a name="task-1-4"></a>Build the Crownmere benchmark with its island keep, three crossings, meadow and herald. | Completed | — |
+| 1.5 | <a name="task-1-5"></a>Capture matched views and Editor timings. Verify all 12 crossing cases under fog and full reveal. | Completed | — |
+| 1.6 | <a name="task-1-6"></a>Review the keep, Scout scale, bridges and clearing. The comparison views are ready for the owner’s decision on changes. | In progress | — |
+| 1.7 | <a name="task-1-7"></a>Reproduce the historical Editor reload and indexing errors. Record a fix or a clean repeat test. | Not started | — |
+| 1.8 | <a name="task-1-8"></a>Obtain the owner’s go-ahead for visual production. The systems branch remains on art hold. | Not started | — |
+| 1.9 | <a name="task-1-9"></a>Resolve the Scout’s visual overlap with the keep and check fog edges without changing crossing costs. | Not started | [1.6](#task-1-6), [1.8](#task-1-8) |
+| 1.10 | <a name="task-1-10"></a>Apply approved terrain and landmark changes across the map set. | Not started | [1.9](#task-1-9) |
+| 1.11 | <a name="task-1-11"></a>Replay every map from both starts after the visual pass and record all 24 results. | Not started | [1.10](#task-1-10) |
+| 1.12 | <a name="task-1-12"></a>Build the standalone M1A exploration player and measure frame times and map transitions. | Not started | [1.10](#task-1-10) |
+| 1.13 | <a name="task-1-13"></a>Record final M1A acceptance against the exploration checklist. | Not started | [1.7](#task-1-7), [1.11](#task-1-11), [1.12](#task-1-12) |
+
+<a name="phase-2"></a>
+
+## 2. M1B step 1 · People and careers
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 2.1 | <a name="task-2-1"></a>Start Crownmere with one campsite and exactly five idle settlers. Spawn no extra Scout. | Completed | — |
+| 2.2 | <a name="task-2-2"></a>Give each founder a persistent ID, name, attributes, potential and career history. | Completed | — |
+| 2.3 | <a name="task-2-3"></a>Retain total XP, level, trade XP and proficiency when roles change. | Completed | — |
+| 2.4 | <a name="task-2-4"></a>Award progress once for deliveries, completed construction and discoveries. Grow the relevant attributes. | Completed | — |
+| 2.5 | <a name="task-2-5"></a>Keep professional skill, command stars and hero title independent. | Completed | — |
+| 2.6 | <a name="task-2-6"></a>Bind the current unit visuals and temporary labels to person IDs and role-change events. | Completed | — |
+
+<a name="phase-3"></a>
+
+## 3. M1B step 2 · Jobs and movement
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 3.1 | <a name="task-3-1"></a>Share a job queue and reserve targets and work positions so workers cannot claim the same job. | Completed | — |
+| 3.2 | <a name="task-3-2"></a>Plan routes over known, reachable terrain. Limit searches, stagger retries and detour around occupied work cells. | Completed | — |
+| 3.3 | <a name="task-3-3"></a>Track each cargo batch, check storage compatibility and queue arrivals at the unloading point. | Completed | — |
+| 3.4 | <a name="task-3-4"></a>Release reservations on cancellation or reassignment. Deliver outstanding cargo once for the original trade. | Completed | — |
+| 3.5 | <a name="task-3-5"></a>Expose the worker’s action, destination, cargo and reason for waiting. | Completed | — |
+
+<a name="phase-4"></a>
+
+## 4. M1B step 3 · Lumber and food
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 4.1 | <a name="task-4-1"></a>Harvest real trees and finite berry bushes. Retire exhausted jobs and open paths through felled trees. | Completed | — |
+| 4.2 | <a name="task-4-2"></a>Compare travel, work time, capacity, loaded speed, storage routes and congestion when choosing work. | Completed | — |
+| 4.3 | <a name="task-4-3"></a>Use Intelligence to compare more reachable options. Test a nearby tree and a store behind a barrier. | Completed | — |
+| 4.4 | <a name="task-4-4"></a>Carry wood and berries to an eligible store. Add stock and award trade XP only on deposit. | Completed | — |
+| 4.5 | <a name="task-4-5"></a>Log choices and reconcile harvested resources, carried goods, delivered stock and XP. | Completed | — |
+
+<a name="phase-5"></a>
+
+## 5. M1B step 4 · Construction and storage
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 5.1 | <a name="task-5-1"></a>Validate visible ground, footprint, door clearance and camp access before placing a Lumber Shed blueprint. | Completed | — |
+| 5.2 | <a name="task-5-2"></a>Reserve 24 wood once. Show shortages and let an available Builder claim the funded project. | Completed | — |
+| 5.3 | <a name="task-5-3"></a>Keep partial work through Builder changes. Return reserved wood once if construction is cancelled. | Completed | — |
+| 5.4 | <a name="task-5-4"></a>Open a finished Lumber Shed for wood deliveries. Keep food deliveries at camp. | Completed | — |
+| 5.5 | <a name="task-5-5"></a>Reroute loaded workers after shed loss. Prevent duplicate payment, refunds or lost cargo. | Completed | — |
+
+<a name="phase-6"></a>
+
+## 6. M1B step 5 · Autonomous Scouts
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 6.1 | <a name="task-6-1"></a>Score reachable fog frontiers by expected sight, travel, known danger and revisits using Intelligence and Scout skill. | Completed | — |
+| 6.2 | <a name="task-6-2"></a>Reserve distinct destinations for multiple Scouts and release them when assignments change. | Completed | — |
+| 6.3 | <a name="task-6-3"></a>Reveal terrain through sight. Verify that changing hidden rewards and terrain leaves the first plan unchanged. | Completed | — |
+| 6.4 | <a name="task-6-4"></a>Preserve refugee, chest, ruins, crypt and relic decisions. Resume scouting after the player responds. | Completed | — |
+| 6.5 | <a name="task-6-5"></a>Keep discoveries across role changes, prevent repeat rewards and return home when exploration is exhausted. | Completed | — |
+
+<a name="phase-7"></a>
+
+## 7. M1B step 6 · Roster and saves
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 7.1 | <a name="task-7-1"></a>Use one role selector from the roster and individual inspection. Allow duplicate professions. | Completed | — |
+| 7.2 | <a name="task-7-2"></a>Block civilian move, waypoint, harvest, scout and build orders in the interface and command layer, including for Scouts. | Completed | — |
+| 7.3 | <a name="task-7-3"></a>Show career history, activity, skills, carried goods, available and reserved wood, food and population. | Completed | — |
+| 7.4 | <a name="task-7-4"></a>Count welcomed refugees in population while keeping the five founders as the active workforce. | Completed | — |
+| 7.5 | <a name="task-7-5"></a>Save and reload routes, cargo, job ownership, fog, decisions, careers and reserved construction costs. | Completed | — |
+| 7.6 | <a name="task-7-6"></a>Reject invalid saves, retain the previous save and reset to five idle founders without erasing the disk slot. | Completed | — |
+| 7.7 | <a name="task-7-7"></a>Document future promotion, title, role-change and save migration hooks. | Completed | — |
+
+<a name="phase-8"></a>
+
+## 8. M1B playtests and Windows build
+
+The Windows package opens directly into the settlement. The M1A standalone exploration build is tracked separately under [1.12](#task-1-12).
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 8.1 | <a name="task-8-1"></a>Play two Lumber workers, one Gatherer, one Builder and one Scout together. Verify both role selectors and blocked right-clicks. | Completed | — |
+| 8.2 | <a name="task-8-2"></a>Compare camp-only and shed deliveries for 180 seconds each using two copies of the same Crownmere save. | Completed | — |
+| 8.3 | <a name="task-8-3"></a>Test two Scouts, reassignment with cargo, blocked jobs, lost storage, cancellation, reset, reload and duplicate credits. | Completed | — |
+| 8.4 | <a name="task-8-4"></a>Pass 65 simulation checks in six Unity Edit Mode cases, plus 30 separate Game view checks. | Completed | — |
+| 8.5 | <a name="task-8-5"></a>Run 20 simulated minutes with 200 inventory audits, 108 role changes and 15 reloads. | Completed | — |
+| 8.6 | <a name="task-8-6"></a>Recheck M1A after integration. Pass 12 map audits, 62 exploration checks, 12 crossings, 7 HUD checks and 11 input checks. | Completed | — |
+| 8.7 | <a name="task-8-7"></a>Fix missing forest rendering in the Windows build. Verify gameplay, camera output and snapshot restoration on Direct3D 12 and 11. | Completed | — |
+| 8.8 | <a name="task-8-8"></a>Package the Windows player and source locally. Verify both extractions, seven captures and the test logs. | Completed | — |
+| 8.9 | <a name="task-8-9"></a>Check the Direct3D 12 info-queue diagnostic on another machine. Record whether it affects play. | Not started | — |
+| 8.10 | <a name="task-8-10"></a>Measure interactive Windows frame times, input and readability at normal play speed. | Not started | — |
+
+<a name="phase-9"></a>
+
+## 9. Crownmere balance and player review
+
+The current test uses Crownmere seed 12. A single west-bank comparison cannot establish balance across sites or starting sides.
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 9.1 | <a name="task-9-1"></a>Ask a player to assign roles and explain blocked work, storage choices and reserved wood using the interface alone. | Not started | — |
+| 9.2 | <a name="task-9-2"></a>Compare shed throughput and haul length across both banks and multiple sites. One west-bank placement is measured. | In progress | — |
+| 9.3 | <a name="task-9-3"></a>Measure time to recover the 24-wood cost, unloading queues and depletion in longer matches. | Not started | — |
+| 9.4 | <a name="task-9-4"></a>Compare Scout pairings, time to first discovery and XP versus workers. Baseline skill and two-Scout runs are recorded. | In progress | — |
+| 9.5 | <a name="task-9-5"></a>Play both starts under fog. Record when players choose the island, bypasses or alternative settlement sites. | Not started | — |
+| 9.6 | <a name="task-9-6"></a>Decide whether to change the shed cost, worker timing or store selection using the measured results. | Not started | [9.2](#task-9-2), [9.3](#task-9-3) |
+| 9.7 | <a name="task-9-7"></a>Review Scout progression and island incentives against exploration choices. | Not started | [9.4](#task-9-4), [9.5](#task-9-5) |
+| 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [8.10](#task-8-10), [9.1](#task-9-1), [9.6](#task-9-6), [9.7](#task-9-7) |
+
+<a name="phase-10"></a>
+
+## 10. Population and settlement expansion
+
+The current build tracks delivered food and population. Food consumption, population growth and additional workers are future work.
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 10.1 | <a name="task-10-1"></a>Define food demand, shortages, recruitment, refugee roles and the rules for population growth. | Not started | — |
+| 10.2 | <a name="task-10-2"></a>Migrate five-founder saves so new people can join without changing existing IDs or careers. | Not started | [10.1](#task-10-1) |
+| 10.3 | <a name="task-10-3"></a>Consume stored food over time and show demand, reserves and shortage effects. | Not started | [10.1](#task-10-1) |
+| 10.4 | <a name="task-10-4"></a>Add recruitment and population growth. Test new workers and older saves together. | Not started | [10.2](#task-10-2), [10.3](#task-10-3) |
+| 10.5 | <a name="task-10-5"></a>Add wagon-to-camp founding for the wider scenario without duplicating settlers or replacing the quick start. | Not started | — |
+| 10.6 | <a name="task-10-6"></a>Let the camp develop into a functional Keep and preserve storage access through the upgrade. | Not started | [10.5](#task-10-5) |
+| 10.7 | <a name="task-10-7"></a>Define storage rules for additional resources and test delivery when a store closes. | Not started | — |
+| 10.8 | <a name="task-10-8"></a>Use soil fertility for farming and connect yields to food storage. | Not started | [10.7](#task-10-7) |
+| 10.9 | <a name="task-10-9"></a>Turn discovered fisheries into autonomous fishing jobs with physical deliveries. | Not started | [10.7](#task-10-7) |
+| 10.10 | <a name="task-10-10"></a>Add mining jobs, finite deposits and deliveries to compatible stores. | Not started | [10.7](#task-10-7) |
+| 10.11 | <a name="task-10-11"></a>Add roster sorting and filters for career, rank, level, Strength, speed, skills, potential and eligibility. | Not started | — |
+| 10.12 | <a name="task-10-12"></a>Test food supply, growth and new professions from both banks through a full save and reload. | Not started | [10.4](#task-10-4), [10.6](#task-10-6), [10.8](#task-10-8), [10.9](#task-10-9), [10.10](#task-10-10) |
+
+<a name="phase-11"></a>
+
+## 11. Art and presentation
+
+The art branch contains reference sheets. Production changes remain on hold under [1.8](#task-1-8). The retired preview pack stays out of the game.
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 11.1 | <a name="task-11-1"></a>Record the 12 Crown and Grove concept sheets as references and retire the former preview pack and importer. | Completed | — |
+| 11.2 | <a name="task-11-2"></a>Select the first production references by sheet, row and column for each role. | Not started | [1.8](#task-1-8) |
+| 11.3 | <a name="task-11-3"></a>Test the Crown civilian, Lumber, Gatherer, Builder and Ranger-based Scout designs in isolation. | Not started | [11.2](#task-11-2) |
+| 11.4 | <a name="task-11-4"></a>Test Grove silhouettes and team recognition alongside the Crown roles. | Not started | [11.3](#task-11-3) |
+| 11.5 | <a name="task-11-5"></a>Prepare and test idle, walk, carry, chop, gather and construction animations. | Not started | [11.3](#task-11-3) |
+| 11.6 | <a name="task-11-6"></a>Replace temporary unit visuals through the existing ID and role events. Verify careers and routes survive swaps. | Not started | [11.4](#task-11-4), [11.5](#task-11-5) |
+| 11.7 | <a name="task-11-7"></a>Replace the temporary shed marker and review building, portrait and interface consistency. | Not started | [1.8](#task-1-8) |
+| 11.8 | <a name="task-11-8"></a>Check near, gameplay and distant zoom without labels. Profile shadows, ground contact and mixed formations. | Not started | [11.6](#task-11-6), [11.7](#task-11-7) |
+
+<a name="phase-12"></a>
+
+## 12. Military careers and Field Generals
+
+The career model supports rank changes. Playable command and advanced combat remain deferred.
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 12.1 | <a name="task-12-1"></a>Implement separate command rank, leadership thresholds, capacity, recall and stand-down rules in the career model. | Completed | — |
+| 12.2 | <a name="task-12-2"></a>Train melee, ranged and caster units while retaining their civilian identity, trade skills and history. | Not started | — |
+| 12.3 | <a name="task-12-3"></a>Validate effective contributions and award each contested objective or combat deed once. | Not started | [12.2](#task-12-2) |
+| 12.4 | <a name="task-12-4"></a>Expose one-to-four-star promotions in the roster. Verify that taking command suspends routine labor. | Not started | [12.3](#task-12-3) |
+| 12.5 | <a name="task-12-5"></a>Add strategic objectives, force selection, route, rally time and retreat thresholds. Let Generals choose timing and composition. | Not started | [12.4](#task-12-4) |
+| 12.6 | <a name="task-12-6"></a>Add leadership meetings, loyalty warnings, recall, retreat and regrouping after a commander is lost. | Not started | [12.5](#task-12-5) |
+| 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five centaurs, five elven archers and a treewalker. | Not started | [12.6](#task-12-6) |
+
+<a name="phase-13"></a>
+
+## 13. Heroes and competitive rules
+
+The current build supports nominations and saved offers. Playable hero abilities and competitive match validation remain open.
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 13.1 | <a name="task-13-1"></a>Implement three nomination slots, eligibility, potential, Luck, Development and unique deed records. | Completed | — |
+| 13.2 | <a name="task-13-2"></a>Save threshold checks, failures, offers, acceptance and decline. Test reloads without rerolling or losing the person. | Completed | — |
+| 13.3 | <a name="task-13-3"></a>Implement the ranked meter calculation and title slot rules in the progression model. | Completed | — |
+| 13.4 | <a name="task-13-4"></a>Verify a full career from civilian to Mira Wayfinder in a live match, including discovery deeds, title, reassignment and reload. | Not started | — |
+| 13.5 | <a name="task-13-5"></a>Connect verified combat deeds to the Elara, Orin, Thorn, Ilyon and Michael paths. | Not started | [12.3](#task-12-3) |
+| 13.6 | <a name="task-13-6"></a>Implement the six signature abilities and test timing, counterplay, cooldowns and repeat-hit limits. | Not started | [13.4](#task-13-4), [13.5](#task-13-5) |
+| 13.7 | <a name="task-13-7"></a>Show earned titles, rarity, rank and arrival cues without revealing a hidden location. | Not started | [11.6](#task-11-6), [13.4](#task-13-4) |
+| 13.8 | <a name="task-13-8"></a>Verify matched ranked opportunities, meter timing, offer limits, deaths and replacement rules for both factions. | Not started | [13.5](#task-13-5) |
+| 13.9 | <a name="task-13-9"></a>Compare first hero timing, encounter outcomes and missed cues in mirrored playtests. | Not started | [12.7](#task-12-7), [13.6](#task-13-6), [13.7](#task-13-7), [13.8](#task-13-8) |
+
+## Verification notes
+
+**Local build** · Branch `m1b-systems` · systems `ee19cd7` · development update `11c1217` integrated at `4ce62f0` · verification records `ffbea1a`. The M1B gameplay source, Windows package and seven captures remain local. This GitHub document reports those results.
+
+| Controlled test | Result |
+| --- | --- |
+| Two Lumber workers, same saved state, 180 seconds each | The camp alone received 216 wood in 27 trips, averaging 72 wood/min and 9.74 loaded tiles/trip. With the finished shed at (14, 81), workers delivered 432 wood in 54 trips, averaging 144 wood/min and 2.54 loaded tiles/trip. The 24-wood cost and construction preceded both samples. |
+| Intelligence and routing | In a route test with a barrier, Intelligence 10 produced the first delivery in 12.2 seconds. Intelligence 95 took 8.1 seconds. |
+| Scouting experience | At the same starting Intelligence, skill 0 uncovered 7,777 cells in 120 seconds and skill 75 uncovered 8,140. |
+| Inventory and XP | The 20-minute simulation reconciled 856 wood and 128 food with node depletion, cargo and trade XP. |
+| Windows | Build and Editor Console showed zero errors and warnings. Both Windows tests exited successfully. Direct3D 12 logged an info-queue diagnostic. Direct3D 11 ran without it. Both ran in hidden windows. |
+
+**Repository references** · [M1A review](docs/PROJECT_STATUS.md) · [Exploration tests](Review/M1A/Tests/README.md) · [M1B brief](Docs/M1B/IMPLEMENTATION.md) · [Career and hero rules](Docs/M1B/ASCENSION_RULES.md) · [Art references](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/ART_DIRECTION.md)
+
+**Updating the tracker** · Keep existing IDs stable. When a task finishes, update its status, remove its ID from dependent rows, refresh the counts and record the supporting build or test.
