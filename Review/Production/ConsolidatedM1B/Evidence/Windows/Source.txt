@@ -1,0 +1,14 @@
+Release source   ea1ad722dd11f78f37d4f06c2b0afdc32b9bd58d
+Age-of-Ascension-Unity-ea1ad72.zip
+SHA-256          37941e0227a0606a8a7725df5d5947a5ab9dbeb7c368e5cad47dc79f96b91269
+Bytes            1499462352
+Verified inputs  1845 files plus two manifests
+Original extraction    Builds/Corrections-QA/Release/ea1ad72/Age of Ascension
+Short extraction       Builds/M1BQ/Age of Ascension
+Both extractions verified against every SHA-256 entry before starting the Editor.
+The first import encountered missing URP editor assets on the longer path.
+The second extraction uses the same source ZIP. The files now exist.
+RenderPipelineConverterVisualElementListFilter.uss   265 -> 239 characters, 1346 bytes
+RenderPipelineConverterVisualElementListFilter.uxml   266 -> 240 characters, 1687 bytes
+Second import check    No exceptions, asset import failures, C# warnings or errors, shader errors or failed assertions.
+The headless Editor logged that its access token was unavailable for an update. Activation remained valid.

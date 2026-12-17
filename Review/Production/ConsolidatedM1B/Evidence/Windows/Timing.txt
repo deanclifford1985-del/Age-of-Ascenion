@@ -1,0 +1,3 @@
+DX11              8496 frames    wall p95 ms 7.391  6.984  6.932  7.305    over 1/60 s [2, 0, 0, 0]
+DX12              6025 frames    wall p95 ms 10.110  9.622  10.610  11.075    over 1/60 s [3, 0, 1, 3]
+Verified 2 trials and 14,521 frame records.

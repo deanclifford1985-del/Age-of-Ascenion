@@ -1,0 +1,35 @@
+PASS   Routine sightings never interrupt the game
+PASS   4x catch-up stops on the discovery tick with two different Scouts
+PASS   One of two opens automatically, keeps focus and ignores the triggering input
+PASS   Both distinct field views captured on first contact
+PASS   Ada, five beds, twelve food and three arrivals, Welcome disabled with exact shortages
+PASS   Backdrop, minimap, camera and gameplay shortcuts cannot click through the report
+PASS   Two of two retains its original view and the clock stays paused
+PASS   Save preserves a deferred and a pending report in the same frame
+PASS   Escape releases the Scout and restores 4x without an award
+PASS   Deferred reports do not reopen on subsequent frames
+PASS   Inbox reopens the first saved report
+PASS   Inbox can page to the other saved report
+PASS   A previously paused game remains paused
+PASS   Mixed report queue loads from the isolated slot
+PASS   Loaded pending case opens once with a known-map fallback and no live camera
+PASS   Ruins pay once while the other Scout's saved choice persists
+PASS   Stored the deferred camp alone for both possible outcomes
+PASS   Only a deliberate decline closes the saved camp without payment
+PASS   Reopen the undecided branch with five residents and twelve food
+PASS   Selected, assigned and dressed 1 Idle
+PASS   Selected, assigned and dressed 5 Idle
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Harvester
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Cottage proposed during deferral without stock grants
+PASS   Real Builders, Lumber and food deliveries meet both requirements without committing a decision
+PASS   The same deferred group now has an enabled Welcome button
+PASS   Revalidated live cost shared with exactly three arrivals and no second charge
+PASS   A new settlement clears every report view and ID
+PASS   Partial crypt reports the visible swordsman only
+PASS   Escape cannot enter a crypt or consume the key
+PASS   Moving an unseen defender never changes the earlier observation
+PASS   No risk option without a key at confirmation
+PASS   Deliberate risk spends one key, records one relic and retains pause
+PASS   A shared clock continues while a local decision is open

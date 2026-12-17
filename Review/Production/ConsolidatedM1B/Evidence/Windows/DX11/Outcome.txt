@@ -1,0 +1,1 @@
+PASS 55.2s at 1x, 64 wood delivered, 40 available, 35 food, 1 shed, 0 exploration responses, 4267 new tiles.

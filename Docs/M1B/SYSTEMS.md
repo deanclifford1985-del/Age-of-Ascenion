@@ -2,7 +2,7 @@
 
 This slice starts on Crownmere, the west bank of seed 12. The opening has a founded campsite, Ada, Bram, Cora, Edric and Linn. Everyone starts idle. There is no survey pawn. The historical M1A sandbox remains a separate scene with its original controls.
 
-[Earlier Windows trial and screenshots](../../Review/Production/PlaytestCorrections/README.md) · [Launch guide](../../Tools/SettlementChecks/PLAY.txt) · [Earlier interface](../../Review/Production/CrownmereUI/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md)
+[Current Windows release and verification](../../Review/Production/ConsolidatedM1B/README.md) · [Earlier Windows trial and screenshots](../../Review/Production/PlaytestCorrections/README.md) · [Launch guide](../../Tools/SettlementChecks/PLAY.txt) · [Earlier interface](../../Review/Production/CrownmereUI/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md)
 
 ## Open the match
 

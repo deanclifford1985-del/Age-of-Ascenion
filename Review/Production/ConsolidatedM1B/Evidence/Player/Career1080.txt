@@ -1,0 +1,40 @@
+PASS   Selected, assigned and dressed 1 Lumber
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Harvester
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Set plan Cottage
+PASS   Placement mode activated for Cottage
+PASS   World placement Cottage at 138, 75 Cottage  ·  Needs 80 more wood
+PASS   Set plan TrainingGrounds
+PASS   Placement mode activated for TrainingGrounds
+PASS   World placement TrainingGrounds at 141, 79 Training Grounds  ·  Needs 124 more wood
+PASS   Modal captures controls and pauses the simulation
+PASS   Read all six attributes, eight trades, cost and warning
+PASS   No invented production estimate or award for an idle resident
+PASS   Escape closes preview with no mutation
+PASS   One other Lumberjack and a measured wood estimate
+PASS   Modal captures controls and pauses the simulation
+PASS   Read all six attributes, eight trades, cost and warning
+PASS   Pointer cancellation preserves tuition and job
+PASS   Keyboard selects BeginTraining
+PASS   Enter enrolls exactly once, keeping cargo
+PASS   Modal captures controls and pauses the simulation
+PASS   Read all six attributes, eight trades, cost and warning
+PASS   Last delivery changes award and requests confirmation
+PASS   Keyboard selects BeginTraining
+PASS   Revised confirmation does not debit again
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Exact displayed award at graduation after mid-course reload
+PASS   Read-only receipt accessible from Career history
+PASS   Set plan LumberShed
+PASS   Placement mode activated for LumberShed
+PASS   World placement LumberShed at 138, 83 Lumber Shed  ·  Waiting for Builder  ·  0%
+PASS   Set plan ArcheryRange
+PASS   Placement mode activated for ArcheryRange
+PASS   World placement ArcheryRange at 135, 81 Archery Range  ·  Needs 8 more wood
+PASS   Reclassification offers no new inheritance
+PASS   Second course retains the original award and service ledger
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Reloaded veteran remains in permanent service
