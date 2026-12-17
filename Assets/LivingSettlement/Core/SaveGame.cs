@@ -134,6 +134,11 @@ namespace Ascension.Settlers
                         p.cargo==Goods.Food && Career.FoodMethod(p.cargoTrade) ||
                         p.cargo is Goods.Stone or Goods.Gold && p.cargoTrade==Job.Miner)),
                     "consignment");
+                Require(p.dutyUntil>=0 && p.dutyUntil-ticks<=DutyTicks &&
+                    (DutyLeft(p)==0 || !p.Enrolled && !p.Military && p.Role!=Job.Idle),"commitment");
+                Require(p.firstTask==0 || (uint)(p.firstTask-1)<jobs.Count && !p.Enrolled && !b.commanding &&
+                    jobs[p.firstTask-1].Open && jobs[p.firstTask-1].owner==0 &&
+                    !HeldForAnother(jobs[p.firstTask-1],p) && TargetJob(jobs[p.firstTask-1])==p.Role,"first task");
                 Require(p.ticket == -1 || (uint)p.ticket < jobs.Count && jobs[p.ticket].owner == p.Id
                     && jobs[p.ticket].Open && p.load == 0, "assignment");
                 Require(!(p.work == Work.Building || p.work == Work.Harvesting || p.work == Work.Approach) || p.ticket >= 0, "work");

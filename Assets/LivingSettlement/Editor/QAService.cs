@@ -13,6 +13,8 @@ namespace Ascension.Settlers
             Assign(s,2,Job.Lumber);
             Until(s,()=>s.Find(2).load>0);
             var p=s.Find(2);
+            Check(!s.BeginCourse(2,Job.Melee) && s.DutyLeft(p)>0,"Training rejects an active civilian commitment");
+            p.dutyUntil=0; // legacy first-load fixture
             int load=p.load,first=p.batch;
             Check(load>0 && !s.BeginCourse(2,Job.Centaur,true) && !s.BeginCourse(2,Job.Miner) &&
                 !s.BeginCourse(2,Job.Melee,true) && s.BeginCourse(2,Job.Melee) && !s.BeginCourse(2,Job.Caster) &&
@@ -53,11 +55,10 @@ namespace Ascension.Settlers
             Until(s,()=>p.drillTicks>0);
             Check(s.CancelCourse(2) && !s.CancelCourse(2) && !p.Enrolled && p.Role==Job.Caster &&
                 p.bio.history.Count==5 && p.work==Work.Ready && updates==3,"Cancellation preserves previous service, history and presentation");
-            Assign(s,2,Job.Lumber);
-            Until(s,()=>p.trips>1);
-            Check(p.bio==identity && p.bio.training[(int)Job.Lumber]>load*2 && p.bio.stars==1 &&
+            Check(!s.Issue(2,CivilianOrder.AssignRole,Job.Lumber) && !s.Issue(2,CivilianOrder.AssignRole,Job.Idle) &&
+                p.bio==identity && p.bio.training[(int)Job.Lumber]==load*2 && p.bio.stars==1 &&
                 p.bio.title==Hero.Orin && !p.bio.commanding && p.bio.names[0]=="Bram",
-                "Return to work preserves prior trade, hero identity and earned command rank");
+                "Permanent reserve duty preserves prior trade, hero identity and earned command rank");
             s=Settlement.Start(world,east:true,practice:true);
             for(int i=1;i<=5;i++)if(!s.BeginCourse(i,(Job)(8+i%3)))throw new Exception("Concurrent drill start");
             Until(s,()=>s.people.All(a=>a.work==Work.Drilling));
@@ -70,6 +71,7 @@ namespace Ascension.Settlers
             Check(invalid,"A save cannot credit an overrun course twice");
             s=Settlement.Start(world,Nation.Grove,practice:true);
             Assign(s,4,Job.Builder);
+            Run(s,Settlement.DutyTicks);
             Check(!s.BeginCourse(4,Job.Centaur) && s.BeginCourse(4,Job.Centaur,true) &&
                 !s.Issue(4,CivilianOrder.Waypoint),"Grove cavalry require the spirit bond, with no civilian movement orders");
             Until(s,()=>s.Find(4).Military);
@@ -78,6 +80,7 @@ namespace Ascension.Settlers
                 "Centaur ceremony preserves the Grove person's history");
             s=Settlement.Start(world,practice:true);
             Assign(s,1,Job.Builder);
+            Run(s,Settlement.DutyTicks);p=s.Find(1);p.plans=0;
             for(int z=-2;z<=2;z++)for(int x=-2;x<=2;x++)
                 if(Math.Max(Math.Abs(x),Math.Abs(z))==2)s.obstacles[s.Home+z*world.n+x]=true;
             s.BeginCourse(1,Job.Caster);

@@ -81,7 +81,7 @@ namespace Ascension.Settlers
                 known=true;
                 if(!t.Open)continue;
                 active=true;
-                if(t.owner!=0)continue;
+                if(t.owner!=0 || HeldForAnother(t,p))continue;
                 free=true;
                 if(t.ripeTick>ticks){growing=true;continue;}
                 string need=Needs(t);

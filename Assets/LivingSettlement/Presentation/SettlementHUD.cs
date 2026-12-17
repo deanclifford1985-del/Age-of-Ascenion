@@ -203,6 +203,7 @@ namespace Ascension
                             if(d<best){best=d;cell=at;}
                         }
                     }
+                    if(!hudMap.Contains(q) && ContextClick(q,cell))return true;
                     SurveyMenu(cell,q);
                 }
                 return true;

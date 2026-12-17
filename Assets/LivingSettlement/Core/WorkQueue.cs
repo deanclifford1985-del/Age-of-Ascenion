@@ -92,7 +92,8 @@ namespace Ascension.Settlers
         // System.Text.Json ignores NonSerialized on public fields.
         [NonSerialized] internal int visualRevision;
         [NonSerialized] internal int fogRevision;
-        public const float Step = .1f;
+        public const int TicksPerSecond=10;
+        public const float Step = 1f/TicksPerSecond;
         public int Home => stores[0].cell;
         public int HomeDoor => stores[0].door;
 
@@ -263,7 +264,7 @@ namespace Ascension.Settlers
 
         internal bool Reserve(Person p, Ticket t, int access)
         {
-            if (p.ticket != -1 || !t.Open || t.owner != 0 || !KnownWalkable(access)) return false;
+            if (p.ticket != -1 || !t.Open || t.owner != 0 || !KnownWalkable(access) || HeldForAnother(t,p)) return false;
             foreach (var other in people)
                 if (other != p && (other.ticket >= 0 && jobs[other.ticket].access == access ||
                     other.Enrolled && other.destination==access)) return false;
@@ -568,6 +569,7 @@ namespace Ascension.Settlers
             if (p.Military) { p.work=Work.Ready; return; }
             if (p.Role == Job.Idle) { p.work = Work.Idle; return; }
             p.work = Work.Planning;
+            if(TryPriority(p))return;
             switch (p.Role)
             {
                 case Job.Lumber:

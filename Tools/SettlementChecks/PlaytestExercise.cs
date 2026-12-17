@@ -130,7 +130,7 @@ namespace Ascension
                     living.Advance(Settlement.Step);
                     if(resolve)
                     {
-                        if(ShowcasePlayer.Option("-campProbe"))
+                        if(ShowcasePlayer.Option("-campProbe") || Village.choices.Exists(c=>c.deferred))
                         {
                             while(Village.NextReport is Decision pending)Village.Later(pending.site);
                         }
@@ -225,6 +225,126 @@ namespace Ascension
                 living.SetRate(0);
                 yield return DrawFrame();
                 Check(exact,"Loaded snapshot identical at replacement");
+            }
+
+            if(ShowcasePlayer.Option("-dutyProbe"))
+            {
+                int Target(SiteType type,int omit=-1)=>Village.jobs.First(t=>t.type==type && t.cell!=omit &&
+                    Village.PreviewAssignment(living.SelectedId,t.cell).Offered &&
+                    (type==SiteType.Berries || Village.PreviewAssignment(living.SelectedId,t.cell).Allowed)).cell;
+                IEnumerator Hover(int cell,Job expected,bool allowed)
+                {
+                    follow=false;
+                    focus=w.Pos(cell);
+                    cam.orthographicSize=8;
+                    living.Notice("");
+                    yield return DrawFrame(4);
+                    Vector2 center=World(cell);
+                    if(!hideTags && residents.Values.Any(r=>r.label.Contains(center/Scale)))
+                    {
+                        yield return KeyTap(Key.H);
+                        Check(hideTags,"Hide the label covering the target with H");
+                    }
+                    int ground=SurveyPoint(center/hud.U);
+                    int target=WorkTarget(center/hud.U,ground);
+                    if(target!=cell)Capture("TargetDiagnostic");
+                    Check(!hud.Blocks(center) && target==cell,
+                        "Visible target under pointer at "+Village.Tile(cell)+" ground "+ground+" target "+target);
+                    InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(center.x,Screen.height-center.y)});
+                    yield return DrawFrame(4);
+                    Check(previewWorker==living.Selected && previewCell==cell && proposed.role==expected &&
+                        proposed.Allowed==allowed && GetComponentsInChildren<Text>().Any(t=>t.text.Contains("Right-click   ")),
+                        "Preview "+expected+" allowed="+allowed+" before committing");
+                    NonOverlapping();
+                }
+                int oak=Target(SiteType.Tree);
+                yield return Hover(oak,Job.Lumber,true);
+                Capture("ProposedJob");
+                var person=living.Selected;
+                Check(person.Role==Job.Idle && person.dutyUntil==0,"Hover costs no time or work");
+                yield return TapAt(World(oak),MouseButton.Right);
+                Check(person.Role==Job.Lumber && person.firstTask==Village.Node(oak).id+1 &&
+                    Village.DutyLeft(person)==3000 && hud.Find("Commitment").key!=null &&
+                    hud.Find("Role/0").key==null && hud.Find("Role/3").key==null,"One right click starts a five-minute profession");
+                living.Advance(.25f);
+                Check(Village.DutyLeft(person)==3000,"Pause freezes the countdown");
+                living.SetRate(4);
+                living.Advance(.25f);
+                living.SetRate(0);
+                Check(Village.DutyLeft(person)==2990,"One quarter second at 4x advances one simulation second");
+                int fruit=Target(SiteType.Berries);
+                yield return Hover(fruit,Job.Harvester,false);
+                Capture("Committed");
+                string baseline=Village.Snapshot();
+                yield return TapAt(World(fruit),MouseButton.Right);
+                yield return TapAt(At("Person/3"),MouseButton.Right);
+                Check(Village.Snapshot()==baseline && living.SelectedId==1 && !Modal,"Rejected target and roster right click preserve the prior task");
+                yield return Tap("Training");
+                Check(hud.Find("Course/8").key==null && hud.Find("Course/9").key==null &&
+                    GetComponentsInChildren<Text>().Any(t=>t.text.Contains("04:59")),"Training panel shows the lock and no active courses");
+                Capture("TrainingLock");
+                yield return Tap("Close");
+                int next=Target(SiteType.Tree,oak);
+                yield return Hover(next,Job.Lumber,true);
+                Capture("FreeRetarget");
+                yield return TapAt(World(next),MouseButton.Right);
+                Check(person.dutyUntil==3000 && person.bio.history.Count==2 && person.firstTask==Village.Node(next).id+1,
+                    "Same profession replaces first priority without restarting the timer");
+                AdvanceTo(()=>Village.ticks==1500);
+                yield return SaveAndLoad();
+                person=living.Selected;
+                Check(person.dutyUntil==3000 && person.Role==Job.Lumber && Village.DutyLeft(person)>1400,
+                    "Middle of commitment survives menu save and load");
+                AdvanceTo(()=>Village.ticks==2999);
+                yield return DrawFrame();
+                Check(hud.Find("Role/0").key==null && Village.DutyClock(person)=="00:01","Idle stays locked at 299.9s");
+                AdvanceTo(()=>Village.ticks==3000);
+                yield return DrawFrame();
+                Check(hud.Find("Role/0").key!=null && hud.Find("Role/12").key!=null,"Role buttons return at 300.0s");
+                AdvanceTo(()=>person.load>0);
+                int sealedLoad=person.load,beforeWood=person.lifetimeWood,sealedBatch=person.batch;
+                int beforeXP=person.bio.xp;
+                yield return Hover(fruit,Job.Harvester,true);
+                Capture("DeliveryFirst");
+                yield return TapAt(World(fruit),MouseButton.Right);
+                Check(person.Role==Job.Harvester && person.load==sealedLoad && person.cargoTrade==Job.Lumber &&
+                    Village.DutyLeft(person)==3000,"Switch jobs with an in-flight load");
+                AdvanceTo(()=>person.ticket>=0);
+                Check(person.lastPaid==sealedBatch && person.lifetimeWood==beforeWood+sealedLoad &&
+                    person.bio.xp==beforeXP+sealedLoad*2 && !Village.Deposit(person) &&
+                    Village.jobs[person.ticket].cell==fruit,"Original trade credited once before the requested berries");
+                yield return Tap("Person/5");
+                int unknown=Site(48,60);
+                yield return Hover(unknown,Job.Scout,true);
+                Capture("SurveyCircle");
+                yield return TapAt(World(unknown),MouseButton.Right);
+                Check(living.Selected.Role==Job.Scout && Village.orders.Single().goal==SurveyGoal.Sweep &&
+                    Village.orders[0].radius==24 && Village.fog[unknown]==0,"Unknown ground starts a fog-safe circular survey");
+                yield return TapAt(MapAt(Village.Home),MouseButton.Right);
+                Check(sheet==Sheet.Survey,"Minimap still opens the survey desk");
+                yield return Tap("Close");
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.LeftShift));
+                yield return DrawFrame();
+                yield return TapAt(World(unknown),MouseButton.Right);
+                Check(sheet==Sheet.Survey,"Shift and right click preserves full survey controls");
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState());
+                yield return Tap("Close");
+                Clean();
+                yield return DrawFrame();
+                for(int i=1;i<=4;i++)yield return Role(i,Job.Miner);
+                yield return Tap("Person/5");
+                var minerAt=At("Role/7");
+                InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(minerAt.x,Screen.height-minerAt.y)});
+                yield return DrawFrame(4);
+                Check(hud.tip.Contains("same profession") && living.Selected.Role==Job.Idle,"Warn before the last worker joins one trade");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return DrawFrame();
+                Capture("LastWorker");
+                yield return Tap("Role/7");
+                Check(Village.people.All(q=>q.Role==Job.Miner && Village.DutyLeft(q)==3000),
+                    "Five same-job commitments are possible without special exceptions");
+                Debug.Log("TRIAL COMMITMENTS PASS "+checks+" checks, "+Screen.width+" x "+Screen.height);
+                yield break;
             }
 
             if(ShowcasePlayer.Option("-towerProbe"))
@@ -445,6 +565,7 @@ namespace Ascension
                 int index=Array.FindIndex(w.sites,a=>a.k==kind && (a.x>80)==Village.east);
                 var p=Village.Find(id);
                 AssertTrial(Village.Issue(id,CivilianOrder.AssignRole,Job.Scout),"fixture profession");
+                p.dutyUntil=0; // synthetic veteran Scout positioned one step from this report
                 int siteCell=w.Site(w.sites[index]);
                 foreach(int direction in new[]{-w.n,1,-1,w.n})
                 {
@@ -670,7 +791,8 @@ namespace Ascension
             Check(!HasPerson && hud.Find("Experience").key==null,"Entire connected pane hides");
             yield return TapAt(ToUI(residents[1].body.position+Vector3.up)*Scale);
             Check(living.SelectedId==1,"Select on map");
-            yield return Tap("Role/12");
+            Check(hud.Find("Role/12").key==null,"Reselecting does not bypass the timer");
+            yield return Role(2,Job.Harvester);
             Check(living.Selected.Role==Job.Harvester,"Inspector uses shared Harvester control");
             var focusWas=focus;
             yield return TapAt(MapAt(Site(46,49)));
@@ -685,8 +807,12 @@ namespace Ascension
             yield return Role(5,Job.Scout);
             AdvanceTo(()=>Village.AssignedScouts(order)==1,100,false);
             yield return DrawFrame();
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.LeftShift));
+            yield return DrawFrame();
             yield return TapAt(new Vector2(.5f*Screen.width,.45f*Screen.height),MouseButton.Right);
-            Check(sheet==Sheet.Survey,"Terrain right click opens Scout menu");
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState());
+            yield return DrawFrame();
+            Check(sheet==Sheet.Survey,"Shift and right click opens Scout menu");
             yield return Tap("Radius/24");
             yield return Tap("Sweep");
             Check(Village.Order(order.id)==null && Village.orders.Single().goal==SurveyGoal.Sweep,"Replace visit with a circular search");
@@ -707,8 +833,8 @@ namespace Ascension
             yield return Tap("DropOrder/"+sweep);
             Check(Village.orders.Count==0 && Village.Find(3).marker==0 && Village.Find(5).marker==0,"Cancel a running survey");
             yield return Tap("Close");
-            yield return Role(3,Job.Idle);
-            yield return Role(5,Job.Idle);
+            Check(Village.DutyLeft(Village.Find(3))>0 && Village.DutyLeft(Village.Find(5))>0,
+                "Removing the marker preserves both commitments");
 
             Clean();
             yield return DrawFrame();
@@ -783,8 +909,8 @@ namespace Ascension
             int stockBefore=Village.food;
             yield return Tap("Later");
             Check(Village.DecisionAt(family).deferred && Village.food==stockBefore,"Later keeps all food and people");
-            yield return Role(5,Job.Idle);
-            AdvanceTo(()=>Village.food>=60,2500,false);
+            AdvanceTo(()=>Village.food>=60,2500);
+            Check(Village.Find(5).Role==Job.Scout,"Scout continues working during a deferral");
             yield return SaveAndLoad();
             yield return Tap("Surveys");
             yield return Tap("ReviewSite/"+family);
@@ -817,7 +943,6 @@ namespace Ascension
             yield return Tap("Mining/1");
             yield return Role(7,Job.Harvester);
             yield return Role(8,Job.Lumber);
-            yield return Role(5,Job.Scout);
             AdvanceTo(()=>Village.Find(8).lifetimeWood>0 && Village.Find(8).bio.LevelXp>=30 && Village.Find(6).lifetimeStone>0,3800);
             living.Notice("");
             focus=w.Pos(Village.Home);
@@ -891,7 +1016,7 @@ namespace Ascension
             yield return Finish(Facility.Excavation,Site(31,83));
             yield return Finish(Facility.TrainingGrounds,Site(27,78));
             yield return Finish(Facility.ArcheryRange,Site(27,85));
-            AdvanceTo(()=>Village.wood>=80,4000);
+            AdvanceTo(()=>Village.wood>=80 && Village.DutyLeft(Village.Find(6))==0 && Village.DutyLeft(Village.Find(8))==0,5000);
             Check(Village.completedProjects==7 && Village.stores.Count==4 && Village.Find(7).lifetimeFood>0,
                 "All seven buildings through normal controls and Harvester deliveries");
             foreach(int id in new[]{6,8})
@@ -949,8 +1074,8 @@ namespace Ascension
             yield return DrawFrame();
             Capture("Village");
             hideTags=false;
-            yield return Role(8,Job.Harvester);
-            Check(Village.Find(8).bio.history.Contains(Job.Archer),"Return from service with history");
+            Check(hud.Find("Role/12").key==null && Village.Find(8).bio.history.Contains(Job.Archer) &&
+                !Village.Issue(8,CivilianOrder.AssignRole,Job.Harvester),"Graduate stays on reserve with history");
             yield return Tap("Menu");
             yield return Tap("Reset");
             yield return Tap("Reset");

@@ -138,7 +138,8 @@ namespace Ascension
             hud.Text(R(x,y+322,r.width,29),"WASD to pan    ·    Q / E to turn    ·    Wheel to zoom    ·    Home for camp",17,Ivory);
             hud.Text(R(x,y+354,r.width,29),"Space to follow    ·    H for labels    ·    F for soil    ·    F2 for interface",17,Pale);
             hud.Text(R(x,y+386,r.width,29),"Tab to focus    ·    Enter to choose    ·    Esc to dismiss    ·    F3 for details",17,Pale);
-            if(living.Review!=null)hud.Text(R(x,y+418,r.width,25),"F8 saves a local report in Review Reports beside the game.",16,Sea);
+            hud.Text(R(x,y+418,r.width,25),living.Review!=null?"F8 saves a local report in Review Reports beside the game.":
+                "Right-click a target to assign a job for 5 min. Shift + right-click opens Scout orders.",16,Sea);
         }
 
         // Keep the full planning trace in the save and F3. Translate old

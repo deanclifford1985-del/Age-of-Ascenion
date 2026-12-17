@@ -127,7 +127,7 @@ namespace Ascension
             int pages=Mathf.Max(1,(count+5)/6);
             logPage=Mathf.Clamp(logPage,0,pages-1);
             float x=r.x,y=r.y;
-            hud.Text(R(x,y,r.width,40),"Right-click terrain or the minimap to mark a visit or circular search.",18,Pale);
+            hud.Text(R(x,y,r.width,40),"Shift + right-click terrain or right-click the minimap for Scout orders.",18,Pale);
             if(count==0)hud.Text(R(x,y+155,r.width,44),"No outstanding markers or encounters",22,Amber,true,Center,true);
             y+=54;
             for(int j=logPage*6;j<Mathf.Min(count,logPage*6+6);j++,y+=70)

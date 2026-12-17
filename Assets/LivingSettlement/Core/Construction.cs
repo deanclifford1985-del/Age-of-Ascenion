@@ -221,6 +221,8 @@ namespace Ascension.Settlers
                     builder.due = clock;
                 }
             }
+            ClearPriorityFor(t);
+            if(t.complete && Field(t) is Ticket field)ClearPriorityFor(field);
             t.cancelled = true;
             if(t.facility==Facility.Keep)
             {
@@ -243,7 +245,7 @@ namespace Ascension.Settlers
             foreach (int id in projects)
             {
                 var t = jobs[id];
-                if (!t.Open || t.owner != 0) continue;
+                if (!t.Open || t.owner != 0 || HeldForAnother(t,p)) continue;
                 if(t.clearing){reason=ClearingStatus(t);continue;}
                 if (!searched) { paths.Search(this, p.cell); searched = true; }
                 if (!paths.Found(t.access)) { reason = "Blueprint entrance blocked"; continue; }

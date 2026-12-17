@@ -238,7 +238,17 @@ namespace Ascension
             hud.Panel("Selected",R(x,y,width,height));
             hud.Fill(R(x+272,y+14,1,149),Brass,.75f);
             hud.Fill(R(x+567,y+14,1,149),Brass,.75f);
-            hud.Text(R(x+17,y+8,198,37),p.Name,24,Amber,true,Left,true);
+            bool committed=Village.DutyLeft(p)>0;
+            hud.Text(R(x+17,y+8,committed?132:198,37),p.Name,24,Amber,true,Left,true);
+            if(committed)
+            {
+                var timer=R(x+151,y+12,65,25);
+                hud.Fill(timer,Night,.83f);
+                hud.Outline(timer,Brass,1);
+                hud.Text(timer,Village.DutyClock(p),16,Sea,true,Center);
+                if(hud.Hot("Commitment",timer))hud.tip="Time to the next profession change or training. You may choose a new target within this job.";
+                hud.Focus("Commitment",timer);
+            }
             var jobInfo=R(x+18,y+39,201,28);
             hud.Text(jobInfo,SkilledRole(p),18,Ivory,true);
             if(p.Role!=Job.Idle && !p.Military)
@@ -316,17 +326,22 @@ namespace Ascension
                 float span=i switch{0=>69,1=>97,2=>125,3=>87,4=>137,5=>98,_=>146};
                 var r=R(x+578+offset,y+12+(i/4)*step,span,step-4);
                 bool assigned=course?p.Enrolled || p.Military:p.Role==role && !p.Enrolled;
-                bool enabled=!b.commanding;
+                string locked=course?"":Village.RoleGate(p,role);
+                bool enabled=locked=="" && !b.commanding;
                 bool over=hud.Hot(key,r,enabled);
                 hud.Skin(r,!enabled?"Disabled":assigned?"Selected":over?"Hover":"Button");
                 float size=miner?27:44;
                 var image=R(r.center.x-size*.5f,r.y+4,size,size);
                 if(course)hud.Badge(image,"Leadership",assigned?Night:Brass);
                 else TradeIcon(image,role,assigned?Night:Brass);
-                hud.Text(R(r.x+2,r.yMax-27,r.width-4,25),course?"Training":Career.Profession(role),16,assigned?Night:Ivory,true,Center);
+                hud.Text(R(r.x+2,r.yMax-27,r.width-4,25),course?"Training":Career.Profession(role),16,!enabled?0x9baabc:assigned?Night:Ivory,true,Center);
                 if(assigned)hud.Outline(R(r.x+1,r.y+1,r.width-2,r.height-2),Amber,2);
-                if(over && course)hud.tip="Melee or ranged service. Check facilities, cost and progress.";
-                if(over && role!=Job.Idle)hud.tip=SkillHint(p,role);
+                if(over && course)hud.tip=committed?Village.DutyNotice(p)+". Training unlocks when the commitment ends.":"Melee or ranged service. Check facilities, cost and progress.";
+                if(over && !course && !assigned)hud.tip=role==Job.Idle?"Finish the current delivery and rest.":
+                    LastWorker(p,role)?"All civilians will have the same profession. You may have to wait up to 05:00 to change it.":
+                    "Commit for 05:00. Right-click a resource or work site to choose the first task. "+SkillHint(p,role);
+                if(over && assigned && !course && role!=Job.Idle)hud.tip=SkillHint(p,role);
+                if(!enabled && hud.allowInput && r.Contains(hud.pointer))hud.tip=locked==""?"Stand down first":locked;
                 hud.Focus(key,r);
             }
             if(miner)

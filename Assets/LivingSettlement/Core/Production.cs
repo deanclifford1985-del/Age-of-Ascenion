@@ -31,7 +31,9 @@ namespace Ascension.Settlers
         {
             var p=Find(id);
             if(p==null || p.Role!=Job.Miner || p.bio.dead || p.bio.commanding || p.Enrolled ||
-               (uint)priority>(uint)Mining.Gold || p.priority==priority)return false;
+               (uint)priority>(uint)Mining.Gold || p.priority==priority && !p.suggestedMineral)return false;
+            p.suggestedMineral=false;
+            p.firstTask=0;
             p.priority=priority;
             // A preference can change the next pickup. Never unseal an existing load.
             if(p.load==0 && (p.ticket<0 || !Matches(jobs[p.ticket].type,priority)))

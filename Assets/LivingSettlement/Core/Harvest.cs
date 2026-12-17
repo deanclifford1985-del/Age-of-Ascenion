@@ -72,7 +72,7 @@ namespace Ascension.Settlers
                 known++;
                 if(!t.Open || t.remaining<=0)continue;
                 active++;
-                if(t.owner!=0)continue;
+                if(t.owner!=0 || HeldForAnother(t,p))continue;
                 unclaimed++;
                 bool urgent=ClearPriority(t);
                 if(clearing && !urgent)continue;
@@ -124,6 +124,15 @@ namespace Ascension.Settlers
                 p.predictedOut = outward;
                 p.predictedHaul = haul;
                 p.expectedRate = amount / (LaborSeconds(p,t.type,amount) + travel + carry + crowd + .3f);
+            }
+            if(best==null && mining && p.suggestedMineral)
+            {
+                // The chosen vein was a starting point. A deliberate filter
+                // selected in the Miner pane remains in force until changed.
+                p.priority=Mining.Auto;
+                p.suggestedMineral=false;
+                PlanWorker(p);
+                return;
             }
             if (best == null || !Reserve(p, best, access))
             {

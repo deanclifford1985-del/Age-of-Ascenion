@@ -36,7 +36,7 @@ namespace Ascension.Settlers
 
         static void Rest(Settlement s)
         {
-            foreach(var p in s.people)if(p.Role!=Job.Idle)Assign(s,p.Id,Job.Idle);
+            foreach(var p in s.people)if(!p.Military && p.Role!=Job.Idle)Assign(s,p.Id,Job.Idle);
             Until(s,()=>s.people.All(p=>p.load==0));
         }
 

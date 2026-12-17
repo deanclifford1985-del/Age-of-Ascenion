@@ -50,6 +50,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Jobs") Jobs();
             if (name == "All" || name == "Skills") Skills();
             if (name == "All" || name == "Practice") PracticeChecks();
+            if (name == "All" || name == "Commitments") Commitments();
             if (name == "All" || name == "Ranking") Ranking();
             if (name == "All" || name == "Harvest") Harvest();
             if (name == "All" || name == "Construction") Construction();
@@ -77,8 +78,18 @@ namespace Ascension.Settlers
         static partial void Construction();
         static partial void Exploration();
         static partial void Integration();
+        // Historical component fixtures isolate events such as switching
+        // midway through the first load. Represent a worker whose old job
+        // predates the timer. Verify the same change fails under a real lock.
+        // Commitments, endurance and timed openings use Issue directly.
         static void Assign(Settlement s, int id, Job job)
         {
+            Person p=s.Find(id);
+            if(p!=null && s.DutyLeft(p)>0 && job!=p.Role)
+            {
+                if(s.Issue(id,CivilianOrder.AssignRole,job))throw new Exception("Commitment bypass");
+                p.dutyUntil=0;
+            }
             if (!s.Issue(id, CivilianOrder.AssignRole, job)) throw new Exception("Role assignment failed " + id + " " + job);
         }
 

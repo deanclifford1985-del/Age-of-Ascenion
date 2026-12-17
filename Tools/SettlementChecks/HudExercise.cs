@@ -227,8 +227,7 @@ namespace Ascension
                 NonOverlapping();
                 Capture("Training");
                 yield return Tap("Close");
-                yield return Tap("Role/1");
-                Check(living.Selected.Role==Job.Lumber && !living.Selected.Military,"Return to a civilian profession");
+                Check(hud.Find("Role/1").key==null && living.Selected.Military,"Reserve duty blocks civilian professions");
                 yield break;
             }
             if(living.WagonScenario)yield break;
@@ -345,7 +344,7 @@ namespace Ascension
             yield return Tap("Role/4");
             Check(changed==5,"Exactly one change event per new assignment");
             string initial=Village.Snapshot();
-            yield return TapAt(new Vector2(Screen.width*.49f,Screen.height*.42f),MouseButton.Right);
+            yield return TapAt(hudMap.center*hud.U,MouseButton.Right);
             foreach(var person in Village.people)
             foreach(CivilianOrder command in Enum.GetValues(typeof(CivilianOrder)))
                 if(command!=CivilianOrder.AssignRole)AssertTrial(!Village.Issue(person.Id,command),"civilian order firewall");
@@ -363,6 +362,11 @@ namespace Ascension
             yield return DrawFrame();
             int load=ada.load,batch=ada.batch,prior=ada.bio.xp,woodBefore=ada.lifetimeWood;
             Check(ada.cargo==Goods.Wood && batch>ada.lastPaid && ada.bio.xp==0 && Village.wood==Village.woodDelivered,"Carried wood awards no production or XP");
+            // Recreate pre-timer cargo to exercise the historic two-unfunded-site budget.
+            // The independent -dutyProbe changes jobs with cargo after 300 real simulation seconds.
+            Check(hud.Find("Role/0").key==null && Village.DutyLeft(ada)>0,"First delivery is still committed");
+            ada.dutyUntil=0;
+            yield return DrawFrame();
             yield return Tap("Menu");
             yield return Tap("Save");
             Check(File.Exists(living.testSlot) && Settlement.Load(w,living.testSlot).Snapshot()==Village.Snapshot(),"Save through menu to isolated slot");
@@ -667,9 +671,15 @@ namespace Ascension
             var identity=residents[1].portrait;
             var bio=Village.Find(1).bio;
             yield return Tap("Role/1");bio.Contribute(Job.Lumber,110,Village.council);
-            yield return Tap("Role/12");bio.Contribute(Job.Gatherer,54,Village.council);
-            yield return Tap("Role/3");bio.Contribute(Job.Builder,54,Village.council);
-            yield return Tap("Role/4");bio.Survey(648,Village.council);
+            foreach(var role in new[]{Job.Harvester,Job.Builder,Job.Scout})
+            {
+                // Historic eligibility fixture uses accrued records for three completed careers.
+                Village.Find(1).dutyUntil=0;
+                yield return DrawFrame();
+                yield return Tap("Role/"+(int)role);
+                if(role==Job.Scout)bio.Survey(648,Village.council);
+                else bio.Contribute(role==Job.Harvester?Job.Gatherer:Job.Builder,54,Village.council);
+            }
             yield return Tap("Career");
             yield return Tap("CareerTab/2");
             yield return Tap("Nominate");

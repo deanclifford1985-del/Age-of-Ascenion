@@ -126,17 +126,19 @@ namespace Ascension.Settlers
 
         public static bool Civilian(Job trade) => trade is Job.Idle or Job.Harvester or Job.Lumber or Job.Builder or Job.Scout or Job.Miner;
 
-        // Assign responsibilities here. Only ScoutOrders.Mark accepts a survey objective.
+        // Every interface, including the first-target shortcut, assigns the profession here.
         public bool Issue(int id, CivilianOrder order, Job role = Job.Idle)
         {
-            if (!founded || order != CivilianOrder.AssignRole || !Civilian(role)) return false;
             var p = Find(id);
-            if (p == null || p.bio.dead || p.bio.commanding) return false;
+            if (order != CivilianOrder.AssignRole || RoleGate(p,role)!="") return false;
             if (p.Enrolled) CancelCourse(id);
             else if (p.Role == role) return false;
             if (p.Role == role) return true;
             LeaveScout(p);
             ReleaseWork(p);
+            p.firstTask=0;
+            if(p.suggestedMineral){p.suggestedMineral=false;p.priority=Mining.Auto;}
+            p.dutyUntil=role==Job.Idle?0:ticks+DutyTicks;
             p.bio.job = role;
             p.bio.history.Add(role);
             p.blocked = "";
@@ -156,6 +158,7 @@ namespace Ascension.Settlers
             if (!(standDown ? p.bio.StandDown() : advance ? p.bio.Appoint() : p.bio.Recall())) return false;
             LeaveScout(p);
             ReleaseWork(p);
+            p.firstTask=0;
             p.work = p.bio.commanding ? Work.Command : p.Military ? Work.Ready : Work.Planning;
             ResumeDuty(p);
             return true;

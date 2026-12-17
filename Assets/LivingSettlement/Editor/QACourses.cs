@@ -47,12 +47,13 @@ namespace Ascension.Settlers
                     s.graduated==1 && archer.bio.xp==prior+load*2 && archer.bio.stars==0 &&
                     archer.bio.history.SequenceEqual(new[]{Job.Idle,Job.Lumber,Job.Archer}),
                     "Exactly four hundred drill ticks. Civilian history, XP and rank stay separate");
-                Assign(s,2,Job.Lumber);
+                Check(!s.Issue(2,CivilianOrder.AssignRole,Job.Lumber) && archer.Military,"Graduates stay in service");
                 var grounds=Construct(s,Facility.TrainingGrounds);
                 int gid=grounds.id;
                 Until(s,()=>s.wood>=120,7000);
                 Rest(s);
                 Assign(s,1,Job.Lumber);
+                Run(s,Settlement.DutyTicks);
                 Check(s.BeginCourse(5,Job.Melee) && s.BeginCourse(1,Job.Archer),"Both completed buildings can train concurrently");
                 Until(s,()=>s.Find(5).drillTicks>12 && s.Find(1).drillTicks>12);
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());

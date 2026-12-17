@@ -32,11 +32,14 @@ namespace Ascension.Settlers
         CampaignSlot Campaign => new(Application.persistentDataPath,WagonScenario,TrainingScenario,Review?.east);
         public string SavePath => testSlot ?? Campaign.current;
         [NonSerialized] internal string testSlot; // Editor replay uses its own temporary save.
-        float accumulated, feedbackUntil;
+        // Store a fraction of a tick, not seconds. At 4x a 250ms catch-up
+        // frame is ten exact ticks, without ten rounded subtractions of 0.1f.
+        double pendingTicks;
+        float feedbackUntil;
         int feedbackTick;
-        internal float PresentationClock => Game.clock + accumulated;
-        internal float SimulationRemainder => accumulated;
-        internal float Interpolation => accumulated / Settlement.Step;
+        internal float PresentationClock => Game.clock + SimulationRemainder;
+        internal float SimulationRemainder => (float)(pendingTicks/Settlement.TicksPerSecond);
+        internal float Interpolation => (float)pendingTicks;
         internal event Action BeforeStep;
         internal event Action Replaced;
         internal event Action<int, Job> Changed;
@@ -47,7 +50,7 @@ namespace Ascension.Settlers
             Game = settlement;
             Game.RoleChanged += Forward;
             Select(Game.people.Find(p=>!p.bio.dead)?.Id ?? 1);
-            accumulated = 0;
+            pendingTicks = 0;
             ReportOpen=false;
             requestedRate=1;
             Replaced?.Invoke();
@@ -183,18 +186,18 @@ namespace Ascension.Settlers
         {
             if (Time.unscaledTime > feedbackUntil || Game.ticks >= feedbackTick) Feedback = "";
             if(Rate==0 || !SharedClock && Game.NextReport!=null)return;
-            accumulated += Mathf.Min(delta, .25f) * Rate;
-            while (accumulated >= Settlement.Step)
+            pendingTicks += (double)Mathf.Min(delta, .25f)*Rate*Settlement.TicksPerSecond;
+            while (pendingTicks >= 1)
             {
                 BeforeStep?.Invoke();
                 Game.Tick();
                 Review?.Observe(Game);
-                accumulated -= Settlement.Step;
+                pendingTicks -= 1;
                 if(!SharedClock && Game.NextReport!=null)
                 {
                     // Stop at the producing tick even during a 4x catch-up
                     // frame. Never fast-forward through the decision on resume.
-                    accumulated%=Settlement.Step;
+                    pendingTicks%=1;
                     break;
                 }
             }

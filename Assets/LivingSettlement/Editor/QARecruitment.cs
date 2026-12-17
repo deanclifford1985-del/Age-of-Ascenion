@@ -159,8 +159,9 @@ namespace Ascension.Settlers
             int target=s.Map.ID(east?160:0,east?82:78);
             s.Mark(SurveyGoal.Visit,target,5);
             Until(s,()=>s.Node(target)!=null,1800);
-            Assign(s,2,Job.Miner);
-            s.Prefer(2,Mining.Gold);
+            Check(!s.Issue(2,CivilianOrder.AssignRole,Job.Miner),"Quick discovery does not end commitment");
+            Run(s,s.DutyLeft(s.Find(2)));
+            Check(s.ticks==3000 && s.AssignFirst(2,target),"Founder switches to the known vein at five minutes");
             Until(s,()=>s.gold>=40,5000);
             Check(s.Population==5 && s.gold==s.goldDelivered && s.gold==s.Find(2).lifetimeGold &&
                 s.otherGold==0 && s.completedProjects==0 && s.GoldBalanced,

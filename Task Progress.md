@@ -17,7 +17,7 @@
 | --- | ---: | ---: | ---: |
 | [1. M1A exploration and Crownmere](#phase-1) | 7 | 1 | 5 |
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
-| [3. M1B step 2 · Jobs and movement](#phase-3) | 7 | 1 | 0 |
+| [3. M1B step 2 · Jobs and movement](#phase-3) | 8 | 0 | 0 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
 | [5. M1B step 4 · Construction and storage](#phase-5) | 6 | 0 | 0 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
@@ -26,12 +26,12 @@
 | [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 6 |
 | [10. Population and settlement expansion](#phase-10) | 13 | 1 | 1 |
 | [11. Art and presentation](#phase-11) | 29 | 0 | 1 |
-| [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 6 |
+| [12. Military careers and Field Generals](#phase-12) | 2 | 3 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **156 tasks** | **123** | **6** | **27** |
+| **156 tasks** | **124** | **6** | **26** |
 
-**Of the 27 tasks yet to start, 20 are waiting on earlier work and 7 have no open prerequisite.**
+**Of the 26 tasks yet to start, 19 are waiting on earlier work and 7 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -85,7 +85,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 3.5 | <a name="task-3-5"></a>Expose the worker’s action, destination, cargo and reason for waiting. | Completed | — |
 | 3.6 | <a name="task-3-6"></a>Calculate effective skills from attributes and practice. Verify work, carrying, sight, movement and saved labor. [48 matched deliveries and 12 fog trials](Review/Production/ConsolidatedM1B/Evidence/Skills/README.md) passed on two banks. | Completed | — |
 | 3.7 | <a name="task-3-7"></a>[Fixed attributes and practice comparison](Review/Production/ConsolidatedM1B/Evidence/Practice/README.md) against [3.6](#task-3-6). All trades earned 15, 35, 54, 84 and 100 at 1, 3, 5, 10 and 15 productive minutes. Roster and portrait retested. | Completed | — |
-| 3.8 | <a name="task-3-8"></a>Assign the first work target by right-click. Keep automatic work after it. Enforce 300 seconds per profession across all controls and verify the exact boundary. | In progress | — |
+| 3.8 | <a name="task-3-8"></a>[Context assignments and 05:00 commitment](Review/Production/ConsolidatedM1B/Evidence/Commitments/README.md). Both banks rejected changes at 299.9 seconds and accepted them at 300.0. Verified pause, 4×, cargo, save, retargeting and five of one trade. | Completed | — |
 
 <a name="phase-4"></a>
 
@@ -142,7 +142,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 7.7 | <a name="task-7-7"></a>Document future promotion, title, role-change and save migration hooks. | Completed | — |
 | 7.8 | <a name="task-7-8"></a>Protect original saves and backups. [Pack and validate fog and jobs](Review/Production/PlayReview/README.md#saved-games) without changing queue order, storage or credit. | Completed | — |
 | 7.9 | <a name="task-7-9"></a>Rank all residents before paging by five jobs or four methods. Ties use person ID. Verify [keyboard, pointer, selection and Compare](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-720.txt) with twelve residents and a page-two expert. | Completed | — |
-| 7.10 | <a name="task-7-10"></a>V4 control saves captured at five points on each bank. Migrate commitments, practice, attributes and permanent service receipts. Test interrupted training and replays. | In progress | [3.8](#task-3-8), [12.10](#task-12-10) |
+| 7.10 | <a name="task-7-10"></a>V4 control saves captured at five points on each bank. Migrate commitments, practice, attributes and permanent service receipts. Test interrupted training and replays. | In progress | [12.10](#task-12-10) |
 
 <a name="phase-8"></a>
 
@@ -245,7 +245,7 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 11.27 | <a name="task-11-27"></a>Compare [matched captures](Review/Production/CrownmereUI/README.md#screen-coverage) at 720p, 1080p, 1440p and 3440 × 1440. Check [all four UI scales](Review/Production/CrownmereUI/After/Readability.csv) without changing camera zoom. | Completed | — |
 | 11.28 | <a name="task-11-28"></a>Build the [Windows x64 player](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/deb0caa43944672734010b12e7222e090f8be452) from verified sources. Check the [Unity tests](Review/Production/CrownmereUI/Evidence/Unity.txt), both graphics backends, extracted ZIP, screenshots and [release evidence](Review/Production/CrownmereUI/README.md#verification). | Completed | — |
 | 11.29 | <a name="task-11-29"></a>Integrate the connected [portrait HUD](Review/Production/ConsolidatedM1B/Evidence/Ranking/Minimum.png), six curved attributes, level ring and [job details](Review/Production/ConsolidatedM1B/Evidence/Ranking/Scores.png). [192 views](Review/Production/ConsolidatedM1B/Evidence/Ranking/Readability.csv) and [134 Windows checks](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-1080.txt) passed. | Completed | — |
-| 11.30 | <a name="task-11-30"></a>Explain commitments, show measured production loss when available, preview applied bonuses and confirm permanent service with pointer or keyboard. | Not started | [3.8](#task-3-8), [12.10](#task-12-10) |
+| 11.30 | <a name="task-11-30"></a>Explain commitments, show measured production loss when available, preview applied bonuses and confirm permanent service with pointer or keyboard. | Not started | [12.10](#task-12-10) |
 
 <a name="phase-12"></a>
 
@@ -264,7 +264,7 @@ The career model supports rank changes. Playable command and advanced combat rem
 | 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker. | Not started | [12.6](#task-12-6) |
 | 12.8 | <a name="task-12-8"></a>Recheck B19 melee training from [14.10](#task-14-10) with the paid roster and new building labor. Verify walking, cancellation and destroyed facilities. | In progress | [12.10](#task-12-10) |
 | 12.9 | <a name="task-12-9"></a>Recheck B21 Archery Range with the paid roster and new labor rules, including direct qualification after Cottage and Lumber Shed. | In progress | [12.10](#task-12-10) |
-| 12.10 | <a name="task-12-10"></a>Grant Career Inheritance on first graduation from earned trades, preserve the civilian record, begin military XP at zero and keep all graduates in service. | Not started | [3.8](#task-3-8) |
+| 12.10 | <a name="task-12-10"></a>Grant Career Inheritance on first graduation from earned trades, preserve the civilian record, begin military XP at zero and keep all graduates in service. | In progress | — |
 
 <a name="phase-13"></a>
 

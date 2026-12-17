@@ -1,0 +1,65 @@
+52 passed, 0 failed
+PASS West preview and invalid clicks leave the village unchanged
+PASS West one click assigns and holds an unclaimed tree before planning
+PASS Same-job retarget releases old reservation without renewing commitment
+PASS Repeat clicks, Idle, different jobs and course attempts cannot reset a cut or the timer
+PASS Same job retarget keeps sealed load
+PASS After reload deliver once before the chosen tree
+PASS Mid-lock reload preserves remaining time
+PASS 299.9 seconds still blocks assignment, training and Idle
+PASS Exactly 300 seconds permits the next job and starts a fresh commitment
+PASS Priority follows any in-flight delivery
+MEASURE West first legal context switch 300.0s, 168 wood delivered, 21 trips
+PASS Unknown terrain offers a circular survey only. Cancelling does not retire the Scout
+PASS Cancelled blueprint releases the priority and keeps the profession
+PASS A real berry patch offers Harvesting
+PASS Missing equipment keeps previous reservation and path
+PASS Fishing is the next priority
+PASS Fishing to hunting is free without restarting the lock
+PASS A specific observed herd is tracked
+PASS Miner priority changes in the same profession
+PASS The chosen vein takes precedence over closer deposits
+PASS Completed farm offers its linked crop
+PASS First priority plants and yields to automatic work
+PASS West five Builder can recover at 300 seconds
+MEASURE West five Builder, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS West five Miner can recover at 300 seconds
+MEASURE West five Miner, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS West five Lumber can recover at 300 seconds
+MEASURE West five Lumber, 0.0 of 1500 worker seconds idle or waiting, 722 wood, 0 food, 67 unfed, 591 known cells
+PASS West five Harvester can recover at 300 seconds
+MEASURE West five Harvester, 1269.9 of 1500 worker seconds idle or waiting, 0 wood, 144 food, 0 unfed, 377 known cells
+PASS West five Scout can recover at 300 seconds
+MEASURE West five Scout, 194.7 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 25031 known cells
+PASS East preview and invalid clicks leave the village unchanged
+PASS East one click assigns and holds an unclaimed tree before planning
+PASS Same-job retarget releases old reservation without renewing commitment
+PASS Repeat clicks, Idle, different jobs and course attempts cannot reset a cut or the timer
+PASS Same job retarget keeps sealed load
+PASS After reload deliver once before the chosen tree
+PASS Mid-lock reload preserves remaining time
+PASS 299.9 seconds still blocks assignment, training and Idle
+PASS Exactly 300 seconds permits the next job and starts a fresh commitment
+PASS Priority follows any in-flight delivery
+MEASURE East first legal context switch 300.0s, 136 wood delivered, 17 trips
+PASS Unknown terrain offers a circular survey only. Cancelling does not retire the Scout
+PASS Cancelled blueprint releases the priority and keeps the profession
+PASS A real berry patch offers Harvesting
+PASS Missing equipment keeps previous reservation and path
+PASS Fishing is the next priority
+PASS Fishing to hunting is free without restarting the lock
+PASS A specific observed herd is tracked
+PASS Miner priority changes in the same profession
+PASS The chosen vein takes precedence over closer deposits
+PASS Completed farm offers its linked crop
+PASS First priority plants and yields to automatic work
+PASS East five Builder can recover at 300 seconds
+MEASURE East five Builder, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS East five Miner can recover at 300 seconds
+MEASURE East five Miner, 1498.5 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 373 known cells
+PASS East five Lumber can recover at 300 seconds
+MEASURE East five Lumber, 0.0 of 1500 worker seconds idle or waiting, 602 wood, 0 food, 67 unfed, 592 known cells
+PASS East five Harvester can recover at 300 seconds
+MEASURE East five Harvester, 1205.8 of 1500 worker seconds idle or waiting, 0 wood, 144 food, 0 unfed, 373 known cells
+PASS East five Scout can recover at 300 seconds
+MEASURE East five Scout, 264.6 of 1500 worker seconds idle or waiting, 0 wood, 0 food, 67 unfed, 25031 known cells

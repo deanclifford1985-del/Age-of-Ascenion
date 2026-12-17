@@ -83,7 +83,7 @@ namespace Ascension.Settlers
         public bool BeginCourse(int id, Job trade, bool bond=false)
         {
             var p=Find(id);
-            if(!founded || map==null || p==null || p.bio.dead || p.bio.commanding || p.Enrolled || p.Role==trade ||
+            if(!founded || map==null || p==null || DutyLeft(p)>0 || p.bio.dead || p.bio.commanding || p.Enrolled || p.Role==trade ||
                 CourseGate(trade)!="" || bond!=(trade==Job.Centaur) || choices.Exists(c=>c.person==id && !c.deferred))
                 return false;
             int yard=FindYard(p,trade);
@@ -94,6 +94,7 @@ namespace Ascension.Settlers
             heldWood+=p.tuition;
             LeaveScout(p);
             ReleaseWork(p);
+            p.firstTask=0;
             p.course=trade;
             p.drillTicks=0;
             p.work=Work.Planning;

@@ -14,7 +14,8 @@ namespace Ascension
             Founder(p,R(x,y,64,64),Amber);
             hud.Text(R(x+78,y,608,33),p.Name+"   ·   "+p.Role+"   ·   Level "+p.bio.Level,21,Ivory,true);
             string status=p.bio.commanding?"Stand down before training":p.work==Work.Discovering?"Resolve the discovery first":
-                p.Enrolled?Village.Action(p):p.Military?"Assign a civilian profession to return to work":
+                p.Enrolled?Village.Action(p):p.Military?"Permanent service  ·  change military class here":
+                Village.DutyLeft(p)>0?Village.DutyNotice(p)+" before training":
                 Village.wood+" wood available  ·  "+Village.heldWood+" reserved";
             hud.Text(R(x+78,y+35,611,31),status,17,Sea,true);
             if(p.Enrolled)hud.Meter(R(x,y+73,690,8),p.drillTicks/(float)Village.TrainingTicks,Amber);
@@ -25,7 +26,7 @@ namespace Ascension
                 hud.ModelBadge(R(x,top+21,84,84),facility);
                 hud.Text(R(x+100,top+12,354,36),name,22,Amber,true,Left,true);
                 hud.Text(R(x+100,top+48,357,33),Settlement.BuildingName(facility)+"   ·   "+Village.Built(facility)+" open",17,Ivory);
-                string locked=Village.CourseGate(trade);
+                string locked=Village.DutyLeft(p)>0?"Committed  ·  "+Village.DutyClock(p):Village.CourseGate(trade);
                 bool active=p.Enrolled && p.course==trade;
                 string note=active?p.tuition+" wood held  ·  "+p.drillTicks*100/Village.TrainingTicks+"%":
                     locked!=""?locked:Village.Tuition+" wood  ·  "+Village.rules.trainingSeconds+" seconds";
@@ -40,7 +41,7 @@ namespace Ascension
             Row(y+229,Job.Archer,grove?"Dryad":"Longbowman");
             hud.Fill(R(x,y+364,690,1),Ice);
             hud.Text(R(x,y+372,690,46),"Cargo is delivered first. Cancel training for a full wood refund.",17,Pale,false,Left,false,true);
-            hud.Text(R(x,y+427,690,36),"Training keeps identity and experience. Combat orders remain locked.",17,Amber);
+            hud.Text(R(x,y+427,690,36),"Graduation is permanent. Cancel before the final drill to keep a civilian.",17,Amber);
         }
 
         void TrainingUI(Rect r)
@@ -52,10 +53,11 @@ namespace Ascension
             Founder(p,R(x,y,61,61),Amber);
             hud.Text(R(x+78,y,583,32),p.Name+"    ·    "+p.Role+"    ·    Level "+p.bio.Level,20,Ivory,true);
             hud.Text(R(x+78,y+31,582,32),p.bio.xp+" XP      ·      "+p.bio.stars+" command stars",17,Pale);
-            bool allowed=!p.bio.commanding && p.work!=Work.Discovering;
+            bool allowed=!p.bio.commanding && p.work!=Work.Discovering && Village.DutyLeft(p)==0;
             string status=p.bio.commanding?"Stand down before training.":
                 p.work==Work.Discovering?"Resolve the discovery first.":
-                p.Enrolled?Village.Action(p):p.Military?"On reserve duty. Assign a civilian role to return.":
+                p.Enrolled?Village.Action(p):p.Military?"Reserve duty is permanent. Choose another class to retrain.":
+                Village.DutyLeft(p)>0?Village.DutyNotice(p)+" before training":
                 "Choose a career. The trainee finds a place near camp.";
             hud.Text(R(x,y+77,690,40),status,18,Sea,true);
             if(p.Enrolled)hud.Meter(R(x,y+122,690,8),p.drillTicks/(float)Settlement.CourseTicks,Amber);

@@ -67,7 +67,7 @@ namespace Ascension.Settlers
             return "Pending";
         }
 
-        // The only targeted command in the settlement. A selected non-Scout is
+        // This command accepts survey objectives only. A selected non-Scout is
         // rejected by this API. The UI submits 0 for a settlement-wide request.
         public int Mark(SurveyGoal goal,int cell,int scout=0,int radius=24)
         {

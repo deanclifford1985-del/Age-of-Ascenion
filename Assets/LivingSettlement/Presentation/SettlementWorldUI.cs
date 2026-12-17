@@ -297,6 +297,7 @@ namespace Ascension
                 if(highlight)hud.Fill(R(area.x,area.y,2.4f,area.height),tint);
                 hud.Text(area,text,15,tint,true,TextAnchor.MiddleCenter);
             }
+            if(world && !living.Placing && pick>=0)PreviewWork(pick);
         }
     }
 }
