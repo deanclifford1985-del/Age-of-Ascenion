@@ -16,3 +16,34 @@ To reproduce the first five rigs, run the following command in PowerShell at the
 - In Unity choose **Ascension → Art → Open production review** and press Play. Q and E turn the subjects, the arrow keys change action, H toggles labels, L changes mesh resolution and Space pauses playback. The artist view has no effect on game progress.
 
 Keep any future retargeted poses observational. Only the settlement owns movement, cargo, productive credit and professional training.
+
+## Export all 37 sources
+
+The repository contains 26 skinned character inputs, two static building inputs and Blender construction scripts for nine mechanical rigs. The last group covers the B01 wagon, four Catapults and four Trebuchets. The additional equipment and variations live in [Workshop](../../Assets/LivingSettlement/Workshop) and use the 37 exported assets. Rank IV of the Ancient Treewalker has its own sculpt.
+
+Use a fresh checkout and a separate export folder for experiments. These commands rewrite the derived files under `Assets/LivingSettlement/Resources/Workshop` and the editable copies in `Builds/Production/Blender`. Back up any hand edits first. Keep the Unity Editor closed during a full export.
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+$base = @('--background', '--factory-startup', '--threads', '6', '--python-exit-code', '1')
+$characters = Get-ChildItem ArtSource/Crown,ArtSource/Grove -File -Filter '*.glb' |
+    Where-Object { $_.BaseName -notin 'Crown-Camp','Crown-Shed' } |
+    Select-Object -ExpandProperty BaseName
+& $blender @base --python Tools/ArtProduction/rig.py -- @characters
+if ($LASTEXITCODE) { throw 'Character export failed' }
+& $blender @base --python Tools/ArtProduction/architecture.py
+if ($LASTEXITCODE) { throw 'Architecture export failed' }
+& $blender @base --python Tools/ArtProduction/wheelwright.py -- B01 Catapult Trebuchet bake
+if ($LASTEXITCODE) { throw 'Mechanical export failed' }
+& $blender @base --python Tools/ArtProduction/verify_blends.py
+if ($LASTEXITCODE) { throw 'Source audit failed' }
+```
+
+The [audit](verify_blends.py) reopens each editable file with embedded script execution disabled. It checks UVs, weights, packed textures, armatures, glTF source hashes and the exported joint names and level counts. It writes `Builds/Production/BlenderAudit.csv` without saving any changes to the models. For a portable archive use `python -B Tools/SettlementChecks/package_sources.py blender Builds/Editable.zip` and choose an unused path.
+
+## Check a change
+
+1. Reopen Unity, wait for compilation and inspect the Console. Compare the body and equipment first in the [isolated review scene](../../Assets/Scenes/Production%20Review.unity).
+2. Use **Ascension → Art → Open unit showcase** for [all 144 variants](../../Review/Production/Gallery/README.md). Check the transitions between ranks I through IV, then cycle the mesh levels with L.
+3. Use the [playtest guide](../../Docs/M1B/SYSTEMS.md) to inspect the same founder in different professions. A role change must retain the portrait, sealed cargo, progression and current person ID.
+4. When updating meshes, keep the reference and prompt record in [production sources](../../Docs/Production/PROMPTS.md) and update the matching rows in [unit status](../../UNIT_ASSET_STATUS.md).

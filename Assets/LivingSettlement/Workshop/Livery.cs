@@ -75,20 +75,39 @@ namespace Ascension.Workshop
                     {
                         for(int i=0;i<=count;i++)edge[i]=Cap(2*PI*i/count,.78f);
                         s.Cord(.004f,Gilt,edge);
+                        // Fold the raised vanes along the curved cap. A flat
+                        // blade would cut through the shell at both ends.
                         for(int i=-3;i<=3;i++)
                         {
-                            float a=i*.505f;
-                            Vector3 p=Cap(a,.33f);
-                            Vector3 end=Cap(a,1)+V(.034f*d*Cos(a),-.022f,.027f*Sin(a));
-                            int col=scout?Linen:c.grove?(i%2==0?0xab4fc9:0x79218a):final?Linen:Gold;
-                            s.Leaflet(p,end,V(-Sin(a)*d,0,Cos(a)),.019f,col,.48f);
+                            float a=i*.46f;
+                            bool feather=scout||c.grove;
+                            int col=scout?Linen:c.grove?(i%2==0?0xd880cd:0x952592):i%2==0?Gold:Amber;
+                            Vector3 Vane(float t,float side)
+                            {
+                                float u=a+(.72f-t)*(feather?.48f:.17f);
+                                u+=side*(.005f+.19f*Sin(t*PI));
+                                float v=Lerp(.245f,feather?1.04f:.91f,t);
+                                var p=Cap(u,v);
+                                var n=(p-center).normalized;
+                                float edge=feather?Max(0,t-.63f):0;
+                                return p+n*(.003f+(1-Abs(side))*.006f*Sin(PI*t))
+                                    +edge*V(.097f*d*Cos(u),-.065f,.106f*Sin(u));
+                            }
+                            int vane=s.Count;
+                            for(int j=0;j<5;j++)
+                            {
+                                float lo=j*.2f,hi=(j+1)*.2f;
+                                s.Flat(Vane(lo,-1),Vane(lo,0),Vane(hi,0),Vane(hi,-1),col);
+                                s.Flat(Vane(lo,0),Vane(lo,1),Vane(hi,1),Vane(hi,0),scout?Ice:c.grove?Violet:Gilt);
+                            }
+                            if(d<0)s.Reverse(vane);
                         }
                     }
-                    if(final&&c.grove&&!s.low)
+                    if(final&&(c.grove||c.role=="Gatherer")&&!s.low)
                     {
                         Vector3 blossom=Cap(1.06f,.46f)+V(.005f*d,.005f,.011f);
                         Blossom(s,blossom,.029f,Linen);
-                        Blossom(s,blossom+V(.026f*d,-.009f,-.011f),.024f,0xf88ac5);
+                        Blossom(s,blossom+V(.026f*d,-.009f,-.011f),.024f,c.grove?0xf88ac5:0xffefce);
                     }
                 }
                 if(final&&!c.grove)
@@ -192,7 +211,41 @@ namespace Ascension.Workshop
         static void CrownPiece(Sculpt s,Costume c)
         {
             bool scout=c.role=="Ranger";
-            float radius=c.female?.089f:scout?.107f:.076f;
+            if(!c.grove&&(scout||c.role=="Gatherer"))
+            {
+                // A side clasp follows the hood instead of crossing the eyes.
+                // Its height is relative to the individual head landmark.
+                var pin=scout?V(-.058f,c.female?.063f:.085f,c.female?.038f:.055f):
+                    V(-.061f,c.female?.076f:.104f,c.female?.035f:.045f);
+                var aim=Q(0,-39,0);
+                s.Bead(pin,V(.024f,.028f,.013f),Gold,8,5,aim);
+                s.Bead(pin+aim*Z*.01f,V(.014f,.018f,.008f),Jade,7,5,aim);
+                if(!scout)
+                {
+                    for(int i=0;i<5;i++)
+                    {
+                        float f=i/4f;
+                        var p=pin+V(.023f*f,-.012f+.046f*f,.007f+.012f*f);
+                        Blossom(s,p,.019f+.006f*Cos(i*3),i%2==0?Linen:0xffba45);
+                        s.Leaflet(p,p+V(-.036f,.009f-f*.028f,-.007f),Y,.013f,Leaf);
+                    }
+                }
+                else
+                {
+                    for(int j=0;j<7;j++)
+                    {
+                        float delta=(j-3)*.0085f;
+                        var top=pin+V(-.024f+delta,.112f,-.059f-delta);
+                        var tip=pin+V(-.049f+delta*1.47f,.091f-delta*2,-.214f-delta);
+                        s.Sweep(new[]{pin,pin+V(-.023f+delta*.4f,.065f,-.028f),top,
+                            pin+V(-.047f+delta,.127f-delta,-.135f),tip},
+                            new[]{.006f,.017f,.021f,.018f,.0002f},j%2==0?Blue:Navy,7,.46f,X);
+                    }
+                    s.Cord(.005f,Gold,pin,pin+V(-.012f,.029f,-.014f),pin+V(-.012f,.054f,-.033f));
+                }
+                return;
+            }
+            float radius=c.role=="Settler"?(c.female?.053f:.061f):c.female?.089f:.076f;
             var ring=new Vector3[21];
             for(int i=0;i<ring.Length;i++)
             {
@@ -218,7 +271,7 @@ namespace Ascension.Workshop
             else if(c.role=="Gatherer"||c.role=="Grove Tender")
             {
                 for(int j=0;j<5;j++)
-                    Blossom(s,ring[(17+j)%ring.Length],.021f+.012f*Sin(j*1.4f),c.grove?0xe55dcf:Linen);
+                    Blossom(s,ring[(15+j)%20]+Y*.008f,.020f+.009f*Sin(j*1.4f),c.grove?0xe55dcf:Linen);
             }
             else if(scout||c.role is "Royal Guard" or "Swordsman")
             {
@@ -255,14 +308,16 @@ namespace Ascension.Workshop
 
     public sealed partial class Performer
     {
-        Transform tunic,apron,circlet,bracerR,bracerL,bootR,bootL;
+        Transform tunic,apron,circlet,bracerR,bracerL,bootR,bootL,boughs;
         void Honors()
         {
-            tunic=apron=circlet=bracerR=bracerL=bootR=bootL=null;
+            tunic=apron=circlet=bracerR=bracerL=bootR=bootL=boughs=null;
+            if(outfit.role=="Ancient Treewalker")boughs=Add(Part.Wisteria);
             if(outfit.rank<2||AncientIV)return;
             if(Sprite){if(outfit.rank==4)circlet=Add(Part.Circlet);return;}
             if(outfit.role is "Treewalker" or "Ancient Treewalker")
             {
+                if(outfit.rank>=3)circlet=Add(Part.Brow);
                 tunic=Add(Part.StagGuard);
                 bracerR=Add(Part.Thorn);bracerL=Add(Part.Thorn);
                 return;
@@ -279,7 +334,9 @@ namespace Ascension.Workshop
             if(!Centaur)apron=Add(Part.Tabard);
             if(Tree){tunic.localScale=Vector3.one*1.16f;apron.localScale=Vector3.one*1.13f;}
             if(Centaur)tunic.localScale=Vector3.one*.93f;
-            if((outfit.rank==4||outfit.role=="Royal Guard"||outfit.role=="Field General")&&!Tree&&!Centaur&&!outfit.resource&&outfit.role!="Cleric")
+            bool clothCap=!outfit.grove&&outfit.role is "Lumberjack" or "Builder";
+            if((outfit.rank==4||outfit.role=="Royal Guard"||outfit.role=="Field General")&&
+                !Tree&&!Centaur&&!outfit.resource&&!clothCap&&outfit.role!="Cleric")
                 circlet=Add(Part.Circlet);
             if(Detail==2)return;
             if(outfit.rank>=3||Tree)
@@ -302,9 +359,15 @@ namespace Ascension.Workshop
                 Vector3 a=root.InverseTransformPoint(joints[start].position),b=root.InverseTransformPoint(joints[end].position);
                 part.SetLocalPositionAndRotation(Vector3.Lerp(a,b,slide),Quaternion.FromToRotation(Y,b-a));
             }
+            if(boughs)OnJoint(boughs,21,O);
             if(tunic)OnJoint(tunic,2,Mounted?V(0,.024f,0):outfit.role=="Bark Guardian"?V(0,.016f,-.014f):O);
             if(apron)OnJoint(apron,0,Y*.028f,.73f);
-            if(circlet)OnJoint(circlet,4,Mounted?Y*.018f:outfit.female?Y*.004f:outfit.role=="Ranger"?Y*.022f:O);
+            if(circlet)
+            {
+                float lift=Mounted?.018f:outfit.female?.004f:outfit.role=="Ranger"?.022f:
+                    !outfit.grove&&outfit.role is "Settler" or "Gatherer"?.027f:0;
+                OnJoint(circlet,4,Y*lift);
+            }
             if(bracerR){ Along(bracerR,7,6,.09f); Along(bracerL,15,14,.09f); }
             if(bootR){ Along(bootR,11,10,.07f); Along(bootL,19,18,.07f); }
         }

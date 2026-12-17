@@ -85,11 +85,24 @@ Photo("04-Picking",()=>Foot(3)+Vector3.forward*-.28f,1.83f,302);
 Photo("05-Scout",()=>Foot(5),2.2f,138);
 actions.Enqueue(()=>
 {
+    var p=s.Find(2);
+    Until(()=>
+    {
+        if(p.work!=Work.Harvesting||p.workNeeded-p.workDone<.56f)return false;
+        float length=p.workNeeded-.56f;
+        float angle=Mathf.Repeat(p.workDone/length*Mathf.Max(1,Mathf.RoundToInt(length*1.02f)),1);
+        return angle>=.55f&&angle<.727f;
+    });
+});
+Photo("05-Cutting",()=>Foot(2)+new Vector3(-.23f,.06f,-.17f),1.94f,250);
+actions.Enqueue(()=>
+{
     Check(Structure().name=="Lumber Shed 0","Initial stakes and plan");
     Until(()=>s.Find(2).work==Work.Hauling&&s.Find(2).load>0&&s.Find(2).carriedSteps>1);
 });
 Photo("06-Hauling",()=>Foot(2),2.3f,137);
-actions.Enqueue(()=>Until(()=>ticket.progress>0));
+actions.Enqueue(()=>Until(()=>ticket.progress>0&&Mathf.Repeat(ticket.progress*16f/Settlement.BuildUnits,1)>.56f));
+Photo("07-Joinery",()=>site+new Vector3(0,.186f,-1.37f),1.89f,-62);
 for(int i=1;i<=5;i++)
 {
     int stage=i;
@@ -123,6 +136,14 @@ actions.Enqueue(()=>
 actions.Enqueue(()=>
 {
     Check(!view.transform.Find("Lumber Shed")&&crew.SequenceEqual(s.people.Select(p=>p.Id)),"No ghost site or person");
+    Until(()=>s.jobs.Any(t=>t.type==SiteType.Tree&&t.complete));
+    var cut=s.jobs.First(t=>t.type==SiteType.Tree&&t.complete);
+    Check(s.Felled(cut.cell)&&s.KnownWalkable(cut.cell),"Felled node is passable");
+    Check(Settlement.Restore(s.Map,s.Snapshot()).Felled(cut.cell),"Loaded map keeps felled stump");
+});
+Photo("12-Clearing",()=>s.Map.Pos(s.jobs.First(t=>t.type==SiteType.Tree&&t.complete).cell),2.07f,254);
+actions.Enqueue(()=>
+{
     living.ResetSettlement();
 });
 int prior=-1,frame=-1;

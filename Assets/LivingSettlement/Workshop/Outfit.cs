@@ -10,14 +10,14 @@ namespace Ascension.Workshop
     {
         Axe,Mallet,Plans,Bow,Glass,Quiver,Logs,Basket,Fruit,Sprig,Cloak,Mantle,Circlet,Tabard,Cuff,Greave,Spear,Arrow,Flanks,Branch,Hamper,Wing,
         Sword,Shield,Banner,Tome,Sun,Staff,Water,Lance,Chamfron,Plume,
-        Headdress,Pitchfork,Wheat,Tackle,Trout,Creel,Pick,Ore,Lantern,WorkApron,StagGuard,Thorn
+        Headdress,Pitchfork,Wheat,Tackle,Trout,Creel,Pick,Ore,Lantern,WorkApron,StagGuard,Thorn,Brow,Wisteria,Trug
     }
     internal static partial class Equipment
     {
         public static Mesh Make(Part part, Costume c, bool low)
         {
             string key=part+"."+c.rank+(c.grove?".Grove":".Crown")+(low?".far":"")+
-                (part is Part.Cloak or Part.Mantle or Part.Circlet or Part.Shield or Part.Headdress or Part.StagGuard?"."+c.role:"")+(c.female?".f":"");
+                (part is Part.Cloak or Part.Mantle or Part.Circlet or Part.Shield or Part.Headdress or Part.StagGuard or Part.Brow or Part.Wisteria?"."+c.role:"")+(c.female?".f":"");
             return WorkshopLibrary.Object(key,()=>
             {
                 var s=new Sculpt(low);
@@ -32,6 +32,7 @@ namespace Ascension.Workshop
                     case Part.Quiver:Quiver(s,rank,c.grove);break;
                     case Part.Logs:Logs(s,rank);break;
                     case Part.Basket:Basket(s,rank,c.grove);break;
+                    case Part.Trug:Basket(s,rank,c.grove,true);break;
                     case Part.Fruit:Berries(s,rank);break;
                     case Part.Sprig:Sprig(s);break;
                     case Part.Cloak:Cloak(s,c);break;
@@ -51,6 +52,8 @@ namespace Ascension.Workshop
                     case Part.Creel:Creel(s,c);break;
                     case Part.StagGuard:StagGuard(s,c);break;
                     case Part.Thorn:Thorn(s,c);break;
+                    case Part.Brow:Brow(s,c);break;
+                    case Part.Wisteria:Wisteria(s,c);break;
                     case Part.WorkApron:WorkApron(s);break;
                     default:Heraldry(s,part,c);break;
                 }
@@ -138,7 +141,7 @@ namespace Ascension.Workshop
             if(cargo==Goods.Wood) bundle=Add(Part.Logs);
             if((outfit.role=="Gatherer"&&empty)||cargo==Goods.Food)
             {
-                pack=Add(Part.Basket);
+                pack=Add(empty?Part.Basket:Part.Trug);
                 if(!empty||outfit.grove && outfit.role=="Gatherer" && !live)
                 {
                     fruit=Add(Part.Fruit);
@@ -162,12 +165,48 @@ namespace Ascension.Workshop
         Vector3 Palm(int i)
         {
             Vector3 wrist=root.InverseTransformPoint(joints[i].position);
-            Vector3 tip=bind[i+1]-bind[i];
             var q=Quaternion.Inverse(root.rotation)*joints[i].rotation;
+            return GripCenter(i,wrist,q);
+        }
+
+        Vector3 GripCenter(int i,Vector3 wrist,Quaternion q)
+        {
+            Vector3 tip=bind[i+1]-bind[i];
             if(rig.bind.Length!=21)return wrist+q*(tip*.58f);
             var knuckle=Vector3.ProjectOnPlane(i==7?X:-X,tip).normalized;
             return wrist+q*(tip*(outfit.female?.92f:outfit.woodlandTrade?.947f:.91f)-knuckle*(outfit.female?.010f:outfit.woodlandTrade?.011f:.021f));
         }
+        const float BundleScale=.87f;
+        Quaternion cargoAngle;
+
+        void CarryTargets(Motion m,bool logs,out Vector3 right,out Vector3 left)
+        {
+            // Rest the weight in the crook of both arms, then extend the
+            // package toward the receiving table as the carrier leans in.
+            float setDown=Action==ActionPose.Deposit?SmoothStep(0,1,InverseLerp(.045f,.677f,m.fraction)):
+                Action==ActionPose.Pickup?1-SmoothStep(0,1,InverseLerp(.48f,.97f,m.fraction)):0;
+            float reach=logs?.239f:.235f;
+            Vector3 chest=pos[2];
+            Vector3 cargoTarget=chest+V(0,-.044f-.091f*setDown,reach+.025f*setDown);
+            cargoAngle=Quaternion.Slerp(Quaternion.identity,rot[2],.17f)*Q(11*setDown);
+            float scale=logs?BundleScale:1;
+            right=cargoTarget+cargoAngle*(X*Equipment.CargoGrip(logs,1).x*scale);
+            left=2*cargoTarget-right;
+        }
+
+        void FitLoad(Transform item,bool logs,Vector3 right,Vector3 left)
+        {
+            float scale=logs?BundleScale:1;
+            Vector3 middle=(right+left)*.5f;
+            var axis=right-left;
+            var pose=axis.sqrMagnitude<.001f?cargoAngle:
+                Quaternion.RotateTowards(cargoAngle,Quaternion.FromToRotation(cargoAngle*X,axis)*cargoAngle,15);
+            var offset=Equipment.CargoGrip(logs,1);
+            offset.x=0;
+            item.localScale=Vector3.one*scale;
+            item.SetLocalPositionAndRotation(middle-pose*(offset*scale),pose);
+        }
+
         void ShowEquipment(Motion m,float bob,float put,float take,float explore)
         {
             static void Place(Transform part,Vector3 pos,Quaternion q)
@@ -184,7 +223,7 @@ namespace Ascension.Workshop
                 {
                     var aim=grip;
                     if(Action==ActionPose.Chop && (palm-left).sqrMagnitude>.001f)
-                        aim=Quaternion.FromToRotation(grip*Y,palm-left)*grip;
+                        aim=Quaternion.RotateTowards(grip,Quaternion.FromToRotation(grip*Y,palm-left)*grip,18);
                     Place(rightTool,palm,aim);
                 }
                 else Place(rightTool,spine+chest*V(.169f,-.144f,-.083f),chest*Q(-54,0,-13));
@@ -214,19 +253,11 @@ namespace Ascension.Workshop
                 if(twig.gameObject.activeSelf!=show)twig.gameObject.SetActive(show);
                 Place(twig,palm,Q(2,39,-16));
             }
-            float letGo=Action==ActionPose.Deposit?SmoothStep(0,1,Clamp01((m.fraction-.08f)/.85f)):0;
+            if(bundle)FitLoad(bundle,true,palm,left);
             if(pack)
             {
-                packHome=spine+chest*V(0,-.172f,outfit.female?-.164f:-.19f);
-                packTilt=chest*Q(-8,0,0);
-                Vector3 p=Vector3.Lerp(packHome,V(-.036f,.24f,.438f),letGo)+Y*Sin(letGo*PI)*.208f+X*Sin(letGo*PI)*.286f;
-                Place(pack,p,Quaternion.Slerp(packTilt,Q(43,0,-18),letGo));
-            }
-            if(bundle)
-            {
-                Vector3 p=spine+chest*V(0,-.045f,outfit.female?-.164f:-.184f);
-                p=Vector3.Lerp(p,V(.053f,.399f,.426f),letGo)+Y*Sin(letGo*PI)*.288f-X*Sin(letGo*PI)*.286f;
-                Place(bundle,p,Quaternion.Slerp(chest*Q(0,4,36),Q(24,1,0),letGo));
+                if(cargo==Goods.Food)FitLoad(pack,false,palm,left);
+                else Place(pack,spine+chest*V(0,-.172f,outfit.female?-.164f:-.19f),chest*Q(-8,0,0));
             }
             FitPin();
             FitHonors();

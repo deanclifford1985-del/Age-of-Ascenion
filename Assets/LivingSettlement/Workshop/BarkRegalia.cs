@@ -6,6 +6,80 @@ namespace Ascension.Workshop
 {
     internal static partial class Equipment
     {
+        // A separate socket on the brow preserves the turquoise eyes. The
+        // living crown and the tassels on the canopy have different bend axes.
+        static void Brow(Sculpt s,Costume c)
+        {
+            bool old=c.role=="Ancient Treewalker";
+            bool stone=old||c.rank==4;
+            float baseY=old?.061f:.049f,baseZ=old?.084f:.068f;
+            var gem=V(0,baseY,baseZ);
+            if(stone)
+            {
+                s.Bead(gem,V(.030f,.052f,.014f),Bronze,4,4);
+                s.Bead(gem+Z*.005f,V(.028f,.049f,.018f),Gold,4,4);
+                s.Bead(gem+Z*.017f,V(.017f,.034f,.013f),Jade,4,4);
+                if(!s.low)s.Leaflet(gem+V(-.011f,.004f,.025f),gem+V(0,.028f,.024f),X,.005f,Ice);
+            }
+            for(int d=-1;d<=1;d+=2)
+            {
+                Vector3 W(float x,float y,float z)=>gem+V(x*d,y,z);
+                var baseBranch=W(.008f,-.022f,-.009f);
+                var fork=W(.067f,.006f,-.009f);
+                var knot=W(.114f,.024f,-.019f);
+                var tip=W(.159f,.087f,-.041f);
+                int k=s.Count;
+                s.Sweep(new[]{baseBranch,W(.032f,-.009f,-.005f),fork,knot,W(.154f,.053f,-.032f),tip},
+                    new[]{.012f,.019f,.016f,.012f,.009f,.0001f},stone?Gold:Honey,8,.82f,Z);
+                s.Sweep(new[]{fork,W(.082f,.036f,-.006f),W(.081f,.063f,-.011f),W(.091f,.083f,-.018f)},
+                    new[]{.011f,.009f,.006f,.0005f},stone?Gold:Amber,6);
+                if(stone)
+                {
+                    s.Sweep(new[]{knot,W(.146f,.019f,-.026f),W(.181f,.043f,-.044f)},
+                        new[]{.010f,.007f,.0006f},Gold,6);
+                    if(!s.low)
+                    {
+                        s.Cord(.003f,Gilt,baseBranch+Z*.008f,W(.033f,.004f,.006f),fork+Z*.014f,knot+Z*.009f);
+                        Blossom(s,W(.135f,.04f,-.003f),.022f,0xc45cd2);
+                        Blossom(s,W(.149f,.058f,-.014f),.013f,0xff95da);
+                    }
+                }
+                else s.Transform(k,gem*.23f,Quaternion.identity,.77f);
+            }
+        }
+
+        static void Wisteria(Sculpt s,Costume c)
+        {
+            // Hanging racemes increase in length toward the outer branch tip.
+            // Retain their tapered profile when individual petals disappear.
+            bool flagship=c.rank==4;
+            for(int d=-1;d<=1;d+=2)
+            {
+                int amount=flagship?5:c.rank==3?4:3;
+                for(int i=0;i<amount;i++)
+                {
+                    float u=i/(amount-1f);
+                    var basePoint=flagship?
+                        V((.256f+.104f*u)*d,.114f-.067f*u,.146f-.104f*u):
+                        V((.243f+.073f*u)*d,.077f-.028f*u,.071f-.062f*u);
+                    float length=(flagship?.166f:.111f+.012f*c.rank)*(.72f+.54f*u+.27f*Sin(i*5));
+                    var end=basePoint+V(.029f*d,-length,.009f);
+                    s.Sweep(new[]{basePoint+V(-.072f*d,.014f,-.022f),basePoint,
+                        Vector3.Lerp(basePoint,end,.39f)+X*.013f*d,end},
+                        new[]{.012f,.019f,.013f,.001f},i%2==0?0x8b2599:0xcc50b7,8);
+                    if(s.low)continue;
+                    for(int j=0;j<11;j++)
+                    {
+                        float t=(j+.31f)/11;
+                        Vector3 offset=V(Cos(j*2.39f),0,Sin(j*2.39f));
+                        var p=Vector3.Lerp(basePoint,end,t)+X*(.013f*Sin(PI*t)*d)+offset*(.009f*(1-t));
+                        int shade=j%3==0?0xf9afe3:j%3==1?0x9625a6:0xcf50c6;
+                        s.Bead(p,V(.012f,.019f,.011f)*(1-t*.6f),shade,6,3,Q(27,j*137,9));
+                    }
+                }
+            }
+        }
+
         // The rooted infantry carry a single pointed stag banner on the chest.
         // Their open shoulder arches leave room for the long branches to swing.
         static void StagGuard(Sculpt s,Costume c)
@@ -68,7 +142,16 @@ namespace Ascension.Workshop
                 }
                 if(rank>=3&&!s.low)
                 {
-                    Crest(s,Plate(.67f,.83f)+V(.004f*d,.011f,.008f),Q(-31,36*d),.052f,true);
+                    int stag=s.Count;
+                    Crest(s,O,Quaternion.identity,1,true);
+                    s.Emboss(stag,p=>
+                    {
+                        float u=.684f-.23f*p.y,v=.68f-d*.264f*p.x;
+                        Vector3 span=Plate(u+.008f,v)-Plate(u-.008f,v);
+                        Vector3 arch=Plate(u,v+.008f)-Plate(u,v-.008f);
+                        Vector3 normal=Vector3.Cross(arch,span).normalized*d;
+                        return Plate(u,v)+normal*(.0024f+p.z*.046f);
+                    });
                     Blossom(s,Plate(.23f,.69f)+V(0,.007f,.01f),.021f,0xf869d0);
                     Blossom(s,Plate(.25f,.85f)+V(0,.007f,.01f),.017f,0xab2592);
                 }
@@ -78,7 +161,15 @@ namespace Ascension.Workshop
                         new[]{.014f,.009f,.0006f},Gold,7);
                 }
             }
-            Crest(s,Banner(0,elder?.699f:.561f)+Z*.009f,Q(elder?20:3),.096f,true);
+            int emblem=s.Count;
+            Crest(s,O,Quaternion.identity,1,true);
+            s.Emboss(emblem,p=>
+            {
+                float v=(elder?.664f:.52f)-p.y*(elder?.26f:.364f);
+                float half=width*(1-v*(elder?.33f:.47f));
+                float u=p.x*(elder?.107f:.095f)/half;
+                return Banner(u,v)+Z*(.0046f+.056f*p.z);
+            });
         }
         static void Thorn(Sculpt s,Costume c)
         {

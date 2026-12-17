@@ -55,7 +55,11 @@ namespace Ascension.Workshop
                     s.Flat(Blade(a,side,-1),Blade(a,side,1),Blade(b,side,1),Blade(b,side,-1),Steel,.76f);
                     if(side>0)s.Reverse(k);
                 }
-                if(rank>1&&!s.low)
+                if(rank>=3&&!s.low)
+                {
+                    Crest(s,X*.018f*side+Z*.047f,Q(0,90*side),.069f,grove);
+                }
+                else if(rank==2&&!s.low)
                 {
                     s.Band(X*.012f*side+Z*.033f,X*.017f*side+Z*.033f,.025f,Gold);
                     s.Bead(X*.018f*side+Z*.033f,V(.004f,.015f,.015f),rank==2?Blue:Jade);
@@ -86,7 +90,17 @@ namespace Ascension.Workshop
                 s.Band(at+.096f*t,at+.097f*t,.046f,rank>2?Ice:Honey,16);
                 s.Band(at+.097f*t,at+.098f*t,.037f,rank>2?Steel:0xa7602c,16);
                 s.Band(at+.098f*t,at+.099f*t,.032f,rank>2?Iron:Honey,16);
-                if(rank>1)Crest(s,at+X*.065f*sign,Q(0,90*sign),.046f,grove);
+                if(rank>1)
+                {
+                    int stamp=s.Count;
+                    Crest(s,O,Quaternion.identity,1,grove);
+                    s.Emboss(stamp,p=>
+                    {
+                        float u=p.x*(rank>2?.084f:.068f),angle=p.y*(rank>2?1.18f:1.01f);
+                        float r=.067f+Abs(u)*.062f+.058f*p.z;
+                        return at+V(sign*r*Cos(angle),r*Sin(angle),-u*sign);
+                    });
+                }
             }
             if(!s.low&&rank==1)
                 for(int i=0;i<10;i++)

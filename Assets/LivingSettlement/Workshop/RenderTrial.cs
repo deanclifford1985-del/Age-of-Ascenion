@@ -88,34 +88,65 @@ namespace Ascension.Workshop
             Array.Sort(sorted);
             return sorted[(int)Math.Ceiling(fraction*values.Length)-1];
         }
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+        // The Mono player can return zero from Process.WorkingSet64. Query
+        // the current process only. Keep Unity's allocator counters separate.
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        struct MemoryUse
+        {
+            public uint cb,faults;
+            public UIntPtr peak,resident,peakPaged,paged,peakNonPaged,nonPaged,pagefile,peakFile;
+        }
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        static extern IntPtr GetCurrentProcess();
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        static extern bool K32GetProcessMemoryInfo(IntPtr process,ref MemoryUse counters,uint size);
+#endif
         internal static long Resident()
         {
-            try
-            {
-                using var proc=System.Diagnostics.Process.GetCurrentProcess();
-                return proc.WorkingSet64/MB;
-            }
-            catch(NotSupportedException){return -1;}
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            var m=new MemoryUse{cb=(uint)System.Runtime.InteropServices.Marshal.SizeOf<MemoryUse>()};
+            if(K32GetProcessMemoryInfo(GetCurrentProcess(),ref m,m.cb))
+                return (long)(m.resident.ToUInt64()/MB);
+#endif
+            using var proc=System.Diagnostics.Process.GetCurrentProcess();
+            return proc.WorkingSet64>0?proc.WorkingSet64/MB:-1;
         }
         internal static long Allocated()=>Profiler.GetTotalAllocatedMemoryLong()/MB;
         internal static long Reserved()=>Profiler.GetTotalReservedMemoryLong()/MB;
         internal static IEnumerator Guard(IEnumerator playback,bool quit)
         {
-            while(true)
+            bool fault=false;
+            void OnLog(string line,string trace,LogType kind)
             {
-                bool next;
-                try { next=playback.MoveNext(); }
-                catch(Exception ex)
-                {
-                    Debug.LogException(ex);
-                    if(quit)Application.Quit(1);
-                    yield break;
-                }
-                if(!next)break;
-                yield return playback.Current;
+                if(kind is LogType.Error or LogType.Exception or LogType.Assert ||
+                    line.Contains("Rendering stopped"))fault=true;
             }
-            Debug.Log("TRIAL PASS");
-            if(quit)Application.Quit(0);
+            Application.logMessageReceived+=OnLog;
+            try
+            {
+                while(!fault)
+                {
+                    bool next;
+                    try { next=playback.MoveNext(); }
+                    catch(Exception ex)
+                    {
+                        Debug.LogException(ex);
+                        fault=true;
+                        break;
+                    }
+                    if(!next)break;
+                    yield return playback.Current;
+                }
+            }
+            finally
+            {
+                (playback as IDisposable)?.Dispose();
+                Application.logMessageReceived-=OnLog;
+            }
+            if(fault)Debug.LogError("TRIAL FAILED  See preceding player diagnostics");
+            else Debug.Log("TRIAL PASS");
+            if(quit)Application.Quit(fault?1:0);
         }
 
         static void Check(bool value,string label)

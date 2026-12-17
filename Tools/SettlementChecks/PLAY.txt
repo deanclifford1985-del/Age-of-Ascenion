@@ -1,0 +1,56 @@
+AGE OF ASCENSION     /     CROWNMERE
+Legacy Defined Games     |     Windows x64     |     Unity 6000.6.9f1
+Development build {revision}     /     m1b-role-based-settlers
+
+GET STARTED
+
+Extract the entire folder before launching. Leave the executable, data folder
+and runtime libraries together. Double-click Age of Ascension.exe for the
+standard opening with five idle settlers and one campsite.
+
+1. Press P to pause. Choose a settler on the map or in the left roster.
+   Use the same role selector on the right to assign each person.
+
+   Ada and Bram       Lumber
+   Cora               Gatherer
+   Edric              Builder
+   Linn               Scout
+
+2. Choose Place Lumber Shed. Try tile (14, 81), in the clearing just north of
+   the trees west of camp. Click the green 3 x 3 grid with a gold entrance.
+   Press P again to resume at normal speed.
+
+3. Choose a worker and press Space to follow. Scroll for a close view.
+   The first 24 delivered wood pays for the shed. Delivered stock increases
+   at storage. A reassigned worker finishes carrying any sealed cargo.
+
+4. Click an exploration response when Linn calls for a decision. Open Career
+   and Activity log to inspect progress, travel, hauling and delays.
+
+CONTROLS
+
+W A S D pan    Q / E turn    Wheel zoom    Space follow    Home return
+P pause        F soil        H labels      F2 panels       Esc cancel
+Click the minimap to look elsewhere. At wide zoom click a profession shield
+to inspect a person. H hides both shields and labels. The axe means Lumber,
+berries mean Gatherer, mallet means Builder and compass means Scout.
+Civilians choose targets and routes.
+Use Save deliberately. Load and Reset require a second click to confirm.
+A fresh start leaves the previous disk save untouched until you press Save.
+
+EXTRA SCENES AND SCENARIOS
+
+Unit Showcase.cmd   (-showcase)   View all 144 stage variants. Click a figure.
+  Up / Down changes role. Left / Right changes action. Q / E turns figures.
+  H labels. L mesh detail. Space pause. Wheel zoom. Home returns to all roles.
+
+Wagon Opening.cmd   (-wagon)      Found the campsite from the Crown wagon.
+Career Training.cmd (-training)   Select a founder, Training, then a course.
+  Qualified founders enter reserve and can go back to their civilian job.
+  Each scenario uses its own save slot. The showcase has no campaign save.
+
+This development build includes the five playable civilian roles. The gallery
+also previews future trades, military units and the Grove. Advanced combat,
+population growth and food consumption are outside this build.
+
+If the default graphics backend fails to launch, try Direct3D 11.cmd.

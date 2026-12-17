@@ -32,11 +32,13 @@ namespace Ascension
             public Performer actor;
             public int previousTick=-1, shownRank;
             public Job dressed;
-            public Vector3 before,last;
+            public Vector3 before,last,stance;
             public bool positioned;
-            public float lastTime=-1,distance,poseDue,receiving=-1;
+            public float lastTime=-1,phase,poseDue,receiving=-1;
             public int paid;
-            public float height;
+            public float height,stroke;
+            public int cutting=-1;
+            public Vector3 contact;
             public bool visible=true;
         }
 
@@ -104,27 +106,49 @@ namespace Ascension
             u.last=point;
             u.positioned=true;
             u.lastTime=now;
-            u.distance+=delta.magnitude/u.height;
             bool moving=p.Next>=0&&p.blocked.Length==0;
+            bool run=moving&&(p.work==Work.Exploring||p.work==Work.Returning);
+            float stride=Workshop.Motion.CycleLength(run,p.load>0);
+            if(moving)u.phase=Repeat(u.phase+delta.magnitude/(u.height*size*stride),1);
             var face=moving?w.Pos(p.Next)-point:Vector3.zero;
-            float reach=.615f;
+            float reach=.615f,hitY=Workshop.Motion.CutHeight;
+            u.stroke=-1;
+            u.cutting=-1;
+            var stance=Vector3.zero;
             if(p.Busy&&p.ticket>=0)
             {
                 var t=Village.jobs[p.ticket];
                 Vector3 target=w.Pos(t.cell);
+                float depth=t.type==SiteType.Berries?.28f:.072f;
+                if(t.type==SiteType.Shed)
+                {
+                    depth=CrownYard.BenchDepth(.1f*u.height);
+                    hitY=CrownYard.BenchTop/u.height;
+                }
                 if(t.type==SiteType.Tree&&forest.TryGetValue(t.cell,out var item))
-                    target=item.original.GetColumn(3);
+                {
+                    u.cutting=t.cell;
+                    var matrix=item.original;
+                    Vector3 basePoint=matrix.GetColumn(3);
+                    float scale=Woodland.Size(matrix);
+                    float y=(point.y+hitY*u.height-basePoint.y)/scale;
+                    target=basePoint+matrix.rotation*Woodland.Bend(y)*scale;
+                    depth=.082f*scale;
+                }
                 face=target-point;
                 face.y=0;
-                float depth=t.type==SiteType.Shed?1.21f:t.type==SiteType.Berries?.28f:.072f;
-                float wanted=t.type==SiteType.Shed?.52f:t.type==SiteType.Berries?.447f:.592f;
-                float adjust=Clamp(face.magnitude-depth-wanted*u.height,-.084f,.233f);
-                point+=face.normalized*adjust;
-                reach=Clamp((face.magnitude-depth-adjust)/u.height,.456f,.693f);
+                float wanted=t.type==SiteType.Shed?.51f:t.type==SiteType.Berries?.447f:.592f;
+                float adjust=Clamp(face.magnitude-depth-wanted*u.height,-.246f,.286f);
+                stance=face.normalized*adjust;
+                reach=Clamp((face.magnitude-depth-adjust)/u.height,.438f,.673f);
+                u.contact=point+stance+face.normalized*(u.height*reach)+Vector3.up*(u.height*hitY);
+                if(t.type==SiteType.Shed)u.contact+=Vector3.right*(u.height*.1f);
             }
             if(p.lastPaid!=u.paid)
             {
-                if(!fresh&&p.lastPaid>u.paid)u.receiving=now;
+                // A replay can skip past multiple deliveries. Do not play an
+                // earlier deposit over a different load already in transit.
+                if(!fresh&&p.load==0&&p.lastPaid>u.paid)u.receiving=now;
                 u.paid=p.lastPaid;
             }
             if(drill)face=w.Pos(Village.Home)-point;
@@ -140,7 +164,8 @@ namespace Ascension
                 heading=DeltaAngle(u.body.eulerAngles.y,goal.eulerAngles.y);
                 u.body.rotation=fresh?goal:Quaternion.RotateTowards(u.body.rotation,goal,dt*695);
             }
-            u.body.position=point;
+            u.stance=fresh?stance:Vector3.MoveTowards(u.stance,stance,dt*1.63f);
+            u.body.position=point+u.stance;
             u.body.localScale=Vector3.one*size;
             int lod=cam.orthographicSize<8?0:cam.orthographicSize<21?1:2;
             var window=cam.WorldToViewportPoint(point+Vector3.up);
@@ -153,7 +178,6 @@ namespace Ascension
             }
             if(!visible||now<u.poseDue&&u.actor.Detail==lod&&p.load==0&&now-u.receiving>.34f)return;
 
-            bool run=moving&&(p.work==Work.Exploring||p.work==Work.Returning);
             var load=p.load>0?p.cargo:Goods.None;
             var act=moving?(load!=Goods.None?ActionPose.Carry:run?ActionPose.Run:ActionPose.Walk):
                 p.work==Work.Waiting||p.work==Work.Unloading?ActionPose.Wait:ActionPose.Idle;
@@ -199,11 +223,11 @@ namespace Ascension
                 (run&&Repeat(now+.51f*p.Id,5.2f)<1.6f)))
                 act=ActionPose.Scout;
             else if(moving&&Abs(heading)>54&&load==Goods.None)act=ActionPose.Turn;
-            float loop=run?1.34f:load!=Goods.None?.84f:1.07f;
-            var motion=new Workshop.Motion(act,now,Repeat(u.distance/loop,1),progress,load)
+            var motion=new Workshop.Motion(act,now,u.phase,progress,load)
             {
-                reach=reach, turn=Clamp(heading/90,-1,1),walking=moving,drill=drill
+                reach=reach, contactY=hitY, turn=Clamp(heading/90,-1,1),walking=moving,running=run,drill=drill
             };
+            if((act==ActionPose.Chop||act==ActionPose.Build)&&Abs(heading)<16)u.stroke=progress;
             u.actor.Play(motion,lod);
             u.poseDue=now+(lod==2?.094f:0);
         }

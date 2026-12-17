@@ -26,10 +26,13 @@ Shader "Ascension/Overhanging boughs"
                 Out o;
                 o.p=TransformObjectToHClip(v.p.xyz);
                 float key=smoothstep(-.48,.88,dot(TransformObjectToWorldNormal(v.n),float3(-.48,.79,-.36)));
-                o.c=half4(SRGBToLinear(v.c.rgb)*(.64+.63*key)*v.c.a,_Opacity);
+                // Keep the crown overhead. Clear only low boughs around a
+                // reserved tree while the axe is swinging underneath it.
+                float a=_Opacity==0?smoothstep(1.94,2.68,v.p.y):_Opacity;
+                o.c=half4(SRGBToLinear(v.c.rgb)*(.64+.63*key)*v.c.a,a);
                 return o;
             }
-            half4 frag(Out i):SV_Target { return i.c; }
+            half4 frag(Out i):SV_Target { clip(i.c.a-.001); return i.c; }
             ENDHLSL
         }
     }

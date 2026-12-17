@@ -94,7 +94,16 @@ Shader "Ascension/Workshop"
                 }
                 if (cut==3) c=lerp(c,leather*(c.b+.37),max(linen,blue)*bodice*step(y,.743));
                 if (cut==4) c=lerp(c,teal*(c.b+.31),max(blue,linen*step(y,.45)));
-                if (cut==5) c=lerp(c,royal*(c.b+.24),linen*vest);
+                if (cut==5)
+                {
+                    // Keep dyed linen in the shaded folds. A brightness key
+                    // alone leaves isolated blue flecks next to every buckle.
+                    float thread=smoothstep(.084,.178,c.b/(.007+c.r))*smoothstep(.012,.064,c.b);
+                    float bib=step(x,.106-.039*smoothstep(.69,.757,y))*step(.392,y)*step(y,.751-.028*max(0.,1.-x*25.));
+                    float edge=1.-smoothstep(.002,.005,abs(x-.094+.039*smoothstep(.69,.757,y)));
+                    float3 weave=lerp(royal,float3(1.24,.754,.205),edge)*(.096+c.g*1.12);
+                    c=lerp(c,weave,bib*thread);
+                }
                 if (cut==7)c=lerp(c,float3(.29,.39,.57)*(.51+c.b),step(.522,y)*step(y,.78)*max(blue,linen));
                 if (cut==8)
                 {
@@ -133,8 +142,9 @@ Shader "Ascension/Workshop"
                 if (rank>1 && _Profile.z>0)
                 {
                     float coat=max(blue*step(.30,y),max(blue,linen)*bodice*trim);
-                    if (_Profile.z==3) coat=max(coat,smoothstep(.015,.12,c.g-c.r));
-                    if (_Profile.z==2) coat=max(coat,vest*step(.04,c.r-c.g));
+                    if (cut==5 || (_Profile.z==1&&cut==0))coat=blue*step(.30,y);
+                    if (_Profile.z==3) coat=max(coat,smoothstep(.002,.028,c.g-c.r)*smoothstep(.62,.69,y));
+                    if (_Profile.z==2) coat=max(coat,vest*step(.627,y)*step(.04,c.r-c.g));
                     float luminance=max(max(c.r,c.g),c.b);
                     float3 thread=rank==3 && _Profile.z==1 ? cream*.86 : royal;
                     c=lerp(c,thread*(.25+luminance),coat);
@@ -170,7 +180,8 @@ Shader "Ascension/Workshop"
                         float ribbon=1.-smoothstep(.002,.007,abs(y-.934-p.x*.1));
                         float3 newHue=lerp(cap,_Founder==5?royal:float3(1.13,.818,.285),ribbon);
                         float weave=lerp(.3+.72*c.b,.14+c.g*.97,linen);
-                        c=lerp(c,newHue*weave,max(blue,linen)*above);
+                        float headcloth=max(smoothstep(.941,.954,y),smoothstep(.137,.229,c.b/(.013+c.r)));
+                        if(_Profile.z!=3&&cut!=8)c=lerp(c,newHue*weave,max(blue,headcloth)*above);
                     }
                 }
                 return c;
@@ -191,6 +202,25 @@ Shader "Ascension/Workshop"
                     metal=orm.b;
                     rough=orm.g;
                     color=dyes(SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb,i.rest);
+                    if (_Profile.w>=2)
+                    {
+                        // Cooler violet in the shaded blossom clusters, with
+                        // pink highlights and the bark left warm underneath.
+                        float petal=smoothstep(.048,.21,min(color.r,color.b)-color.g)*smoothstep(.607,.751,i.rest.y);
+                        color*=lerp(1.,float3(.61,.79,1.026),petal);
+                        // Preserve the luminous eyes as the atlas mipmaps soften.
+                        // Bind coordinates follow the three sculpted faces through
+                        // skinning, unlike a light fixed to the world or camera.
+                        bool elder=_Profile.w>2;
+                        bool ancient=elder&&_Profile.y==4;
+                        float3 eye=ancient?float3(.023,.753,.147):elder?
+                            float3(.025,.66,.177):float3(.024,.71,.122);
+                        float3 delta=float3(abs(i.rest.x),i.rest.yz)-eye;
+                        float lid=length(float2(delta.x/.0155,(delta.y-delta.x*.46)/.0059));
+                        float socket=1.-smoothstep(.009,.016,abs(delta.z+.52*delta.x));
+                        color*=1.-.55*socket*(1.-smoothstep(1.23,1.73,lid));
+                        color=lerp(color,float3(.009,.93,.831),socket*(1.-smoothstep(.65,1.07,lid)));
+                    }
                     if (_Profile.w>0) glow=smoothstep(.25,.62,min(color.b,color.g)-color.r)*.58;
                 }
                 else

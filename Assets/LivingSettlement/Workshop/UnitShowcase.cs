@@ -42,6 +42,12 @@ namespace Ascension.Workshop
         void Start()
         {
 #if CROWNMERE_ACCEPTANCE && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if(ShowcasePlayer.Option("-recordWorkshop"))
+            {
+                Application.runInBackground=true;
+                StartCoroutine(RenderTrial.Guard(WorkshopFilm.Record(this),true));
+                return;
+            }
             if(ShowcasePlayer.Option("-profileWorkshop"))
             {
                 Application.runInBackground=true;
@@ -82,7 +88,8 @@ namespace Ascension.Workshop
                 var t=Child(assembly,key+" "+rank);
                 t.localPosition=V((n%columns-(columns-1)*.5f)*spacing,0,((rows-1)*.5f-n/columns)*2.85f);
                 t.localRotation=Q(0,Angle);
-                t.localScale=Vector3.one*(role=="Sprite"?1.21f:role is "Catapult" or "Trebuchet"?1.48f:role.Contains("Treewalker")?1.93f:role is "Mounted Knight" or "Royal Paladin"?1.92f:1.8f);
+                t.localScale=Vector3.one*(role=="Sprite"?1.21f:role is "Catapult" or "Trebuchet"?1.48f:role=="Treewalker"?1.435f+rank*.124f:
+                    role=="Ancient Treewalker"?1.65f+rank*.123f:role is "Mounted Knight" or "Royal Paladin"?1.92f:1.8f);
                 Footing.Create(t);
                 actors.Add(new Performer(t,new Costume(role,rank,0,grove)));
             }
@@ -106,7 +113,9 @@ namespace Ascension.Workshop
                 "Ranger"=>ActionPose.Scout,_=>ActionPose.Idle
             };
             float frequency=a==ActionPose.Build?1.43f:a==ActionPose.Chop?.93f:.78f;
-            var cargo=a is ActionPose.Carry or ActionPose.Deposit ? (costume.role=="Gatherer"||i%2==0?Goods.Food:Goods.Wood):Goods.None;
+            bool worker=costume.role is "Settler" or "Lumberjack" or "Gatherer" or "Builder" or "Ranger";
+            bool carrying=worker&&a is ActionPose.Carry or ActionPose.Deposit;
+            var cargo=carrying?(costume.role=="Gatherer"||costume.role!="Lumberjack"&&i%2==0?Goods.Food:Goods.Wood):Goods.None;
             return new Motion(a,t,Mathf.Repeat(t*(a==ActionPose.Run?1.69f:1.15f)+.13f*i,1),Mathf.Repeat(t*frequency,1),cargo);
         }
 

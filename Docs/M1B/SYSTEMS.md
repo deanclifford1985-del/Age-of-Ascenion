@@ -5,7 +5,8 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 ## Open the match
 
 - In Unity **6000.6.9f1**, select **Ascension → Open living settlement**, then press Play. The saved scene is [M1B Living Settlement](../../Assets/Scenes/M1B%20Living%20Settlement.unity).
-- For Windows x64 use **Ascension → Build Windows settlement** in Edit mode. This builds the one scene into a new timestamped folder under `Builds/M1B`. The project-wide scene list stays unchanged. Keep the executable beside its data folder and Unity libraries.
+- For Windows x64 use **Ascension → Build Windows settlement** in Edit mode. This packages the living settlement and the [Unit Showcase](../../Assets/Scenes/Unit%20Showcase.unity) in a new timestamped folder under `Builds/M1B`. The project-wide scene list stays unchanged. Keep the executable beside its data folder and Unity libraries.
+- Run `Age of Ascension.exe` for the standard game. Use `-showcase` for the [interactive gallery](../../Review/Production/Gallery/README.md), `-wagon` for a founding party or `-training` for the reserve careers. The supplied Windows ZIP includes a launcher for each mode. Use the separate `-force-d3d11` launcher if the default graphics driver has trouble starting.
 - Select **Ascension → Open exploration sandbox** in Edit mode to replay M1A.
 
 ## First run
@@ -24,6 +25,7 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 | WASD, Q / E, mouse wheel | Pan, rotate, zoom |
 | Space or Follow | Center on and follow the selected person |
 | Home, F, P | Center on camp, toggle soil, toggle pause |
+| H, F2 | Toggle unit labels and the HUD respectively |
 | Pause, 1x, 2x, 4x | Set simulation speed |
 | Esc | Close a panel or cancel placement |
 | Save, Load, Reset | Save locally, confirm a load or confirm a new match |
@@ -32,7 +34,9 @@ Right-click has no civilian command. There is no waypoint or targeted harvest, m
 
 ## State and simulation
 
-The fixed step is 0.1 simulation seconds. People retain stable integer IDs, names, aptitude, potential, chronological role history, XP per trade and total XP. The four active professions have independent proficiency. The view binds its existing in-game bodies by ID and subscribes to `Settlement.RoleChanged`. A replacement view can change a label or attach an approved visual without replacing a person. Phase 11 is approved. At the systems checkpoint the camp used the existing tent site, the open shed used the existing chest and flag, and the founders reused the Crownmere herald.
+The fixed step is 0.1 simulation seconds. People retain stable integer IDs, names, aptitude, potential, chronological role history, XP per trade and total XP. The four active professions have independent proficiency. The presentation keeps one actor and portrait per founder ID. On `Settlement.RoleChanged` the actor changes clothing, tools and motion. Hair, stature, complexion and personal ornaments identify each founder. Skills below 25 use outfit I. At 25, 50 and 75 the profession unlocks outfits II, III and IV. An idle founder displays the highest civilian trade tier. This has no effect on command, hero status or career eligibility.
+
+Harvesting, unloading, site progress and movement feed animations at render time. The axe targets the trunk and the mallet targets the workbench. Hands follow the handles of a loaded basket or timber sling. During reassignment, cargo continues to be visible until the original stack is paid. B02 stores camp supplies. The B06 work site changes from a plan through five construction stages to an open Lumber Shed. These visual changes use the existing map, 3 × 3 footprint, south entrance and 24-wood cost.
 
 The queue is indexed by stable ticket IDs. Trees and berries enter the queue on first sight. A claim covers the node and the adjacent work tile. A role change releases the claim and cancels the route. A sealed stack, identified by owner and monotonically increasing batch number, takes priority over the next assignment. Only an active, compatible store at the actual arrival cell can settle it. Each person has at most one outstanding stack. The last settled batch and the next available unloading tick are saved.
 
@@ -44,10 +48,10 @@ Scouts compare the unexplored portion of circular sight at reachable known cells
 
 ## Save policy and career hooks
 
-The Windows and Editor save location is `Application.persistentDataPath/Crownmere-M1B.json`. Consecutive saves keep the previous generation at `.json.bak`. A load constructs a separate simulation, rebuilds transient path fields and checks match identity, inventory, batches, ownership, routes, construction and choices before replacing live state. Reset leaves the disk slot intact. Saved positions and progress resume at tick precision. The camera, UI selection, temporary notifications and speed are local view state.
+The Windows and Editor save location is `Application.persistentDataPath/Crownmere-M1B.json`. Consecutive saves keep the previous generation at `.json.bak`. The optional wagon and training scenarios use `Crownmere-Wagon.json` and `Crownmere-Training.json`. If both switches are supplied, the slot is `Crownmere-Wagon-Training.json`. A load constructs a separate simulation, rebuilds transient path fields and checks match identity, inventory, batches, ownership, routes, construction and choices before replacing live state. Reset leaves the disk slot intact. Saved positions and progress resume at tick precision. The camera, UI selection, temporary notifications and speed are local view state.
 
 `Career.training`, `Career.stars` and `Career.title` are independent. Command appointments, recall and standing down use `Settlement.ChangeCommand`. Active command suspends routine work. Future objective systems must supply verified, distinct deed identifiers through `Council.Record`. Nominees can pursue a qualifying title at career thresholds. Match seed, potential, Luck, Development, checks, failures, offers and decisions travel with the save. The supplied odds helper remains separate from job execution. The combat-specific paths are data and eligibility hooks. The [optional training scenario](SERVICE.md) now lets founders qualify for military careers. Command AI, combat, new hero visuals and signature powers remain deferred.
 
 The [optional wagon opening](../../Review/Production/Founding/README.md) preserves the existing people, stock, plot and delivery entrance. An expanded workforce needs new IDs and a versioned migration of the five-founder save checks. Food currently tracks delivered stock. Growth, consumption, starvation, farming, mining and fishing work are follow-on systems.
 
-See the [measured results, captures and replay instructions](../../Review/M1B/README.md).
+See the [controlled site comparisons](../../Review/Production/Balance/README.md), [gallery](../../Review/Production/Gallery/README.md) and [original systems tests](../../Review/M1B/README.md).

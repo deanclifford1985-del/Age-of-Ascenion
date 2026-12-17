@@ -6,6 +6,23 @@ namespace Ascension.Workshop
 {
     internal static partial class Equipment
     {
+        // Grips are in the accessory's own coordinates. The wrist targets
+        // and the leatherwork share the same centres at every level of detail.
+        internal static Vector3 CargoGrip(bool logs,int side)=>
+            logs?V(side*.242f,.002f,-.015f):V(side*.159f,.147f,-.01f);
+        static void Handle(Sculpt s,bool logs,int side)
+        {
+            var c=CargoGrip(logs,side);
+            var top=c+Y*.05f;
+            var bottom=c-Y*.05f;
+            s.Cord(.011f,Hide,logs?V(.13f*side,.111f,.014f):V(.11f*side,.194f,0),
+                top-X*.005f*side,top,bottom,logs?V(.13f*side,-.103f,-.04f):V(.085f*side,.092f,0));
+            s.Band(bottom,top,.014f,Bark);
+            if(s.low)return;
+            for(int j=-1;j<=1;j+=2)
+                s.Band(c+Y*(j*.039f),c+Y*(j*.048f),.016f,Amber);
+        }
+
         static void Logs(Sculpt s,int rank)
         {
             for(int i=0;i<3;i++)
@@ -33,7 +50,7 @@ namespace Ascension.Workshop
             for(int sign=-1;sign<=1;sign+=2)
             {
                 var center=X*.129f*sign;
-                s.Cord(.012f,Hide,V(.12f*sign,-.052f,.04f),V(.109f*sign,.008f,.148f),V(.087f*sign,.10f,.194f),V(.11f*sign,.079f,.069f));
+                Handle(s,true,sign);
                 var knots=new Vector3[13];
                 for(int i=0;i<=12;i++)
                 {
@@ -49,7 +66,7 @@ namespace Ascension.Workshop
             }
         }
 
-        static void Basket(Sculpt s,int rank,bool grove)
+        static void Basket(Sculpt s,int rank,bool grove,bool loaded=false)
         {
             int ribs=s.low?9:20;
             s.Turn(O,Y*.214f,.069f,.116f,0x80411a,ribs);
@@ -75,6 +92,7 @@ namespace Ascension.Workshop
             }
             for(int i=-1;i<=1;i+=2)
             {
+                if(loaded){Handle(s,false,i);continue;}
                 float x=.068f*i;
                 s.Cord(.009f,Hide,V(x,.043f,.018f),V(x,.141f,.132f),V(x,.237f,.119f),V(x,.193f,.085f));
                 s.Cord(.012f,Bark,V(x,.107f,.071f),V(x,.13f,.135f),V(x,.188f,.168f),V(x,.24f,.141f),V(x,.214f,.053f));

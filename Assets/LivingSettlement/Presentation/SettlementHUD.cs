@@ -167,7 +167,8 @@ namespace Ascension
             float x = r.x+14, y = r.y+10;
             Portrait(p.Id,new Rect(x,y+1,46,46),Gold);
             TextAt(x+56,y,177,p.Name,20,Cream,true);
-            TextAt(x+56,y+24,174,$"#{p.Id:00}   /   {p.Role}   /   Lv {b.Level}",14,Gold,true);
+            TextAt(x+56,y+24,114,$"#{p.Id:00}  /  {p.Role}",14,Gold,true);
+            Label(new Rect(x+168,y+24,60,24),"Lv "+b.Level,13,Gold,true,TextAnchor.MiddleRight);
             if (Button(new Rect(r.xMax-101,y+5,87,31),"Career",sheet == Sheet.Career))
             {
                 sheet = sheet == Sheet.Career ? Sheet.Closed : Sheet.Career;
@@ -196,7 +197,7 @@ namespace Ascension
             TextAt(x,y+218,185,$"Experience    {b.xp} XP",14,Cream,true);
             TextAt(x+207,y+218,123,$"{b.xp%100} / 100",14,Muted);
             Meter(x,y+244,324,b.xp%100/100f,Gold);
-            string role = (p.Role == Job.Idle ? "Proficiency" : p.Role + " skill") + "    /    Outfit " + Stage[VisualRank(p)];
+            string role = (p.Role == Job.Idle ? "Proficiency" : p.Role + " skill") + "  /  Outfit " + Stage[VisualRank(p)];
             TextAt(x,y+256,204,role,14,Cream,true);
             TextAt(x+207,y+256,126,$"{p.Skill} / 100",14,Muted);
             Meter(x,y+282,324,p.Skill/100f,Aqua);

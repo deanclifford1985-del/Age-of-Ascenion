@@ -46,7 +46,8 @@ namespace Ascension
 
         readonly HashSet<int> detailedTrees=new();
         readonly HashSet<int> detailedBerries=new();
-        readonly ForestBatch[] woodland=new ForestBatch[60];
+        readonly ForestBatch[] woodland=new ForestBatch[Woodland.Types*2*6];
+        readonly HashSet<int> workingTrees=new();
         static readonly Matrix4x4 buried=Matrix4x4.Translate(Vector3.down*1000);
         bool fieldBerries;
         int fruitFog=-1;
@@ -54,10 +55,35 @@ namespace Ascension
 
         void Brush(int kind,Matrix4x4 matrix,bool low,int fade=0)
         {
-            var key=kind+(low?6:0)+12*fade;
+            var key=kind+Woodland.Types*((low?1:0)+2*fade);
             var batch=woodland[key]??=new ForestBatch {mesh=Woodland.Mesh(kind,low),fade=fade,
-                shadow=kind==Woodland.Roots?null:Woodland.Mesh(kind,true)};
+                shadow=kind is Woodland.Roots or Woodland.Chip?null:Woodland.Mesh(kind,true)};
             batch.Push(matrix);
+        }
+
+        // Sample the same stroke as the rig. Scrubbing, pausing, rebuilding a
+        // view or repeating a frame cannot emit or duplicate a gameplay reward.
+        void Shavings(PersonView person)
+        {
+            bool log=person.cutting>=0;
+            if(person.stroke<.51f)return;
+            float age=(person.stroke-.51f)*(log?.967f:.72f);
+            var right=person.body.right;
+            var back=-person.body.forward;
+            for(int i=0;i<(log?7:4);i++)
+            {
+                float v=age-i*.004f;
+                if(v<0)continue;
+                float spin=i*18.41f;
+                float drift=(.48f+.65f*Abs(Sin(spin)))*(i%2==0?1:-1);
+                float speed=.72f+.74f*Cos(17*i);
+                var at=person.contact+right*(v*drift)+back*(v*(.52f+.28f*Sin(3*i)))+
+                    Vector3.up*(v*(speed-4.905f*v));
+                float shrink=1-SmoothStep(0,1,InverseLerp(.20f,.43f,v));
+                if(at.y<.03f||shrink==0)continue;
+                float scale=(log?1.15f:.82f)*shrink*(.83f+.26f*Cos(i*23));
+                Brush(Woodland.Chip,Matrix4x4.TRS(at,Quaternion.Euler(i*109+v*762,i*43,v*573),Vector3.one*scale),false);
+            }
         }
 
         void RefreshBerries(bool near)
@@ -99,8 +125,18 @@ namespace Ascension
             float h=cam.orthographicSize,halfWidth=h*cam.aspect;
             Vector3 center=focus+Vector3.up*.48f;
             visibleFeet.Clear();
+            workingTrees.Clear();
             foreach(var person in residents.Values)
-                if(person.visible)visibleFeet.Add(inverse*(person.body.position-center));
+            {
+                if(!person.visible)continue;
+                visibleFeet.Add(inverse*(person.body.position-center));
+                if(person.cutting>=0)
+                {
+                    workingTrees.Add(person.cutting);
+                    visibleFeet.Add(inverse*(person.contact-center-Vector3.up*.55f));
+                }
+                if(!low)Shavings(person);
+            }
             var settings=new RenderParams(WorkshopLibrary.Accessories(false))
             {
                 shadowCastingMode=ShadowCastingMode.Off,receiveShadows=false,
@@ -111,15 +147,21 @@ namespace Ascension
             for(int x=Max(0,(int)focus.x-r);x<=Min(w.n-1,(int)focus.x+r);x++)
             {
                 int id=w.ID(x,z);
-                if(Village.fog[id]!=255||Village.Felled(id)||!forest.TryGetValue(id,out var info))continue;
+                if(Village.fog[id]!=255||!forest.TryGetValue(id,out var info))continue;
                 Vector3 where=info.original.GetColumn(3);
                 var local=inverse*(where-center);
                 if(Abs(local.x)>halfWidth+1.2f||local.y>h+1.7f||local.y<-h-5)continue;
-                detailedTrees.Add(id);
-                groups[info.kind][info.slot/512].matrices[info.slot%512]=buried;
-                float scale=Clamp(info.original.GetColumn(0).magnitude,.87f,1.17f);
+                float scale=Woodland.Size(info.original);
                 Quaternion rotation=info.original.rotation;
                 bool coarse=low||Abs(local.x)>halfWidth*.84f;
+                var frame=Matrix4x4.TRS(where,rotation,Vector3.one*scale);
+                if(Village.Felled(id))
+                {
+                    if(Village.KnownWalkable(id))Brush(Woodland.Stubble,frame,coarse);
+                    continue;
+                }
+                detailedTrees.Add(id);
+                groups[info.kind][info.slot/512].matrices[info.slot%512]=buried;
                 // The original scout depth offset put a whole worker above foreground
                 // foliage. Open only a small sightline to their feet at close range.
                 float cut=0;
@@ -134,14 +176,12 @@ namespace Ascension
                         (1-SmoothStep(0,1,InverseLerp(2.45f,4.17f,diff)));
                     cut=Max(cut,amount);
                 }
-                var extent=Vector3.one*scale;
-                bool cutting=Village.Node(id)?.owner>0;
+                bool cutting=workingTrees.Contains(id);
                 int fade=RoundToInt(4*cut);
-                var frame=Matrix4x4.TRS(where,rotation,extent);
                 Brush(Woodland.Trunk,frame,coarse,cutting?0:fade);
                 Brush(Woodland.Roots,frame,coarse);
                 int kind=info.kind==4?Woodland.Maple:info.kind==10?Woodland.Oak:Woodland.Pine;
-                Brush(kind,frame,coarse,fade);
+                Brush(kind,frame,coarse,cutting&&fade<4?5:fade);
             }
             foreach(int id in detailedBerries)
             {

@@ -9,6 +9,8 @@ namespace Ascension.Workshop
     internal sealed class CrownYard
     {
         const int Finished=6;
+        internal const float BenchTop=.7225f;
+        internal static float BenchDepth(float x)=>1.2f+(x-.057f)*Tan(5*Deg2Rad);
         readonly Transform root;
         readonly MeshFilter frame,shadow;
         readonly MeshRenderer surface;
@@ -134,7 +136,7 @@ namespace Ascension.Workshop
                     Beam(V(.41f*d,.04f,-1.34f),V(.41f*d,.55f,-1.16f),.084f,Dark);
                 }
                 Beam(V(-.68f,.56f,-1.16f),V(.68f,.56f,-1.16f),.17f,Oak);
-                s.Panel(V(.057f,.68f,-1.20f),V(1.19f,.085f,.16f),Light,Q(0,5));
+                s.Panel(V(.057f,BenchTop-.0425f,-BenchDepth(.057f)),V(1.19f,.085f,.16f),Light,Q(0,5));
                 if(stage>=2)for(int d=-1;d<=1;d+=2)
                 {
                     float x=d*1.09f;

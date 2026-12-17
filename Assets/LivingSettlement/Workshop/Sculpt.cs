@@ -53,6 +53,11 @@ namespace Ascension.Workshop
         {
             for(int i=start;i<points.Count;++i) points[i]=offset+rotation*(points[i]*scale);
         }
+        // Press raised heraldry into the curved surface of its garment.
+        public void Emboss(int start, System.Func<Vector3,Vector3> project)
+        {
+            for(int i=start;i<points.Count;++i) points[i]=project(points[i]);
+        }
         public void Stretch(int start, Vector3 origin, Vector3 scale)
         {
             for(int i=start;i<points.Count;++i) points[i]=origin+Vector3.Scale(points[i]-origin,scale);

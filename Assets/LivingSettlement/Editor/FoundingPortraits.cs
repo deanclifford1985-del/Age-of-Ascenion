@@ -32,14 +32,41 @@ namespace Ascension.Workshop
                     actor.Dress(clothes);
                     actor.Restart();
                 }
-                stage.Sample(.53f);
+                var folder=Path.GetFullPath("Builds/Production/Portraits");
+                var images=new byte[5][];
+                var stamps=new System.Collections.Generic.HashSet<Hash128>();
                 for(int id=1;id<=5;id++)
                 {
                     var actor=stage.actors[id-1];
                     Vector3 center=actor.root.TransformPoint(Vector3.up*(actor.outfit.female?.846f:.837f));
                     cam.transform.position=center-cam.transform.forward*8;
-                    var target=Path.GetFullPath("Assets/LivingSettlement/Resources/Founders/"+id+".png");
+                    // Frame first. The showcase culls anything outside the current lens.
+                    cam.aspect=1;
+                    stage.Sample(.53f);
+                    if(!actor.root.gameObject.activeSelf || actor.Detail!=0)
+                        throw new InvalidDataException("Founder "+id+" is outside the portrait view");
+                    var target=Path.Combine(folder,id+".png");
                     CameraCapture.Take(cam,target,192,192);
+                    byte[] data=File.ReadAllBytes(target);
+                    var proof=new Texture2D(2,2);
+                    try
+                    {
+                        if(!proof.LoadImage(data)||proof.width!=192||proof.height!=192)
+                            throw new InvalidDataException("Bad portrait "+id);
+                        int warm=0;
+                        foreach(var pixel in proof.GetPixels32())
+                            if(pixel.r>pixel.b+24 && pixel.r>105)warm++;
+                        if(warm<1200 || !stamps.Add(Hash128.Compute(data)))
+                            throw new InvalidDataException("Empty or repeated portrait "+id);
+                    }
+                    finally { Object.DestroyImmediate(proof); }
+                    images[id-1]=data;
+                }
+                // Never replace a working roster until all five captures pass.
+                for(int id=1;id<=5;id++)
+                {
+                    var asset=Path.GetFullPath("Assets/LivingSettlement/Resources/Founders/"+id+".png");
+                    File.WriteAllBytes(asset,images[id-1]);
                 }
             }
             finally

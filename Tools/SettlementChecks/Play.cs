@@ -113,6 +113,36 @@ Next(()=>{
         "Two Lumber, one Gatherer, one Builder and one Scout assigned by clicks");
     Advance(8);
     locked=s.Snapshot();
+    cam.orthographicSize=103;
+});
+var crew=(System.Collections.IDictionary)typeof(Survey).GetField("residents",flags).GetValue(view);
+Rect Badge(int id)
+{
+    var body=crew[id];
+    return (Rect)body.GetType().GetField("label",flags).GetValue(body);
+}
+Next(()=>{
+    var pins=Enumerable.Range(1,5).Select(Badge).ToArray();
+    Require(pins.All(r=>r.width==24&&r.height==24)&&pins.All(r=>pins.Count(t=>t.Overlaps(r))==1),
+        "Five independent inspection targets at maximum strategic zoom");
+    Capture("01b-Map");
+});
+Next(()=>{
+    var focus=Badge(3).center;
+    ClickUI(focus.x,focus.y);
+});
+Next(()=>{
+    Require(living.SelectedId==3&&s.Snapshot()==locked,"The berry pin inspects Cora with no order");
+    typeof(Survey).GetField("hideTags",flags).SetValue(view,true);
+});
+Next(()=>{
+    Require(Enumerable.Range(1,5).All(id=>Badge(id)==Rect.zero),"No invisible tag hits with labels hidden");
+    typeof(Survey).GetField("hideTags",flags).SetValue(view,false);
+    cam.orthographicSize=9;
+    Row(5);
+});
+Next(()=>{
+    Require(living.SelectedId==5&&s.Snapshot()==locked,"Zoom and inspection leave every assignment and path intact");
     World(s.Map.Pos(s.Map.ID(21,84)),1);
 });
 Next(()=>{Require(s.Snapshot()==locked,"Right-click on terrain issues no orders to the Scout");World(s.Map.Pos(s.Map.ID(14,77)),1);});

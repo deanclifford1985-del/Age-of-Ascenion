@@ -121,6 +121,15 @@ namespace Ascension
                     Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?2.72f:2.16f)),caption,110,t.complete ? Gold : Jade);
                 }
             }
+            if (!near && !hideTags)
+            {
+                // Keep every body visible even when four workers share a depot.
+                foreach (var worker in residents.Values)
+                {
+                    var anchor = ToUI(worker.body.position + Vector3.up*worker.body.localScale.x);
+                    occupied.Add(new Rect(anchor.x-8,anchor.y-8,16,16));
+                }
+            }
             int target = -1;
             float distance = float.MaxValue;
             foreach (var p in Village.people)
@@ -139,9 +148,8 @@ namespace Ascension
                 }
                 else
                 {
-                    unit.label = Rect.zero;
-                    Diamond(center,7,Deep);
-                    Diamond(center,5,active ? Aqua : Cream);
+                    unit.label = RolePin(center,unit.dressed,active);
+                    if (!living.Placing && unit.label.Contains(pointer)) pick = -1;
                 }
                 if (!clicked || living.Placing) continue;
                 float d = Vector2.Distance(pointer,center);

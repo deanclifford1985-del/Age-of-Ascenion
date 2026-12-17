@@ -57,7 +57,7 @@ namespace Ascension
                 }
                 view.body.rotation = Quaternion.Euler(0, 151+6*p.Id, 0);
                 view.previousTick = -1;
-                view.distance = 0;
+                view.phase = 0;
                 view.positioned = false;
                 view.paid = p.lastPaid;
                 view.receiving = -1;
@@ -137,6 +137,12 @@ namespace Ascension
                 cam.transform.rotation = Quaternion.Euler(Mathf.Lerp(45,23,close),yaw,0);
                 cam.transform.position = focus+Vector3.up*(.76f*close)-cam.transform.forward*195;
             }
+#if UNITY_EDITOR || CROWNMERE_ACCEPTANCE
+            // An off-screen trial renders after the normal camera pass, when
+            // Unity has already released the frame's immediate mesh requests.
+            if(manualScenery){pendingChange|=changed;return;}
+#endif
+            PaintClearing(changed);
             NearWoodland(changed);
         }
 
@@ -154,6 +160,9 @@ namespace Ascension
 
         void UpdateSettlement()
         {
+#if UNITY_EDITOR || CROWNMERE_ACCEPTANCE
+            if(recording)return;
+#endif
             var k = Keyboard.current;
             var mouse = Mouse.current;
             float dt = Time.unscaledDeltaTime;

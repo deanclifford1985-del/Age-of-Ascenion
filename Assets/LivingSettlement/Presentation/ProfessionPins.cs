@@ -1,0 +1,138 @@
+using Ascension.Settlers;
+using UnityEngine;
+using static UnityEngine.Mathf;
+
+namespace Ascension
+{
+    // Strategic zoom only. The shield is an inspection button in the HUD.
+    // The complete 3D worker and the selection ring stay on the ground.
+    public partial class Survey
+    {
+        const int PinWidth=24;
+        static readonly Vector2[] PinDirections={
+            new(0,-1), new(.8f,-.6f),new(-.8f,-.6f), new(1,0),new(-1,0),
+            new(.8f,.6f),new(-.8f,.6f),new(0,1)
+        };
+
+        Rect RolePin(Vector2 point,Job trade,bool selected)
+        {
+            if(point.x<0||point.x>Wide||point.y<74||point.y>High)return Rect.zero;
+            for(int ring=0;ring<4;ring++)
+            foreach(var direction in PinDirections)
+            {
+                var target=point+direction*(27+ring*24);
+                var r=new Rect(Round(target.x)-PinWidth/2,Round(target.y)-PinWidth/2,PinWidth,PinWidth);
+                if(r.y<75||r.yMax>High-2||r.x<2||r.xMax>Wide-2||r.Overlaps(RosterPanel)
+                    ||r.Overlaps(InspectorPanel)||r.Overlaps(ProjectsPanel)||r.Overlaps(NotesPanel)
+                    ||r.Overlaps(HomePanel)||r.Overlaps(Chart)||sheet!=Sheet.Closed&&r.Overlaps(MiddlePanel))continue;
+                var padding=new Rect(r.x-1,r.y-1,r.width+2,r.height+2);
+                bool ok=true;
+                foreach(var other in occupied)if(other.Overlaps(padding)){ok=false;break;}
+                if(!ok)continue;
+                occupied.Add(r);
+                if(Event.current.type==EventType.Repaint)
+                {
+                    var matrix=GUI.matrix;
+                    float angle=Atan2(direction.y,direction.x)*Rad2Deg;
+                    GUI.matrix=matrix*Matrix4x4.TRS(point,Quaternion.Euler(0,0,angle),Vector3.one);
+                    Bar(new Rect(3,-1.5f,17+ring*24,3),Deep,.78f);
+                    Bar(new Rect(3,-.5f,17+ring*24,1),selected?Aqua:Gold);
+                    GUI.matrix=matrix;
+                    GUI.DrawTexture(r,living.Pins.Get(trade,selected));
+                }
+                return r;
+            }
+            return Rect.zero;
+        }
+    }
+}
+
+namespace Ascension.Settlers
+{
+    internal sealed class ProfessionPins
+    {
+        // Cache a small, mipmapped icon for each active tool. Draw at four
+        // samples per axis in the 24-unit design grid. No font dependencies.
+        readonly Texture2D[] cache=new Texture2D[16];
+        public void Clear()
+        {
+            foreach(var icon in cache)if(icon)Workshop.WorkshopLibrary.Drop(icon);
+        }
+        public Texture2D Get(Job job,bool selected)
+        {
+            int tool=job switch
+            {
+                Job.Lumber=>1,Job.Gatherer=>2,Job.Builder=>3,Job.Scout=>4,
+                Job.Melee=>5,Job.Archer=>6,Job.Caster=>7,_=>0
+            };
+            int slot=tool+(selected?8:0);
+            if(cache[slot])return cache[slot];
+            const int size=96;
+            var t=new Texture2D(size,size,TextureFormat.RGBA32,true)
+            {
+                name="Crown pin "+job,filterMode=FilterMode.Trilinear,wrapMode=TextureWrapMode.Clamp
+            };
+            var data=new Color32[size*size];
+            for(int y=0;y<size;y++)
+            for(int x=0;x<size;x++)
+            {
+                int rgb=Draw(tool,selected,(x+.5f)*.25f-12,(y+.5f)*.25f-12);
+                if(rgb>=0)data[y*size+x]=new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
+            }
+            t.SetPixels32(data);
+            t.Apply(true,true);
+            return cache[slot]=t;
+        }
+
+        static int Draw(int tool,bool selected,float x,float y)
+        {
+            const int ivory=0xfff4d1,gold=0xffc455,ice=0xd7faf9;
+            float edge=Max(Abs(x),Max(y+1,-y+.42f*Abs(x)));
+            if(edge>11.8f)return -1;
+            if(edge>10.7f)return 0x061220;
+            if(edge>9.4f)return selected?0x72fffb:0xf2bc54;
+            int field=selected?0x00797d:y>1?0x204c88:0x142f58;
+            float u=.8f*x+.6f*y,v=.8f*y-.6f*x;
+            float r=x*x+y*y;
+            switch(tool)
+            {
+                case 1: // Cleaving axe
+                    if(u>1&&u<5.2f&&v>-2.6f&&v<1.5f)return ivory;
+                    if(v>0&&v<6.3f&&u>1-v*.41f&&u<5.2f+v*.32f)return v>4.3f?ice:ivory;
+                    if(u>-7.8f&&u<5&&Abs(v)<1.35f)return gold;
+                    break;
+                case 2: // A cluster of berries and a double leaf
+                    if(y>3&&Abs(Abs(x)-2.4f)<2.4f-Abs(y-5.2f)*.96f)return 0xb2ef81;
+                    float a=Abs(x)-3;
+                    if(a*a+(y-.5f)*(y-.5f)<8.3f)return y>1.5f?ivory:0xff8294;
+                    if(x*x+(y+4.4f)*(y+4.4f)<8.4f)return y>-3.5f?ivory:0xff505d;
+                    break;
+                case 3: // Square builder's mallet
+                    if(Abs(u-3.9f)<2.5f&&Abs(v)<6.2f)return Abs(v)>4.9f?gold:ivory;
+                    if(u>-7.7f&&u<2&&Abs(v)<1.4f)return gold;
+                    break;
+                case 4: // Compass
+                    if(r>28&&r<43)return gold;
+                    if(Abs(v)<3.45f-.394f*Abs(u))return u>0?ivory:0x54e4ef;
+                    break;
+                case 5:
+                    if(Abs(u+3.7f)<.95f&&Abs(v)<4.6f||u< -3&&u> -7.7f&&Abs(v)<1.3f)return gold;
+                    if(u> -3&&Abs(v)<Min(1.7f,8-u))return ivory;
+                    break;
+                case 6:
+                    if(Abs(r-40)<12&&x> -3||Abs(x+3)<.75f&&Abs(y)<6)return gold;
+                    if(Abs(y)<1&&Abs(x)<8||Abs(y)<x-4&&x<7)return ivory;
+                    break;
+                case 7:
+                    if(Abs(x)+Abs(y-3.7f)*.76f<3.4f)return ice;
+                    if(Abs(x)<1.3f&&y> -7.5f&&y<2||Abs(Abs(x)-4)<1&&Abs(y-2)<1.6f)return gold;
+                    break;
+                default:
+                    if(x*x+(y-3.8f)*(y-3.8f)<11)return ivory;
+                    if(y<0&&y> -5.8f&&x*x+(y+7.1f)*(y+7.1f)<43)return ivory;
+                    break;
+            }
+            return field;
+        }
+    }
+}

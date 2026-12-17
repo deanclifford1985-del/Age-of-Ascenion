@@ -8,6 +8,7 @@ namespace Ascension.Settlers
     [DisallowMultipleComponent, RequireComponent(typeof(Survey))]
     public sealed class LivingSettlement : MonoBehaviour
     {
+        internal readonly ProfessionPins Pins=new();
         public Settlement Game { get; private set; }
         public Person Selected => Game.Find(SelectedId);
         public int SelectedId { get; private set; }
@@ -47,6 +48,7 @@ namespace Ascension.Settlers
         void OnDestroy()
         {
             if (Game != null) Game.RoleChanged -= Forward;
+            Pins.Clear();
             Workshop.WorkshopLibrary.Clear();
         }
 

@@ -8,14 +8,19 @@ namespace Ascension.Workshop
 {
     public struct Motion
     {
+        public const float CutHeight=.554f;
         public ActionPose action;
         public Goods load;
-        public float time, cycle, fraction, reach, turn;
-        public bool walking,drill;
+        public float time, cycle, fraction, reach, turn, contactY;
+        public bool walking,running,drill;
+        // Distances are fractions of the rendered height for a complete gait cycle.
+        public static float CycleLength(bool run,bool laden)=>run?1.18f:laden?.64f:.752f;
+        public static float Plant(bool run)=>run?.355f:.5f;
         public Motion(ActionPose action,float time,float cycle=0,float fraction=0,Goods load=Goods.None)
         {
             this.action=action; this.time=time; this.cycle=cycle; this.fraction=fraction; this.load=load;
-            reach=.62f; turn=0;drill=false;
+            reach=.62f; contactY=action==ActionPose.Chop?CutHeight:.436f; turn=0;drill=false;
+            running=action==ActionPose.Run;
             walking=action is ActionPose.Run or ActionPose.Walk or ActionPose.Carry or ActionPose.Turn;
         }
     }
@@ -43,8 +48,6 @@ namespace Ascension.Workshop
         float transition=-1, last=-1;
         Goods cargo;
         Transform rightTool,leftTool, pack, fruit, bundle, glass, twig, cape;
-        Vector3 packHome;
-        Quaternion packTilt;
         Transform accessories;
 
         public Performer(Transform root,Costume costume,bool live=false)
@@ -125,14 +128,18 @@ namespace Ascension.Workshop
         {
             StartJoint(i,Quaternion.identity);
             float u=Repeat(phase+(sign<0?.5f:0),1);
-            float gait=u<.5f ? 1-u*4 : -Cos((u-.5f)*2*PI);
-            float lift=Sin(PI*Clamp01((u-.5f)*2));
+            // Stance cancels root travel along a straight route. Return the foot
+            // through the air. A stationary worker always plants both feet.
+            float plant=Motion.Plant(running);
+            float recovery=Clamp01((u-plant)/(1-plant));
+            float gait=u<plant?1-2*u/plant:-Cos(recovery*PI);
+            float lift=rise>0?Sin(PI*recovery):0;
             float heel=lift*rise;
-            float angle=lift*Lerp(34,-15,(u-.5f)*2)*(running?1.7f:1);
+            float angle=lift*Lerp(34,-15,recovery)*(running?1.7f:1);
             Vector3 ankle=bind[i+2];
             float width=(Abs(ankle.x)-.088f)*.75f;
             ankle.x-=sign*(width-squat*.011f);
-            ankle.z+=gait*stride+sign*(lean*.038f+.023f);
+            ankle.z+=gait*stride+(stride>0?0:sign*(lean*.038f+.023f));
             ankle.y+=heel+Max(0,angle*.0008f);
             Solve(i,ankle,V(.17f*sign,0,1));
             rot[i+2]=Q(angle,sign*6,0);
@@ -171,6 +178,23 @@ namespace Ascension.Workshop
             StartJoint(i+3,Quaternion.AngleAxis(-Lerp(13,outfit.female?116:outfit.woodlandTrade?133:119,strength),across));
         }
 
+        // Correct for the distance between this particular rig's wrist and its
+        // closed fist. Never stretch the bone chain to meet an impossible grip.
+        void Hold(int index,int side,Vector3 wanted,float flare)
+        {
+            var goal=wanted;
+            for(int i=0;i<4;i++)
+            {
+                Reach(index,side,goal,.96f,flare);
+                int hand=index+2;
+                var offset=wanted-GripCenter(hand,pos[hand],rot[hand]);
+                if(offset.sqrMagnitude<.00000004f)break;
+                goal+=offset;
+            }
+        }
+
+        internal static Vector3 Edge(bool axe)=>axe?V(0,.331f,.118f):V(0,.298f,.099f);
+
         public void Play(Motion m,int lod=0)
         {
             lod=Clamp(lod,0,rig.detail.Length-1);
@@ -207,7 +231,7 @@ namespace Ascension.Workshop
                 return;
             }
             float phase=m.cycle;
-            bool running=Action==ActionPose.Run;
+            bool running=m.running;
             bool chop=Action==ActionPose.Chop;
             bool making=Action==ActionPose.Build;
             bool gather=Action==ActionPose.Gather;
@@ -226,13 +250,17 @@ namespace Ascension.Workshop
             float drive=gather?(.55f+.45f*Cos(work)):0;
             float effort=Max(Max(take,put),Max(pull,drive));
             float squat=.092f*take+.045f*put+(making?.046f:0)+.038f*pull+(gather?.052f+.053f*drive:0);
-            float stride=walk*(running?.213f:m.load!=Goods.None?.115f:.151f);
+            float stride=walk*Motion.CycleLength(running,m.load!=Goods.None)*Motion.Plant(running)*.5f;
             float lean=(running?13:walk*5)+(m.load!=Goods.None?8:0)+take*31+put*22+(gather?21+drive*13:0)+pull*22+(making?11:0);
             float twist=(chop||making?Lerp(24,-16,pull):0)-wave*8+explore*21+m.turn*14;
             float ease=Action==ActionPose.Wait?1:0;
             float sway=Sin(t*1.7f+outfit.person*.87f);
+            float flight=.5f-.5f*Cos(4*PI*(phase-Motion.Plant(true)*.5f));
+            // Keep the pelvis down until the stance leg has unloaded.
+            float arc=flight*flight*flight;
+            float vertical=running?.076f*arc*arc-.074f:.034f*bob-.044f;
             pos[0]=bind[0]+V(.012f*wave+.007f*sway*(1-walk),
-                -.020f-squat+walk*(bob*(running?.073f:.034f)-(running?.063f:.038f))+breath*.0023f,
+                -.020f-squat+walk*vertical+breath*.0023f,
                 -.025f*effort);
             rot[0]=Q(lean*.15f,6*wave+twist*.16f,walk*wave*3+(1-walk)*sway*1.4f);
             StartJoint(1,Q(lean*.48f,twist*.43f,-wave*3));
@@ -263,10 +291,16 @@ namespace Ascension.Workshop
             if(chop||making)
             {
                 float lift=Sin(PI*Clamp01(m.fraction/.47f));
-                a=Vector3.Lerp(V(.175f,.775f+lift*.093f,.182f),
-                    V(making?.101f:.03f,making?.344f:.486f,Clamp(m.reach-.334f,.244f,.314f)),pull);
-                grip=Q(Lerp(-12-lift*18,making?110:98,pull),Lerp(-24,6,pull),Lerp(-19,-5,pull));
-                if(chop)b=a-grip*Y*.10f-X*.024f;
+                // Aim the *edge*, not the centre of the hand, at the timber.
+                var strike=making?Q(90):Q(64,0,-7);
+                var goal=V(making?.1f:0,m.contactY,m.reach)-strike*Edge(chop);
+                a=Vector3.Lerp(V(making?.175f:.111f,.775f+lift*.093f,.182f),goal,pull);
+                grip=Quaternion.Slerp(Q(-12-lift*18,-24,-19),strike,pull);
+                if(chop)
+                {
+                    offGrip=grip;
+                    b=a-grip*Y*.102f;
+                }
             }
             if(gather||pick||dump)
             {
@@ -274,11 +308,6 @@ namespace Ascension.Workshop
                 a=V(.09f+.061f*Sin(work),Lerp(.51f,.242f,weight),.235f+.158f*weight);
                 b=V(-.158f,Lerp(.525f,.364f,weight),.254f+.079f*weight);
                 grip=Q(24+weight*58,0,-12);
-            }
-            if(cargo!=Goods.None&&!dump)
-            {
-                a=V(.116f,.69f+.02f*bob,.127f);
-                b=V(-.116f,.677f,.126f);
             }
             if(ranger&&cargo==Goods.None)
             {
@@ -300,8 +329,19 @@ namespace Ascension.Workshop
             ArmPose(ref a,ref b,wave,t);
             if(outfit.resource && cargo==Goods.None)HoldTools(ref a,ref b,wave,t);
             if(m.drill)Practice(ref a,ref b,t);
-            Reach(5,1,a,scan&&outfit.rank==1?0:rightTool||twig||cargo!=Goods.None||scan?.96f:.24f,effort);
-            Reach(13,-1,b,leftTool||chop||cargo!=Goods.None?.96f:.25f,effort);
+            if(cargo!=Goods.None)CarryTargets(m,cargo==Goods.Wood,out a,out b);
+            else if(pick&&outfit.role is "Lumberjack" or "Gatherer")
+            {
+                // Approach the two handles before a load is sealed. Until that
+                // tick there is no bundle or fruit to show on the worker.
+                CarryTargets(m,outfit.role=="Lumberjack",out var x,out var y);
+                float grasp=SmoothStep(0,1,InverseLerp(.16f,.57f,m.fraction));
+                a=Vector3.Lerp(a,x,grasp); b=Vector3.Lerp(b,y,grasp);
+            }
+            if(chop&&axe||making&&mallet||cargo!=Goods.None||pick)Hold(5,1,a,effort);
+            else Reach(5,1,a,scan&&outfit.rank==1?0:rightTool||twig||cargo!=Goods.None||scan?.96f:.24f,effort);
+            if(chop&&axe||cargo!=Goods.None||pick)Hold(13,-1,b,effort);
+            else Reach(13,-1,b,leftTool||chop||cargo!=Goods.None?.96f:.25f,effort);
             if(scan&&outfit.rank==1)
                 rot[7]=Quaternion.FromToRotation(bind[8]-bind[7],rot[4]*V(-1,.05f,.08f));
 
@@ -317,6 +357,18 @@ namespace Ascension.Workshop
             {
                 Quaternion q=i==0?rot[i]:Quaternion.Inverse(rot[rig.parents[i]])*rot[i];
                 joints[i].localRotation=mix>=1?q:Quaternion.Slerp(from[i],q,mix);
+            }
+            if(mix<1&&cargo!=Goods.None)
+            {
+                // Blending the rotations of the two arms independently would
+                // let them slide off a rigid load. Solve from the blended chest.
+                pos[2]=root.InverseTransformPoint(joints[2].position);
+                rot[2]=Quaternion.Inverse(root.rotation)*joints[2].rotation;
+                CarryTargets(m,cargo==Goods.Wood,out var a,out var b);
+                Hold(5,1,a,Max(put,take)); Hold(13,-1,b,Max(put,take));
+                for(int arm=5;arm<=13;arm+=8)
+                for(int k=arm;k<arm+4;k++)
+                    joints[k].localRotation=Quaternion.Inverse(rot[rig.parents[k]])*rot[k];
             }
             ShowEquipment(m,bob,put,take,explore);
             last=t;

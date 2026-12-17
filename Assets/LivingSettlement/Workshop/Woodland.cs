@@ -8,7 +8,7 @@ namespace Ascension.Workshop
     // root. Separate boughs let the close camera look beneath intervening foliage.
     internal static class Woodland
     {
-        static readonly Material[] transparent = new Material[5];
+        static readonly Material[] transparent = new Material[6];
         internal static Material Screen(int step)
         {
             if(step==0)return WorkshopLibrary.Accessories(false);
@@ -17,7 +17,7 @@ namespace Ascension.Workshop
             {
                 name="Intervening branches "+step,enableInstancing=true,hideFlags=HideFlags.DontSave
             };
-            paint.SetFloat("_Opacity",step switch { 1=>.64f,2=>.33f,3=>.135f,_=>.036f });
+            paint.SetFloat("_Opacity",step switch { 1=>.64f,2=>.33f,3=>.1f,4=>.022f,_=>0 });
             transparent[step]=paint;
             return paint;
         }
@@ -26,12 +26,54 @@ namespace Ascension.Workshop
             foreach(var item in transparent)WorkshopLibrary.Drop(item);
         }
 
-        internal const int Trunk=0,Pine=1,Oak=2,Maple=3,Berry=4,Roots=5;
+        internal const int Trunk=0,Pine=1,Oak=2,Maple=3,Berry=4,Roots=5,Stubble=6,Chip=7,Types=8;
+        internal static float Size(Matrix4x4 tree)=>Clamp(tree.GetColumn(0).magnitude,.87f,1.17f);
+        internal static Vector3 Bend(float h)=>V(.04f*Sin(h*4),0,.02f*Sin(h*7));
+
+        // A cleared cell is passable. Keep the remaining bark and growth rings
+        // very low and remove them completely if construction covers the cell.
+        static void Stump(Sculpt s)
+        {
+            int n=s.low?8:17;
+            float h=.153f;
+            for(int i=0;i<n;++i)
+            {
+                Vector3 d=Dir(i*2*PI/n),e=Dir((i+1)*2*PI/n);
+                float r=.166f+.013f*Sin(6*i);
+                float q=.166f+.013f*Sin(6*(i+1));
+                var tip=Y*h;
+                s.Flat(d*r*1.4f-Y*.042f,d*r+tip,e*q+tip,e*q*1.4f-Y*.042f,
+                    i%3==0?Umber:i%2==1?Sienna:Ochre,.43f);
+                s.Flat(d*r+tip,d*.137f+tip,e*.137f+tip,e*q+tip,Umber);
+                if(i%3==0)s.Turn(d*.1f+Y*.096f,d*.322f+Y*.031f,.067f,.017f,Sienna,7,.68f);
+            }
+            float[] widths={.137f,.102f,.093f,.056f,.047f};
+            for(int i=0;i<(s.low?1:widths.Length);i++)
+            {
+                var p=Y*(h+i*.001f);
+                s.Band(p-Y*.018f,p,widths[i],i%2==0?0xf7c477:0xb06732,16);
+            }
+            if(!s.low)
+                for(int i=0;i<3;i++)
+                {
+                    Vector3 d=Dir(i*2.17f+.5f);
+                    s.Cord(.004f,Umber,d*.145f+Y*(h+.003f),d*(i==0?.043f:.084f)+Y*(h+.006f));
+                }
+        }
+
+        static void Splinter(Sculpt s)
+        {
+            s.Sweep(new[]{-X*.035f,Y*.006f,X*.046f+Y*.017f},
+                new[]{.006f,.018f,.002f},0xffd688,5,.48f,Z);
+            s.Cord(.0035f,0xbe7339,-X*.028f,Y*.004f,X*.019f+Y*.007f);
+        }
+
         internal static Mesh Mesh(int kind,bool far=false)
         {
             string key=kind switch
             {
-                Trunk=>"Heartwood",Pine=>"Fir",Oak=>"Oak",Maple=>"Maple",Berry=>"Berry briar",_=>"Understory"
+                Trunk=>"Heartwood",Pine=>"Fir",Oak=>"Oak",Maple=>"Maple",Berry=>"Berry briar",
+                Stubble=>"Felled stump",Chip=>"Pine shaving",_=>"Understory"
             };
             if(far)key+=" · middle";
             return WorkshopLibrary.Object(key,()=>
@@ -42,6 +84,8 @@ namespace Ascension.Workshop
                 if(kind is Oak or Maple)Leaves(s,kind==Maple);
                 if(kind==Berry)Briar(s);
                 if(kind==Roots)Thicket(s);
+                if(kind==Stubble)Stump(s);
+                if(kind==Chip)Splinter(s);
                 return s.Finish(key);
             });
         }
@@ -56,7 +100,7 @@ namespace Ascension.Workshop
             {
                 float v=i*2*PI/sides;
                 return Dir(v+.09f*Sin(y[k]*2))*(rad[k]*(1+.092f*Sin(i*29+y[k]*5)))+
-                    V(.04f*Sin(y[k]*4),y[k],.02f*Sin(y[k]*7));
+                    Y*y[k]+Bend(y[k]);
             }
             for(int i=0;i<sides;++i)
             {

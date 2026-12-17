@@ -79,7 +79,8 @@ namespace Ascension.Workshop
             properties.SetFloat("_Founder",!female && role=="Swordsman"?0:person);
             properties.SetColor("_Hair",hair);
             properties.SetColor("_Skin",skin);
-            properties.SetVector("_Profile",new Vector4(dye,rank,trim,grove?1:0));
+            properties.SetVector("_Profile",new Vector4(dye,rank,trim,
+                role=="Ancient Treewalker"?3:role=="Treewalker"?2:grove?1:0));
             properties.SetFloat("_DepthLift",live?4.9f:0);
             return properties;
         }
@@ -171,7 +172,7 @@ namespace Ascension.Workshop
         {
             foreach(var obj in objects.Values)Drop(obj);
             foreach(var paint in paints.Values)Drop(paint);
-            Drop(studio);Drop(field);Footing.Clear();Woodland.Clear();Sunlight.Clear();
+            Drop(studio);Drop(field);Footing.Clear();Woodland.Clear();Sunlight.Clear();Meadow.Clear();
             objects.Clear();paints.Clear();rigs.Clear();
         }
     }
