@@ -349,7 +349,7 @@ namespace Ascension
                 yield return Role(1,Job.Idle);
                 yield return Role(5,Job.Idle);
                 yield return Role(2,Job.Lumber);
-                yield return Role(3,Job.Gatherer);
+                yield return Role(3,Job.Harvester);
                 yield return Role(4,Job.Builder);
                 int cottage=Enumerable.Range(0,w.n*w.n).Where(i=>Village.fog[i]>0 &&
                     Village.Taxicab(Village.Home,i)<12 && Village.PlotError(i,type:Facility.Cottage)=="")
@@ -470,8 +470,8 @@ namespace Ascension
             Check(!HasPerson && hud.Find("Experience").key==null,"Entire connected pane hides");
             yield return TapAt(ToUI(residents[1].body.position+Vector3.up)*Scale);
             Check(living.SelectedId==1,"Select on map");
-            yield return Tap("Role/5");
-            Check(living.Selected.Role==Job.Farmer,"Inspector uses shared Farmer control");
+            yield return Tap("Role/12");
+            Check(living.Selected.Role==Job.Harvester,"Inspector uses shared Harvester control");
             var focusWas=focus;
             yield return TapAt(MapAt(Site(46,49)));
             Check((focus-focusWas).sqrMagnitude>4 && Village.orders.Count==0,"Left minimap pans without orders");
@@ -555,7 +555,7 @@ namespace Ascension
             Check(ActiveProject(0).clearing && Village.heldWood==0,"No free bulldozing");
             yield return Role(1,Job.Lumber);
             yield return Role(2,Job.Lumber);
-            yield return Role(3,Job.Gatherer);
+            yield return Role(3,Job.Harvester);
             yield return Role(4,Job.Builder);
             AdvanceTo(()=>Village.Node(tree).remaining<24);
             yield return Observe("PartCut",16);
@@ -615,7 +615,7 @@ namespace Ascension
             Check(living.SelectedId==invite,"Re-select an arrival on the world");
             yield return Role(6,Job.Miner);
             yield return Tap("Mining/1");
-            yield return Role(7,Job.Farmer);
+            yield return Role(7,Job.Harvester);
             yield return Role(8,Job.Lumber);
             yield return Role(5,Job.Scout);
             AdvanceTo(()=>Village.Find(8).lifetimeWood>0 && Village.Find(8).bio.LevelXp>=30 && Village.Find(6).lifetimeStone>0,3800);
@@ -639,8 +639,8 @@ namespace Ascension
             InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(3,3)});
             yield return DrawFrame();
             NonOverlapping();
-            Check(Village.Find(6).bio.xp>0 && Village.Find(8).bio.xp>0 && Village.Find(7).bio.xp==0,
-                "Newcomers contribute through mining and timber. No Farmer income without a Farm");
+            Check(Village.Find(6).bio.xp>0 && Village.Find(8).bio.xp>0 && Village.Find(7).bio.MethodCredit(Job.Farmer)==0 && Village.Find(7).lifetimeFood>0,
+                "Newcomers mine, cut and harvest wild food. No farming XP without a Farm");
             yield return Tap("Career");
             Capture("Career");
             yield return Tap("Close");
@@ -684,16 +684,16 @@ namespace Ascension
             AdvanceTo(()=>f.ripeTick>0 && f.ripeTick<=Village.ticks && f.remaining>0,4000);
             yield return DrawFrame();
             Check(!Village.Action(Village.Find(7)).StartsWith("Growing"),
-                "Farmer reports ripeness on the harvest tick  "+Village.Action(Village.Find(7)));
+                "Harvester reports ripeness on the harvest tick  "+Village.Action(Village.Find(7)));
             Capture("Ripe");
-            AdvanceTo(()=>Village.Find(7).lifetimeFood>0);
+            AdvanceTo(()=>Village.people.Any(p=>p.bio.MethodCredit(Job.Farmer)>0),4000);
             yield return Finish(Facility.Granary,f.access);
             yield return Finish(Facility.Excavation,Site(31,83));
             yield return Finish(Facility.TrainingGrounds,Site(27,78));
             yield return Finish(Facility.ArcheryRange,Site(27,85));
             AdvanceTo(()=>Village.wood>=80,4000);
             Check(Village.completedProjects==7 && Village.stores.Count==4 && Village.Find(7).lifetimeFood>0,
-                "All seven buildings through normal controls and Farmer deliveries");
+                "All seven buildings through normal controls and Harvester deliveries");
             foreach(int id in new[]{6,8})
             {
                 listStart=listLimit;
@@ -749,7 +749,7 @@ namespace Ascension
             yield return DrawFrame();
             Capture("Village");
             hideTags=false;
-            yield return Role(8,Job.Gatherer);
+            yield return Role(8,Job.Harvester);
             Check(Village.Find(8).bio.history.Contains(Job.Archer),"Return from service with history");
             yield return Tap("Menu");
             yield return Tap("Reset");

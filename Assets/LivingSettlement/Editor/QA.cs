@@ -49,6 +49,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Careers") { Careers(); Service(); }
             if (name == "All" || name == "Jobs") Jobs();
             if (name == "All" || name == "Skills") Skills();
+            if (name == "All" || name == "Ranking") Ranking();
             if (name == "All" || name == "Harvest") Harvest();
             if (name == "All" || name == "Construction") Construction();
             if (name == "All" || name == "Exploration") Exploration();

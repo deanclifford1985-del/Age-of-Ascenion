@@ -11,6 +11,7 @@ namespace Ascension.Tests
         [TestCase("Careers")]
         [TestCase("Jobs")]
         [TestCase("Skills")]
+        [TestCase("Ranking")]
         [TestCase("Harvest")]
         [TestCase("Construction")]
         [TestCase("Exploration")]

@@ -331,7 +331,7 @@ namespace Ascension
             living.SetRate(0);
             yield return DrawFrame();
             Check(!Modal && living.SelectedId==1 && Village.Population==5 && Village.people.All(p=>p.Role==Job.Idle),"Confirmed reset restores five founders");
-            var roles=new[]{Job.Lumber,Job.Lumber,Job.Gatherer,Job.Builder,Job.Scout};
+            var roles=new[]{Job.Lumber,Job.Lumber,Job.Harvester,Job.Builder,Job.Scout};
             var portraits=Village.people.Select(p=>residents[p.Id].portrait).ToArray();
             int changed=0;
             living.Changed+=(id,job)=>changed++;
@@ -394,6 +394,11 @@ namespace Ascension
             Check(Village.woodDelivered==Village.wood && Village.FoodBalanced && Village.discovered>0,"Only delivered wood and food reach stores");
             yield return Tap("Career");
             Check(sheet==Sheet.Career && careerTab==0,"Open character overview and proficiency");
+            yield return Tap("CareerTab/3");
+            Check(careerTab==3 && hud.Find("Skill/13").key!=null && hud.Find("Skill/12").key!=null &&
+                hud.Find("Skill/5").key!=null && hud.Find("Skill/2").key!=null && hud.Find("Skill/6").key!=null,
+                "All four specialties and main Harvesting rank");
+            Capture("JobSkills");
             yield return Tap("CareerTab/1");
             Check(careerTab==1 && ada.lifetimeWood>0,"View history and lifetime accomplishments");
             yield return Tap("CareerTab/2");
@@ -587,6 +592,49 @@ namespace Ascension
                 AssertTrial(Village.TryAdmit(++newcomers,name,false,out int id) && id==newcomers+5,"test admission "+newcomers);
             }
             yield return DrawFrame();
+            var best=Village.Find(12).bio;
+            foreach(var trade in Trades.Skip(1).Concat(Career.Methods))
+                best.Contribute(trade,1000,Village.council);
+            string untouched=Village.Snapshot();
+            int selectedBefore=living.SelectedId;
+            yield return DrawFrame();
+            foreach(var trade in Trades.Skip(1))
+            {
+                string rank="Rank/"+(int)trade;
+                var point=At(rank);
+                InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(point.x,Screen.height-point.y)});
+                yield return DrawFrame();
+                Check(hud.tip.Contains(TradeLabel(trade)) && hud.tip.Contains("Natural") &&
+                    hud.tip.Contains("Practice") && hud.tip.Contains("XP"),"Rank hover explains "+trade);
+                yield return KeyTap(Key.PageDown);
+                yield return Tap(rank);
+                Check(ranking.trade==trade && ranking.rows[0].person.Id==12 && hud.Find("Person/12").key!=null &&
+                    listStart==0 && selectedBefore==living.SelectedId && Village.Snapshot()==untouched,
+                    "Find a page-two expert without reassignment or selection change for "+trade);
+                NonOverlapping();
+                if(trade==Job.Harvester)
+                {
+                    foreach(var method in Career.Methods)
+                    {
+                        yield return Tap("Methods");
+                        NonOverlapping();
+                        yield return Tap("Rank/"+(int)method);
+                        Check(ranking.trade==method && ranking.rows[0].person.Id==12 && Village.Snapshot()==untouched,
+                            "Method rank for "+method);
+                    }
+                    yield return Tap(rank);
+                }
+                yield return Tap(rank);
+                Check(!ranking.Active && ranking.rows[0].person.Id==1 && listStart==0,"Toggle "+trade+" back to normal order");
+            }
+            hud.focus="Fold";
+            yield return KeyTap(Key.Tab);
+            Check(hud.focus=="Rank/3" && hud.tip.Contains("Intelligence"),"Keyboard job formula and attribute labels");
+            yield return KeyTap(Key.Enter);
+            Check(ranking.trade==Job.Builder && Village.Snapshot()==untouched,"Keyboard ranking works");
+            yield return KeyTap(Key.Enter);
+            hud.focus="";
+            yield return DrawFrame();
             Check(Village.Population==12 && listLimit>0 && hud.Find("Person/12").key==null,"Larger population creates a bounded roster");
             yield return Wheel(hudList.center*hud.U,-1);
             Check(listStart==1 && hud.Find("Person/6").key!=null && cam.orthographicSize==9,"Scroll a row, preserve camera zoom");
@@ -602,8 +650,8 @@ namespace Ascension
             yield return KeyTap(Key.PageDown);
             Check(listStart==listLimit && hud.Find("Person/12").key!=null,"Page to the last resident");
             yield return Tap("Person/12");
-            yield return Tap("Role/2");
-            Check(Village.Find(12).Role==Job.Gatherer && Village.Find(2).Role==Job.Idle,"Offscreen row and repeated portrait remain distinct by ID");
+            yield return Tap("Role/12");
+            Check(Village.Find(12).Role==Job.Harvester && Village.Find(2).Role==Job.Idle,"Offscreen row and repeated portrait remain distinct by ID");
             yield return Tap("Compare");
             yield return Tap("RosterPage/1");
             Check(rosterPage==1 && roster.rows.Count==12,"Expanded comparison pages");
@@ -619,7 +667,7 @@ namespace Ascension
             var identity=residents[1].portrait;
             var bio=Village.Find(1).bio;
             yield return Tap("Role/1");bio.Contribute(Job.Lumber,110,Village.council);
-            yield return Tap("Role/2");bio.Contribute(Job.Gatherer,54,Village.council);
+            yield return Tap("Role/12");bio.Contribute(Job.Gatherer,54,Village.council);
             yield return Tap("Role/3");bio.Contribute(Job.Builder,54,Village.council);
             yield return Tap("Role/4");bio.Survey(648,Village.council);
             yield return Tap("Career");

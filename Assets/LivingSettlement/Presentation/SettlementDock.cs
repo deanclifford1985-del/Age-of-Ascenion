@@ -144,12 +144,14 @@ namespace Ascension
                 if(p.Role==Job.Idle && !p.Enrolled && !p.bio.commanding && p.load==0)idle++;
             }
             float x=Margin,y=TopY+BarSize+11;
-            const float step=67;
-            visibleRows=Mathf.Clamp(Mathf.FloorToInt((HudH-y-251-104)/step),1,Mathf.Max(1,live));
+            float ideal=Mathf.Clamp(Mathf.Floor((HudH-y-400)/5),64,78);
+            float step=Mathf.Max(ideal,Mathf.Ceil(50/hud.U)+6);
+            float header=ranking.Active?methodPicker?212:137:98;
+            visibleRows=Mathf.Clamp(Mathf.FloorToInt((HudH-y-251-header-51)/step),1,Mathf.Max(1,live));
             listLimit=Mathf.Max(0,live-visibleRows);
             listStart=Mathf.Clamp(listStart,0,listLimit);
             float width=listLimit>0?308:294;
-            float height=rosterFolded?56:104+visibleRows*step;
+            float height=rosterFolded?56:header+51+visibleRows*step;
             hudList=R(x,y,rosterFolded?258:width,height);
             hud.Panel("Roster",hudList);
             hud.Text(R(x+15,y+8,107,38),"Settlers",23,Amber,true,Left,true);
@@ -160,11 +162,13 @@ namespace Ascension
             if(rosterFolded)return;
 
             float cardWidth=width-21-(listLimit>0?14:0);
-            float first=y+54;
+            RankingStrip(x,y,width);
+            ranking.Refresh(Village);
+            float first=y+header;
             int i=0;
-            foreach(var p in Village.people)
+            foreach(var entry in ranking.rows)
             {
-                if(p.bio.dead)continue;
+                var p=entry.person;
                 int row=i++-listStart;
                 if(row<0)continue;
                 if(row>=visibleRows)break;
@@ -183,19 +187,31 @@ namespace Ascension
                 float tx=r.x+65;
                 var state=StatusOf(p);
                 int tone=ShadeOf(state);
-                Founder(p,R(r.x+9,r.y+7,50,50),selected?Amber:0x9e855a);
-                hud.Disk(R(r.x+43,r.y+42,16,16),Night);
-                hud.Disk(R(r.x+46,r.y+45,10,10),tone);
-                string role=DisplayedRole(p);
+                float faceY=r.center.y-25;
+                Founder(p,R(r.x+9,faceY,50,50),selected?Amber:0x9e855a);
+                hud.Disk(R(r.x+43,faceY+35,16,16),Night);
+                hud.Disk(R(r.x+46,faceY+38,10,10),tone);
                 string level=(p.bio.Level<100?"Lv ":"Lv")+p.bio.Level;
-                float levelWidth=Mathf.Clamp(hud.LabelWidth(level,16)+2,41,58);
-                float inset=Mathf.Clamp(hud.LabelWidth(p.Name,18)+8,61,role.Length>7?72:82);
-                float levelX=r.xMax-7-levelWidth;
-                hud.Text(R(tx,r.y+4,inset-6,27),p.Name,18,selected?Sea:Ivory,true);
-                hud.Text(R(tx+inset,r.y+4,levelX-tx-inset-3,27),role,16,Amber);
-                hud.Text(R(levelX,r.y+4,levelWidth,27),level,16,Pale,false,Right);
-                hud.Text(R(tx,r.y+31,r.width-72,26),ShortActivity(p),16,tone);
-                if(over)hud.tip=$"{p.Name}   ·   {state}   ·   {Village.Action(p)}";
+                float line=(r.height-4)/3;
+                float levelWidth=Mathf.Clamp(hud.LabelWidth(level,16)+5,44,61);
+                float scoreWidth=ranking.Active?57:0;
+                float levelX=r.xMax-7-scoreWidth-levelWidth;
+                hud.Text(R(tx,r.y-1,levelX-tx-3,line+6),p.Name,step<69?16:18,selected?Sea:Ivory,true);
+                hud.Text(R(levelX,r.y-1,levelWidth,line+6),level,16,Pale,false,Right);
+                if(ranking.Active)
+                {
+                    var mark=R(r.xMax-scoreWidth,r.y+2,scoreWidth-6,line);
+                    hud.Fill(mark,Night);
+                    hud.Text(R(mark.x,mark.y-3,mark.width,line+6),entry.score.ToString(),16,Sea,true,Center);
+                }
+                hud.Text(R(tx,r.y-1+line,r.width-71,line+6),SkilledRole(p),16,Amber);
+                hud.Text(R(tx,r.y-1+2*line,r.width-71,line+6),ShortActivity(p),16,tone);
+                if(over)
+                {
+                    Job job=ranking.Active?ranking.trade:p.Role;
+                    hud.tip=job!=Job.Idle && (Settlement.Civilian(job)||Career.FoodMethod(job))?
+                        SkillHint(p,job)+"\n"+Village.Action(p):$"{p.Name}   ·   {state}   ·   {Village.Action(p)}";
+                }
                 hud.Focus(key,r);
             }
             if(listLimit>0)
@@ -221,13 +237,19 @@ namespace Ascension
             hud.Fill(R(x+272,y+14,1,149),Brass,.75f);
             hud.Fill(R(x+567,y+14,1,149),Brass,.75f);
             hud.Text(R(x+17,y+8,198,37),p.Name,24,Amber,true,Left,true);
-            hud.Text(R(x+18,y+43,237,28),DisplayedRole(p),18,Ivory,true);
+            var jobInfo=R(x+18,y+39,201,28);
+            hud.Text(jobInfo,SkilledRole(p),18,Ivory,true);
+            if(p.Role!=Job.Idle && !p.Military)
+            {
+                if(hud.Hot("CurrentSkill",jobInfo))hud.tip=SkillHint(p,p.Role);
+                hud.Focus("CurrentSkill",jobInfo);
+            }
             var state=StatusOf(p);
             int shade=ShadeOf(state);
             string activity=Village.Action(p);
             if(p.load>0 && p.work!=Work.Hauling)activity=p.load+" "+p.cargo+"  ·  "+activity;
             hud.Disk(R(x+19,y+89,11,11),shade);
-            hud.Text(R(x+38,y+67,222,54),activity,17,shade,false,Left,false,true);
+            hud.Text(R(x+38,y+69,222,54),activity,17,shade,false,Left,false,true);
             hud.Button("Deselect",R(x+222,y+14,37,37),"×",false,true,23);
             var career=R(x+14,y+122,126,41);
             bool hot=hud.Hot("Career",career);
@@ -267,12 +289,12 @@ namespace Ascension
                 hud.Text(R(side<0?left+41:left-2,top,36,45),number.ToString(),18,hover?Sea:Ivory,true,Center);
                 hud.Focus(key,r);
             }
-            Stat(-1,0,"Strength",b.strength,"Raises timber and mineral carrying capacity and work speed.");
+            Stat(-1,0,"Strength",b.strength,"Each ten points add one unit to every load. Helps cutting, mining and building.");
             Stat(-1,1,"Intelligence",b.intelligence,"Improves trip estimates and Scout route selection.");
             Stat(-1,2,"Leadership",b.leadership,"Helps meet command rank requirements.");
-            Stat(1,0,"Agility",b.agility,"Improves movement and construction speed.");
-            Stat(1,1,"Wisdom",b.wisdom,"Improves berry and grain harvests.");
-            Stat(1,2,"Potential",b.potential,"Inherited aptitude for legendary paths.");
+            Stat(1,0,"Agility",b.agility,"Improves movement, harvesting, cutting and scouting.");
+            Stat(1,1,"Wisdom",b.wisdom,"Aids surveying, gathering, farming and fishing.");
+            Stat(1,2,"Potential",b.potential,"Personal potential for legendary paths.");
             if(!Village.founded)
             {
                 hud.Badge(R(x+584,y+46,78,78),"Camp");
@@ -288,7 +310,9 @@ namespace Ascension
                 bool course=i==Trades.Length;
                 Job role=course?Job.Idle:Trades[i];
                 string key=course?"Training":"Role/"+(int)role;
-                var r=R(x+578+(i%4)*97.5f,y+12+(i/4)*step,course?191.5f:94,step-4);
+                float offset=i switch{0=>0,1=>72,2=>172,3=>300,4=>0,5=>140,_=>241};
+                float span=i switch{0=>69,1=>97,2=>125,3=>87,4=>137,5=>98,_=>146};
+                var r=R(x+578+offset,y+12+(i/4)*step,span,step-4);
                 bool assigned=course?p.Enrolled || p.Military:p.Role==role && !p.Enrolled;
                 bool enabled=!b.commanding;
                 bool over=hud.Hot(key,r,enabled);
@@ -300,6 +324,7 @@ namespace Ascension
                 hud.Text(R(r.x+2,r.yMax-27,r.width-4,25),course?"Training":Career.Profession(role),16,assigned?Night:Ivory,true,Center);
                 if(assigned)hud.Outline(R(r.x+1,r.y+1,r.width-2,r.height-2),Amber,2);
                 if(over && course)hud.tip="Melee or ranged service. Check facilities, cost and progress.";
+                if(over && role!=Job.Idle)hud.tip=SkillHint(p,role);
                 hud.Focus(key,r);
             }
             if(miner)

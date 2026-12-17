@@ -49,6 +49,8 @@ namespace Ascension
             logPage=0;
             projectIndex=Village.projects.Count-1;
             roster.Clear();
+            ranking.trade=Job.Idle;
+            methodPicker=false;
             listStart=rosterPage=historyPage=journalPage=careerTab=0;
             picker=-1;
             sheet=Sheet.Closed;
@@ -90,6 +92,7 @@ namespace Ascension
             if(picker>=0){picker=-1;hud?.ClearInput();return;}
             if(Modal){OpenSheet(Sheet.Closed);return;}
             if(living.Placing){living.TogglePlacement();return;}
+            if(methodPicker){methodPicker=false;return;}
             if(buildOpen){buildOpen=false;return;}
             if(hud!=null && hud.focus!=""){hud.ClearInput();return;}
             ClearSelection();
@@ -105,12 +108,8 @@ namespace Ascension
         {
             if(Village.Find(id) is not {bio:{dead:false}})return;
             living.Select(id);
-            int index=0;
-            foreach(var record in Village.people)
-            {
-                if(record.Id==id)break;
-                if(!record.bio.dead)index++;
-            }
+            ranking.Refresh(Village);
+            int index=ranking.IndexOf(id);
             int count=Mathf.Max(1,visibleRows);
             listStart=Mathf.Clamp(listStart,index-count+1,index);
             living.Review?.Inspect(Village,id,via);
@@ -153,6 +152,7 @@ namespace Ascension
                 return false;
             }
             var point=TopLeft(mouse);
+            if(mouse!=null && mouse.delta.ReadValue().sqrMagnitude>1)hud.focus="";
             var q=point/hud.U;
             bool blocked=hud.Blocks(point)||Modal;
             if(k!=null)
@@ -255,7 +255,8 @@ namespace Ascension
                     originalFaces=!originalFaces;
                     ApplySetting(FacesKey,originalFaces?1:0);
                     break;
-                case "Fold":rosterFolded=!rosterFolded;break;
+                case "Fold":rosterFolded=!rosterFolded;methodPicker=false;break;
+                case "Methods":methodPicker=!methodPicker;listStart=0;break;
                 case "Compare":OpenSheet(Sheet.Roster);break;
                 case "Log":case "Trace":
                     diagnosticLog=key=="Trace";
@@ -284,6 +285,7 @@ namespace Ascension
                             if(System.Array.IndexOf(Sizes,n)>=0){scalePercent=n;ApplySetting(ScaleKey,n);}
                             break;
                         case "Person":InspectPerson(n,"roster");break;
+                        case "Rank":SortResidents((Job)n);break;
                         case "Role":if(HasPerson && Village.founded)living.Assign((Job)n);break;
                         case "Mining":if(HasPerson)Village.Prefer(living.SelectedId,(Mining)n);break;
                         default:

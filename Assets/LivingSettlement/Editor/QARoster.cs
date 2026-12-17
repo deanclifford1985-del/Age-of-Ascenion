@@ -5,6 +5,57 @@ namespace Ascension.Settlers
 {
     public static partial class QualityChecks
     {
+        static void Ranking()
+        {
+            var s=Settlement.Start(Crownmere());
+            for(int i=6;i<=12;i++)
+                if(!s.TryAdmit(8700+i,"Tester "+i,false,out _))throw new InvalidOperationException("Test admission "+i);
+            Assign(s,2,Job.Lumber);
+            Until(s,()=>s.Find(2).load>0);
+            Assign(s,2,Job.Builder);
+            int load=s.Find(2).load;
+            Job[] jobs={Job.Builder,Job.Harvester,Job.Miner,Job.Lumber,Job.Scout,
+                Job.Gatherer,Job.Farmer,Job.Hunter,Job.Fisher};
+            foreach(var p in s.people)
+            {
+                int value=p.Id==12?100:50;
+                SameAttributes(p.bio,value);
+            }
+            var expert=s.Find(12).bio;
+            foreach(var j in jobs)expert.Contribute(j,1000,s.council);
+            string before=s.Snapshot();
+            var order=new SkillRanking();
+            string Normal()=>string.Join(",",order.rows.Select(row=>row.person.Id));
+            foreach(Job job in jobs)
+            {
+                order.Toggle(job);
+                order.Refresh(s);
+                Check(order.trade==job && order.IndexOf(12)==0 && order.rows[0].person.Role==Job.Idle &&
+                      order.rows[0].score==s.JobSkill(s.Find(12),job) &&
+                      Normal()=="12,1,2,3,4,5,6,7,8,9,10,11",
+                      "Hidden non-specialist leads "+Career.SkillLabel(job)+" with ID-stable ties");
+                order.Toggle(job);
+                order.Refresh(s);
+                Check(!order.Active && Normal()=="1,2,3,4,5,6,7,8,9,10,11,12" && before==s.Snapshot(),
+                      "Restore order after "+Career.SkillLabel(job)+" without touching the simulation");
+            }
+            order.Toggle(Job.Miner);
+            order.Refresh(s);
+            int index=order.IndexOf(8);
+            s.Find(8).bio.Contribute(Job.Miner,200,s.council);
+            order.Refresh(s);
+            Check(index>1 && order.IndexOf(8)==1 && order.IndexOf(12)==0 && s.Find(8).Role==Job.Idle,
+                "Skill changes refresh the existing order");
+            var copy=Settlement.Restore(s.Map,s.DiskSnapshot());
+            order.Refresh(copy);
+            Check(order.IndexOf(8)==1 && order.IndexOf(12)==0 && copy.Find(2).load==load &&
+                copy.Find(2).Role==Job.Builder && copy.Find(2).cargoTrade==Job.Lumber,
+                "Sorting through reload retains career, reassignment and cargo provenance");
+            Until(copy,()=>copy.Find(2).load==0);
+            Check(copy.Find(2).bio.training[(int)Job.Lumber]==load*2 && copy.Find(2).bio.training[(int)Job.Builder]==0,
+                "Sorted delivery pays its original trade once");
+        }
+
         static void CompareResidents()
         {
             var s=Settlement.Start(Crownmere());

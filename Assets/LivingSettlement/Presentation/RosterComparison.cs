@@ -26,8 +26,8 @@ namespace Ascension
             float x=r.x,y=r.y;
             hud.Text(R(x,y,521,34),$"{rows.Count} of {roster.count} named residents",19,Pale);
             hud.Button("ClearFilters",R(x+827,y,181,36),"Clear filters");
-            hud.Button("Filter/1",R(x,y+49,319,44),"Role   ·   "+(roster.role?.ToString()??"All"),picker==1||roster.role.HasValue);
-            hud.Button("Filter/9",R(x+331,y+49,337,44),"Skill   ·   "+(roster.trade?.ToString()??"Current role"),picker==9||roster.trade.HasValue);
+            hud.Button("Filter/1",R(x,y+49,319,44),"Role   ·   "+(roster.role.HasValue?Career.Profession(roster.role.Value):"All"),picker==1||roster.role.HasValue);
+            hud.Button("Filter/9",R(x+331,y+49,337,44),"Skill   ·   "+(roster.trade.HasValue?Career.SkillLabel(roster.trade.Value):"Current role"),picker==9||roster.trade.HasValue);
             hud.Button("Filter/8",R(x+680,y+49,328,44),"Show   ·   "+EligibilityNames[(int)roster.eligibility],picker==8||roster.eligibility!=Eligible.None);
             if(picker>=0){ChooseRosterFilter(x,y);return;}
             float left=x;
@@ -67,7 +67,7 @@ namespace Ascension
                 {
                     string caption=(Column)j switch
                     {
-                        Column.Role=>p.Role.ToString(),
+                        Column.Role=>Career.Profession(p.Role),
                         Column.Speed=>data.speed.ToString("0.00"),
                         Column.Eligibility=>Meets[(int)data.ready],
                         _=>((int)data.Value((Column)j)).ToString()

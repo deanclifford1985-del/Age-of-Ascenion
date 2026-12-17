@@ -407,7 +407,7 @@ namespace Ascension
         {
             if(!enabled || !allowInput)return false;
             controls.Add(new Target(key,r));
-            return focus==key || r.Contains(pointer);
+            return focus!=""?focus==key:r.Contains(pointer);
         }
         internal void Focus(string key,Rect r)
         {

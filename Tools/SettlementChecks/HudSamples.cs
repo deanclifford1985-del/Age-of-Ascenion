@@ -158,6 +158,12 @@ namespace Ascension
                             csv.AppendLine($"{width},{height},{target.key},{(int)r.x},{(int)r.y},{(int)r.width},{(int)r.height}");
                         }
                     }
+                    SortResidents(Job.Harvester);
+                    methodPicker=true;
+                    for(int i=0;i<3;++i)yield return end;
+                    Inspect("Ranked");
+                    if(percent==90 || width==1280 && percent==110)Shot(frame+"-Ranked");
+                    SortResidents(Job.Harvester);
                     buildOpen=true;
                     for(int i=0;i<3;++i)yield return end;
                     Inspect("Build");
@@ -170,7 +176,7 @@ namespace Ascension
                         if(percent==90 && (width==1920 || layer==Sheet.Career) || width==1280 && percent==110)Shot(frame+"-"+layer);
                         if(layer==Sheet.Career)
                         {
-                            for(int page=1;page<=2;page++)
+                            for(int page=1;page<=3;page++)
                             {
                                 careerTab=page;
                                 for(int i=0;i<3;i++)yield return end;

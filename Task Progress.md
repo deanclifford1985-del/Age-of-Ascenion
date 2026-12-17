@@ -20,15 +20,15 @@
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
 | [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 0 | 1 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
-| [7. M1B step 6 · Roster and saves](#phase-7) | 8 | 1 | 0 |
+| [7. M1B step 6 · Roster and saves](#phase-7) | 9 | 0 | 0 |
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 6 |
 | [10. Population and settlement expansion](#phase-10) | 11 | 2 | 2 |
-| [11. Art and presentation](#phase-11) | 28 | 1 | 0 |
+| [11. Art and presentation](#phase-11) | 29 | 0 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **151 tasks** | **117** | **7** | **27** |
+| **151 tasks** | **119** | **5** | **27** |
 
 **Of the 27 tasks yet to start, 19 are waiting on earlier work and 8 have no open prerequisite.**
 
@@ -138,7 +138,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 7.6 | <a name="task-7-6"></a>Reject invalid saves, retain the previous save and reset to five idle founders without erasing the disk slot. | Completed | — |
 | 7.7 | <a name="task-7-7"></a>Document future promotion, title, role-change and save migration hooks. | Completed | — |
 | 7.8 | <a name="task-7-8"></a>Protect original saves and backups. [Pack and validate fog and jobs](Review/Production/PlayReview/README.md#saved-games) without changing queue order, storage or credit. | Completed | — |
-| 7.9 | <a name="task-7-9"></a>Rank the whole roster by job or food specialty before pagination. Verify ties, persistent selection, tooltips, keyboard controls, Compare and unchanged assignments. | In progress | — |
+| 7.9 | <a name="task-7-9"></a>Rank all residents before paging by five jobs or four methods. Ties use person ID. Verify [keyboard, pointer, selection and Compare](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-720.txt) with twelve residents and a page-two expert. | Completed | — |
 
 <a name="phase-8"></a>
 
@@ -199,7 +199,7 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 10.9 | <a name="task-10-9"></a>Reserve a discovered shore and bring catches to food storage. Verify missing tackle, route loss, competition, exhaustion and partial final catches on both banks. | Completed | — |
 | 10.10 | <a name="task-10-10"></a>Assign a Miner to Auto, Stone or Gold. Exhaust finite deposits and account for delivered stone and treasury gold. | Completed | — |
 | 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
-| 10.12 | <a name="task-10-12"></a>The first cross-bank expansion passed. Repeat settlement tests for job skills, ranking, unified food, housing, payment, vision, Keep and both training facilities. | In progress | [7.9](#task-7-9), [10.6](#task-10-6), [11.29](#task-11-29), [12.8](#task-12-8), [12.9](#task-12-9) |
+| 10.12 | <a name="task-10-12"></a>The first cross-bank expansion passed. Repeat settlement tests for job skills, ranking, unified food, housing, payment, vision, Keep and both training facilities. | In progress | [10.6](#task-10-6), [12.8](#task-12-8), [12.9](#task-12-9) |
 | 10.13 | <a name="task-10-13"></a>Future military hiring is separate from rescued families and paid camp settlers. The earlier [606775b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/606775b) forecast is historical. Its automatic purchases and outside hiring rules are retired. | Not started | — |
 | 10.14 | <a name="task-10-14"></a>Verify five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
 | 10.15 | <a name="task-10-15"></a>Use one [Harvester](Docs/M1B/JOB_SKILLS.md) assignment for berries, crops, deer and fish. Preserve method history, XP, routes, claims and load identity under [migration](#food-migration). | Completed | — |
@@ -240,7 +240,7 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 11.26 | <a name="task-11-26"></a>Reconnect the live minimap, activity log, comparison, training and [Scout decisions](Review/Production/CrownmereUI/Gameplay/Discovery.png). Test input blocking, cargo, save, restore and reset in the [Windows player](Review/Production/CrownmereUI/Evidence/Controls/Normal.txt). | Completed | — |
 | 11.27 | <a name="task-11-27"></a>Compare [matched captures](Review/Production/CrownmereUI/README.md#screen-coverage) at 720p, 1080p, 1440p and 3440 × 1440. Check [all four UI scales](Review/Production/CrownmereUI/After/Readability.csv) without changing camera zoom. | Completed | — |
 | 11.28 | <a name="task-11-28"></a>Build the [Windows x64 player](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/deb0caa43944672734010b12e7222e090f8be452) from verified sources. Check the [Unity tests](Review/Production/CrownmereUI/Evidence/Unity.txt), both graphics backends, extracted ZIP, screenshots and [release evidence](Review/Production/CrownmereUI/README.md#verification). | Completed | — |
-| 11.29 | <a name="task-11-29"></a>Retain the connected [14.11](#task-14-11) portrait, six curved attributes and level ring. Show the live job skill and method. Retest all scales and the earlier HUD. | In progress | — |
+| 11.29 | <a name="task-11-29"></a>Integrate the connected [portrait HUD](Review/Production/ConsolidatedM1B/Evidence/Ranking/Minimum.png), six curved attributes, level ring and [job details](Review/Production/ConsolidatedM1B/Evidence/Ranking/Scores.png). [192 views](Review/Production/ConsolidatedM1B/Evidence/Ranking/Readability.csv) and [134 Windows checks](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-1080.txt) passed. | Completed | — |
 
 <a name="phase-12"></a>
 
@@ -304,6 +304,8 @@ The Scout work depended on the existing roles, job queue and fog. Shared observa
 | 14.14 | <a name="task-14-14"></a>Build the Windows player from [bdc2dfd](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/bdc2dfd97bedc65a039c30851c71b09d9e3772dc). Verify the extracted ZIP, graphics backends, screenshots and [trial settings](Tools/SettlementChecks/Crownmere-trials.example.json). | Completed | — |
 
 ## Verification notes
+
+**Job ranking** · [Current roster](Review/Production/ConsolidatedM1B/Evidence/Ranking/Ranked.png) · [720p at 85%](Review/Production/ConsolidatedM1B/Evidence/Ranking/Minimum.png) · [Skills and method availability](Review/Production/ConsolidatedM1B/Evidence/Ranking/Scores.png). [Rendering checks](Review/Production/ConsolidatedM1B/Evidence/Ranking/Readability.csv) cover four resolutions, four scales and twelve views on the same camera and save. [720p](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-720.txt) and [1080p](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-1080.txt) passed 134 input checks each.
 
 <a name="food-migration"></a>**Food migration** · [Harvester tests](Assets/LivingSettlement/Editor/QAFood.cs) cover two banks, four methods and one XP at a time. The [older-save checks](Tools/SettlementChecks/LegacyTrials.cs) used four V2 campaigns and two V3 campaigns generated with 9870aa3. The six-person V3 settlements kept all 144 west and 112 east food XP. Both kept a Gatherer reservation and paid a Farmer’s eight grain once after reassignment. The new V4 slot leaves older slots intact.
 

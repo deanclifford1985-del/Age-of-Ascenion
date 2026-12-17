@@ -15,14 +15,16 @@ namespace Ascension
             bool longName=p.Name.Length>19;
             hud.Text(R(x+102,y,362,longName?60:40),p.Name,longName?18:27,Ivory,true,Left,true,longName);
             hud.Text(R(x+102,y+(longName?61:43),351,31),$"{DisplayedRole(p)}   ·   Level {b.Level}   ·   {b.xp} XP",18,Sea,true);
-            hud.Text(R(x+474,y+5,404,30),$"{b.xp%100} / 100 XP to level {b.Level+1}",17,Pale,false,Right);
-            hud.Meter(R(x+476,y+45,402,10),b.xp%100/100f,Amber);
+            hud.Text(R(x+474,y+5,404,30),$"{b.LevelXp} / {Career.XpPerLevel} XP to level {b.Level+1}",17,Pale,false,Right);
+            hud.Meter(R(x+476,y+45,402,10),(float)b.LevelXp/Career.XpPerLevel,Amber);
             hud.Text(R(x+460,y+62,418,30),$"Command rank   {b.stars} / 4 stars",16,Pale,false,Right);
-            hud.Button("CareerTab/0",R(x,y+106,280,44),"Overview",careerTab==0);
-            hud.Button("CareerTab/1",R(x+290,y+106,292,44),"Career history",careerTab==1);
-            hud.Button("CareerTab/2",R(x+592,y+106,288,44),"Hero eligibility",careerTab==2);
+            hud.Button("CareerTab/0",R(x,y+106,212,44),"Overview",careerTab==0);
+            hud.Button("CareerTab/3",R(x+222,y+106,212,44),"Job skills",careerTab==3);
+            hud.Button("CareerTab/1",R(x+444,y+106,212,44),"Career history",careerTab==1);
+            hud.Button("CareerTab/2",R(x+666,y+106,214,44),"Hero eligibility",careerTab==2);
             if(careerTab==0)OverviewUI(p,x,y+167);
             else if(careerTab==1)HistoryUI(p,x,y+167);
+            else if(careerTab==3)TradeSheet(p,x,y+167);
             else HeroUI(p,x,y+167);
         }
 
@@ -65,7 +67,7 @@ namespace Ascension
             hud.Text(R(x+230,y+351,223,36),"Willpower    "+b.willpower,17,Pale);
             hud.Fill(R(x+467,y+6,1,398),Ice);
             float col=x+488;
-            hud.Text(R(col,y,390,34),"Profession proficiency",22,Amber,true,Left,true);
+            hud.Text(R(col,y,390,34),"Effective job skill",22,Amber,true,Left,true);
             for(int j=1;j<Trades.Length;j++)
             {
                 var job=Trades[j];
@@ -73,8 +75,13 @@ namespace Ascension
                 TradeIcon(R(col,top+1,36,36),job);
                 hud.Text(R(col+47,top,125,26),Career.Profession(job),17,Ivory,true);
                 hud.Text(R(col+172,top,110,26),b.training[(int)job]+" XP",16,Pale,false,Right);
-                hud.Text(R(col+283,top,105,26),b.Skill(job)+" / 100",17,Sea,true,Right);
-                hud.Meter(R(col+47,top+29,340,5),b.Skill(job)/100f,Sea);
+                int value=Village.JobSkill(p,job);
+                hud.Text(R(col+283,top,105,26),ScoreLabel(value),17,Sea,true,Right);
+                hud.Meter(R(col+47,top+29,340,5),value/100f,Sea);
+                string key="Skill/"+(int)job;
+                var row=R(col,top,388,40);
+                if(hud.Hot(key,row))hud.tip=SkillHint(p,job);
+                hud.Focus(key,row);
             }
             hud.Fill(R(col,y+307,388,1),Ice);
             hud.Text(R(col,y+312,388,48),Village.Action(p),17,ShadeOf(StatusOf(p)),true,Left,false,true);
@@ -171,7 +178,7 @@ namespace Ascension
                 column+=303;
             }
             Condition("Level",b.Level,legend?10:5);
-            Condition("Earned practice",b.EligibilitySkill,legend?60:35);
+            Condition("Practice",b.EligibilitySkill,legend?60:35);
             Condition("Potential",b.potential,legend?55:30);
             hud.Text(R(x,y+160,880,55),PathGoal(h,b),18,Ivory,false,Left,false,true);
             string reason=council.Requirement(b,h);

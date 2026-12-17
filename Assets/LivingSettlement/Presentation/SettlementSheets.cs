@@ -67,12 +67,14 @@ namespace Ascension
             if(hud.tip=="" || Time.unscaledTime<hintAfter)return;
             // Place a non-interactive hint against the hovered item. It must
             // never cover the pointer or become an accidental hit target.
-            float w=Mathf.Min(462,HudW-24),h=66;
+            bool multi=hud.tip.Contains("\n");
+            float w=Mathf.Min(multi?678:508,HudW-24);
+            float h=multi?Mathf.Max(183,145/hud.U):Mathf.Max(69,61/hud.U);
             var p=hud.pointer;
             if(hud.focus!="" && hud.Find(hud.focus) is {key:not null} target)
                 p=target.rect.center;
             float x=Mathf.Clamp(p.x+19,10,HudW-w-10);
-            float y=p.y+h+32<HudH?p.y+18:p.y-h-18;
+            float y=Mathf.Clamp(p.y+h+32<HudH?p.y+18:p.y-h-18,10,HudH-h-10);
             hud.Fill(R(x,y,w,h),Night,.98f);
             hud.Outline(R(x,y,w,h),Brass,1.6f);
             hud.Text(R(x+11,y+4,w-22,h-8),hud.tip,17,Ivory,false,Left,false,true);
