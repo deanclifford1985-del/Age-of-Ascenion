@@ -10,5 +10,7 @@ namespace Ascension.Workshop
         public int[] parents;
         public Vector3[] bind;
         public Mesh[] detail;
+        // Measured in bind space at each mesh detail. Fore R/L, hind R/L.
+        public Vector4[] soleHeights;
     }
 }

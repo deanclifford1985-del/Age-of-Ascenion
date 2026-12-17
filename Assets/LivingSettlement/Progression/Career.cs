@@ -53,8 +53,11 @@ namespace Ascension.Settlers
             return count;
         }
 
-        public bool CanPromote => !dead && stars < 4 && Level >= (stars + 1) * 5
-            && leadership >= 35 + 15 * stars && Count(Deed.Objective) >= Targets[stars + 1];
+        internal int CommandLevel => (stars+1)*5;
+        internal int CommandLeadership => 35+15*stars;
+        internal int CommandObjectives => stars<4 ? Targets[stars+1] : 0;
+        public bool CanPromote => !dead && stars < 4 && Level >= CommandLevel
+            && leadership >= CommandLeadership && Count(Deed.Objective) >= CommandObjectives;
 
         public bool Appoint()
         {

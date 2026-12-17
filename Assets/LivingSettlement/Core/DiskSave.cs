@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography;
+
+namespace Ascension.Settlers
+{
+    // Leave a Phase 11 player's slot and its backup intact even after
+    // several saves in this build. Only writes in the current branch use
+    // the compact format. A corrupt current slot must surface an error.
+    internal readonly struct CampaignSlot
+    {
+        internal readonly string current, previous;
+        internal string ReadPath => File.Exists(current) || !File.Exists(previous) ? current : previous;
+        internal CampaignSlot(string root,bool wagon,bool training)
+        {
+            string name=training ? wagon ? "Crownmere-Wagon-Training.json" : "Crownmere-Training.json" :
+                wagon ? "Crownmere-Wagon.json" : "Crownmere-M1B.json";
+            previous=Path.Combine(root,name);
+            current=Path.Combine(root,"Crownmere-v2",name);
+        }
+    }
+
+    public sealed partial class Settlement
+    {
+        // Only the disk envelope changes. Version 1 of the simulation, every
+        // persistent ID, and the order in which jobs were discovered survive.
+        internal const int DiskVersion = 2;
+        const int RecordBytes = 8;
+
+        [Serializable]
+        sealed class DiskSave
+        {
+            public int version;
+            public Settlement state;
+            public string map, checksum;
+        }
+
+        // Keep blueprints and exceptional resource records in full. The ordinary
+        // tree/berry record needs just three unsigned shorts and two bytes.
+        static bool PlainNode(Ticket t) =>
+            (t.type == SiteType.Tree || t.type == SiteType.Berries) &&
+            (uint)t.cell <= ushort.MaxValue && (uint)(t.access+1) <= ushort.MaxValue &&
+            (uint)t.owner <= ushort.MaxValue && (uint)t.remaining <= byte.MaxValue &&
+            t.complete == (t.remaining == 0) && t.paid == 0 && t.progress == 0 &&
+            !t.cancelled && (t.contributions == null || t.contributions.Count == 0);
+
+        static string Checksum(byte[] bytes, int length)
+        {
+            using var hash = SHA256.Create();
+            return Convert.ToBase64String(hash.ComputeHash(bytes,0,length));
+        }
+
+        // Copy only the two fields that change for serialization. No component
+        // of the running settlement is cleared or temporarily swapped out.
+        internal string DiskSnapshot()
+        {
+            var state = (Settlement)MemberwiseClone();
+            state.jobs = new List<Ticket>(projects.Count);
+            state.fog = Array.Empty<byte>();
+            using var block = new MemoryStream(fog.Length + jobs.Count*RecordBytes);
+            using var writer = new BinaryWriter(block);
+            writer.Write(fog);
+            foreach (var t in jobs)
+            {
+                if (!PlainNode(t)) { state.jobs.Add(t); continue; }
+                writer.Write((ushort)t.cell);
+                writer.Write((ushort)(t.access+1));
+                writer.Write((ushort)t.owner);
+                writer.Write((byte)t.remaining);
+                int flags = t.type == SiteType.Berries ? 1 : 0;
+                if (t.contributions != null) flags |= 2;
+                writer.Write((byte)flags);
+            }
+            writer.Flush();
+            int length = (int)block.Length;
+            byte[] bytes = block.GetBuffer();
+            return WriteJson(new DiskSave
+            {
+                version = DiskVersion, state = state, map = Convert.ToBase64String(bytes,0,length),
+                checksum = Checksum(bytes,length)
+            });
+        }
+
+        static Settlement Expand(Basin world, DiskSave file)
+        {
+            var s = file.state;
+            int cells = world.cost.Length;
+            InvalidDataException Corrupt() => new InvalidDataException("Damaged settlement map or job list");
+            if (file.version != DiskVersion || s == null || s.version != Version || s.seed != world.seed ||
+                s.jobs == null || s.fog == null || s.fog.Length != 0 || string.IsNullOrEmpty(file.map) ||
+                file.map.Length > 4*((cells*(1+RecordBytes)+2)/3)) throw Corrupt();
+
+            byte[] bytes;
+            try { bytes = Convert.FromBase64String(file.map); }
+            catch (FormatException) { throw Corrupt(); }
+            if (bytes.Length < cells || (bytes.Length-cells)%RecordBytes != 0 ||
+                file.checksum != Checksum(bytes,bytes.Length)) throw Corrupt();
+
+            using var reader = new BinaryReader(new MemoryStream(bytes,false));
+            s.fog = reader.ReadBytes(cells);
+            var detailed = s.jobs;
+            int records = (bytes.Length-cells)/RecordBytes;
+            int count = detailed.Count + records;
+            s.jobs = new List<Ticket>(count);
+            int next = 0;
+            for (int i=0; i<count; i++)
+            {
+                if (next < detailed.Count && detailed[next]?.id == i)
+                {
+                    s.jobs.Add(detailed[next++]);
+                    continue;
+                }
+                if (records-- <= 0) throw Corrupt();
+                int cell = reader.ReadUInt16();
+                int access = reader.ReadUInt16()-1;
+                int owner = reader.ReadUInt16();
+                int remaining = reader.ReadByte();
+                int flags = reader.ReadByte();
+                if (cell >= cells || access >= cells || flags > 3) throw Corrupt();
+                s.jobs.Add(new Ticket
+                {
+                    id=i, cell=cell, access=access, owner=owner, remaining=remaining,
+                    type=(flags&1)==0 ? SiteType.Tree : SiteType.Berries, complete=remaining==0,
+                    contributions=(flags&2)==0 ? null : new List<Labour>()
+                });
+            }
+            if (next != detailed.Count || records != 0) throw Corrupt();
+            return s;
+        }
+    }
+}

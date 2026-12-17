@@ -47,11 +47,15 @@ def project():
         if required not in paths:
             raise ValueError("Missing " + required)
     files = {k: (ROOT / k, check(ROOT / k, lfs.get(k))) for k in paths}
+    # Seed a clean extraction with the default search roots for 6000.6.9f1.
+    # Do not read, package or change a developer's live UserSettings directory.
+    files.setdefault("UserSettings/Search.index", files["Tools/SettlementChecks/DefaultSearch.index"])
     revision = git("rev-parse", "HEAD").strip()
     info = ("Unity source checkout     " + revision + "\n" +
             "Extract into a new folder. Open it in Unity 6000.6.9f1 and choose\n"
             "Ascension > Open living settlement, then press Play.\n"
             "Read Task Progress.md and Docs/M1B/SYSTEMS.md for controls and review notes.\n"
+            "UserSettings/Search.index is the included generic DefaultSearch.index template.\n"
             "Tracked files include all " + str(len(lfs)) + " expanded Git LFS objects.\n")
     return "Age of Ascension", files, info
 

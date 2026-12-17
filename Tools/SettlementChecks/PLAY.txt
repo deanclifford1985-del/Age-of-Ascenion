@@ -8,6 +8,12 @@ Extract the entire folder before launching. Leave the executable, data folder
 and runtime libraries together. Double-click Age of Ascension.exe for the
 standard opening with five idle settlers and one campsite.
 
+For an uncoached session, open First Play West.cmd or First Play East.cmd
+and use the companion worksheet. Stop reading this guide here for now.
+Both launches have separate practice saves. In those sessions only, F8
+exports a text summary to Review Reports beside the game. It lists in-game
+decisions, delays and aggregate frame times. Nothing is sent automatically.
+
 1. Press P to pause. Choose a settler on the map or in the left roster.
    Use the same role selector on the right to assign each person.
 
@@ -34,11 +40,25 @@ P pause        F soil        H labels      F2 panels       Esc cancel
 Click the minimap to look elsewhere. At wide zoom click a profession shield
 to inspect a person. H hides both shields and labels. The axe means Lumber,
 berries mean Gatherer, mallet means Builder and compass means Scout.
+Hover a shield to see its matching roster row and current action.
+Choose Compare beside Settlers. Sort using a column heading and choose
+minimum values below it. The Role filter checks someone's current job.
+The Skill filter can show a previous trade. A row opens the same inspector.
+Stars indicate command rank. Eligibility shows career requirements only.
 Civilians choose targets and routes.
 Use Save deliberately. Load and Reset require a second click to confirm.
 A fresh start leaves the previous disk save untouched until you press Save.
+Load finds your earlier campaign when no V2 slot exists for that scenario.
+Save writes a compact file under Crownmere-v2. Its .bak holds the prior V2
+save. The older build cannot read V2, so its original files stay untouched.
+First Play sessions have their own two independent practice slots.
 
 EXTRA SCENES AND SCENARIOS
+
+First Play West.cmd (-firstPlay)         Trial on the original bank.
+First Play East.cmd (-firstPlay -east)   Trial on the opposite bank.
+  F8 writes a local summary on request. Close without F8 to discard the
+  session observations. The regular game has no review recorder.
 
 Unit Showcase.cmd   (-showcase)   View all 144 stage variants. Click a figure.
   Up / Down changes role. Left / Right changes action. Q / E turns figures.

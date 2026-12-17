@@ -73,14 +73,17 @@ namespace Ascension
                 Job.Scout when grove=>"Sprite",
                 _=>(uint)trade<Wardrobe.Length?Wardrobe[(int)trade]:Wardrobe[0]
             };
-            var costume=new Costume(gear,tier,p.Id,grove);
+            // Extra residents reuse an existing look until recruitment art is
+            // approved. Identity, selection and all subscriptions use p.Id.
+            int look=1+(p.Id-1)%5;
+            var costume=new Costume(gear,tier,look,grove);
             view.dressed=trade;
             view.role=p.work==Work.Drilling?"Training":p.Role.ToString();
             view.shownRank=tier;
             if(view.actor==null)
             {
-                view.portrait=Resources.Load<Texture2D>("Founders/"+p.Id);
-                view.height=p.Id switch { 1=>1.65f, 2=>1.77f, 3=>1.68f, 4=>1.83f, _=>1.73f };
+                view.portrait=Resources.Load<Texture2D>("Founders/"+look);
+                view.height=look switch { 1=>1.65f, 2=>1.77f, 3=>1.68f, 4=>1.83f, _=>1.73f };
                 Transform figure=WorkshopLibrary.Child(view.body,"Appearance");
                 figure.localScale=Vector3.one*view.height;
                 Footing.Create(figure);

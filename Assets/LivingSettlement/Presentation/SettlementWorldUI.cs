@@ -7,10 +7,24 @@ namespace Ascension
     public partial class Survey
     {
         readonly List<Rect> occupied = new List<Rect>();
+        readonly List<(Rect rect,string text,int tint,bool highlight)> captions=new();
+        int hoveredWorker;
         bool OnPanel(Vector2 pointer) => pointer.y <= 74 || RosterPanel.Contains(pointer)
             || InspectorPanel.Contains(pointer) || ProjectsPanel.Contains(pointer) || NotesPanel.Contains(pointer)
+            || Village.founded && SupplyPanel.Contains(pointer)
             || HomePanel.Contains(pointer) || pointer.x < 225 && pointer.y > High - 226
             || sheet != Sheet.Closed && MiddlePanel.Contains(pointer);
+
+        bool ClearForLabel(Rect r)
+        {
+            if (r.y < 75 || r.x < 3 || r.xMax > Wide-3 || r.yMax > High-3 ||
+                r.Overlaps(RosterPanel) || r.Overlaps(InspectorPanel) || r.Overlaps(ProjectsPanel) ||
+                r.Overlaps(NotesPanel) || r.Overlaps(HomePanel) || r.Overlaps(ChartFrame) ||
+                Village.founded && r.Overlaps(SupplyPanel) || sheet != Sheet.Closed && r.Overlaps(MiddlePanel))
+                return false;
+            foreach (var other in occupied) if (other.Overlaps(r)) return false;
+            return true;
+        }
 
         Rect Tag(Vector2 center, string caption, float width, int color, bool highlight = false)
         {
@@ -20,29 +34,29 @@ namespace Ascension
             {
                 int column = attempt%3;
                 float offset = column == 0 ? 0 : (column == 1 ? 1 : -1)*(width*.5f+26);
-                r = new Rect(center.x-width/2+offset,center.y-23-(attempt/3)*26,width,23);
-                if (r.y < 74 || r.x < 3 || r.xMax > Wide-3 || r.Overlaps(RosterPanel) || r.Overlaps(InspectorPanel)
-                    || r.Overlaps(NotesPanel) || r.Overlaps(ProjectsPanel)) continue;
-                bool overlap = false;
-                foreach (var taken in occupied) if (taken.Overlaps(r)) { overlap = true; break; }
-                if (!overlap) break;
+                var proposed = new Rect(center.x-width/2+offset,center.y-23-(attempt/3)*26,width,23);
+                if (proposed.y < 75) break;
+                if (!ClearForLabel(proposed)) continue;
+                r = proposed;
+                break;
             }
-            if (r.y < 74) return Rect.zero;
+            if (r.width == 0) return Rect.zero;
             occupied.Add(r);
             if (Event.current.type == EventType.Repaint)
             {
-                var source = new Vector2(Mathf.Clamp(center.x,r.x+2,r.xMax-2),r.yMax);
+                var source = new Vector2(Mathf.Clamp(center.x,r.x+9,r.xMax-9),r.yMax);
                 var delta = center-source;
                 if (delta.magnitude > 5)
                 {
                     var matrix = GUI.matrix;
                     GUI.matrix = matrix*Matrix4x4.TRS(source,Quaternion.Euler(0,0,Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg),Vector3.one);
-                    Bar(new Rect(0,0,delta.magnitude,1),color,.46f);
+                    Bar(new Rect(0,-1.5f,delta.magnitude,3),Deep,.65f);
+                    Bar(new Rect(0,-.5f,delta.magnitude,1),color,.95f);
                     GUI.matrix = matrix;
+                    Diamond(center,3,Deep);
+                    Diamond(center,2,color);
                 }
-                Bar(r,Deep,.92f);
-                Bar(new Rect(r.x,r.yMax-2,r.width,2),color,highlight ? 1 : .67f);
-                Label(r,caption,13,color,true);
+                captions.Add((r,caption,color,highlight));
             }
             return r;
         }
@@ -79,12 +93,23 @@ namespace Ascension
         {
             var ev = Event.current;
             var pointer = ev.mousePosition;
+            // A repaint need not be accompanied by an IMGUI motion event.
+            // Use the active device for hover, keeping clicks at their event
+            // position even if the pointer has moved since they were queued.
+            if (ev.type is EventType.Repaint or EventType.Layout &&
+                UnityEngine.InputSystem.Mouse.current is { } mouse)
+            {
+                var screen = mouse.position.ReadValue();
+                pointer = new Vector2(screen.x,Screen.height-screen.y)/Scale;
+            }
             bool world = !OnPanel(pointer);
             bool clicked = world && ev.type == EventType.MouseDown && ev.button == 0;
             int pick = world ? Pick(new Vector2(pointer.x*Scale,Screen.height-pointer.y*Scale)) : -1;
             bool near = cam.orthographicSize <= 18;
             var selected = living.Selected;
             occupied.Clear();
+            captions.Clear();
+            hoveredWorker = 0;
             if (ev.type == EventType.Repaint)
             {
                 for (int i = selected.cursor; i < selected.route.Count; i++)
@@ -108,7 +133,7 @@ namespace Ascension
                 foreach (var unit in residents.Values)
                 {
                     var ground = ToUI(unit.body.position);
-                    var top = ToUI(unit.body.position + Vector3.up*unit.body.localScale.x*2.4f);
+                    var top = ToUI(unit.body.position + Vector3.up*(unit.body.localScale.x*(unit.height+.12f)));
                     float half = Mathf.Clamp(210/cam.orthographicSize,12,40);
                     occupied.Add(Rect.MinMaxRect(ground.x-half,top.y,ground.x+half,ground.y));
                 }
@@ -134,7 +159,7 @@ namespace Ascension
             float distance = float.MaxValue;
             foreach (var p in Village.people)
             {
-                var unit = residents[p.Id];
+                if (p.bio.dead || !residents.TryGetValue(p.Id,out var unit)) continue;
                 bool active = p.Id == living.SelectedId;
                 Vector3 pos = unit.body.position;
                 float size = unit.body.localScale.x;
@@ -143,13 +168,17 @@ namespace Ascension
                 else if (near)
                 {
                     string label = p.bio.name + "  /  " + unit.role + (unit.shownRank > 1 ? "  " + Stage[unit.shownRank] : "");
-                    unit.label = Tag(ToUI(pos + Vector3.up*(size*2.5f)),label,Mathf.Max(85,label.Length*7.5f+9),
+                    unit.label = Tag(ToUI(pos + Vector3.up*(size*(unit.height+.24f))),label,Mathf.Max(85,label.Length*7.5f+9),
                         active ? Aqua : Cream,active);
                 }
                 else
                 {
                     unit.label = RolePin(center,unit.dressed,active);
-                    if (!living.Placing && unit.label.Contains(pointer)) pick = -1;
+                }
+                if (!living.Placing && world && unit.label.Contains(pointer))
+                {
+                    hoveredWorker = p.Id;
+                    pick = -1;
                 }
                 if (!clicked || living.Placing) continue;
                 float d = Vector2.Distance(pointer,center);
@@ -158,6 +187,8 @@ namespace Ascension
                 { target = p.Id; distance = d; }
             }
 
+            if (!near && hoveredWorker != 0 && ev.type == EventType.Repaint)
+                PinCard(Village.Find(hoveredWorker),residents[hoveredWorker].label);
             if (world && living.Placing)
             {
                 if (ev.type == EventType.Repaint) BlueprintPreview(pick,pointer);
@@ -167,7 +198,11 @@ namespace Ascension
                     ev.Use();
                 }
             }
-            else if (clicked && target >= 0) { InspectPerson(target); ev.Use(); }
+            else if (clicked && target >= 0)
+            {
+                InspectPerson(target,hoveredWorker==0 ? "world" : near ? "name" : "shield");
+                ev.Use();
+            }
             else if (world && pick >= 0 && Village.fog[pick] != 0 && ev.type == EventType.Repaint)
             {
                 string caption = "";
@@ -181,6 +216,14 @@ namespace Ascension
                     caption = w.sites[index].k + (Village.discoveries.Contains(index) ? "   /   Recorded" : "");
                 else if (soil && !w.Water(pick)) caption = "Fertility   /   " + w.soil[pick] + " of 100";
                 if (caption != "") Tag(pointer-Vector2.up*16,caption,195,Gold);
+            }
+            // All leaders go behind all names, even if two units arrive at
+            // the same entrance together and their lines have to cross.
+            foreach (var (rect,text,tint,highlight) in captions)
+            {
+                Bar(rect,Deep,.96f);
+                Bar(new Rect(rect.x,rect.yMax-2,rect.width,2),tint,highlight ? 1 : .67f);
+                Label(rect,text,13,tint,true);
             }
         }
     }

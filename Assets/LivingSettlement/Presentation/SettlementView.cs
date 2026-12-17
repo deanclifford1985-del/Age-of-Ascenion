@@ -24,7 +24,7 @@ namespace Ascension
             w = JsonUtility.FromJson<Basin>(Resources.Load<TextAsset>("AOAMap12").text);
             w.Prepare();
             SelectScout();
-            // Use the five founding IDs as the entire population of visible units.
+            // Use the named resident records as the only sources of unit bodies.
             // Never leave a survey pawn, active or inactive, in the settlement.
             Destroy(originalScout.gameObject);
             Destroy(originalLegs.gameObject);
@@ -53,21 +53,17 @@ namespace Ascension
         void ResetView()
         {
             ClearYards();
+            foreach(int id in new List<int>(residents.Keys))
+            {
+                if (Village.Find(id) is { bio: { dead: false } }) continue;
+                var body=residents[id].body.gameObject;
+                body.SetActive(false);
+                Destroy(body);
+                residents.Remove(id);
+            }
             foreach (var p in Village.people)
             {
-                if (!residents.TryGetValue(p.Id, out var view))
-                {
-                    view = new PersonView { body = Workshop.WorkshopLibrary.Child(transform,"Settler " + p.Id) };
-                    residents.Add(p.Id, view);
-                }
-                view.body.rotation = Quaternion.Euler(0, 151+6*p.Id, 0);
-                view.previousTick = -1;
-                view.phase = 0;
-                view.positioned = false;
-                view.paid = p.lastPaid;
-                view.receiving = -1;
-                view.actor?.Restart();
-                RoleLabel(p.Id, p.Role);
+                if (!p.bio.dead) PrepareResident(p);
             }
             hidePanels = hideTags = false;
             yaw = 0;
@@ -77,6 +73,24 @@ namespace Ascension
             appliedFog = appliedTerrain = -1;
             ResetPanels();
             RenderSettlement();
+        }
+
+        PersonView PrepareResident(Person p)
+        {
+            if (!residents.TryGetValue(p.Id, out var view))
+            {
+                view = new PersonView { body = Workshop.WorkshopLibrary.Child(transform,"Settler " + p.Id) };
+                residents.Add(p.Id, view);
+            }
+            view.body.rotation = Quaternion.Euler(0, 151+6*p.Id, 0);
+            view.previousTick = -1;
+            view.phase = 0;
+            view.positioned = false;
+            view.paid = p.lastPaid;
+            view.receiving = -1;
+            view.actor?.Restart();
+            FitRole(p,view);
+            return view;
         }
 
         void TrackTree(int i, int kind, int slot)
@@ -127,7 +141,8 @@ namespace Ascension
             float size = Mathf.Clamp(cam.orthographicSize*.085f,1,2.1f);
             foreach (var p in Village.people)
             {
-                var unit = residents[p.Id];
+                if (p.bio.dead) continue;
+                if (!residents.TryGetValue(p.Id,out var unit)) unit=PrepareResident(p);
                 PoseResident(unit,p,size);
                 if (p.Id == living.SelectedId) scout = unit.body.position;
             }
@@ -159,7 +174,8 @@ namespace Ascension
 
         void FollowSelected()
         {
-            focus = residents[living.SelectedId].body.position;
+            if (!residents.TryGetValue(living.SelectedId,out var person))return;
+            focus = person.body.position;
             follow = true;
         }
 
@@ -171,10 +187,16 @@ namespace Ascension
             var k = Keyboard.current;
             var mouse = Mouse.current;
             float dt = Time.unscaledDeltaTime;
+            living.Review?.Frame(Application.isFocused,living.Rate,dt);
             if (k != null)
             {
+                if (k.f8Key.wasPressedThisFrame) living.ExportReview();
                 if (k.fKey.wasPressedThisFrame) soil = !soil;
-                if (k.hKey.wasPressedThisFrame) hideTags = !hideTags;
+                if (k.hKey.wasPressedThisFrame)
+                {
+                    hideTags = !hideTags;
+                    living.Review?.Once(Village,hideTags?"Labels hidden":"Labels shown");
+                }
                 if (k.f2Key.wasPressedThisFrame)
                 {
                     hidePanels = !hidePanels;

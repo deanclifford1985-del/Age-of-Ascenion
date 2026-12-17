@@ -255,7 +255,7 @@ namespace Ascension.Workshop
             s.Cord(.0075f,Gold,ring);
             s.Bead(ring[0],V(.016f,.024f,.010f),Gold);
             s.Oval(ring[0]+Z*.01f,.009f,Jade);
-            if(c.woodlandTrade && c.role!="Gatherer")
+            if((c.woodlandTrade && c.role!="Gatherer" || c.role is "Grove Warden" or "Druid" or "Centaur" or "Elder Centaur") && c.rank==4)
             {
                 for(int side=-1;side<=1;side+=2)
                 {
@@ -333,7 +333,11 @@ namespace Ascension.Workshop
             }
             if(!Centaur)apron=Add(Part.Tabard);
             if(Tree){tunic.localScale=Vector3.one*1.16f;apron.localScale=Vector3.one*1.13f;}
-            if(Centaur)tunic.localScale=Vector3.one*.93f;
+            if(Centaur)
+            {
+                tunic.localScale=Vector3.one*.93f;
+                if(outfit.rank==4)circlet=Add(Part.Circlet);
+            }
             bool clothCap=!outfit.grove&&outfit.role is "Lumberjack" or "Builder";
             if((outfit.rank==4||outfit.role=="Royal Guard"||outfit.role=="Field General")&&
                 !Tree&&!Centaur&&!outfit.resource&&!clothCap&&outfit.role!="Cleric")

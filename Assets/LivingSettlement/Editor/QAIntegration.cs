@@ -38,8 +38,26 @@ namespace Ascension.Settlers
             Settlement saved;
             try
             {
+                string expanded = s.Snapshot();
+                File.WriteAllText(path,expanded);
+                Check(Settlement.Load(m,path).Snapshot()==expanded && File.ReadAllText(path)==expanded,
+                    "V1 loading preserves the original file and all simulation fields");
                 s.Save(path);
                 saved = Settlement.Load(m,path);
+                string packed = File.ReadAllText(path);
+                Check(saved.Snapshot()==expanded && s.Snapshot()==expanded && File.ReadAllText(path+".bak")==expanded,
+                    "V2 conversion preserves the first backup, running state and every expanded field");
+                int start = packed.IndexOf("\"map\":\"",StringComparison.Ordinal)+7;
+                Check(start>=7 && packed.Length>start+8,"Disk envelope contains map data");
+                string damaged = packed.Remove(start,1).Insert(start,packed[start]=='A'?"B":"A");
+                bool refused=false;
+                try { Settlement.Restore(m,damaged); }
+                catch (InvalidDataException) { refused=true; }
+                Check(refused && s.Snapshot()==expanded,"Corrupt map data rejected before replacing live progress");
+                refused=false;
+                try { Settlement.Restore(m,packed.Remove(start,4)); }
+                catch (InvalidDataException) { refused=true; }
+                Check(refused,"Truncated resource records rejected");
                 var worker = saved.Find(id);
                 Check(saved.jobs[site.id].progress == site.progress && saved.heldWood == Settlement.ShedCost
                     && saved.jobs[site.id].owner == 4 && saved.fog.SequenceEqual(s.fog) && saved.discovered == s.discovered
@@ -92,6 +110,14 @@ namespace Ascension.Settlers
             var restored = Settlement.Restore(fixture.Map,fixture.Snapshot());
             Check(restored.choices.Count == 1 && restored.Resolve(restored.choices[0].site, 0) && restored.gold == 50,
                 "Production snapshot retains pending decisions");
+            foreach (var game in new[] { fixture, east, Settlement.Start(m,wagon:true), s })
+            {
+                var original = game.Snapshot();
+                var migrated = Settlement.Restore(game.Map,game.DiskSnapshot());
+                Check(migrated.Snapshot()==original && migrated.DiskSnapshot()==game.DiskSnapshot(),
+                    "Repeatable disk round trip for " + (game.wagon ? "wagon" : game.east ? "Grove east" :
+                     game.choices.Count>0 ? "pending decision" : "new camp"));
+            }
         }
     }
 }

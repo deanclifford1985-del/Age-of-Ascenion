@@ -34,6 +34,12 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 
 Beyond orthographic size 18, the shield symbols show the worker’s job. Look for an axe, berries, a mallet or a compass. Select a shield to open that person’s usual inspector. **H** hides them with the labels.
 
+Hover a shield to link its action with the roster. The top bar shows free and reserved timber separately. **In transit** counts goods on people and excludes them from both balances. A Builder’s wait message follows available wood even between job searches.
+
+Choose **Compare** in the roster. A column heading sorts in either direction. The row below the headings sets minimum values. **Role** means the current profession. **Skill** can show a previous profession. For example, select Gatherer under Role, Lumber under Skill and a minimum skill of 1 to find former woodcutters currently gathering. **Clear filters** restores all living named residents. Clicking a result selects that person in the same inspector. The simulation and planner keep their original order.
+
+Speed is terrain cost per second under the current load and activity. Stars are command rank. A title qualification uses the preferred path shown on the career card. The eligibility column never grants an appointment, nomination or title. Readiness can change with skills, deliveries and new decisions.
+
 Right-click has no civilian command. There is no waypoint or targeted harvest, movement, construction or exploration mode. A blueprint supplies a site to the settlement. No worker is selected for that site.
 
 ## State and simulation
@@ -52,10 +58,14 @@ Scouts compare the unexplored portion of circular sight at reachable known cells
 
 ## Save policy and career hooks
 
-The Windows and Editor save location is `Application.persistentDataPath/Crownmere-M1B.json`. Consecutive saves keep the previous generation at `.json.bak`. The optional wagon and training scenarios use `Crownmere-Wagon.json` and `Crownmere-Training.json`. If both switches are supplied, the slot is `Crownmere-Wagon-Training.json`. A load constructs a separate simulation, rebuilds transient path fields and checks match identity, inventory, batches, ownership, routes, construction and choices before replacing live state. Reset leaves the disk slot intact. Saved positions and progress resume at tick precision. The camera, UI selection, temporary notifications and speed are local view state.
+Windows and Editor campaigns now write under `Application.persistentDataPath/Crownmere-v2`. The default slot is `Crownmere-M1B.json`. The optional wagon and training scenarios use `Crownmere-Wagon.json` and `Crownmere-Training.json`. If both switches are supplied, the slot is `Crownmere-Wagon-Training.json`. Consecutive saves keep the previous compact generation at `.json.bak`. The earlier Phase 11 player cannot read the new file. When a compact slot is absent, Load reads the matching legacy file from the parent directory. Even repeated saves leave that file and its backup untouched. An invalid compact slot reports a failure so the game cannot silently load older progress.
+
+The [V2 disk envelope](../../Assets/LivingSettlement/Core/DiskSave.cs) holds a V1 simulation snapshot with a versioned resident ledger. The fog bytes and ordinary resource records share a block with a SHA-256 checksum. Each ordinary node takes eight bytes. Exceptional records and blueprints stay in the detailed list. Reconstruction uses persistent job IDs. The checksum covers the map block only. A load constructs a separate simulation, rebuilds transient path fields and checks match identity, inventory, batches, ownership, routes, construction and choices before replacing live state. Reset leaves the disk slot intact. Saved positions and progress resume at tick precision. The camera, UI selection, filters, temporary notifications and speed are local view state.
+
+The Windows `-firstPlay` option starts a practice slot on the west bank. Add `-east` for its counterpart. These use `Crownmere-Review-West.json` and `Crownmere-Review-East.json` in the original persistent data directory, separate from campaign and training files. **F8** writes the practice report to `Review Reports` beside the executable. Reports are local and voluntary.
 
 `Career.training`, `Career.stars` and `Career.title` are independent. Command appointments, recall and standing down use `Settlement.ChangeCommand`. Active command suspends routine work. Future objective systems must supply verified, distinct deed identifiers through `Council.Record`. Nominees can pursue a qualifying title at career thresholds. Match seed, potential, Luck, Development, checks, failures, offers and decisions travel with the save. The supplied odds helper remains separate from job execution. The combat-specific paths are data and eligibility hooks. The [optional training scenario](SERVICE.md) now lets founders qualify for military careers. Command AI, combat, new hero visuals and signature powers remain deferred.
 
-The [optional wagon opening](../../Review/Production/Founding/README.md) preserves the existing people, stock, plot and delivery entrance. An expanded workforce needs new IDs and a versioned migration of the five-founder save checks. Food currently tracks delivered stock. Growth, consumption, starvation, farming, mining and fishing work are follow-on systems.
+The [optional wagon opening](../../Review/Production/Founding/README.md) preserves the existing people, stock, plot and delivery entrance. The [resident ledger](POPULATION.md) supports larger saves and household enrollment in isolated tests. Food currently tracks delivered stock. Live growth, consumption, starvation, farming, mining and fishing remain future work.
 
 See the [controlled site comparisons](../../Review/Production/Balance/README.md), [gallery](../../Review/Production/Gallery/README.md) and [original systems tests](../../Review/M1B/README.md).

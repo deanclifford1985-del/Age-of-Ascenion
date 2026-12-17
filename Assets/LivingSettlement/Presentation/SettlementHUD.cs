@@ -7,7 +7,7 @@ namespace Ascension
     {
         const int Jade = 0x96e9bd, Quiet = 0x183344, Rule = 0x395262, Alert = 0xffbc87;
         const float PanelWidth = 352;
-        enum Sheet { Closed, Career, OrdersLog, Training }
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster }
         Sheet sheet;
         int projectIndex, confirmProject = -1;
         string confirmation = "";
@@ -15,14 +15,21 @@ namespace Ascension
         Rect RosterPanel => new Rect(14,82,270,388);
         Rect InspectorPanel => new Rect(Wide - PanelWidth - 14,82,PanelWidth,391);
         Rect ProjectsPanel => new Rect(InspectorPanel.x,High - 216,PanelWidth,202);
+        Rect SupplyPanel => new Rect(ProjectsPanel.x,ProjectsPanel.y - 109,PanelWidth,97);
+        Rect ChartFrame => new Rect(Chart.x-9,Chart.y-9,Chart.width+18,Chart.height+18);
         Rect NotesPanel => new Rect(235,High - (Village.choices.Count > 0 ? 136 : 79),
             ProjectsPanel.x-249,Village.choices.Count > 0 ? 122 : 65);
-        Rect MiddlePanel => new Rect((RosterPanel.xMax + InspectorPanel.x - 586)*.5f,100,586,533);
+        Rect MiddlePanel => sheet==Sheet.Roster
+            ? new Rect((RosterPanel.xMax+InspectorPanel.x-740)*.5f,86,740,568)
+            : new Rect((RosterPanel.xMax + InspectorPanel.x - 586)*.5f,100,586,533);
         Rect HomePanel => new Rect(14,High-264,207,45);
 
         void ResetPanels()
         {
             projectIndex = Village.projects.Count - 1;
+            roster.Clear();
+            rosterPage=sidePage=0;
+            picker=-1;
             sheet = Sheet.Closed;
             confirmation = "";
             confirmProject = -1;
@@ -36,9 +43,16 @@ namespace Ascension
             confirmProject = -1;
         }
 
-        void InspectPerson(int id)
+        void InspectPerson(int id, string via)
         {
             living.Select(id);
+            int index=0;
+            foreach(var record in Village.people)
+            {
+                if (record.Id==id) { sidePage=index/RowsPerPage;break; }
+                if (!record.bio.dead) index++;
+            }
+            living.Review?.Inspect(Village,id,via);
             confirmation = "";
             confirmProject = -1;
             sheet = Sheet.Closed;
@@ -68,7 +82,7 @@ namespace Ascension
             Diamond(new Vector2(44,41),11,Blue);
             Label(new Rect(29,26,30,30),"12",13,Cream,true);
             TextAt(71,20,165,"CROWNMERE",18,Cream,true);
-            TextAt(72,39,156,"Living settlement",13,Gold);
+            TextAt(72,39,156,living.Review==null ? "Living settlement" : living.Review.Bank+" trial  /  F8 report",13,Gold);
             void Count(float x, string key, int n, int tint)
             {
                 Bar(new Rect(x-12,24,1,35),Rule);
@@ -77,8 +91,8 @@ namespace Ascension
             }
             Count(235,"POPULATION",Village.Population,Cream);
             Count(346,"FOOD",Village.food,Jade);
-            Count(424,"WOOD",Village.wood,Gold);
-            Count(509,"RESERVED",Village.heldWood,Muted);
+            Count(424,"FREE WOOD",Village.wood,Gold);
+            Count(516,"RESERVED",Village.heldWood,Village.heldWood>0 ? Gold : Muted);
             Count(610,"GOLD",Village.gold,Gold);
             Count(690,"KEYS",Village.keys,Muted);
             int time = (int)Village.clock;
@@ -101,9 +115,58 @@ namespace Ascension
 
         string Compact(Person p)
         {
-            if (p.work == Work.Hauling) return $"{p.load} {p.cargo} to " + (p.store == 0 ? "camp" : "shed");
+            if (IsBlocked(p)) return Village.WaitReason(p);
+            if (p.work == Work.Hauling)
+            {
+                var receiver = Receiver(p);
+                return receiver == null ? "Finding storage" : $"{p.load} {p.cargo} to " + (receiver.Camp ? "camp" : "shed");
+            }
             if (p.work == Work.Exploring) return "Surveying " + Village.Direction(p.destination) + " edge";
             return Village.Action(p);
+        }
+
+        static bool IsBlocked(Person p) => !string.IsNullOrEmpty(p.blocked)
+            && (p.Next >= 0 || p.work == Work.Waiting || p.work == Work.Unloading);
+
+        // A predicted receiver can close before the worker finishes cutting.
+        // A loaded worker may also still be finishing a step to a closed store.
+        Store Receiver(Person p)
+        {
+            if (p.store < 0 || p.reconsider) return null;
+            Goods goods = p.load > 0 ? p.cargo : p.Role == Job.Lumber ? Goods.Wood :
+                p.Role == Job.Gatherer ? Goods.Food : Goods.None;
+            if (goods != Goods.None)
+                foreach (var store in Village.stores)
+                    if (store.id == p.store && store.Accepts(goods)) return store;
+            return null;
+        }
+
+        string WorkDetail(Person p)
+        {
+            if (p.load > 0)
+            {
+                var store = Receiver(p);
+                if (store == null) return $"Batch {p.batch} held until storage is reachable";
+                return $"{store.Name} {Village.Tile(store.cell)}   /   {p.carriedSteps} loaded " + (p.carriedSteps==1?"tile":"tiles");
+            }
+            if (p.Enrolled) return $"Course   {p.course}    /    {p.drillTicks*100/Settlement.CourseTicks}%";
+            if (p.work == Work.Building) return $"Built {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%";
+            if (p.work == Work.Harvesting)
+            {
+                var store = Receiver(p);
+                var forecast = store == null ? "Recheck storage" : "Plan for " + store.Name;
+                return $"{p.workDone:F1} / {p.workNeeded:F1} s   /   {forecast}";
+            }
+            if (IsBlocked(p))
+            {
+                var reason=Village.WaitReason(p);
+                if (p.Role == Job.Builder && reason == "Waiting for a blueprint")
+                    return "Choose a site under Construction.";
+                if (p.Role == Job.Builder && reason.StartsWith("Need "))
+                    return "Only delivered wood can be reserved.";
+                return "Will retry automatically.";
+            }
+            return !string.IsNullOrEmpty(p.reason) ? p.reason : $"Delivered   {p.lifetimeWood} wood    {p.lifetimeFood} food";
         }
 
         void Portrait(int id,Rect bounds,int border)
@@ -118,24 +181,54 @@ namespace Ascension
         {
             var r = RosterPanel;
             Frame(r);
-            int idle = 0;
-            foreach (var p in Village.people) if (p.Role == Job.Idle) idle++;
-            TextAt(r.x+15,r.y+10,145,"SETTLERS",16,Gold,true);
-            Label(new Rect(r.x+145,r.y+10,109,24),idle+" idle",14,Muted,false,TextAnchor.MiddleRight);
-            for (int i = 0; i < Village.people.Count; i++)
+            int idle = 0, live=0;
+            foreach (var p in Village.people)
             {
-                Person p = Village.people[i];
+                if(p.bio.dead)continue;
+                live++;
+                if (p.Role == Job.Idle) idle++;
+            }
+            int pages=Mathf.Max(1,(live+RowsPerPage-1)/RowsPerPage);
+            sidePage=Mathf.Clamp(sidePage,0,pages-1);
+            if(pages==1)
+            {
+                TextAt(r.x+15,r.y+10,94,"SETTLERS",16,Gold,true);
+                TextAt(r.x+116,r.y+10,52,idle+" idle",14,Muted);
+            }
+            else
+            {
+                if (Button(new Rect(r.x+8,r.y+7,30,28),"<"))sidePage=(sidePage+pages-1)%pages;
+                Label(new Rect(r.x+38,r.y+9,88,24),$"{sidePage+1} / {pages}",14,Gold,true);
+                if (Button(new Rect(r.x+126,r.y+7,30,28),">"))sidePage=(sidePage+1)%pages;
+            }
+            if (Button(new Rect(r.xMax-98,r.y+7,90,28),"Compare",sheet==Sheet.Roster))
+            {
+                sheet=sheet==Sheet.Roster ? Sheet.Closed : Sheet.Roster;
+                picker=-1;
+                if(living.Placing)living.TogglePlacement();
+            }
+            int rowNumber=0;
+            foreach(var p in Village.people)
+            {
+                if(p.bio.dead)continue;
+                int i=rowNumber++ - sidePage*RowsPerPage;
+                if (i<0) continue;
+                if (i>=RowsPerPage) break;
                 var row = new Rect(r.x+8,r.y+43+i*61,r.width-16,58);
                 bool selected = p.Id == living.SelectedId;
                 bool hover = row.Contains(Event.current.mousePosition);
-                Bar(row,selected ? 0x214759 : hover ? Slate : Quiet);
+                bool linked = hoveredWorker == p.Id;
+                Bar(row,linked ? 0x315564 : selected ? 0x214759 : hover ? Slate : Quiet);
                 if (selected) Bar(new Rect(row.x,row.y,3,row.height),Aqua);
+                if (linked) Bar(new Rect(row.xMax-3,row.y,3,row.height),Gold);
                 Portrait(p.Id,new Rect(row.x+7,row.y+7,44,44),selected?Gold:Rule);
+                if (!hideTags && cam.orthographicSize > 18 && Event.current.type == EventType.Repaint)
+                    GUI.DrawTexture(new Rect(row.x+32,row.y+32,23,23),living.Pins.Get(residents[p.Id].dressed,selected));
                 TextAt(row.x+58,row.y+4,71,p.Name,p.Name.Length>7?13:16,selected ? Aqua : Cream,true);
                 TextAt(row.x+129,row.y+5,79,residents[p.Id].role,13,Gold,true);
                 Label(new Rect(row.xMax-56,row.y+4,48,24),"Lv "+p.bio.Level,13,Muted,false,TextAnchor.MiddleRight);
-                TextAt(row.x+58,row.y+28,row.width-61,Compact(p),12,p.work == Work.Waiting ? Alert : Muted);
-                if (GUI.Button(row,GUIContent.none,GUIStyle.none)) InspectPerson(p.Id);
+                TextAt(row.x+58,row.y+28,row.width-61,Compact(p),13,IsBlocked(p) ? Alert : Muted);
+                if (GUI.Button(row,GUIContent.none,GUIStyle.none)) InspectPerson(p.Id,"roster");
             }
             if (Button(new Rect(r.x+9,r.yMax-38,120,29),"Follow",follow)) FollowSelected();
             if (Button(new Rect(r.x+136,r.yMax-38,125,29),"Activity log",sheet == Sheet.OrdersLog))
@@ -183,16 +276,13 @@ namespace Ascension
             }
             if(Village.founded)RoleSelector(x-1,y+87);
             else TextAt(x,y+91,324,"Roles open when the camp is founded.",14,Muted);
-            var action = Village.Action(p);
-            TextAt(x,y+130,324,action,16,p.work == Work.Waiting ? Alert : Aqua,true);
+            var action = p.work == Work.Hauling && Receiver(p) == null && !IsBlocked(p)
+                ? "Choosing storage again" : Village.Action(p);
+            TextAt(x,y+130,324,action,action.Length>34?14:16,IsBlocked(p) ? Alert : Aqua,true);
             string cargo = p.load > 0 ? $"{p.load} {p.cargo}" : "Empty";
-            TextAt(x,y+156,324,$"Destination   {Village.Tile(p.destination)}      Cargo   {cargo}",14,Muted);
-            string detail = p.Enrolled ? $"Course   {p.course}    /    {p.drillTicks*100/Settlement.CourseTicks}%"
-                : p.work == Work.Building ? $"Built {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%"
-                : p.work == Work.Harvesting ? $"Working   {p.workDone:F1} / {p.workNeeded:F1} s"
-                : p.load > 0 ? $"Batch {p.batch}   /   {p.carriedSteps} loaded " + (p.carriedSteps == 1 ? "tile" : "tiles")
-                : p.reason != "" ? p.reason : $"Delivered   {p.lifetimeWood} wood    {p.lifetimeFood} food";
-            TextAt(x,y+179,324,detail,14,Cream);
+            string goal = p.load>0 && Receiver(p)==null ? "Pending" : Village.Tile(p.destination);
+            TextAt(x,y+156,324,$"Destination   {goal}      Cargo   {cargo}",14,Muted);
+            TextAt(x,y+179,324,WorkDetail(p),14,Cream);
             Bar(new Rect(x,y+211,324,1),Rule);
             TextAt(x,y+218,185,$"Experience    {b.xp} XP",14,Cream,true);
             TextAt(x+207,y+218,123,$"{b.xp%100} / 100",14,Muted);
@@ -219,6 +309,7 @@ namespace Ascension
             TopBar();
             RosterUI();
             InspectorUI();
+            if (Village.founded) SupplyUI();
             ProjectUI();
             if (Button(HomePanel, Village.wagon ? "Center on wagon" : "Center on camp")) FocusHome();
             Minimap();

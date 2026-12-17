@@ -16,6 +16,8 @@ namespace Ascension.Workshop
         // Distances are fractions of the rendered height for a complete gait cycle.
         public static float CycleLength(bool run,bool laden)=>run?1.18f:laden?.64f:.752f;
         public static float Plant(bool run)=>run?.355f:.5f;
+        public static float HoofPlant(bool run)=>run?.42f:.59f;
+        public static float HoofStroke(bool run)=>run?.346f:.236f;
         public Motion(ActionPose action,float time,float cycle=0,float fraction=0,Goods load=Goods.None)
         {
             this.action=action; this.time=time; this.cycle=cycle; this.fraction=fraction; this.load=load;
@@ -31,7 +33,8 @@ namespace Ascension.Workshop
     {
         public readonly Transform root;
         readonly bool live;
-        readonly SkinnedMeshRenderer body;
+        SkinnedMeshRenderer body;
+        readonly SkinnedMeshRenderer[] liveBodies;
         SkinnedMeshRenderer projection;
         public SkinnedMeshRenderer Skin=>body;
         public int Detail { get; private set; }=-1;
@@ -53,20 +56,64 @@ namespace Ascension.Workshop
         public Performer(Transform root,Costume costume,bool live=false)
         {
             this.root=root;this.live=live;
-            body=Child(root,"Work clothes").gameObject.AddComponent<SkinnedMeshRenderer>();
-            Settings(body);
-            body.updateWhenOffscreen=false;
-            body.skinnedMotionVectors=false;
-            body.quality=SkinQuality.Bone4;
+            if (live) liveBodies=new SkinnedMeshRenderer[3];
             Dress(costume);
+        }
+
+        static void Retire(SkinnedMeshRenderer skin)
+        {
+            if (!skin) return;
+            skin.gameObject.SetActive(false);
+            Drop(skin.gameObject);
+        }
+
+        // A role event or reset can arrive after the current frame's skinning
+        // work has been queued. Never put a different vertex layout into a
+        // queued field renderer. A person keeps at most three detail levels
+        // of their current outfit. The gallery has no live role events.
+        void Wear(int lod)
+        {
+            if (live)
+            {
+                if (body && body!=liveBodies[lod]) body.gameObject.SetActive(false);
+                body=liveBodies[lod];
+            }
+            if (!body)
+            {
+                body=Child(root,"Work clothes").gameObject.AddComponent<SkinnedMeshRenderer>();
+                Settings(body);
+                body.updateWhenOffscreen=false;
+                body.skinnedMotionVectors=false;
+                body.bones=joints;
+                body.rootBone=joints[0];
+                if (live) liveBodies[lod]=body;
+            }
+            if (body.sharedMesh!=rig.detail[lod]) body.sharedMesh=rig.detail[lod];
+            body.localBounds=new Bounds(Y*.48f,V(1.7f,1.8f,2));
+            body.quality=lod==2?SkinQuality.Bone2:SkinQuality.Bone4;
+            body.sharedMaterial=Cloth(Mechanism?"Crown-Workshop":rig.name);
+            body.SetPropertyBlock(outfit.Palette(live));
+            if (!body.gameObject.activeSelf) body.gameObject.SetActive(true);
+            if (projection) projection.enabled=lod<2;
         }
 
         public void Dress(Costume costume)
         {
             outfit=costume;
             var next=Get(costume.asset);
+            if (live && rig!=next)
+            {
+                for(int i=0;i<liveBodies.Length;i++)
+                {
+                    Retire(liveBodies[i]);
+                    liveBodies[i]=null;
+                }
+                Retire(projection);
+                projection=body=null;
+            }
             if(rig==null || next.joints.Length!=rig.joints.Length)
             {
+                if (!live && body) { Retire(body);body=null; }
                 if(joints!=null)Drop(joints[0].gameObject);
                 int count=next.joints.Length;
                 joints=new Transform[count];pos=new Vector3[count];
@@ -76,22 +123,14 @@ namespace Ascension.Workshop
                     joints[i]=Child(i==0?root:joints[next.parents[i]],next.joints[i]);
                     rot[i]=Quaternion.identity;
                 }
-                body.bones=joints; body.rootBone=joints[0];
-                if(live&&Sunlight.Ink)
-                {
-                    if(projection)Drop(projection.gameObject);
-                    projection=Sunlight.Project(root,joints,next.detail[2]);
-                }
                 last=-1;
             }
             rig=next;
             bind=next.bind;
             for(int i=0;i<joints.Length;++i)
                 joints[i].localPosition=bind[i]-(i==0?O:bind[rig.parents[i]]);
-            if(projection)projection.sharedMesh=next.detail[2];
-            body.sharedMaterial=Cloth(Mechanism?"Crown-Workshop":next.name);
-            body.SetPropertyBlock(costume.Palette(live));
-            body.localBounds=new Bounds(Y*.48f,V(1.6f,1.7f,1.8f));
+            if(live && !projection && Sunlight.Ink) projection=Sunlight.Project(root,joints,rig.detail[2]);
+            Wear(Detail<0 ? live?1:0 : Detail);
             Detail=-1;
             cargo=(Goods)(-1);
         }
@@ -202,11 +241,8 @@ namespace Ascension.Workshop
             if(refresh)
             {
                 bool accessoriesChanged=Detail<0 || (Detail==2)!=(lod==2) || cargo!=m.load;
+                if (Detail!=lod) Wear(lod);
                 Detail=lod;
-                body.sharedMesh=rig.detail[lod];
-                if(projection)projection.enabled=lod<2;
-                body.localBounds=new Bounds(Y*.48f,V(1.7f,1.8f,2));
-                body.quality=lod==2?SkinQuality.Bone2:SkinQuality.Bone4;
                 cargo=m.load;
                 if(accessoriesChanged)
                 {

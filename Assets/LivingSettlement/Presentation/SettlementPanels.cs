@@ -19,6 +19,39 @@ namespace Ascension
             return null;
         }
 
+        // Read only the assignments the settlement already knows. Carried
+        // stock follows its owner through role changes and blocked routes.
+        (int wood,int food,int carriers) CargoTotals()
+        {
+            int logs=0,berries=0,carriers=0;
+            foreach (var p in Village.people)
+            {
+                if (p.load <= 0) continue;
+                carriers++;
+                if (p.cargo == Goods.Wood) logs += p.load;
+                if (p.cargo == Goods.Food) berries += p.load;
+            }
+            return (logs,berries,carriers);
+        }
+
+        void SupplyUI()
+        {
+            var r=SupplyPanel;
+            var cargo=CargoTotals();
+            float x=r.x+14,y=r.y+6;
+            Frame(r,Rule);
+            TextAt(x,y,165,"IN TRANSIT",14,Aqua,true);
+            Label(new Rect(x+154,y,169,24),cargo.carriers==1 ? "1 carrier" : cargo.carriers+" carriers",
+                13,Muted,false,TextAnchor.MiddleRight);
+            Bar(new Rect(x,y+27,324,1),Rule);
+            TextAt(x,y+31,160,$"Wood    {cargo.wood}",16,Gold,true);
+            Bar(new Rect(x+153,y+34,1,19),Rule);
+            TextAt(x+170,y+31,150,$"Food    {cargo.food}",16,Jade,true);
+            string note=Village.heldWood==0 ? "Stock increases only at drop-off." :
+                $"{Village.heldWood} wood set aside for construction.";
+            TextAt(x,y+57,324,note,14,Muted);
+        }
+
         void ProjectUI()
         {
             var r = ProjectsPanel;
@@ -71,8 +104,8 @@ namespace Ascension
                 return;
             }
             string status = t.complete ? "Open for wood deliveries" : t.paid == 0
-                ? $"Waiting for wood   /   {Village.wood} of {Settlement.ShedCost}"
-                : t.owner == 0 ? "Wood reserved   /   Waiting for Builder" :
+                ? Village.wood < Settlement.ShedCost ? $"Needs {Settlement.ShedCost-Village.wood} more wood in storage" : "Wood available   /   Awaiting Builder"
+                : t.owner == 0 ? $"{t.paid} wood reserved   /   Needs Builder" :
                     $"{Village.Find(t.owner).Name}   /   {t.paid} wood reserved";
             TextAt(x,y+76,324,"Lumber Shed   /   " + Village.Tile(t.cell),15,Cream,true);
             TextAt(x,y+101,324,status,14,t.complete ? Jade : Muted);
@@ -88,7 +121,8 @@ namespace Ascension
             {
                 if (danger)
                 {
-                    Village.CancelProject(t.id);
+                    if (Village.CancelProject(t.id))
+                        living.Review?.Note(Village,(t.complete ? "Removed shed " : "Cancelled blueprint ")+Village.Tile(t.cell));
                     living.Notice(t.complete ? "Shed removed. Deliveries rerouted." : "Blueprint cancelled. Reserved wood released.");
                     confirmProject = -1;
                 }
@@ -111,18 +145,23 @@ namespace Ascension
                     follow = false;
                     focus = w.Pos(w.Site(w.sites[c.site]));
                 }
-                if (Button(new Rect(mid-102,r.y+61,163,31),c.Left)) Village.Resolve(c.site,0);
-                if (c.Right != "" && Button(new Rect(mid+68,r.y+61,163,31),c.Right)) Village.Resolve(c.site,1);
+                if (Button(new Rect(mid-102,r.y+61,163,31),c.Left) && Village.Resolve(c.site,0))
+                    living.Review?.Note(Village,c.kind+"   "+c.Left);
+                if (c.Right != "" && Button(new Rect(mid+68,r.y+61,163,31),c.Right) && Village.Resolve(c.site,1))
+                    living.Review?.Note(Village,c.kind+"   "+c.Right);
                 Label(new Rect(r.x+5,r.y+94,r.width-10,22),living.Feedback != "" ? living.Feedback :
-                    "Work continues while you decide.",13,Muted);
+                    living.Rate==0 ? "Paused. Press P to resume." : "Work continues while you decide.",13,Muted);
                 return;
             }
             string status = living.Feedback != "" ? living.Feedback
                 : Village.wagon ? Village.deploymentTicks==0 ? "Found your campsite in the clearing to begin." : "The founders are setting up camp."
                 : living.Placing ? "Click a legal site to queue a shed. Esc cancels placement."
                 : living.Selected.bio.offer != Hero.None ? "A hero offer is waiting in Career."
+                : living.Rate==0 ? "Paused. Choose roles or a building site, then press P to resume."
+                : living.Selected.work==Work.Idle ? "Select a person or roster row, then assign a role."
+                : cam.orthographicSize>18 && !hideTags ? "Point to a shield to identify a worker. Click to inspect."
                 : Village.discoveryNote != "" ? Village.discoveryNote
-                : "Select a person or roster row, then assign a role.";
+                : "Workers choose their own routes. Select a person to see their next stop.";
             Label(new Rect(r.x+8,r.y+6,r.width-16,27),status,15,Gold,true);
             Label(new Rect(r.x+8,r.y+31,r.width-16,25),
                 "WASD  Pan      Q / E  Rotate      Wheel  Zoom      Space  Follow      H  Labels      F2  HUD      F  Soil      P  Pause",13,Muted);
@@ -134,6 +173,7 @@ namespace Ascension
             float x = r.x+18, y = r.y+13;
             Frame(r);
             if (Button(new Rect(r.xMax-92,y,73,28),"Close")) { sheet = Sheet.Closed; return; }
+            if (sheet == Sheet.Roster) { RosterComparison(x,y);return; }
             if (sheet == Sheet.Training) { TrainingUI(x,y); return; }
             if (sheet == Sheet.OrdersLog)
             {

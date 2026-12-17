@@ -73,8 +73,10 @@ namespace Ascension.Settlers
         [NonSerialized] internal List<int> visible;
         [NonSerialized] internal bool sightDirty;
         [NonSerialized] bool plannedThisTick;
-        [NonSerialized] public int visualRevision;
-        [NonSerialized] public int fogRevision;
+        // Render invalidation counters restart on Bind. The .NET test runner's
+        // System.Text.Json ignores NonSerialized on public fields.
+        [NonSerialized] internal int visualRevision;
+        [NonSerialized] internal int fogRevision;
         public const float Step = .1f;
         public int Home => stores[0].cell;
         public int HomeDoor => stores[0].door;
@@ -447,6 +449,9 @@ namespace Ascension.Settlers
             return false;
         }
 
+        public float TravelRate(Person p) =>
+            p.work == Work.Exploring || p.work == Work.Returning ? swiftStep ? 74 : 52 : p.Speed;
+
         void Move(Person p)
         {
             int target = p.Next;
@@ -454,7 +459,7 @@ namespace Ascension.Settlers
             { Wait(p, "Path blocked", .2f); return; }
             if (YieldToWorker(p,target)) return;
             p.blocked = "";
-            float speed = p.work == Work.Exploring || p.work == Work.Returning ? swiftStep ? 74 : 52 : p.Speed;
+            float speed = TravelRate(p);
             p.fraction += Step * speed / MoveCost(target);
             if (p.fraction < 1) return;
             float leftover = (p.fraction - 1) * MoveCost(target);
@@ -524,6 +529,22 @@ namespace Ascension.Settlers
             }
         }
 
+        // A Builder can be asleep between bounded retries as a load arrives.
+        // Keep the historical planning result, but show today's stock at once.
+        public string WaitReason(Person p)
+        {
+            if (p.Role != Job.Builder || p.work != Work.Waiting || string.IsNullOrEmpty(p.blocked)
+                || !p.blocked.StartsWith("Need ",StringComparison.Ordinal)) return p.blocked;
+            foreach (int id in projects)
+            {
+                var t = jobs[id];
+                if (!t.Open || t.owner != 0) continue;
+                if (t.paid == 0 && wood < ShedCost) return $"Need {ShedCost-wood} more wood";
+                return "Checking the building site";
+            }
+            return "Waiting for a blueprint";
+        }
+
         public string Action(Person p) => p.work switch
         {
             _ when p.Next >= 0 && !string.IsNullOrEmpty(p.blocked) => p.blocked,
@@ -537,7 +558,7 @@ namespace Ascension.Settlers
             Work.Planning when p.Role == Job.Lumber => "Searching for timber",
             Work.Planning when p.Role == Job.Gatherer => "Searching for berries",
             Work.Planning => "Considering next task",
-            Work.Waiting => p.blocked,
+            Work.Waiting => WaitReason(p),
             Work.Approach when p.Role == Job.Builder => "Walking to blueprint",
             Work.Approach => p.Role == Job.Lumber ? "Walking to timber" : "Walking to berries",
             Work.Harvesting => p.Role == Job.Lumber ? "Cutting timber" : "Gathering berries",

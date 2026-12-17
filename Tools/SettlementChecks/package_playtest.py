@@ -3,11 +3,12 @@ import argparse
 import base64
 import csv
 import json
+import re
 from pathlib import Path
 import struct
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPTURES = ROOT / "Review/Production/Readability/Third"
+CAPTURES = ROOT / "Review/Production/PlayReview/Recognition"
 VIEWS = ROOT / "docs/images"
 ZOOMS = ("Maximum", "Normal", "Near")
 
@@ -47,10 +48,13 @@ def sources():
     return keys, pictures
 
 
-def build(dest):
+def build(dest, revision="local"):
+    if not re.fullmatch(r"local|[0-9a-f]{7,40}", revision):
+        raise ValueError("Supply the build's short or full commit hash")
     keys, pictures = sources()
     text = Path(__file__).with_name("Playtest.html").read_text(encoding="utf-8")
-    for token, data in [("/*KEY*/{}", keys), ("/*IMAGES*/{}", pictures)]:
+    for token, data in [("/*KEY*/{}", keys), ("/*IMAGES*/{}", pictures),
+                        ('/*REVISION*/"local"', revision)]:
         if text.count(token) != 1:
             raise ValueError(f"Template needs a single {token} placeholder")
         text = text.replace(token, json.dumps(data, separators=(",", ":")).replace("</", r"<\/"))
@@ -65,4 +69,6 @@ def build(dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    build(parser.parse_args().destination)
+    parser.add_argument("--revision", default="local")
+    args = parser.parse_args()
+    build(args.destination, args.revision)

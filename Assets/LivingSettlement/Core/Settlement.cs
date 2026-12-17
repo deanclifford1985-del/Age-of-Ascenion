@@ -85,19 +85,24 @@ namespace Ascension.Settlers
         {
             nation = faction;
             east = onEastBank;
-            for (int i = 0; i < Names.Length; i++)
+            rosterVersion = RosterSchema;
+            nextPersonId = Names.Length + 1;
+            for (int i = 0; i < Names.Length; i++) people.Add(NewResident(i+1,Names[i]));
+        }
+
+        Person NewResident(int id,string name)
+        {
+            int i = (id-1) % Names.Length;
+            var bio = new Career
             {
-                var bio = new Career
-                {
-                    id = i + 1, name = Names[i], nation = faction, potential = Potential[i],
-                    strength = 51 + i * 4, agility = 60 - i * 2, intelligence = Intelligence[i],
-                    wisdom = 47 + i * 5, dexterity = 53 + i, constitution = 68 - 3 * i,
-                    willpower = 56 + 3 * i, leadership = 32 + i * 2
-                };
-                bio.names.Add(bio.name);
-                bio.history.Add(Job.Idle);
-                people.Add(new Person { bio = bio });
-            }
+                id = id, name = name, nation = this.nation, potential = Potential[i],
+                strength = 51 + i * 4, agility = 60 - i * 2, intelligence = Intelligence[i],
+                wisdom = 47 + i * 5, dexterity = 53 + i, constitution = 68 - 3 * i,
+                willpower = 56 + 3 * i, leadership = 32 + i * 2
+            };
+            bio.names.Add(bio.name);
+            bio.history.Add(Job.Idle);
+            return new Person { bio = bio };
         }
 
         public Person Find(int id)

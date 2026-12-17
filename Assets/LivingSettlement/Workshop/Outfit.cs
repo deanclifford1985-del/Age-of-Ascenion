@@ -9,7 +9,7 @@ namespace Ascension.Workshop
     internal enum Part
     {
         Axe,Mallet,Plans,Bow,Glass,Quiver,Logs,Basket,Fruit,Sprig,Cloak,Mantle,Circlet,Tabard,Cuff,Greave,Spear,Arrow,Flanks,Branch,Hamper,Wing,
-        Sword,Shield,Banner,Tome,Sun,Staff,Water,Lance,Chamfron,Plume,
+        Sword,Shield,Banner,Tome,Sun,Staff,Water,Lance,Chamfron,Plume,Trapper,LegGuard,
         Headdress,Pitchfork,Wheat,Tackle,Trout,Creel,Pick,Ore,Lantern,WorkApron,StagGuard,Thorn,Brow,Wisteria,Trug
     }
     internal static partial class Equipment
@@ -17,7 +17,8 @@ namespace Ascension.Workshop
         public static Mesh Make(Part part, Costume c, bool low)
         {
             string key=part+"."+c.rank+(c.grove?".Grove":".Crown")+(low?".far":"")+
-                (part is Part.Cloak or Part.Mantle or Part.Circlet or Part.Shield or Part.Headdress or Part.StagGuard or Part.Brow or Part.Wisteria?"."+c.role:"")+(c.female?".f":"");
+                (part is Part.Cloak or Part.Mantle or Part.Circlet or Part.Shield or Part.Headdress or Part.StagGuard or Part.Brow or Part.Wisteria
+                    or Part.Trapper or Part.LegGuard or Part.Chamfron?"."+c.role:"")+(c.female?".f":"");
             return WorkshopLibrary.Object(key,()=>
             {
                 var s=new Sculpt(low);
@@ -36,6 +37,8 @@ namespace Ascension.Workshop
                     case Part.Fruit:Berries(s,rank);break;
                     case Part.Sprig:Sprig(s);break;
                     case Part.Cloak:Cloak(s,c);break;
+                    case Part.Trapper:Trapper(s,c);break;
+                    case Part.LegGuard:LegGuard(s,c);break;
                     case Part.Mantle:Mantle(s,c);break;
                     case Part.Circlet:CrownPiece(s,c);break;
                     case Part.Tabard:Tabard(s,c);break;
@@ -110,7 +113,7 @@ namespace Ascension.Workshop
 
     public sealed partial class Performer
     {
-        Transform scroll;
+        Transform scroll,stowedPick;
         Transform Add(Part part)
         {
             Mesh mesh=Equipment.Make(part,outfit,Detail==2);
@@ -124,8 +127,13 @@ namespace Ascension.Workshop
                 Drop(accessories.gameObject);
             }
             accessories=Child(root,"Equipment");
-            rightTool=leftTool=pack=fruit=bundle=glass=twig=cape=scroll=null;
+            rightTool=leftTool=pack=fruit=bundle=glass=twig=cape=scroll=stowedPick=null;
             bool empty=cargo==Goods.None;
+            if (empty && outfit.role=="Settler")
+            {
+                stowedPick=Add(Part.Pick);
+                stowedPick.localScale=Vector3.one*.83f;
+            }
             if(outfit.role=="Lumberjack") rightTool=Add(Part.Axe);
             if(outfit.role=="Builder")
             {
@@ -152,12 +160,13 @@ namespace Ascension.Workshop
             PersonalPin();
             GroveKit();
             MilitaryKit();
+            CavalryKit();
             TradeKit();
             if(outfit.role is "Ranger" or "Field General" or "Grove Warden" ||
                 outfit.rank>=3&&!Tree&&!Sprite&&!Centaur&&!Mounted || outfit.role=="Mounted Knight"&&outfit.rank>=3)
             {
                 cape=Add(Part.Cloak);
-                if(Mounted)cape.localScale=Vector3.one*.61f;
+                if(Mounted)cape.localScale=Vector3.one*(outfit.rank==4?.76f:.66f);
             }
             Honors();
         }
@@ -217,6 +226,11 @@ namespace Ascension.Workshop
             Quaternion chest=Quaternion.Inverse(root.rotation)*joints[2].rotation;
             Vector3 spine=root.InverseTransformPoint(joints[2].position);
             bool empty=cargo==Goods.None,scan=Action==ActionPose.Scout;
+            if(stowedPick)
+            {
+                float depth=cape?.225f:outfit.female?.133f:.151f;
+                Place(stowedPick,spine+chest*V(.041f,-.042f,-depth),chest*Q(cape?27:11,cape?0:8,-52));
+            }
             if(rightTool)
             {
                 if(empty)
@@ -257,17 +271,18 @@ namespace Ascension.Workshop
             if(pack)
             {
                 if(cargo==Goods.Food)FitLoad(pack,false,palm,left);
-                else Place(pack,spine+chest*V(0,-.172f,outfit.female?-.164f:-.19f),chest*Q(-8,0,0));
+                else Place(pack,spine+chest*V(-.045f,-.128f,cape?-.233f:outfit.female?-.172f:-.19f),chest*Q(-8,0,4));
             }
             FitPin();
             FitHonors();
             GroveFit(m.time);
             Regalia();
+            FitCavalry();
             FitTrade(m);
             if(cape)
             {
                 float drift=-2-Sin(m.time*4.1f)*2-bob*3-(m.walking?9:0);
-                Place(cape,spine+chest*V(0,.082f,-.066f),Quaternion.Slerp(Quaternion.identity,chest,.32f)*Q(-drift,Sin(m.time*2)*3,0));
+                Place(cape,spine+chest*V(0,Mounted?.051f:.082f,-.066f),Quaternion.Slerp(Quaternion.identity,chest,.32f)*Q(-drift+(Mounted?24:0),Sin(m.time*2)*3,0));
             }
         }
     }

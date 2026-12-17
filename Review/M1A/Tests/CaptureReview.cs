@@ -14,6 +14,10 @@ var cam=(Camera)Get("cam");
 var w=(Basin)Get("w");
 
 if(!s || Screen.width!=1920 || Screen.height!=1080)return $"Check Game view {Screen.width}x{Screen.height}";
+if((int)Get("map")!=12 || (bool)Get("east") || (bool)Get("all") ||
+   (int)Get("cell")!=w.StartCell(false) || (int)Get("cell")!=w.ID(22,81) ||
+   Mathf.Abs(cam.orthographicSize-10)>.01f)
+    return "Run Crownmere.cs first. Captures require the west start on map 12 under fog at size 10.";
 Application.runInBackground=true;
 var game=EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView"));
 game.Focus();

@@ -11,7 +11,10 @@ PAYLOAD = (
     "UnityPlayer.dll", "UnityCrashHandler64.exe", "dstorage.dll", "dstoragecore.dll",
 )
 MODES = {
+    "First Play West": "-firstPlay",
+    "First Play East": "-firstPlay -east",
     "Unit Showcase": "-showcase",
+    "Unit Showcase Direct3D 11": "-force-d3d11 -showcase",
     "Wagon Opening": "-wagon",
     "Career Training": "-training",
     "Direct3D 11": "-force-d3d11",

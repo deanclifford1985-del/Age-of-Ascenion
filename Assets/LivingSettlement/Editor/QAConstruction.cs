@@ -49,7 +49,13 @@ namespace Ascension.Settlers
             Run(s, 25);
             Check(b.blocked == "Need 24 more wood" && site.owner == 0 && site.paid == 0
                 && s.stores.Count == 1 && !s.KnownWalkable(site.cell), "Unfunded blueprint explains shortage and cannot accept wood");
+            s.wood = 8;
+            int attempts = b.plans;
+            Check(s.Action(b)=="Need 16 more wood" && b.plans==attempts && site.paid==0 && s.wood==8,
+                "Live Builder shortage reflects a delivery between retries without claiming a job");
             s.wood = Settlement.ShedCost;
+            Check(s.Action(b)=="Checking the building site" && site.owner==0 && site.paid==0,
+                "Fully available wood does not imply a reservation before the next plan");
             s.obstacles[site.access] = true;
             s.revision++;
             Run(s, 40);

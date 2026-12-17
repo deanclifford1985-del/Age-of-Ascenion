@@ -6,6 +6,8 @@ namespace Ascension.Settlers
     {
         static void Rations()
         {
+            Migration();
+            CompareResidents();
             // Deliberately artificial conversion and capacities, never a game default.
             var game=Settlement.Start(Crownmere());
             string before=game.Snapshot();
@@ -29,8 +31,8 @@ namespace Ascension.Settlers
                 "Coverage, arrival reservations, food escrow and capacity bound outside recruitment");
             game.refugees=3;
             var all=game.Forecast(10,10,9,0,escrow);
-            game.refugees--;
-            game.people.Add(new Person{bio=new Career{id=6}});
+            Check(game.TryAdmit(9,"Mae",true,out int resident) && resident==6,
+                "Household enrollment creates one idle person with the next reserved ID");
             var enrolled=game.Forecast(10,10,9,0,escrow);
             game.Find(6).bio.dead=true;
             Check(all.Residents==8 && all.Demand==enrolled.Demand && !all.CanRecruit &&

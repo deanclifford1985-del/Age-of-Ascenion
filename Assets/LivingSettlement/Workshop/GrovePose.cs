@@ -26,6 +26,31 @@ namespace Ascension.Workshop
             {
                 pos[0]=bind[0]+V(.005f*stride,.005f*breath-.019f+beatWeight*(Abs(walk)*.024f-.016f),0);
                 rot[0]=Q(walk*2.2f,0,stride*1.2f);
+                // The four legs have different segment lengths. A symmetric
+                // stroke about an already outstretched bind pose overextends
+                // the leading foot. Centre travel below each shoulder/hip and
+                // lower the barrel to the most restrictive chain before IK.
+                var soles=rig.soleHeights[Detail];
+                Vector3 FootGoal(int i,float phase,float floor,out float lift)
+                {
+                    float angle=Repeat(m.cycle+phase,1);
+                    float plant=Motion.HoofPlant(run);
+                    float step=angle<plant?1-2*angle/plant:-Cos(PI*(angle-plant)/(1-plant));
+                    lift=Sin(PI*Clamp01((angle-plant)/(1-plant)))*beatWeight;
+                    var goal=bind[i+2];
+                    goal.y+=lift*(run?.137f:.067f)-floor;
+                    goal.z+=beatWeight*(bind[i].z-goal.z+step*Motion.HoofStroke(run)*.5f);
+                    var hip=pos[0]+rot[0]*(bind[i]-bind[0]);
+                    float reach=(bind[i+1]-bind[i]).magnitude+(bind[i+2]-bind[i+1]).magnitude-.0006f;
+                    float dx=hip.x-goal.x,dz=hip.z-goal.z;
+                    float high=goal.y+Sqrt(Max(0,reach*reach-dx*dx-dz*dz));
+                    pos[0].y-=Max(0,hip.y-high);
+                    return goal;
+                }
+                var right=FootGoal(9,0,soles.x,out float frontR);
+                var left=FootGoal(17,run?.17f:.5f,soles.y,out float frontL);
+                var backRight=FootGoal(21,run?.55f:.68f,soles.z,out float rearR);
+                var backLeft=FootGoal(25,run?.71f:.18f,soles.w,out float rearL);
                 StartJoint(1,Q(run?11:3,4*stride));
                 StartJoint(2,Q(-breath*1.8f,-4*stride,1.4f*look));
                 StartJoint(3,Q(-1,look*5));
@@ -39,22 +64,17 @@ namespace Ascension.Workshop
                     StartJoint(33,Q(-5*breath+8*beatWeight,3*look));
                     StartJoint(34,Q(stride*3));StartJoint(35,Q(-stride*3));
                 }
-                void Hoof(int i,float phase,bool front)
+                void Hoof(int i,Vector3 goal,float lift,bool front)
                 {
                     StartJoint(i,Quaternion.identity);
-                    float angle=Repeat(m.cycle+phase,1);
-                    float plant=run?.42f:.59f;
-                    float step=angle<plant?1-2*angle/plant:-Cos(PI*(angle-plant)/(1-plant));
-                    float lift=Sin(PI*Clamp01((angle-plant)/(1-plant)));
-                    Vector3 target=bind[i+2]+V(0,lift*(run?.137f:.067f),step*(run?.173f:.118f))*beatWeight;
-                    Solve(i,target,front?Z:-Z);
-                    rot[i+2]=Q(lift*beatWeight*(front?34:23),0,0);
-                    StartJoint(i+3,Q(-12*lift*beatWeight));
+                    Solve(i,goal,front?Z:-Z);
+                    rot[i+2]=Q(lift*(front?34:23),0,0);
+                    StartJoint(i+3,Q(-12*lift));
                 }
-                Hoof(9,0,true);
-                Hoof(17,run?.17f:.5f,true);
-                Hoof(21,run?.55f:.68f,false);
-                Hoof(25,run?.71f:.18f,false);
+                Hoof(9,right,frontR,true);
+                Hoof(17,left,frontL,true);
+                Hoof(21,backRight,rearR,false);
+                Hoof(25,backLeft,rearL,false);
                 if(Mounted)
                 {
                     for(int j=5;j<=13;j+=8)
@@ -123,7 +143,9 @@ namespace Ascension.Workshop
             switch(outfit.role)
             {
                 case "Sprite":
-                    wingR=Add(Part.Wing);wingL=Add(Part.Wing);break;
+                    wingR=Add(Part.Wing);wingL=Add(Part.Wing);
+                    wingL.localScale=new Vector3(-1,1,1);
+                    break;
                 case "Centaur":case "Elder Centaur":
                     rightTool=Add(Part.Spear);
                     if(outfit.rank>1)flanks=Add(Part.Flanks);
@@ -141,11 +163,11 @@ namespace Ascension.Workshop
         {
             if(wingR)
             {
-                float flap=Sin(time*16)*33;
+                float flap=13+Sin(time*16)*18;
                 var p=root.InverseTransformPoint(joints[2].position);
                 var q=Quaternion.Inverse(root.rotation)*joints[2].rotation;
-                wingR.SetLocalPositionAndRotation(p+q*V(.012f,.043f,-.028f),q*Q(0,28+flap,7));
-                wingL.SetLocalPositionAndRotation(p+q*V(-.012f,.043f,-.028f),q*Q(0,152-flap,-7));
+                wingR.SetLocalPositionAndRotation(p+q*V(.018f,.043f,-.045f),q*Q(0,flap,6));
+                wingL.SetLocalPositionAndRotation(p+q*V(-.018f,.043f,-.045f),q*Q(0,-flap,-6));
             }
             if(flanks)flanks.SetLocalPositionAndRotation(joints[0].localPosition,joints[0].localRotation);
         }

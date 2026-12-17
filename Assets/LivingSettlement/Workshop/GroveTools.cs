@@ -69,13 +69,13 @@ namespace Ascension.Workshop
                     int ink=rank>2?0x967bf0:0x51dfbd;
                     for(int j=0;j<(rank>1?2:1);j++)
                     {
-                        float span=.392f+rank*.051f;
+                        float span=.359f+rank*.072f;
                         int n=s.low?5:13;
                         Vector3 Position(float t,float side)
                         {
                             float v=Sin(t*PI);
-                            return V(span*(j==0?1:.81f)*t,(j==0?.314f:-.131f)*t*t+.094f*t+
-                                side*v*(j==0?.085f:.063f),-.044f*t+.022f*side*Sin(t*PI));
+                            return V(span*(j==0?1:.81f)*t,(j==0?.262f:-.191f)*t*t+.094f*t+
+                                side*v*(j==0?.103f:.073f),-.044f*t+.022f*side*Sin(t*PI));
                         }
                         var tip=new Vector3[n+1];
                         for(int i=0;i<n;i++)
@@ -91,6 +91,19 @@ namespace Ascension.Workshop
                         }
                         tip[n]=Position(1,0);
                         s.Cord(.004f,Linen,tip);
+                        if(rank>=3)
+                        {
+                            var jewel=Position(.63f,0)+Z*.005f;
+                            s.Bead(jewel,V(.033f,.025f,.009f),Gold);
+                            s.Bead(jewel+Z*.008f,V(.023f,.017f,.007f),Jade);
+                            if(rank==4)
+                            {
+                                var a=Position(.78f,-1);
+                                var b=a+V(.058f,-.073f,-.031f);
+                                s.Cord(.004f,Gold,a,b,tip[n]+V(.048f,-.087f,-.05f));
+                                s.Oval(tip[n]+V(.048f,-.087f,-.05f),.016f,0xffdf68);
+                            }
+                        }
                     }
                     break;
             }

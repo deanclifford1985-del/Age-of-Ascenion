@@ -46,6 +46,40 @@ namespace Ascension.Workshop
                     yield return null;
                 }
             }
+            IEnumerator Ride(bool run,string chapter,string subtitle)
+            {
+                film.Mark(chapter,subtitle);
+                const int frames=144;
+                float cadence=run?1.55f:1.12f;
+                float distance=Motion.HoofStroke(run)/Motion.HoofPlant(run);
+                var camera=stage.Lens.transform;
+                stage.Lens.orthographicSize=1.89f;
+                camera.rotation=Q(9,run?13:20);
+                Footing.Course(true,stage.transform.position.z);
+                try
+                {
+                    foreach(var actor in stage.actors)actor.Restart();
+                    for(int j=0;j<frames;j++)
+                    {
+                        float t=j*Film.Step;
+                        float cycle=t*cadence;
+                        float x=-cycle*distance*stage.actors[0].root.localScale.x;
+                        float pan=Lerp(-.16f,.16f,j/(float)(frames-1));
+                        camera.position=stage.transform.position+V(x+pan-(run?.71f:0),.96f,0)-camera.forward*92;
+                        for(int i=0;i<stage.actors.Count;i++)
+                        {
+                            var actor=stage.actors[i];
+                            actor.root.localRotation=Q(0,270);
+                            actor.root.localPosition=V(x+(i-.5f)*(run?3.07f:2.72f),0,0);
+                            actor.Play(new Motion(run?ActionPose.Run:ActionPose.Walk,t,cycle+i*.31f),0);
+                        }
+                        yield return skinReady;
+                        film.Shoot(stage.Lens);
+                        yield return null;
+                    }
+                }
+                finally { Footing.Course(false); }
+            }
             static Motion Pose(ActionPose action,float t,float rate=1,float progress=-1,Goods goods=Goods.None)
             {
                 float f=Repeat(t*rate,1);
@@ -82,9 +116,11 @@ namespace Ascension.Workshop
             motion=Shot(129,"THE GROVE","Grove Tender     /     Sprite     /     Dryad",147,221,
                 (i,t)=>Pose(ActionPose.Idle,t));
             while(motion.MoveNext())yield return motion.Current;
-            Set(new[]{"Grove/Centaur","Grove/Elder Centaur"},new[]{2,4},10,1.23f);
-            motion=Shot(141,"GROVE CAVALRY","Centaur and Elder Centaur",117,236,
-                (i,t)=>Pose(t<2.6f?ActionPose.Walk:ActionPose.Run,t,1.22f));
+            Set(new[]{"Mounted Knight","Royal Paladin"},new[]{3,4});
+            motion=Ride(false,"CROWN CAVALRY","Mounted Knight III    /    Royal Paladin IV     ·     Walk");
+            while(motion.MoveNext())yield return motion.Current;
+            Set(new[]{"Grove/Centaur","Grove/Elder Centaur"},new[]{3,4});
+            motion=Ride(true,"GROVE CAVALRY","Centaur III    /    Elder Centaur IV     ·     Run");
             while(motion.MoveNext())yield return motion.Current;
             Set(new[]{"Grove/Treewalker","Grove/Ancient Treewalker"},new[]{3,4},6,1.16f);
             motion=Shot(144,"FLOWERING CANOPY","Treewalker III     /     Ancient Treewalker IV",137,212,

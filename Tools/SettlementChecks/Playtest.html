@@ -42,6 +42,12 @@ section{padding:32px 0 10px}
 #historic img,.group img{display:block;width:100%;height:auto;aspect-ratio:16/9}
 figcaption{font-size:14px;margin:7px 0 14px;color:var(--muted)}
 .notes{margin:8px 0 15px}
+.routes{margin-top:32px;border-top:1px solid var(--line);padding:22px 0 0}
+.routes h2{margin:6px 0}.routes select{max-width:100%;margin:10px 0}
+.routes .duo{align-items:start;margin-top:14px}
+.routes input[type="file"]{display:block;width:100%;margin:7px 0;font-size:14px}
+.routes output{display:block;color:var(--mint);margin:12px 0;overflow-wrap:anywhere}
+.routes .card{min-width:0}
 .help{font-size:14px}
 .notice{border-left:3px solid var(--gold);padding:14px 19px;background:#172836;margin:20px 0}
 .measure{color:var(--mint);font-variant-numeric:tabular-nums}
@@ -78,9 +84,9 @@ dialog img{display:block;max-height:79dvh;max-width:93vw}dialog::backdrop{backgr
 </header>
 <main>
 <section id="play">
- <div class="over">Observer &nbsp; / &nbsp; Tasks 8.10 and 9.1</div>
+ <div class="over">Observer &nbsp; / &nbsp; Tasks 8.10, 9.1 and 9.5</div>
  <h1>First time at camp</h1>
- <p>Let a new player try the Windows build in the foreground. Keep the guide and other tabs out of sight. These prompts are for the observer. Record where the player hesitates and which clues they use.</p>
+ <p>Open <b>First Play West.cmd</b> or <b>First Play East.cmd</b> in the extracted game folder. Give a new player the foreground window and keep these prompts and the guide out of sight. Note where the player hesitates and which clues they use.</p>
  <p class="notice"><b>Read this to the player</b><br>“Start a settlement. Bring in timber and food, put up a Lumber Shed and find out what lies beyond camp. Talk through your decisions.”</p>
  <div class="duo">
   <label>Test setup<textarea data-note="Test setup" placeholder="Screen size, graphics mode, mouse and keyboard, RTS experience"></textarea></label>
@@ -88,6 +94,16 @@ dialog img{display:block;max-height:79dvh;max-width:93vw}dialog::backdrop{backgr
  </div>
  <div id="observations" class="cards"></div>
  <label>After the attempt<textarea data-note="After the attempt" placeholder="What felt clear? What would they change first?"></textarea></label>
+ <div class="routes">
+  <div class="over">After the uncoached attempt</div>
+  <h2>From either bank</h2>
+  <p>Before closing the game, press <b>F8</b> for a local match record. Try the opposite start with normal fog and the same goal. Record what the player wanted to do before discussing the route the autonomous Scout took. Leave untried starts blank.</p>
+  <label>First bank played
+   <select data-note="First bank"><option>Unrecorded</option><option>West</option><option>East</option></select>
+  </label>
+  <div id="banks" class="duo"></div>
+  <p class="help">Optional records come from <b>Review Reports</b> beside the game. Saving notes includes any records you attach. Review the text before sharing. No names or contact details are needed.</p>
+ </div>
 </section>
 <section id="units" hidden>
  <div class="over">Three distances &nbsp; / &nbsp; Task 11.8</div>
@@ -111,7 +127,7 @@ dialog img{display:block;max-height:79dvh;max-width:93vw}dialog::backdrop{backgr
  <div class="bar"><p class="help" id="scoreHelp">After all 108 answers, reveal the key to score this run. Save notes at any time for a record of a partial run.</p><button id="reveal" disabled>Reveal scores</button></div>
  <div id="scores" hidden><strong id="summary"></strong><div id="scoreText"></div></div>
  <label>Reading the figures<textarea data-note="Unit recognition" placeholder="Which tools, colours or outlines helped? Which roles did you confuse?"></textarea></label>
- <p class="help notes">These stills use the third shuffle on a neutral stage. Seeing figures in isolation and choosing from a list can affect performance. The saved notes record display scale, answer coverage and prior exposure.</p>
+ <p class="help notes">These stills use the latest Crownmere review models on a neutral stage. Seeing figures in isolation and choosing from a list can affect performance. The saved notes record display scale, answer coverage and prior exposure.</p>
  <label>Prior exposure <select data-note="Prior exposure"><option>Unspecified</option><option>First look at the roster</option><option>Played the settlement</option><option>Familiar with the full gallery</option><option>Already saw this key</option></select></label>
 </section>
 <section id="land" hidden>
@@ -132,6 +148,7 @@ dialog img{display:block;max-height:79dvh;max-width:93vw}dialog::backdrop{backgr
 <script>
 "use strict"
 const images=/*IMAGES*/{}
+const revision=/*REVISION*/"local"
 const $=q=>document.querySelector(q)
 const all=q=>Array.from(document.querySelectorAll(q))
 function active(options,i){
@@ -172,6 +189,50 @@ cards("#observations",[
  ["Exploration","Can they find the Scout at maximum zoom, respond to a discovery and tell when exploration resumes?"],
  ["Foreground controls","Observe pause, zoom, camera movement and selection. After the free attempt, compare tags and shields on and off with H."]
 ],["Unobserved","Independent","Needed a hint","Could not complete","Did not try"])
+const records=new Map()
+function matchText(bank,contents){
+ const raw=contents.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").trim()
+ const lines=raw.split("\n")
+ if(lines[0]!=="AGE OF ASCENSION    /    CROWNMERE    /    "+bank+" bank" ||
+    lines[1]!=="Local match record. Attach the observer's worksheet separately." ||
+    !lines.some(line=>line.startsWith("Tick at event (10 per game second")) ||
+    !lines.some(line=>line.startsWith("Wood delivered ")) ||
+    raw.length>65536 || /[\x00-\x08\x0b-\x1f]/.test(raw)) throw new Error("Check the bank and that the file came from a First Play session.")
+ return raw
+}
+for(const bank of ["West","East"]){
+ const panel=document.createElement("article")
+ panel.className="card"
+ panel.innerHTML='<h3></h3><label>Player’s first stated priority<select><option>Unobserved</option><option>Island</option><option>North bypass</option><option>South bypass</option><option>Another site</option><option>No preference</option></select></label><label>What did they see and when?<textarea placeholder="Time, visible clue, reason, shed location or change of plan"></textarea></label><label>Optional F8 record<input type="file" accept=".txt,text/plain"></label><output aria-live="polite">No record attached</output><button hidden>Remove record</button>'
+ panel.querySelector("h3").textContent=bank+" start"
+ panel.querySelector("select").dataset.note=bank+" intention"
+ panel.querySelector("textarea").dataset.note=bank+" observation"
+ const file=panel.querySelector("input"),message=panel.querySelector("output"),remove=panel.querySelector("button")
+ function clearRecord(){
+  records.delete(bank)
+  remove.hidden=true
+  file.value=""
+  message.textContent="No record attached"
+ }
+ remove.onclick=clearRecord
+ file.onchange=async()=>{
+  const selected=file.files[0]
+  if(!selected)return
+  file.disabled=true
+  remove.disabled=true
+  try{
+   if(selected.size>65536)throw new Error("Choose a First Play report under 64 KB.")
+   const report=matchText(bank,await selected.text())
+   records.set(bank,report)
+   message.textContent=bank+" record attached. "+report.split("\n").find(line=>line.startsWith("Wood delivered "))
+   remove.hidden=false
+  }catch(error){
+   clearRecord()
+   message.textContent="No record attached. "+error.message
+  }finally{file.disabled=false;remove.disabled=false}
+ }
+ $("#banks").append(panel)
+}
 cards("#decisions",[
  ["Keep silhouette","Is the keep easy to locate at play distance? Does the roof shape still read from above?"],
  ["Scout scale","How visible is the original Scout beside trees and on the stone deck?"],
@@ -320,7 +381,7 @@ $("#reveal").onclick=()=>{
  $("#scores").scrollIntoView({block:"nearest"})
 }
 function noteText(){
- const rows=["Age of Ascension   /   Crownmere review",new Date().toISOString(),"Game 8834698 · Unity project 6b5159b · Archived M1A views f58c22d and 6ebca1b","Local observations only. Project approvals and task status are unchanged.",""]
+ const rows=["Age of Ascension   /   Crownmere review",new Date().toISOString(),"Worksheet build "+revision+" · Archived M1A views f58c22d and 6ebca1b","Local observations only. Project approvals and task status are unchanged.",""]
  for(const id of ["play","land","units"]){
   rows.push($("#"+id+" h1").textContent.toUpperCase(),"")
   for(const input of all("#"+id+" [data-note]")){
@@ -328,7 +389,7 @@ function noteText(){
   }
   rows.push("")
  }
- rows.push("Third Unity shuffle · "+count()+" of 108 answered")
+ rows.push("Play review · "+count()+" of 108 answered")
  if(revealed)rows.push(...calculate().overview,"")
  else rows.push("Answer key withheld. Results were not revealed.","")
  for(let i=0;i<answers.length;i++){
@@ -338,6 +399,7 @@ function noteText(){
   if(revealed)fields.push("shown "+c.team+" "+c.job+" "+["I","II","III","IV"][c.rank-1])
   rows.push(fields.join("    "))
  }
+ for(const [bank,report] of records)rows.push("",bank.toUpperCase()+" GAME RECORD",...report.split("\n"))
  return rows.join("\r\n")+"\r\n"
 }
 function save(){

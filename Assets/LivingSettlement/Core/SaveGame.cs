@@ -11,26 +11,36 @@ namespace Ascension.Settlers
 {
     public sealed partial class Settlement
     {
-        public string Snapshot()
+        static string WriteJson<T>(T value)
         {
 #if UNITY_5_3_OR_NEWER
-            return JsonUtility.ToJson(this);
+            return JsonUtility.ToJson(value);
 #else
-            return JsonSerializer.Serialize(this, new JsonSerializerOptions { IncludeFields = true, IgnoreReadOnlyProperties = true });
+            return JsonSerializer.Serialize(value, new JsonSerializerOptions { IncludeFields = true, IgnoreReadOnlyProperties = true });
 #endif
         }
+
+        static T ReadJson<T>(string json)
+        {
+#if UNITY_5_3_OR_NEWER
+            return JsonUtility.FromJson<T>(json);
+#else
+            return JsonSerializer.Deserialize<T>(json, new JsonSerializerOptions { IncludeFields = true });
+#endif
+        }
+
+        // Preserve the expanded V1 snapshot for reloads and exact comparisons.
+        public string Snapshot() => WriteJson(this);
 
         public static Settlement Restore(Basin world, string json)
         {
             if (string.IsNullOrWhiteSpace(json)) throw new InvalidDataException("Empty settlement file");
-#if UNITY_5_3_OR_NEWER
-            var s = JsonUtility.FromJson<Settlement>(json);
-#else
-            var s = JsonSerializer.Deserialize<Settlement>(json, new JsonSerializerOptions { IncludeFields = true });
-#endif
+            var s = ReadJson<Settlement>(json);
+            if (s?.version == DiskVersion) s = Expand(world, ReadJson<DiskSave>(json));
             if (s == null || s.version != Version || s.founded == s.wagon || s.seed != world.seed
                 || s.stores == null || s.stores.Count == 0 || s.stores[0].cell != world.StartCell(s.east))
                 throw new InvalidDataException("This save is not a matching Crownmere settlement");
+            s.MigrateRoster();
             s.Bind(world);
             s.Validate();
             return s;
@@ -44,7 +54,7 @@ namespace Ascension.Settlers
             string path = Path.GetFullPath(file);
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string temp = path + ".writing";
-            File.WriteAllText(temp, Snapshot());
+            File.WriteAllText(temp, DiskSnapshot());
             if (File.Exists(path)) File.Replace(temp, path, path + ".bak");
             else File.Move(temp, path);
         }
@@ -58,7 +68,10 @@ namespace Ascension.Settlers
                 if (!ok) throw new InvalidDataException("Inconsistent settlement " + item);
             }
 
-            Require(ticks >= 0 && people.Count == 5 && stores[0].Camp && HomeDoor == Home - 2 * map.n, "founders");
+            Require(ticks >= 0 && people.Count >= Names.Length && stores[0].Camp && HomeDoor == Home - 2 * map.n, "founders");
+            Require(rosterVersion == RosterSchema && nextPersonId > Names.Length &&
+                nextPersonId == people.Count + 1 && refugees >= 0 && refugees <= int.MaxValue-people.Count &&
+                (!wagon || people.Count == Names.Length && refugees == 0), "resident ledger");
             Require(founded != wagon && (wagon
                 ? nation == Nation.Crown && deploymentTicks >= 0 && deploymentTicks <= DeployDuration &&
                     stores.Count == 1 && !stores[0].active && !jobs.Exists(t => t.type == SiteType.Shed || t.owner != 0 || t.complete) && projects.Count == 0 &&
@@ -66,6 +79,7 @@ namespace Ascension.Settlers
                 : deploymentTicks == 0), "founding state");
             int timber = 0, berries = 0, paid = 0, held = 0, visibleCount = 0;
             var ids = new HashSet<int>();
+            var admissions = new HashSet<int>();
             foreach (byte reveal in fog)
             {
                 Require(reveal == 0 || reveal == 139 || reveal == 255, "fog");
@@ -74,9 +88,13 @@ namespace Ascension.Settlers
             Require(visibleCount == discovered, "discovery count");
             foreach (var p in people)
             {
+                Require(p?.bio != null, "missing career");
                 var b = p.bio;
-                Require(p.Id >= 1 && p.Id <= 5 && ids.Add(p.Id) && b.training.Length == 12 &&
+                Require(p.Id <= Names.Length ? p.admissionKey == 0 && !p.fromHousehold :
+                    p.admissionKey > 0 && admissions.Add(p.admissionKey), "admission key");
+                Require(p.Id >= 1 && p.Id < nextPersonId && ids.Add(p.Id) && b.training.Length == 12 &&
                     b.names.Count > 0 && b.history.Count > 0 && b.job == b.history[b.history.Count-1], "person");
+                Require((uint)b.stars <= 4 && (!b.commanding || b.stars>0), "command rank");
                 Require(b.nation==nation && ((uint)b.job<=(uint)Job.Scout || ValidCourse(b.job)),
                     "current career");
                 bool drill=p.work==Work.Drilling, muster=p.work==Work.Mustering;
@@ -119,7 +137,8 @@ namespace Ascension.Settlers
                 Require(t.id == i && fog[t.cell] != 0 && (t.owner == 0 || t.Open && Find(t.owner)?.ticket == i), "reservation");
                 if (t.type != SiteType.Shed)
                 {
-                    Require(t.remaining >= 0 && (t.remaining == 0) == t.complete &&
+                    Require((t.type == SiteType.Tree || t.type == SiteType.Berries) &&
+                        t.remaining >= 0 && (t.remaining == 0) == t.complete &&
                         (t.type == SiteType.Tree ? map.tiles[t.cell] == 1 :
                         sitesByCell.TryGetValue(t.cell, out int site) && map.sites[site].k == "Berries"), "resource");
                     continue;

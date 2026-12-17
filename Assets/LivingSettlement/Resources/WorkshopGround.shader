@@ -1,6 +1,10 @@
 Shader "Ascension/Workshop ground"
 {
-    Properties { _Contact ("Contact shadow",Float)=0 }
+    Properties
+    {
+        _Contact ("Contact shadow",Float)=0
+        _Course ("Stride study",Vector)=(0,0,0,0)
+    }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent-20" }
@@ -18,6 +22,7 @@ Shader "Ascension/Workshop ground"
             struct Output { float4 p:SV_POSITION; float2 uv:TEXCOORD0; float3 world:TEXCOORD1; };
             CBUFFER_START(UnityPerMaterial)
                 float _Contact;
+                float4 _Course;
             CBUFFER_END
             Output vert(Input v)
             {
@@ -42,6 +47,19 @@ Shader "Ascension/Workshop ground"
                 float2 uv=GetNormalizedScreenSpaceUV(i.p)*2.-1.;
                 float3 c=lerp(float3(.026,.049,.075),float3(.154,.227,.278),exp(-dot(uv,uv)*1.28));
                 c+=.012*sin(i.world.z*.57);
+                // Stationary painted markers give a world-space reference
+                // while the study camera follows a rider along the X axis.
+                if(_Course.x>.5)
+                {
+                    float z=abs(i.world.z-_Course.y);
+                    float band=abs(z-.81);
+                    float width=max(.005,fwidth(z));
+                    float rail=1.-smoothstep(.009,.009+width,band);
+                    float tick=abs(frac(i.world.x+.5)-.5);
+                    float peg=(1.-smoothstep(.011,.011+fwidth(i.world.x),tick))*
+                        (1.-smoothstep(.099,.099+width,band));
+                    c=lerp(c,float3(.74,.52,.24),max(rail*.34,peg*.65));
+                }
                 return half4(c,1);
             }
             ENDHLSL

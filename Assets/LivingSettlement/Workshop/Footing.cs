@@ -37,6 +37,10 @@ namespace Ascension.Workshop
             part.localPosition=contact?V(.014f,.009f,.014f):Vector3.down*.004f;
             return part;
         }
+        internal static void Course(bool on,float origin=0)
+        {
+            if(floor)floor.SetVector("_Course",new Vector4(on?1:0,origin,0,0));
+        }
         internal static void Clear(){Drop(floor);Drop(shadow);}
     }
 }

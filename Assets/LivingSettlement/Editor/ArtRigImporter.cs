@@ -7,7 +7,7 @@ using UnityEditor.AssetImporters;
 
 namespace Ascension.Workshop
 {
-    [ScriptedImporter(1, "aoa")]
+    [ScriptedImporter(2, "aoa")]
     public sealed class ArtRigImporter : ScriptedImporter
     {
         static Vector3 ReadPoint(BinaryReader data)
@@ -42,6 +42,8 @@ namespace Ascension.Workshop
                 rig.bind[i] = ReadPoint(data);
                 matrices[i] = Matrix4x4.Translate(-rig.bind[i]);
             }
+            bool quadruped = bones>28 && rig.joints[24]=="Hind hoof.R" && rig.joints[28]=="Hind hoof.L";
+            if (quadruped) rig.soleHeights = new Vector4[lods];
             for (int level = 0; level < lods; level++)
             {
                 int n = Count(data.ReadInt32(), 500000);
@@ -69,6 +71,7 @@ namespace Ascension.Workshop
                         || !float.IsFinite(sum) || Mathf.Abs(sum - 1) > .0001f)
                         throw new InvalidDataException("Invalid bone influence");
                 }
+                if (quadruped) rig.soleHeights[level] = GroundHooves(points,skin,rig.bind);
                 var indices = new int[count];
                 for (int i = 0; i < count; i++)
                     if ((uint)(indices[i] = data.ReadInt32()) >= n) throw new InvalidDataException("Triangle outside mesh");
@@ -89,6 +92,51 @@ namespace Ascension.Workshop
             if (file.Position != file.Length) throw new InvalidDataException("Unexpected data after character");
             ctx.AddObjectToAsset("Character", rig);
             ctx.SetMainObject(rig);
+        }
+
+        static Vector4 GroundHooves(Vector3[] points,BoneWeight[] skin,Vector3[] bind)
+        {
+            // The long tail can be very close to the rear hoof at rest. A
+            // distance-weighted rig can then drag the underside with the tail.
+            // Use the hoof's short rigid section and blend up into the pastern.
+            var lowest=Vector4.one;
+            int[] ankle={11,19,23,27};
+            for (int v=0; v<points.Length; v++)
+            {
+                var p=points[v];
+                if (p.y>.13f) continue;
+                int foot=-1;
+                float best=.09f*.09f;
+                for(int leg=0;leg<4;leg++)
+                {
+                    var pivot=bind[ankle[leg]];
+                    float x=p.x-pivot.x,z=p.z-pivot.z;
+                    float d=x*x+z*z;
+                    if (d>=best) continue;
+                    foot=leg;
+                    best=d;
+                }
+                if(foot<0)continue;
+                int anchor=ankle[foot];
+                lowest[foot]=Mathf.Min(lowest[foot],p.y);
+                var b=skin[v];
+                if (p.y<=.052f)
+                {
+                    skin[v]=new BoneWeight{boneIndex0=anchor,weight0=1};
+                    continue;
+                }
+                // Keep the knee free to bend. There is no tail articulation
+                // within a hoof, including when its outer edge touches the hair.
+                int Correct(int bone)=>bone==29||bone==30 ? anchor : bone;
+                b.boneIndex0=Correct(b.boneIndex0);
+                b.boneIndex1=Correct(b.boneIndex1);
+                b.boneIndex2=Correct(b.boneIndex2);
+                b.boneIndex3=Correct(b.boneIndex3);
+                skin[v]=b;
+            }
+            for(int i=0;i<4;i++)
+                if (lowest[i]>.04f) throw new InvalidDataException("Missing hoof contact surface");
+            return lowest;
         }
     }
 

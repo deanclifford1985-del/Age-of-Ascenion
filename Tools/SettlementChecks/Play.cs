@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using Ascension;
 using Ascension.Settlers;
 using UnityEditor;
@@ -26,6 +28,7 @@ var log=new List<string>();
 var actions=new Queue<System.Action>();
 game.Focus();
 bool background=Application.runInBackground;
+Mouse pointerTest=null;
 Application.runInBackground=true;
 int checkpoint=0;
 void Report(string record)
@@ -43,10 +46,14 @@ void Capture(string name)
     ScreenCapture.CaptureScreenshot(Path.Combine(folder,name+".png"));
     Report("VIEW  "+name+" at "+s.clock.ToString("F1")+" seconds  "+s.wood+" wood  "+s.food+" food");
 }
-void ClickUI(float x,float y,int button=0)
+Vector2 GamePoint(float x,float y)
 {
     var size=(Vector2)game.GetType().GetProperty("zoomAreaScale",flags).GetValue(game);
-    var pos=new Vector2(game.position.width*.5f,game.position.height*.5f+34.5f)+new Vector2(x-720,y-405)*(Screen.height/810f)*size.x;
+    return new Vector2(game.position.width*.5f,game.position.height*.5f+34.5f)+new Vector2(x-720,y-405)*(Screen.height/810f)*size.x;
+}
+void ClickUI(float x,float y,int button=0)
+{
+    var pos=GamePoint(x,y);
     foreach(var type in new[]{EventType.MouseDown,EventType.MouseUp})
         game.SendEvent(new Event{type=type,button=button,mousePosition=pos,clickCount=1});
 }
@@ -121,13 +128,46 @@ Rect Badge(int id)
     var body=crew[id];
     return (Rect)body.GetType().GetField("label",flags).GetValue(body);
 }
+Rect Region(string property)=>(Rect)typeof(Survey).GetProperty(property,flags).GetValue(view);
+void LabelBounds()
+{
+    var panels=new[]{"RosterPanel","InspectorPanel","ProjectsPanel","SupplyPanel","HomePanel","ChartFrame","NotesPanel"}.Select(Region).ToArray();
+    var labels=Enumerable.Range(1,5).Select(Badge).Where(r=>r.width>0).ToArray();
+    Require(labels.All(r=>r.x>0 && r.y>74 && r.xMax<1440 && r.yMax<=810 &&
+        panels.All(panel=>!panel.Overlaps(r)) && labels.Count(t=>t.Overlaps(r))==1),
+        "Visible unit labels stay clear of each other, stock, chart and controls");
+}
+void CheckCargo()
+{
+    var totals=(System.ValueTuple<int,int,int>)typeof(Survey).GetMethod("CargoTotals",flags).Invoke(view,null);
+    Require(totals.Item1==s.people.Where(p=>p.cargo==Goods.Wood).Sum(p=>p.load) &&
+        totals.Item2==s.people.Where(p=>p.cargo==Goods.Food).Sum(p=>p.load) &&
+        totals.Item3==s.people.Count(p=>p.load>0) && s.wood+s.spentWood+s.heldWood==s.woodDelivered && s.food==s.foodDelivered,
+        "Carried wood and food stay out of free and reserved stock");
+}
 Next(()=>{
     var pins=Enumerable.Range(1,5).Select(Badge).ToArray();
     Require(pins.All(r=>r.width==24&&r.height==24)&&pins.All(r=>pins.Count(t=>t.Overlaps(r))==1),
         "Five independent inspection targets at maximum strategic zoom");
+    LabelBounds();
     Capture("01b-Map");
 });
 Next(()=>{
+    var focus=Badge(3).center;
+    pointerTest=InputSystem.AddDevice<Mouse>("Shield hover");
+    pointerTest.MakeCurrent();
+    InputSystem.QueueStateEvent(pointerTest,new MouseState{
+        position=new Vector2(focus.x,810-focus.y)*(Screen.height/810f)});
+});
+Next(()=>{
+    int hover=(int)typeof(Survey).GetField("hoveredWorker",flags).GetValue(view);
+    Require(hover==3 && living.SelectedId==5 && s.Snapshot()==locked,
+        "Hover identifies the Gatherer without changing the Scout selection or game state");
+    Capture("01c-Pin");
+});
+Next(()=>{
+    InputSystem.RemoveDevice(pointerTest);
+    pointerTest=null;
     var focus=Badge(3).center;
     ClickUI(focus.x,focus.y);
 });
@@ -179,6 +219,8 @@ Next(()=>{
 });
 Next(()=>{
     Require(s.jobs[siteId].owner==4 && !s.jobs[siteId].complete && s.heldWood==24,"Builder claimed a funded blueprint while others worked");
+    LabelBounds();
+    CheckCargo();
     Capture("02-Construction");
 });
 
@@ -198,6 +240,7 @@ Next(()=>Role(Job.Idle));
 Next(()=>{
     var p=s.Find(carrier);
     Require(p.Role==Job.Idle && p.load==assigned,"Reassignment preserves in-flight cargo");
+    CheckCargo();
     AdvanceTo(()=>p.work==Work.Idle);
     Require(p.trips==prior+1 && p.load==0 && p.lastPaid==p.batch,"Reassigned worker delivered the stack once");
     ClickUI(1269,40);
@@ -214,10 +257,17 @@ Next(()=>{
 Next(()=>{
     Require(s.completedProjects==1 && s.people.All(p=>p.bio.xp>0) && s.food>0 && s.woodDelivered==s.wood+24 &&
         s.Find(1).destination==s.stores[1].door,"Five autonomous jobs, real stock, finished shed and loaded delivery to its door");
+    LabelBounds();
+    CheckCargo();
     Capture("03-Delivery");
 });
 Next(()=>ClickUI(1367,113));
-Next(()=>Capture("04-Career"));
+Next(()=>{
+    var middle=Region("MiddlePanel");
+    Require(Enumerable.Range(1,5).Select(Badge).All(r=>r.width==0||!r.Overlaps(middle)),
+        "Career panel has no overlapping inspection targets");
+    Capture("04-Career");
+});
 Next(()=>ClickUI(1367,113));
 Next(()=>{
     AdvanceTo(()=>s.choices.Count>0,6000,false);
@@ -274,6 +324,7 @@ void Finish(string message)
     Application.onBeforeRender-=step;
     EditorApplication.update-=pump;
     if(living) slot.SetValue(living,null);
+    if(pointerTest!=null && pointerTest.added)InputSystem.RemoveDevice(pointerTest);
     Application.runInBackground=background;
     Report(message);
 }

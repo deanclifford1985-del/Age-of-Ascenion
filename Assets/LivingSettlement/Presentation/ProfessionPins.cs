@@ -22,13 +22,8 @@ namespace Ascension
             {
                 var target=point+direction*(27+ring*24);
                 var r=new Rect(Round(target.x)-PinWidth/2,Round(target.y)-PinWidth/2,PinWidth,PinWidth);
-                if(r.y<75||r.yMax>High-2||r.x<2||r.xMax>Wide-2||r.Overlaps(RosterPanel)
-                    ||r.Overlaps(InspectorPanel)||r.Overlaps(ProjectsPanel)||r.Overlaps(NotesPanel)
-                    ||r.Overlaps(HomePanel)||r.Overlaps(Chart)||sheet!=Sheet.Closed&&r.Overlaps(MiddlePanel))continue;
                 var padding=new Rect(r.x-1,r.y-1,r.width+2,r.height+2);
-                bool ok=true;
-                foreach(var other in occupied)if(other.Overlaps(padding)){ok=false;break;}
-                if(!ok)continue;
+                if(!ClearForLabel(padding)) continue;
                 occupied.Add(r);
                 if(Event.current.type==EventType.Repaint)
                 {
@@ -43,6 +38,28 @@ namespace Ascension
                 return r;
             }
             return Rect.zero;
+        }
+
+        // The hint has no input handler. If no adjacent space is free, the
+        // roster row still lights up without covering a second selectable pin.
+        void PinCard(Person p,Rect badge)
+        {
+            const float width=238, height=62;
+            for(int ring=0;ring<3;ring++)
+            for(int side=0;side<8;side++)
+            {
+                float gap=7+ring*24;
+                float x=side<4 ? ((side&1)==0?badge.xMax+gap:badge.x-width-gap) :
+                    side<6 ? badge.center.x-width*.5f : badge.center.x-26;
+                float y=side<2 ? badge.center.y-height*.5f : side<4 ? badge.y :
+                    (side&1)==0 ? badge.y-height-gap : badge.yMax+gap;
+                var r=new Rect(x,y,width,height);
+                if(!ClearForLabel(r))continue;
+                Frame(r,Rule);
+                TextAt(x+12,y+6,width-20,p.Name+"   /   "+residents[p.Id].role,15,Gold,true);
+                TextAt(x+12,y+30,width-20,Compact(p),13,IsBlocked(p)?Alert:Cream);
+                return;
+            }
         }
     }
 }
@@ -107,9 +124,9 @@ namespace Ascension.Settlers
                     if(a*a+(y-.5f)*(y-.5f)<8.3f)return y>1.5f?ivory:0xff8294;
                     if(x*x+(y+4.4f)*(y+4.4f)<8.4f)return y>-3.5f?ivory:0xff505d;
                     break;
-                case 3: // Square builder's mallet
-                    if(Abs(u-3.9f)<2.5f&&Abs(v)<6.2f)return Abs(v)>4.9f?gold:ivory;
-                    if(u>-7.7f&&u<2&&Abs(v)<1.4f)return gold;
+                case 3: // Upright, flat-headed mallet, distinct from the angled axe.
+                    if(Abs(y-4.2f)<2.7f&&Abs(x)<6.9f)return Abs(x)>5.1f?gold:ivory;
+                    if(y>-7.7f&&y<2&&Abs(x)<1.55f)return gold;
                     break;
                 case 4: // Compass
                     if(r>28&&r<43)return gold;

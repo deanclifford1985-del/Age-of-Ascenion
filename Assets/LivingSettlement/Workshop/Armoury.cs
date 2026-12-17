@@ -192,16 +192,17 @@ namespace Ascension.Workshop
             for(int j=0;j<n;j++)
             {
                 float t=j/(float)n;
-                Vector3 center=V(0,.085f-.169f*t,.056f+t*.088f);
-                float width=.079f-.021f*t;
-                var q=Q(-44,0);
+                Vector3 center=V(0,.046f-.147f*t,.081f+t*.062f);
+                float width=.066f-.023f*t;
+                var q=Q(-24,0);
                 for(int d=-1;d<=1;d+=2)
                 {
                     int start=s.Count;
-                    Vector3 v=V(d*width,0,-.041f);
-                    s.Flat(O,-Y*.062f,v-Y*.047f,v,j%2==1?Ice:tone);
+                    Vector3 v=V(d*width,0,-.029f);
+                    float length=.179f/n;
+                    s.Flat(O,-Y*length,v-Y*(length*.88f),v,j%2==1?Ice:tone);
                     if(d<0)s.Reverse(start);
-                    s.Cord(.005f,Gold,-Y*.062f,v-Y*.047f);
+                    s.Cord(.004f,Gold,-Y*length,v-Y*(length*.88f));
                     s.Transform(start,center,q);
                 }
             }
@@ -209,8 +210,8 @@ namespace Ascension.Workshop
             s.Oval(V(0,.007f,.123f),.014f,0x2a78c2);
             if(c.rank==4)for(int d=-1;d<=1;d+=2)for(int j=0;j<4;j++)
             {
-                var p=V(d*.063f,.068f-j*.016f,.04f);
-                s.Leaflet(p,p+V(d*.092f,.086f-j*.013f,-.042f),Y,.016f,j%2==1?Gilt:Gold);
+                var p=V(d*.049f,.049f-j*.016f,.057f);
+                s.Leaflet(p,p+V(d*.082f,.074f-j*.013f,-.067f),Y,.016f,j%2==1?Gilt:Gold);
             }
         }
 
@@ -420,7 +421,7 @@ namespace Ascension.Workshop
             {
                 var q=Quaternion.Inverse(root.rotation)*joints[32].rotation;
                 var p=root.InverseTransformPoint(joints[32].position);
-                faceplate.SetLocalPositionAndRotation(p+q*V(-.002f,-.008f,-.022f),q);
+                faceplate.SetLocalPositionAndRotation(p+q*V(0,-.014f,outfit.role=="Royal Paladin"?.046f:.039f),q);
             }
         }
     }
