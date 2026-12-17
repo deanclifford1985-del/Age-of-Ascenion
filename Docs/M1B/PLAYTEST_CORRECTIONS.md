@@ -56,6 +56,25 @@ On success, charge food once. Each arrival gets a unique persistent person ID, n
 
 Future discovered military groups use a separate gold Hire transaction. Do not charge gold for rescued civilians or confuse hiring an outsider with training an existing resident. No need to spawn military encounters yet.
 
+## 4A. Camp upgrades and paid settlers • tasks 10.3, 10.4 and 10.6
+
+Owner direction: let the player recruit settlers at the founded camp for a substantial Gold AND Food cost. Unlock in-place upgrades through settlement progress. An assigned Builder must physically complete each upgrade. Later upgrades reduce both recruitment costs. Implement the camp-to-Keep loop first in normal gameplay. Keep later tiers data-driven. These rules supersede the older food-only outside recruitment forecast. Found families still cost food only. Hiring discovered military units remains a separate gold transaction.
+
+**Proposed playtest settings.** Separate settlement level from individual career levels and building tier. Begin at settlement level 1. First completed Cottage reaches 2. Reach 3 with the Cottage milestone and two distinct completed non-housing building types, e.g. Lumber Shed and Granary. Count each type once per settlement, not each construction or rebuild. Show exact remaining milestones. Preserve earned milestones. Reconstruct known completed types on legacy saves without awarding duplicates.
+
+| Building tier | Price per new settler | Queue time |
+|---|---|---|
+| B02 Encampment / Sacred Clearing | 40 Gold + 40 Food | 60 s |
+| B03 Keep / Heartwood Sanctuary | 32 Gold + 32 Food | 60 s |
+| B04 Royal Castle / Ancient World Tree | 26 Gold + 26 Food | 60 s |
+| B05 Imperial Citadel / Eternal Tree of Life | 20 Gold + 20 Food | 60 s |
+
+- Starting camp can recruit before level 3 if funded and housed. Five founders fill five beds. Show Build a Cottage when full. Keep normal non-military sources of gold available without requiring a sixth worker, expensive upgrade or lucky discovery. Prove a founder can switch to Miner, mine and deposit gold without a recruitment dependency.
+- At level 3 offer Upgrade to Keep for a trial 360 wood and 100 seconds of base Builder labor, consistent with the earlier opening model. Show the price reduction before the player commits. Reserve materials once, allow an autonomous Builder to claim the job, apply Building skill to labor, and pause without losing work when no Builder is working there. No completion by timer alone. Preserve storage, access routes, site identity, deliveries and existing recruitment during construction. Validate any expanded footprint before charging. On completion change the visual and tier once. Later-tier unlocks and construction costs remain open.
+- Selecting camp opens Recruit Settler and Upgrade. Show candidate potential, current and upgraded cost, spendable balances, projected demand, remaining beds and progress. One confirmed recruitment at a time per settlement. No automatic purchases. Reserve Gold, Food and one bed atomically against an admission ID. Use POPULATION.md coverage checks for paid recruitment. Trial reserve = one minute of demand at 3 food per resident per minute. With five residents and free housing, the first recruit needs 40 available Gold and 58 available Food. Only 40 food is charged. The rest is a buffer, not a second fee.
+- At arrival recheck the reserve, housing, shortage and safe access. Show a blocked reason and resume when resolved. Settle once, spawn one named, controllable idle person and update population and roster together. Keep the quoted price for active orders. Discounts apply only to orders placed after upgrade completion. Cancellation releases outstanding reservations exactly once. Save queued candidates, progress, prices, milestones and transaction IDs. No duplicate arrivals or free rerolls.
+- Test full housing, insufficient Gold, inadequate reserve, simultaneous refugee intake, blocked entrance, lost housing, Builder reassignment, cancel/reload, recruitment spanning an upgrade and continued hauling. Repeat ten-minute openings on both banks without windfalls. Record first paid arrival, Keep timing, Gold per miner-minute, food shortages and workforce sacrificed to mining. Do not reuse old population forecasts as expected results.
+
 ## 5. Training and the selected-unit HUD
 
 Reuse 12.2 training, without requiring -training in normal play. Show locked facilities and their unlock conditions. Require the appropriate completed building for each course. Walk autonomously to an available drill position. Preserve ID, existing cargo delivery, civilian XP and history through training, cancellation, destroyed facilities, return to work and reload. Avoid an instant military job bypass.
