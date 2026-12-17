@@ -22,7 +22,7 @@ namespace Ascension.Workshop
             float look=Sin(t*1.3f);
             bool run=Action==ActionPose.Run;
             grip=offGrip=Quaternion.identity;
-            if(Centaur)
+            if(Centaur||Mounted)
             {
                 pos[0]=bind[0]+V(.005f*stride,.005f*breath-.019f+beatWeight*(Abs(walk)*.024f-.016f),0);
                 rot[0]=Q(walk*2.2f,0,stride*1.2f);
@@ -33,6 +33,12 @@ namespace Ascension.Workshop
                 StartJoint(29,Q(-9+breath*8,12*Sin(t*2.89f),0));
                 StartJoint(30,Q(7*Sin(t*3.21f),12*Sin(t*2.89f-1),0));
                 StartJoint(31,Q(-3*breath+walk*8,4*look));
+                if(Mounted)
+                {
+                    StartJoint(32,Q(2.3f*breath-3.5f*walk,2*look));
+                    StartJoint(33,Q(-5*breath+8*beatWeight,3*look));
+                    StartJoint(34,Q(stride*3));StartJoint(35,Q(-stride*3));
+                }
                 void Hoof(int i,float phase,bool front)
                 {
                     StartJoint(i,Quaternion.identity);
@@ -49,6 +55,18 @@ namespace Ascension.Workshop
                 Hoof(17,run?.17f:.5f,true);
                 Hoof(21,run?.55f:.68f,false);
                 Hoof(25,run?.71f:.18f,false);
+                if(Mounted)
+                {
+                    for(int j=5;j<=13;j+=8)
+                    {
+                        StartJoint(j,Q(1.5f*breath+walk*2,1.5f*look));
+                        StartJoint(j+1,Q(walk*3-breath));
+                        StartJoint(j+2,Q(breath*1.3f));
+                        StartJoint(j+3,Q(32,0,j==5?-42:42));
+                    }
+                    grip=outfit.role=="Mounted Knight"?Q(36+walk*4,0,-4):Q(29+4*breath,0,-5);
+                    return;
+                }
                 Reach(5,1,V(.204f,.55f+.026f*walk,.51f),1,.1f);
                 Reach(13,-1,V(-.125f,.526f,.348f),.58f,.73f);
                 grip=Q(63-8*breath-(run?-12:0),9,-8);
@@ -72,6 +90,7 @@ namespace Ascension.Workshop
                 }
                 return;
             }
+            if(outfit.role=="Bark Guardian")offGrip=Q(-4,-19,7);
             // Weight of the canopy lags the chest. The fingers curl independently
             // as each foot takes the load, while the beard follows the neck.
             pos[0]=bind[0]+V(walk*.019f,breath*.004f-.013f+beatWeight*(Abs(walk)*.027f-.033f),0);

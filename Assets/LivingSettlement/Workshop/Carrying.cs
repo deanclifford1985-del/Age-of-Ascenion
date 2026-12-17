@@ -33,6 +33,7 @@ namespace Ascension.Workshop
             for(int sign=-1;sign<=1;sign+=2)
             {
                 var center=X*.129f*sign;
+                s.Cord(.012f,Hide,V(.12f*sign,-.052f,.04f),V(.109f*sign,.008f,.148f),V(.087f*sign,.10f,.194f),V(.11f*sign,.079f,.069f));
                 var knots=new Vector3[13];
                 for(int i=0;i<=12;i++)
                 {
@@ -76,6 +77,7 @@ namespace Ascension.Workshop
             {
                 float x=.068f*i;
                 s.Cord(.009f,Hide,V(x,.043f,.018f),V(x,.141f,.132f),V(x,.237f,.119f),V(x,.193f,.085f));
+                s.Cord(.012f,Bark,V(x,.107f,.071f),V(x,.13f,.135f),V(x,.188f,.168f),V(x,.24f,.141f),V(x,.214f,.053f));
             }
             if(rank>1)Crest(s,V(0,.115f,-.102f),Q(0,180,-2),.061f,grove);
         }

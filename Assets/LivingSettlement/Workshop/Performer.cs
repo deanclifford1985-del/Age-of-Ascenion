@@ -168,7 +168,7 @@ namespace Ascension.Workshop
             if(m.time<last||m.time-last>=.23f||(m.time==last&&Action!=m.action))transition=-1;
             Action=m.action;
             float t=m.time;
-            if(Tree||Centaur||Sprite)
+            if(Tree||Centaur||Sprite||Mounted)
             {
                 GrovePose(m);
                 Finish(m,0,0,0,0);
@@ -265,6 +265,7 @@ namespace Ascension.Workshop
                 b=V(-.178f,.578f,.219f);offGrip=Q(11,9,34);
                 a=V(.197f,.541f,.171f);grip=Q(84,-31,-11);
             }
+            ArmPose(ref a,ref b,wave,t);
             Reach(5,1,a,scan&&outfit.rank==1?0:rightTool||twig||cargo!=Goods.None||scan?.96f:.24f,effort);
             Reach(13,-1,b,leftTool||chop||cargo!=Goods.None?.96f:.25f,effort);
             if(scan&&outfit.rank==1)

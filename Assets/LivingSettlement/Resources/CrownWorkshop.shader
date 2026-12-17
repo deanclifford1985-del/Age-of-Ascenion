@@ -55,7 +55,9 @@ Shader "Ascension/Workshop"
                 UNITY_SETUP_INSTANCE_ID(v);
                 Out o;
                 float3 vpos=TransformWorldToView(TransformObjectToWorld(v.pos.xyz));
-                vpos.z+=_DepthLift;
+                // Preserve contact and occlusion at the inspection zoom. At tactical
+                // distance keep the historical canopy clearance for the small units.
+                vpos.z+=_DepthLift*lerp(.009,1,smoothstep(7.,31.,unity_OrthoParams.y));
                 o.pos=mul(UNITY_MATRIX_P,float4(vpos,1));
                 o.n=TransformObjectToWorldNormal(v.n);
                 o.t=float4(TransformObjectToWorldDir(v.t.xyz,false),v.t.w*GetOddNegativeScale());

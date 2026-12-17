@@ -4,7 +4,7 @@
 
 **Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
-- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Production tracker](UNIT_ASSET_STATUS.md) records remaining roles.
+- **Phase 11** · Approved under [1.8](#task-1-8). The five professions now work in Crownmere. [First wave](Review/Production/FirstWave/README.md) includes 48 rank variants, the camp and progressive shed. [Infantry, command and cavalry](Review/Production/Command/README.md) bring the gallery to 100 variations. The [production tracker](UNIT_ASSET_STATUS.md) records evidence and open work for each rank.
 - **Measured** · [Lumber and Scout results](Review/Production/Balance/README.md) cover eight sites and both banks. The price and progression rates remain unchanged.
 - **Review** · [1.6](#task-1-6) still needs the owner’s environment decision. [9.1](#task-9-1) needs independent player feedback.
 

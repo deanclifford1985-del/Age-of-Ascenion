@@ -27,14 +27,12 @@ living.ResetSettlement();
 living.SetRate(0);
 var s=living.Game;
 var actions=new Queue<System.Action>();
-var render=typeof(Survey).GetMethod("RenderSettlement",flags);
 void Note(string info)=>File.AppendAllText(Path.Combine(folder,"Results.txt"),info+"\n");
 void Set(string key,object value)=>typeof(Survey).GetField(key,flags).SetValue(view,value);
 void Move(Vector3 pos,float size,float heading)
 {
     Set("follow",false); Set("hidePanels",true); Set("hideTags",true); Set("focus",pos); Set("yaw",heading);
     camera.orthographicSize=size;
-    render.Invoke(view,null);
 }
 void Photo(string name,System.Func<Vector3> point,float size,float heading)
 {
@@ -63,7 +61,6 @@ void Until(System.Func<bool> done)
         }
     }
     if(!done())throw new System.Exception("Unreached target at "+s.clock);
-    render.Invoke(view,null);
 }
 void Role(int id,Job role) {living.Select(id);Check(living.Assign(role),s.Find(id).Name+" to "+role);}
 var home=s.Map.Pos(s.Home);
@@ -83,8 +80,8 @@ actions.Enqueue(()=>
     Until(()=>s.Find(2).work==Work.Harvesting&&s.Find(3).work==Work.Harvesting);
 });
 Photo("02-Survey",()=>site,2.5f,-24);
-Photo("03-Felling",()=>Foot(2)+Vector3.forward*-.32f,1.83f,78);
-Photo("04-Picking",()=>Foot(3)+Vector3.forward*-.28f,1.83f,68);
+Photo("03-Felling",()=>Foot(2)+Vector3.forward*-.32f,1.94f,264);
+Photo("04-Picking",()=>Foot(3)+Vector3.forward*-.28f,1.83f,302);
 Photo("05-Scout",()=>Foot(5),2.2f,138);
 actions.Enqueue(()=>
 {
@@ -109,7 +106,6 @@ actions.Enqueue(()=>
 {
     Check(ticket.complete&&s.spentWood==24&&s.stores[1].active,"Real finished shed");
     Check(s.CancelProject(ticket.id)&&!s.stores[1].active,"Cancel delivered store");
-    render.Invoke(view,null);
 });
 actions.Enqueue(()=>
 {
@@ -123,7 +119,6 @@ actions.Enqueue(()=>
     Check(restored.jobs[p.id].progress==p.progress&&restored.heldWood==24,"Snapshot preserves frame progress");
     int wood=s.wood;
     Check(s.CancelProject(p.id)&&s.wood==wood+24&&s.heldWood==0,"Cancelled partial frame refunds only reserved wood");
-    render.Invoke(view,null);
 });
 actions.Enqueue(()=>
 {
@@ -132,11 +127,9 @@ actions.Enqueue(()=>
 });
 int prior=-1,frame=-1;
 var deadline=EditorApplication.timeSinceStartup+140;
-UnityEngine.Events.UnityAction step=null;
 EditorApplication.CallbackFunction pump=null;
 void Finish(string result)
 {
-    Application.onBeforeRender-=step;
     EditorApplication.update-=pump;
     Application.runInBackground=background;
     Note(result);
@@ -145,10 +138,8 @@ pump=()=>
 {
     if(!EditorApplication.isPlaying||!living||EditorApplication.timeSinceStartup>deadline)
     {Finish("FAIL Capture ended or timed out");return;}
+    // Do not swap an LOD from onBeforeRender after skinning has already run.
     EditorApplication.QueuePlayerLoopUpdate();
-};
-step=()=>
-{
     if(prior==Time.frameCount)return;
     prior=Time.frameCount;
     if(++frame%5!=0)return;
@@ -160,5 +151,4 @@ step=()=>
     catch(System.Exception e) { Finish("FAIL "+e); }
 };
 EditorApplication.update+=pump;
-Application.onBeforeRender+=step;
 return folder;

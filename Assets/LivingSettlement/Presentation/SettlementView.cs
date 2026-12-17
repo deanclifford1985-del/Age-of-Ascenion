@@ -87,17 +87,6 @@ namespace Ascension
                 groups[slot.kind][slot.slot/512].matrices[slot.slot%512] = felled
                     ? Matrix4x4.Translate(Vector3.down * 1000) : slot.original;
             }
-            void Existing(string kind, int id)
-            {
-                int x = Village.X(id), z = Village.Z(id);
-                draw.anchor = new Vector2(x,z);
-                BuildSite(new Landmark { k = kind, x = x, z = z });
-            }
-            foreach (var landmark in w.sites)
-                if (landmark.k == "Berries" && Village.Node(w.Site(landmark))?.complete != true)
-                    Existing("Berries", w.Site(landmark));
-            draw.anchor = new Vector2(-1,-1);
-            draw.Apply(campBatch);
             appliedTerrain = Village.visualRevision;
         }
 
@@ -147,6 +136,7 @@ namespace Ascension
                 cam.transform.rotation = Quaternion.Euler(Mathf.Lerp(45,23,close),yaw,0);
                 cam.transform.position = focus+Vector3.up*(.76f*close)-cam.transform.forward*195;
             }
+            NearWoodland(changed);
         }
 
         void FocusHome()

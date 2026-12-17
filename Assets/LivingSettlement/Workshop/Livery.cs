@@ -17,7 +17,7 @@ namespace Ascension.Workshop
             float width=c.female?.092f:.113f;
             float depth=c.female?.127f:.119f;
             // Open-front embroidered vest and the high collar.
-            if(!scout && c.role is not ("Ancient Treewalker" or "Archmage"))
+            if(!scout && c.role is not ("Ancient Treewalker" or "Archmage" or "Druid"))
             {
                 int tone=rank==3&&c.role=="Settler"?Linen:cloth;
                 Vector3 Front(float t,float v)=>V(t*width*(1-.24f*v),
@@ -213,10 +213,19 @@ namespace Ascension.Workshop
             if(outfit.rank<2||AncientIV)return;
             if(Sprite){if(outfit.rank==4)circlet=Add(Part.Circlet);return;}
             tunic=Add(Part.Mantle);
+            if(Mounted)
+            {
+                tunic.localScale=Vector3.one*.73f;
+                if(outfit.role=="Mounted Knight")circlet=Add(Part.Plume);
+                else if(outfit.rank==4)circlet=Add(Part.Circlet);
+                if(circlet)circlet.localScale=Vector3.one*.63f;
+                return;
+            }
             if(!Centaur)apron=Add(Part.Tabard);
             if(Tree){tunic.localScale=Vector3.one*1.16f;apron.localScale=Vector3.one*1.13f;}
             if(Centaur)tunic.localScale=Vector3.one*.93f;
-            if(outfit.rank==4&&!Tree&&!Centaur)circlet=Add(Part.Circlet);
+            if((outfit.rank==4||outfit.role=="Royal Guard"||outfit.role=="Field General")&&!Tree&&!Centaur&&outfit.role!="Cleric")
+                circlet=Add(Part.Circlet);
             if(Detail==2)return;
             if(outfit.rank>=3||Tree)
             {
@@ -238,9 +247,9 @@ namespace Ascension.Workshop
                 Vector3 a=root.InverseTransformPoint(joints[start].position),b=root.InverseTransformPoint(joints[end].position);
                 part.SetLocalPositionAndRotation(Vector3.Lerp(a,b,slide),Quaternion.FromToRotation(Y,b-a));
             }
-            if(tunic)OnJoint(tunic,2,Tree?V(0,.016f,-.014f):O);
+            if(tunic)OnJoint(tunic,2,Mounted?V(0,.024f,0):Tree?V(0,.016f,-.014f):O);
             if(apron)OnJoint(apron,0,Y*.028f,.73f);
-            if(circlet)OnJoint(circlet,4,outfit.female?Y*.004f:outfit.role=="Ranger"?Y*.022f:O);
+            if(circlet)OnJoint(circlet,4,Mounted?Y*.018f:outfit.female?Y*.004f:outfit.role=="Ranger"?Y*.022f:O);
             if(bracerR){ Along(bracerR,7,6,.09f); Along(bracerL,15,14,.09f); }
             if(bootR){ Along(bootR,11,10,.07f); Along(bootL,19,18,.07f); }
         }

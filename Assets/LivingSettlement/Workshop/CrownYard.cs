@@ -36,7 +36,7 @@ namespace Ascension.Workshop
             int tier=distance<10?0:distance<27?1:2;
             if(current==stage&&detail==tier)return;
             current=stage;detail=tier;
-            shading.localScale=V(2.26f,1,2.06f)*(stage==0?.55f:1);
+            shading.localScale=V(2.91f,1,2.84f)*(stage==0?.55f:1);
             if(stage==Finished)
             {
                 string id=camp?"Crown-Camp":"Crown-Shed";

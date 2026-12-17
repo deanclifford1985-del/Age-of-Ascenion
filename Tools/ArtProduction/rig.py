@@ -62,7 +62,7 @@ def human(v,name):
     # Keep long skirts on the pelvis with a soft response to both thighs.
     name=name.removeprefix('Grove-')
     dress=name.split('-')[0] in ['Gatherer','Nymph','Cleric','GroveTender','Dryad','Archmage','Druid','GroveWarden']
-    female=dress or name.startswith(('SettlerF','RangerF','Elf','WoodElf','Sprite'))
+    female=(dress and not name.startswith(('Archmage','Druid','GroveWarden'))) or name.startswith(('SettlerF','RangerF','Elf','WoodElf','Sprite'))
     x,y,z=v.T
     def mid(t):
         return (np.percentile(t,10)+np.percentile(t,90))/2
@@ -79,7 +79,8 @@ def human(v,name):
     ht=.855 if female else .816
     sprite=name.startswith('Sprite')
     if sprite:hip,shoulder,ht=.475,.684,.743
-    if name.startswith(('Dryad','GroveTender')):hip,shoulder,ht=.519,.755,.823
+    if name.startswith(('Dryad','GroveTender','WoodElfWarrior')):hip,shoulder,ht=.519,.755,.823
+    if name.startswith(('Archmage','Druid')):hip,shoulder,ht=.525,.755,.823
     f.add("Pelvis",(0,hip,axis(hip,.09)),-1)
     f.add("Spine",(0,hip+.068,axis(hip+.068,.08)),0)
     f.add("Chest",(0,shoulder-.08,axis(shoulder-.08,.078)),1)
@@ -87,8 +88,8 @@ def human(v,name):
     f.add("Head",(0,ht,axis(ht+.026,.065)),3)
     for s,side in [(1,'R'),(-1,'L')]:
         so=Vector(((.089 if female else .111)*s,shoulder,axis(shoulder,.11)))
-        elbow=limb(s,.587 if sprite else .638 if name.startswith(('Dryad','GroveTender')) else .655 if female else .625,.120 if female else .151)
-        wrist=limb(s,.523 if sprite else .557 if name.startswith(('Dryad','GroveTender')) else .572 if female else .527,.19 if female else .23)
+        elbow=limb(s,.587 if sprite else .638 if name.startswith(('Dryad','GroveTender','WoodElfWarrior')) else .655 if female else .625,.120 if female else .151)
+        wrist=limb(s,.523 if sprite else .557 if name.startswith(('Dryad','GroveTender','WoodElfWarrior')) else .572 if female else .527,.19 if female else .23)
         fingers=limb(s,.49 if sprite else .505 if female else .455,.195 if female else .245)
         ankle=limb(s,.082,.021)
         knee=limb(s,.242,.025)
@@ -125,7 +126,9 @@ def human_weights(ob,f,dress,skirt=False):
             forewidth*.65,.105 if minor else .123,.095 if minor else .115,.105 if minor else .121,.15]
     border=np.interp(y,cuts,widths)
     blur=np.interp(y,[.56,.667,arm],[.009,.014,.043])
-    hands=S(border-blur,border+blur,ax)*(1-S(arm+.01,arm+.08,y))*S(.426 if dress else .341,.455 if dress else .387,y)
+    short_hands=dress and arm>=.765
+    cuff=S(.426 if short_hands else .314,.455 if short_hands else .353,y)
+    hands=S(border-blur,border+blur,ax)*(1-S(arm+.01,arm+.08,y))*cuff
     legs=(1-hands)*(1-S(hip-.114 if dress else hip-.12,hip+.009,y))
     trunk=1-hands-legs
     t1=S(hip+.022,hip+.127,y);t2=S(arm-.12,arm-.012,y)
@@ -398,19 +401,106 @@ def centaur(ob,name):
     w[:,29]=tail*S(.293,.475,y);w[:,30]=tail-w[:,29];w[:,31]=mane
     return f,smooth(ob,w)
 
+def mounted(ob,name):
+    # A horse with an independent rider in the saddle. The rider's upper
+    # body follows the seat, while the horse neck and reins follow the barrel.
+    v=points(ob);x,y,z=v.T;ax=abs(x)
+    paladin='Paladin' in name
+    f=Frame()
+    f.add('Barrel',(0,.467,0),-1)
+    f.add('Seat',(0,.59,-.044),0)
+    f.add('Chest',(0,.761,-.064),1)
+    f.add('Neck',(0,.834,-.069),2)
+    f.add('Head',(0,.883,-.057),3)
+    def landmark(h,d,front):
+        pick=(abs(y-h)<.017)&(x*d>.018)
+        pick&=((z>.105) if front else ((z<-.052)&(z>-.38)))
+        selected=v[pick]
+        if len(selected)<4:raise ValueError('Check mounted leg at '+str(h))
+        m=(np.percentile(selected,9,axis=0)+np.percentile(selected,91,axis=0))*.5
+        return (m[0],h,m[2])
+    for d,side in [(1,'R'),(-1,'L')]:
+        a=f.add('UpperArm.'+side,(d*.087,.808,-.065),2)
+        if d>0:
+            f.add('Forearm.R',(.108,.745,.07),a)
+            f.add('Hand.R',(.085,.799 if paladin else .774,.162),a+1)
+            f.add('Fingers.R',(.079,.836 if paladin else .792,.209),a+2)
+        else:
+            f.add('Forearm.L',(-.125,.69,-.09),a)
+            f.add('Hand.L',(-.092,.657,.061),a+1)
+            f.add('Fingers.L',(-.083,.67,.11),a+2)
+        f.add('Shoulder.'+side,(d*.077,.403,.222),0)
+        f.add('Knee.'+side,landmark(.188,d,True),a+4)
+        f.add('Fetlock.'+side,landmark(.066,d,True),a+5)
+        f.add('Hoof.'+side,landmark(.022,d,True),a+6)
+    for d,side in [(1,'R'),(-1,'L')]:
+        a=f.add('Haunch.'+side,(d*.079,.393,-.193),0)
+        f.add('Hock.'+side,landmark(.19,d,False),a)
+        f.add('Pastern.'+side,landmark(.065,d,False),a+1)
+        f.add('Hind hoof.'+side,landmark(.022,d,False),a+2)
+    f.add('Tail',(0,.511,-.313),0)
+    f.add('Switch',(-.046,.378,-.413),29)
+    f.add('Crest',(0,.493,.177),0)
+    f.add('Muzzle',(0,.72,.345),31)
+    f.add('Mantle',(0,.785,-.144),2)
+    for d,side in [(1,'R'),(-1,'L')]:
+        f.add('Stirrup.'+side,(d*.147,.468,.037),1)
+    w=np.zeros((len(x),len(f.names)))
+    mantle=(S(-.124,-.233,z)*S(.467,.61,y)) if paladin else 0
+    tail=S(-.30,-.38,z)*(1-mantle)
+    barrel=1-tail-mantle
+    legs=barrel*(1-S(.244,.359,y))
+    rest=barrel-legs
+    # Free hand sits just behind the mane in projection.
+    handSpace=S(.017,.065,x)*S(.668,.745,y)*(1-S(.206,.273,z))
+    crest=rest*S(.101,.223,z)*S(.389,.574,y)*(1-handSpace)
+    muzzle=S(.284,.404,z)*S(.49,.588,y)
+    w[:,31]=crest*(1-muzzle)
+    w[:,32]=crest*muzzle
+    w[:,33]=mantle
+    w[:,29]=tail*S(.276,.442,y)
+    w[:,30]=tail-w[:,29]
+    rider=rest-crest
+    boots=rider*S(.135,.17,ax)*S(.287,.348,y)*(1-S(.48,.59,y))
+    rider-=boots
+    upper=rider*S(.53,.643,y)
+    w[:,0]=rider-upper
+    arms=upper*np.maximum(S(.065,.115,ax)*(1-S(.789,.876,y)),handSpace)
+    torso=upper-arms
+    t=S(.637,.757,y);u=S(.771,.843,y);b=S(.824,.891,y)
+    w[:,1]=torso*(1-t);w[:,2]=torso*t*(1-u)
+    w[:,3]=torso*t*u*(1-b);w[:,4]=torso*t*u*b
+    for i,d in [(5,1),(13,-1)]:
+        w[:,34 if d>0 else 35]=boots*(x*d>=0)
+        arm=arms*(x*d>=0)
+        el=S(.024,.095,z) if d>0 else S(.766,.665,y)
+        wr=S(.123,.176,z) if d>0 else S(.023,.077,z)
+        tip=S(.187,.228,z) if d>0 else S(.074,.118,z)
+        w[:,i]=arm*(1-el);w[:,i+1]=arm*el*(1-wr)
+        w[:,i+2]=arm*el*wr*(1-tip);w[:,i+3]=arm*el*wr*tip
+        leg=legs*S(-.02,.02,x*d)
+        k=S(.24,.146,y);foot=S(.092,.036,y)
+        front=S(-.015,.077,z)
+        for j,m in [(i+4,leg*front),(21 if d==1 else 25,leg*(1-front))]:
+            w[:,j]=m*(1-k);w[:,j+1]=m*k*(1-foot)
+            w[:,j+2]=m*k*foot
+    return f,smooth(ob,w)
+
 def process(name):
     reset()
     path=WD/'Incoming'/(name+'.glb')
     if not path.exists():path=Path('ArtSource')/('Grove' if name.startswith('Grove-') else 'Crown')/(name+'.glb')
     ob=load_source(path)
     ob.name=name
-    horse='Centaur' in name
+    cavalry=name.startswith(('MountedKnight','RoyalPaladin'))
+    horse='Centaur' in name or cavalry
     heading=normalize(ob,0 if horse else -90 if name.startswith('Grove-') else None)
-    if horse:fr,w=centaur(ob,name)
+    if cavalry:fr,w=mounted(ob,name)
+    elif horse:fr,w=centaur(ob,name)
     elif 'Treewalker' in name or 'BarkGuardian' in name:fr,w=tree(ob,name)
     else:
         fr,dress=human(points(ob),name)
-        w=human_weights(ob,fr,dress,name.startswith(('Gatherer','Grove-Gatherer','Grove-GroveTender')))
+        w=human_weights(ob,fr,dress,name.startswith(('Gatherer','Grove-Gatherer','Grove-GroveTender','Cleric','Archmage','Grove-Druid','Grove-Nymph','Grove-GroveWarden','Grove-WoodElfWarrior')))
     skin(ob,fr,w)
     counts=export(name,ob,fr)
     textures(name,ob)

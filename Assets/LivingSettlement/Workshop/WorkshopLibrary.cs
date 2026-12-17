@@ -17,7 +17,7 @@ namespace Ascension.Workshop
         {
             this.role=role; this.grove=grove; this.rank=Mathf.Clamp(rank,1,4);
             this.person=person;
-            female=person==0 ? role is "Gatherer" or "Grove Tender" or "Dryad" or "Centaur" or "Sprite" or "Nymph" or "Wood Elf Warrior" : person==1 || person==3;
+            female=person==0 ? role is "Gatherer" or "Grove Tender" or "Dryad" or "Centaur" or "Sprite" or "Nymph" or "Cleric" or "Wood Elf Warrior" : person==1 || person==3;
             asset=(grove?"Grove-":"")+role.Replace(" ","")+"-I";
             if(grove&&role=="Ancient Treewalker"&&this.rank==4)asset="Grove-AncientTreewalker-IV";
             dye=trim=0;
@@ -145,7 +145,7 @@ namespace Ascension.Workshop
         {
             foreach(var obj in objects.Values)Drop(obj);
             foreach(var paint in paints.Values)Drop(paint);
-            Drop(studio);Drop(field);Footing.Clear();
+            Drop(studio);Drop(field);Footing.Clear();Woodland.Clear();
             objects.Clear();paints.Clear();rigs.Clear();
         }
     }
