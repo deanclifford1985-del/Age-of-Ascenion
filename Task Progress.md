@@ -17,7 +17,7 @@
 | --- | ---: | ---: | ---: |
 | [1. M1A exploration and Crownmere](#phase-1) | 7 | 1 | 5 |
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
-| [3. M1B step 2 · Jobs and movement](#phase-3) | 6 | 1 | 1 |
+| [3. M1B step 2 · Jobs and movement](#phase-3) | 7 | 1 | 0 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
 | [5. M1B step 4 · Construction and storage](#phase-5) | 6 | 0 | 0 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
@@ -29,9 +29,9 @@
 | [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **156 tasks** | **122** | **6** | **28** |
+| **156 tasks** | **123** | **6** | **27** |
 
-**Of the 28 tasks yet to start, 20 are waiting on earlier work and 8 have no open prerequisite.**
+**Of the 27 tasks yet to start, 20 are waiting on earlier work and 7 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -84,8 +84,8 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 3.4 | <a name="task-3-4"></a>Release reservations on cancellation or reassignment. Deliver outstanding cargo once for the original trade. | Completed | — |
 | 3.5 | <a name="task-3-5"></a>Expose the worker’s action, destination, cargo and reason for waiting. | Completed | — |
 | 3.6 | <a name="task-3-6"></a>Calculate effective skills from attributes and practice. Verify work, carrying, sight, movement and saved labor. [48 matched deliveries and 12 fog trials](Review/Production/ConsolidatedM1B/Evidence/Skills/README.md) passed on two banks. | Completed | — |
-| 3.7 | <a name="task-3-7"></a>Keep civilian attributes fixed. Measure earned practice by trade against [3.6](#task-3-6) and retest roster ranking and the portrait HUD. | In progress | — |
-| 3.8 | <a name="task-3-8"></a>Assign the first work target by right-click. Keep automatic work after it. Enforce 300 seconds per profession across all controls and verify the exact boundary. | Not started | — |
+| 3.7 | <a name="task-3-7"></a>[Fixed attributes and practice comparison](Review/Production/ConsolidatedM1B/Evidence/Practice/README.md) against [3.6](#task-3-6). All trades earned 15, 35, 54, 84 and 100 at 1, 3, 5, 10 and 15 productive minutes. Roster and portrait retested. | Completed | — |
+| 3.8 | <a name="task-3-8"></a>Assign the first work target by right-click. Keep automatic work after it. Enforce 300 seconds per profession across all controls and verify the exact boundary. | In progress | — |
 
 <a name="phase-4"></a>
 
@@ -142,7 +142,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 7.7 | <a name="task-7-7"></a>Document future promotion, title, role-change and save migration hooks. | Completed | — |
 | 7.8 | <a name="task-7-8"></a>Protect original saves and backups. [Pack and validate fog and jobs](Review/Production/PlayReview/README.md#saved-games) without changing queue order, storage or credit. | Completed | — |
 | 7.9 | <a name="task-7-9"></a>Rank all residents before paging by five jobs or four methods. Ties use person ID. Verify [keyboard, pointer, selection and Compare](Review/Production/ConsolidatedM1B/Evidence/Ranking/Roster-720.txt) with twelve residents and a page-two expert. | Completed | — |
-| 7.10 | <a name="task-7-10"></a>V4 control saves captured at five points on each bank. Migrate commitments, practice, attributes and permanent service receipts. Test interrupted training and replays. | In progress | [3.7](#task-3-7), [3.8](#task-3-8), [12.10](#task-12-10) |
+| 7.10 | <a name="task-7-10"></a>V4 control saves captured at five points on each bank. Migrate commitments, practice, attributes and permanent service receipts. Test interrupted training and replays. | In progress | [3.8](#task-3-8), [12.10](#task-12-10) |
 
 <a name="phase-8"></a>
 
@@ -264,7 +264,7 @@ The career model supports rank changes. Playable command and advanced combat rem
 | 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker. | Not started | [12.6](#task-12-6) |
 | 12.8 | <a name="task-12-8"></a>Recheck B19 melee training from [14.10](#task-14-10) with the paid roster and new building labor. Verify walking, cancellation and destroyed facilities. | In progress | [12.10](#task-12-10) |
 | 12.9 | <a name="task-12-9"></a>Recheck B21 Archery Range with the paid roster and new labor rules, including direct qualification after Cottage and Lumber Shed. | In progress | [12.10](#task-12-10) |
-| 12.10 | <a name="task-12-10"></a>Grant Career Inheritance on first graduation from earned trades, preserve the civilian record, begin military XP at zero and keep all graduates in service. | Not started | [3.7](#task-3-7), [3.8](#task-3-8) |
+| 12.10 | <a name="task-12-10"></a>Grant Career Inheritance on first graduation from earned trades, preserve the civilian record, begin military XP at zero and keep all graduates in service. | Not started | [3.8](#task-3-8) |
 
 <a name="phase-13"></a>
 

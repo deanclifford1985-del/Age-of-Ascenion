@@ -88,8 +88,9 @@ namespace Ascension
             if(detail!=null)
             {
                 var b=detail.bio;
-                string command=b.stars==4?"Highest rank":b.CanPromote?"Requirements met":
-                    $"Requires level {b.CommandLevel} and Leadership {b.CommandLeadership}"+
+                string command=b.stars==4?"Highest rank":!detail.Military?"Military service required":
+                    b.CanPromote?"Requirements met":
+                    $"Requires service level {b.CommandLevel} and Leadership {b.CommandLeadership}"+
                     (b.CommandObjectives>0?$"    Objectives {b.Count(Deed.Objective)} / {b.CommandObjectives}":"");
                 string name=Council.Name(b.preference);
                 string title=Village.council.Requirement(b,b.preference);

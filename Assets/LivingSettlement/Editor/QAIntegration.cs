@@ -46,7 +46,7 @@ namespace Ascension.Settlers
                 saved = Settlement.Load(m,path);
                 string packed = File.ReadAllText(path);
                 Check(saved.Snapshot()==expanded && s.Snapshot()==expanded && File.ReadAllText(path+".bak")==expanded,
-                    "V4 conversion preserves the first backup, running state and every expanded field");
+                    "V5 conversion preserves the first backup, running state and every expanded field");
                 int start = packed.IndexOf("\"map\":\"",StringComparison.Ordinal)+7;
                 Check(start>=7 && packed.Length>start+8,"Disk envelope contains map data");
                 string damaged = packed.Remove(start,1).Insert(start,packed[start]=='A'?"B":"A");

@@ -64,7 +64,7 @@ namespace Ascension.Settlers
             discoveries.Add(index);
             string type = map.sites[index].k;
             council.Record(p.bio, Deed.Discovery, type, clock);
-            p.bio.Contribute(Job.Scout, 24, council);
+            p.bio.Contribute(Job.Scout, 24, council,4800);
             discoveryNote = $"{p.bio.name}  /  {message}";
             Log(p, message);
             visualRevision++;

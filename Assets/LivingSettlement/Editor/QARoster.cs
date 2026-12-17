@@ -22,7 +22,7 @@ namespace Ascension.Settlers
                 SameAttributes(p.bio,value);
             }
             var expert=s.Find(12).bio;
-            foreach(var j in jobs)expert.Contribute(j,1000,s.council);
+            foreach(var j in jobs)expert.Contribute(j,1000,s.council,900000);
             string before=s.Snapshot();
             var order=new SkillRanking();
             string Normal()=>string.Join(",",order.rows.Select(row=>row.person.Id));
@@ -42,7 +42,7 @@ namespace Ascension.Settlers
             order.Toggle(Job.Miner);
             order.Refresh(s);
             int index=order.IndexOf(8);
-            s.Find(8).bio.Contribute(Job.Miner,200,s.council);
+            s.Find(8).bio.Contribute(Job.Miner,200,s.council,240000);
             order.Refresh(s);
             Check(index>1 && order.IndexOf(8)==1 && order.IndexOf(12)==0 && s.Find(8).Role==Job.Idle,
                 "Skill changes refresh the existing order");
@@ -62,10 +62,10 @@ namespace Ascension.Settlers
             Opening(s);
             var q=new RosterQuery();
             var bram=s.Find(2).bio;
-            bram.Contribute(Job.Lumber,400,s.council);
+            bram.Contribute(Job.Lumber,400,s.council,Career.WorkFor(50));
             bram.leadership=35;
             var cora=s.Find(3).bio;
-            cora.Contribute(Job.Gatherer,400,s.council);
+            cora.Contribute(Job.Gatherer,400,s.council,Career.WorkFor(50));
             cora.leadership=34;
             cora.deeds.AddRange(new[]{"Discovery/Berries","Discovery/Ruins","Discovery/Fish"});
             s.Find(5).bio.stars=1;
@@ -84,7 +84,7 @@ namespace Ascension.Settlers
             Check(IDs()=="3","Trade filter reads the requested career");
             q.Clear();
             q.eligibility=Eligible.Command;
-            Check(IDs()=="2","Only the resident meeting Leadership and level requirements qualifies for command");
+            Check(IDs()=="","No civilian can earn a star or combat XP through professional work");
             q.eligibility=Eligible.Hero;
             Check(IDs()=="3" && cora.checks.Count==0,"Title qualifications use the preferred path without making an offer");
             q.Clear();
@@ -99,11 +99,10 @@ namespace Ascension.Settlers
             Minimum(Column.Stars,1,"5");
             Minimum(Column.Potential,78,"1,5");
             Minimum(Column.Strength,65,"5");
-            // Gathering improves Wisdom and Intelligence. Cora keeps her
-            // initial Agility and walks at 31.72 while Bram reaches 32.80.
+            // Neither job changes natural Agility or ordinary walking speed.
             Check(Math.Abs(s.TravelRate(s.Find(3))-31.72f)<.001f &&
-                Math.Abs(s.TravelRate(s.Find(2))-32.8f)<.001f,"Movement reflects the attributes each profession actually develops");
-            Minimum(Column.Speed,32,"1,2");
+                Math.Abs(s.TravelRate(s.Find(2))-31.96f)<.001f,"Ordinary walking remains independent of civilian experience");
+            Minimum(Column.Speed,32,"1");
             Minimum(Column.Speed,33,"");
             q.Clear();
             foreach (Column col in Enum.GetValues(typeof(Column)))

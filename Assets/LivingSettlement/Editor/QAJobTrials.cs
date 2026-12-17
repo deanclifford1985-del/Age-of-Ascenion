@@ -11,7 +11,7 @@ namespace Ascension.Settlers
         // A test-only flat approach on a copy of seed 12. Each product has
         // exactly five unloaded and five loaded steps. Only starting practice
         // differs across grades. Normal growth remains on for the full ten minutes.
-        static void WorkTrial(bool east,bool previous,SiteType type,int grade,List<string> rows)
+        static void WorkTrial(bool east,bool previous,SiteType type,int grade,List<string> rows,int others=50)
         {
             var map=Crownmere();
             int sign=east?-1:1,door=map.StartCell(east)-2*map.n;
@@ -33,12 +33,16 @@ namespace Ascension.Settlers
             Job trade=berry?Job.Gatherer:role;
             var p=s.Find(1);
             p.cell=door;
-            // At practice 50 the food split is 60 general plus 20 specialty.
+            // Match original character XP, then normalize effort for equal starting proficiency.
             int original=berry?(grade==100?3200:grade==50?640:0):grade*8;
-            p.bio.Contribute(trade,original,s.council);
+            p.bio.Contribute(trade,original,s.council,Career.WorkFor(grade));
             SameAttributes(p.bio,50);
+            // Hold Strength, Agility, route and load constant. Only the
+            // attributes that do not affect hauling vary in the aptitude pair.
+            p.bio.wisdom=p.bio.dexterity=p.bio.intelligence=p.bio.constitution=others;
+            p.bio.civilianBase=p.bio.Attributes();
             int initial=s.Rates.TaskScore(p.bio,trade);
-            if(initial!=20+grade*6/10)throw new Exception("Unequal starting effective skill");
+            if(others==50 && initial!=20+grade*6/10)throw new Exception("Unequal starting effective skill");
             Assign(s,p.Id,role);
             int harvest=0,haul=0,work=0,pickup=0,drop=0,size=0,firstWork=0;
             float estimated=0;
@@ -58,11 +62,11 @@ namespace Ascension.Settlers
                 }
             }
             int total=p.lifetimeWood+p.lifetimeFood+p.lifetimeGold+p.lifetimeStone;
-            if(p.bio.xp!=original+total*2 || s.Node(source).remaining+p.load+total!=2000 ||
+            if(!p.bio.Attributes().SequenceEqual(p.bio.civilianBase) || p.bio.xp!=original+total*2 || s.Node(source).remaining+p.load+total!=2000 ||
                 size!=8 || firstWork!=Math.Ceiling((estimated-.0001f)*10))throw new Exception("Labor or inventory "+type);
             s.Validate();
             string mode=previous?"prior":"current";
-            rows.Add(Invariant($"{Bank(east)},{mode},{type},{grade},{initial},{s.Rates.TaskScore(p.bio,trade)},5,{size},{estimated:F3},{firstWork/10.0:F1},{pickup/10.0:F1},{drop/10.0:F1},{harvest/10.0:F1},{p.trips},{total},{total/10.0:F1},{p.bio.xp-original},{p.load},{s.Node(source).remaining}"));
+            rows.Add(Invariant($"{Bank(east)},{mode},{type},{grade},{initial},{s.Rates.TaskScore(p.bio,trade)},5,{size},{estimated:F3},{firstWork/10.0:F1},{pickup/10.0:F1},{drop/10.0:F1},{harvest/10.0:F1},{p.trips},{total},{total/10.0:F1},{p.bio.xp-original},{p.load},{s.Node(source).remaining},{others},{p.bio.PracticeMs(trade)},{p.bio.Skill(trade)}"));
         }
 
         // Fog stays enabled. All grades visit the same known starting sector
@@ -73,7 +77,7 @@ namespace Ascension.Settlers
             settings.work.comparisonRates=previous;
             var s=Settlement.Start(Crownmere(),east:east,settings:settings);
             var p=s.Find(5);
-            p.bio.training[(int)Job.Scout]=p.bio.xp=grade*8;
+            p.bio.training[(int)Job.Scout]=p.bio.xp=grade*8;SeedWork(p.bio,Job.Scout,grade);
             Assign(s,p.Id,Job.Scout);
             int start=s.discovered,steps=0,landmarks=0,prior=p.cell;
             int initial=s.JobSkill(p,Job.Scout);
@@ -105,7 +109,7 @@ namespace Ascension.Settlers
 
         public static string SkillTrials(string root)
         {
-            var work=new List<string>{"bank,rates,product,initialPractice,initialSkill,finalSkill,stepsEachWay,firstQuantity,firstWorkEstimate,firstWorkSec,firstPickupSec,firstDepositSec,activeLaborSec,trips,delivered,perMin,earnedXP,inTransit,remaining"};
+            var work=new List<string>{"bank,rates,product,initialPractice,initialSkill,finalSkill,stepsEachWay,firstQuantity,firstWorkEstimate,firstWorkSec,firstPickupSec,firstDepositSec,activeLaborSec,trips,delivered,perMin,earnedXP,inTransit,remaining,otherAttributes,practiceMs,finalPractice"};
             var sight=new List<string>{"bank,rates,initialPractice,elapsedSec,initialSkill,skill,radius,steps,liveVisible,discovered,known,unknown,deferredReports,sweepSec,lastNewTileSec,earnedXP"};
             foreach(bool east in new[]{false,true})
             foreach(bool previous in new[]{true,false})
@@ -115,6 +119,10 @@ namespace Ascension.Settlers
                     WorkTrial(east,previous,type,grade,work);
                 SightTrial(east,previous,grade,sight);
             }
+            foreach(bool east in new[]{false,true})
+            foreach(var type in new[]{SiteType.Tree,SiteType.Berries,SiteType.Stone,SiteType.Gold})
+            foreach(int aptitude in new[]{10,90})
+                WorkTrial(east,false,type,0,work,aptitude);
             Directory.CreateDirectory(root);
             File.WriteAllLines(Path.Combine(root,"Labor.csv"),work);
             File.WriteAllLines(Path.Combine(root,"Visibility.csv"),sight);

@@ -126,8 +126,9 @@ namespace Ascension
             Total(6,"Stone delivered",p.lifetimeStone);
             Total(7,"Gold delivered",p.lifetimeGold);
             hud.Text(R(col,y+343,407,75),b.stars>=4?"Highest command rank reached.":
+                !p.Military?"Military experience is required for command.":
                 b.CanPromote?"Eligible for the next command star.":
-                $"Next star requires level {b.CommandLevel} and Leadership {b.CommandLeadership}"+
+                $"Next star requires service level {b.CommandLevel} and Leadership {b.CommandLeadership}"+
                 (b.CommandObjectives>0?$" with {b.CommandObjectives} objectives.":"."),17,Pale,false,Left,false,true);
         }
 

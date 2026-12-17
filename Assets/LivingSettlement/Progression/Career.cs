@@ -39,7 +39,6 @@ namespace Ascension.Settlers
         public const int XpPerLevel=100;
         public int Level => 1 + xp / XpPerLevel;
         public int LevelXp => xp%XpPerLevel;
-        public int Skill(Job role) => Min(100, training[(int)role] / 8);
         public int SkillNow => Skill(job);
         // Hero thresholds still use earned practice, including historical
         // grants. Natural aptitude cannot unlock a promotion.
@@ -61,7 +60,7 @@ namespace Ascension.Settlers
         internal int CommandLevel => (stars+1)*5;
         internal int CommandLeadership => 35+15*stars;
         internal int CommandObjectives => stars<4 ? Targets[stars+1] : 0;
-        public bool CanPromote => !dead && stars < 4 && Level >= CommandLevel
+        public bool CanPromote => !dead && Settlement.IsService(job) && stars < 4 && MilitaryLevel >= CommandLevel
             && leadership >= CommandLeadership && Count(Deed.Objective) >= CommandObjectives;
 
         public bool Appoint()
@@ -86,32 +85,16 @@ namespace Ascension.Settlers
             return true;
         }
 
-        public void Contribute(Job trade, int amount, Council council)
+        public void Contribute(Job trade, int amount, Council council, int milliseconds=0)
         {
             // Food credit must identify a method so a delivery can never be counted twice.
-            if (dead || trade is Job.Idle or Job.Harvester || (uint)trade>=TradeCount || amount <= 0) return;
-            int originalLevel = Level;
-            int prior = CreditPractice(trade,amount);
-            xp += amount;
-            int gain = (prior + amount) / 54 - prior / 54;
-            switch (trade)
-            {
-                case Job.Lumber:   strength += gain; agility += gain; break;
-                case Job.Gatherer: wisdom += gain; intelligence += gain; break;
-                case Job.Builder:  agility += gain; intelligence += gain; break;
-                case Job.Scout:    intelligence += gain; break;
-                case Job.Farmer:   wisdom += gain; constitution += gain; break;
-                case Job.Fisher:   dexterity += gain; wisdom += gain; break;
-                case Job.Hunter:   agility += gain; dexterity += gain; break;
-                case Job.Miner:    strength += gain; constitution += gain; break;
-            }
-            strength = Min(strength, 100);
-            agility = Min(agility, 100);
-            wisdom = Min(wisdom, 100);
-            intelligence = Min(intelligence, 100);
-            dexterity = Min(dexterity, 100);
-            constitution = Min(constitution, 100);
-            leadership = Min(100, leadership + Level - originalLevel);
+            if (dead || trade is Job.Idle or Job.Harvester || (uint)trade>=TradeCount ||
+                amount<0 || milliseconds<0 || Settlement.IsService(trade))return;
+            if(milliseconds>0)Practice(trade,milliseconds);
+            if(amount==0)return;
+            int originalLevel=Level;
+            CreditPractice(trade,amount);
+            xp=checked(xp+amount);
             if (!nominated || title != Hero.None || council.ranked) return;
             for (int level = 5; level <= 20; level += 5)
                 if (originalLevel < level && level <= Level) earned.Add(level);
@@ -120,8 +103,10 @@ namespace Ascension.Settlers
 
         public void Survey(int newlySeen, Council council)
         {
+            if(newlySeen<=0 || dead)return;
             scoutRemainder += newlySeen;
-            Contribute(Job.Scout, scoutRemainder / 12, council);
+            // Twelve genuinely new tiles represent 0.2 base seconds of scouting.
+            Contribute(Job.Scout, scoutRemainder / 12, council, scoutRemainder/12*200);
             scoutRemainder %= 12;
         }
     }

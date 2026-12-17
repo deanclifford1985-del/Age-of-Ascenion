@@ -47,7 +47,7 @@ namespace Ascension.Settlers
                 p.bio.history.Count==5 && !s.Issue(2,CivilianOrder.Move) && !s.Issue(2,CivilianOrder.AssignRole,Job.Melee),
                 "Ranged and caster courses retain one career with no command or direct order bypass");
             // Set an earned veteran state without changing game tuning.
-            p.bio.xp=420;p.bio.leadership=55;p.bio.title=Hero.Orin;
+            p.bio.militaryXP=420;p.bio.leadership=55;p.bio.title=Hero.Orin;
             Check(s.ChangeCommand(2,false,true) && !s.BeginCourse(2,Job.Archer) && s.ChangeCommand(2,true,false) &&
                 p.work==Work.Ready && s.BeginCourse(2,Job.Archer),"Stand down into reserve before changing career");
             Until(s,()=>p.drillTicks>0);

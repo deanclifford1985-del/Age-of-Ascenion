@@ -12,6 +12,14 @@ namespace Ascension.Settlers
             b.strength=b.intelligence=b.agility=b.dexterity=b.constitution=b.wisdom=value;
         }
 
+        static void SeedWork(Career b,Job j,int score)
+        {
+            int amount=Career.WorkFor(score);
+            b.practiceUnits[(int)j]=amount*(Career.FoodMethod(j)?1:4);
+            if(Career.FoodMethod(j))b.practiceUnits[(int)Job.Harvester]=
+                3*Min(900000,Career.Methods.Sum(method=>b.practiceUnits[(int)method]));
+        }
+
         static void Skills()
         {
             var s=Settlement.Start(Crownmere());
@@ -31,13 +39,13 @@ namespace Ascension.Settlers
                     "All cargo types add "+strength/10+" capacity at "+strength+" Strength");
             }
             SameAttributes(b,80);
-            b.training[(int)Job.Lumber]=b.xp=240;
+            b.training[(int)Job.Lumber]=b.xp=240;SeedWork(b,Job.Lumber,30);
             Check(s.JobSkill(p,Job.Lumber)==50 && b.Skill(Job.Lumber)==30 &&
                 Abs(s.LaborSeconds(p,SiteType.Tree,8)-4.8f)<.00001 && r.Rate(b,Job.Lumber)==1250,
                 "Aptitude 80 plus earned 30 yields 50 and 25 percent faster work");
             SameAttributes(b,0);
             b.strength=5;b.constitution=5;
-            b.training[(int)Job.Lumber]=0;
+            b.training[(int)Job.Lumber]=0;SeedWork(b,Job.Lumber,0);
             // 0.4*(.55*5 + .15*5) = 1.4, not 2 after rounding first.
             Check(s.JobSkill(p,Job.Lumber)==1,"No intermediate rounding");
             b.constitution=10;
@@ -52,7 +60,7 @@ namespace Ascension.Settlers
             Check(b.EligibilitySkill==0 && s.JobSkill(p,Job.Miner)==40,"Natural benefits never qualify a novice for hero status");
             b.training[(int)Job.Miner]=800;
             b.training[(int)Job.Scout]=800;
-            b.xp=1600;
+            b.xp=1600;SeedWork(b,Job.Miner,100);SeedWork(b,Job.Scout,100);
             Check(s.JobSkill(p,Job.Miner)==100 && s.LaborSeconds(p,SiteType.Gold,8)==16 &&
                 s.LaborSeconds(p,SiteType.Stone,8)==12 && s.LaborSeconds(p,SiteType.Gold,2)==4,
                 "Maximum miner takes 12 seconds for eight stone, 16 for eight gold, four for two gold");
@@ -65,7 +73,8 @@ namespace Ascension.Settlers
                 "Expert Scout walks 30 percent faster and sees 20 percent farther");
             Assign(s,1,Job.Lumber);
             Check(s.TravelRate(p)==p.Speed,"Walking bonus ends with Scout assignment");
-            b.Contribute(Job.Gatherer,320,s.council);
+            b.Contribute(Job.Gatherer,120,s.council,Career.WorkFor(10));
+            b.Contribute(Job.Farmer,200,s.council,Career.WorkFor(30)-Career.WorkFor(10));
             int xp=b.xp;
             Assign(s,1,Job.Harvester);
             Check(b.Skill(Job.Harvester)==30 && b.Skill(Job.Gatherer)==10 &&
@@ -104,7 +113,7 @@ namespace Ascension.Settlers
             int eye=p.cell,far=eye+13*side,hidden=eye+14*side;
             for(int i=0;i<map.elevation.Length;i++)map.elevation[i]=0;
             SameAttributes(p.bio,100);
-            p.bio.training[(int)Job.Scout]=p.bio.xp=800;
+            p.bio.training[(int)Job.Scout]=p.bio.xp=800;SeedWork(p.bio,Job.Scout,100);
             Assign(s,5,Job.Scout);
             int ridge=eye+7*side;
             map.elevation[ridge]=5;

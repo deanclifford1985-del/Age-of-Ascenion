@@ -24,13 +24,25 @@ namespace Ascension
             return label+"  "+Village.JobSkill(p,p.Role)+"/100";
         }
 
+        static string ToNext(Career b,Job job,bool brief)
+        {
+            int effort=b.NextWork(job);
+            if(effort==0)return brief?"Max":"Maximum practice";
+            if(job==Job.Scout)
+            {
+                int tiles=((effort+199)/200)*12-b.scoutRemainder;
+                return brief?tiles+" tiles":tiles+" new tiles or discovery credit";
+            }
+            return ((effort+999)/1000)+(brief?" s":" s base work to next point");
+        }
+
         string SkillHint(Person p,Job job,bool sorting=false)
         {
             var b=p.bio;
             var rates=Village.Rates;
             int xp=b.training[(int)job],score=Village.JobSkill(p,job);
             int practice=b.Skill(job);
-            string next=practice>=100?"Maximum practice":(8-xp%8)+" XP to next point";
+            string next=ToNext(b,job,false);
             var apt=rates.Natural(b,job);
             int bonus=rates.Rate(b,job)-1000;
             string applied=job==Job.Scout?
@@ -93,8 +105,8 @@ namespace Ascension
             var rates=Village.Rates;
             int blend=rates.methodPercent;
             hud.Text(R(x,y,880,31),$"Task score uses {100-blend}% Harvesting and {blend}% specialty. Focus any row for details.",17,Pale);
-            string[] headings={"Skill","Natural","Practice","Score","Task","Earned XP","Next","Availability"};
-            int[] widths={143,95,101,76,73,118,83,191};
+            string[] headings={"Skill","Natural","Practice","Score","Task","XP","Next","Availability"};
+            int[] widths={143,95,101,76,73,96,105,191};
             for(int i=-1;i<9;i++)
             {
                 float top=y+35+(i+1)*38;
@@ -120,7 +132,7 @@ namespace Ascension
                         3=>Village.JobSkill(p,job).ToString(),
                         4=>food?rates.TaskScore(b,job).ToString():"—",
                         5=>b.training[(int)job].ToString(),
-                        6=>b.Skill(job)==100?"Max":(8-b.training[(int)job]%8)+" XP",
+                        6=>ToNext(b,job,true),
                         _=>food?Village.MethodStatus(job):p.Role==job?"Assigned":"Available"
                     };
                     int tint=i<0?Amber:j==3||j==4&&food?Sea:j==0?Ivory:Pale;

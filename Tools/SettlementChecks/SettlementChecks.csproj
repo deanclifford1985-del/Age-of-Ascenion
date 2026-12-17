@@ -13,6 +13,7 @@
     <Reference Include="UnityEngine.CoreModule" HintPath="$(UnityData)/Managed/UnityEngine/UnityEngine.CoreModule.dll" />
     <Compile Include="Program.cs" />
     <Compile Include="LegacyTrials.cs" />
+    <Compile Include="PracticeTrials.cs" />
     <Compile Include="../../Assets/AscensionWorld/Basin.cs" />
     <Compile Include="../../Assets/LivingSettlement/Core/*.cs" />
     <Compile Include="../../Assets/LivingSettlement/Progression/*.cs" />

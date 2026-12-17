@@ -67,7 +67,7 @@ namespace Ascension.Settlers
                 // at 55,60 and 55,59 for 565 seconds. Use actual terrain.
                 var solo=Settlement.Start(Crownmere(),east:east);
                 var ranger=solo.Find(5);
-                ranger.bio.training[(int)Job.Scout]=ranger.bio.xp=400;
+                ranger.bio.training[(int)Job.Scout]=ranger.bio.xp=400;SeedWork(ranger.bio,Job.Scout,50);
                 Assign(solo,5,Job.Scout);
                 int one=solo.Mark(SurveyGoal.Sweep,solo.Home+(east?-16:16),5,26);
                 for(int j=0;j<2400 && solo.Order(one)!=null;j++)

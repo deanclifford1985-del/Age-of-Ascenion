@@ -438,7 +438,7 @@ namespace Ascension.Settlers
             }
             p.trips++;
             Log(p, $"Delivered {p.load} {p.cargo} to {drop.Name} after {p.carriedSteps} steps");
-            p.bio.Contribute(p.cargoTrade, p.load * 2, council);
+            p.bio.Contribute(p.cargoTrade, p.load * 2, council, DeliveryLabor(p));
             p.cargoTrade=Job.Idle;
             p.liftedTick=0;
             p.load = p.carriedSteps = 0;

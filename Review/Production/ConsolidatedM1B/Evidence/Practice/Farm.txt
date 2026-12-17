@@ -1,0 +1,3 @@
+MEASURE V3 West, tick 2624, 6 residents, 144 food XP retained, berry claim 3, delivered grain 8 once, carrier XP 32 to 48
+MEASURE V3 East, tick 3028, 6 residents, 112 food XP retained, berry claim 3, delivered grain 8 once, carrier XP 32 to 48
+PASS  Both original compact saves upgraded and reloaded

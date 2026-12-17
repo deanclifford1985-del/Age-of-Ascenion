@@ -594,7 +594,7 @@ namespace Ascension
             yield return DrawFrame();
             var best=Village.Find(12).bio;
             foreach(var trade in Trades.Skip(1).Concat(Career.Methods))
-                best.Contribute(trade,1000,Village.council);
+                best.Contribute(trade,1000,Village.council,900000);
             string untouched=Village.Snapshot();
             int selectedBefore=living.SelectedId;
             yield return DrawFrame();
@@ -675,7 +675,7 @@ namespace Ascension
             yield return Tap("Nominate");
             yield return Tap("Close");
             foreach(var type in new[]{"Berries","Chest","Fish"})Village.council.Record(bio,Deed.Discovery,type,Village.clock);
-            bio.Contribute(Job.Scout,1800,Village.council);
+            bio.Contribute(Job.Scout,1800,Village.council,360000);
             yield return DrawFrame();
             Check(bio.offer==Hero.Mira && hud.Find("Offer").key!=null,"Threshold fixture produces a real council offer");
             yield return Tap("Offer");

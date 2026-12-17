@@ -29,33 +29,28 @@ namespace Ascension.Settlers
         public int FoodCredit=>training[(int)Job.Harvester]+training[(int)Job.Gatherer]+
             training[(int)Job.Farmer]+training[(int)Job.Fisher]+training[(int)Job.Hunter];
 
-        public int MethodPractice(Job method)=>Min(100,MethodCredit(method)/8);
-
         int BestFoodPractice
         {
             get
             {
                 int best=0;
-                foreach(var m in Methods)best=Max(best,MethodCredit(m));
-                return Min(100,best/8);
+                foreach(var m in Methods)best=Max(best,MethodPractice(m));
+                return best;
             }
         }
 
-        int CreditPractice(Job trade,int amount)
+        void CreditPractice(Job trade,int amount)
         {
-            int prior=training[(int)trade];
             if(!FoodMethod(trade))
             {
                 training[(int)trade]+=amount;
-                return prior;
+                return;
             }
             int i=Array.IndexOf(Methods,trade);
-            int total=MethodCredit(trade);
             int quarters=amount+foodRemainder[i];
             foodRemainder[i]=quarters%4;
             training[(int)trade]+=quarters/4;
             training[(int)Job.Harvester]+=amount-quarters/4;
-            return total;
         }
 
         internal bool ValidPractice()

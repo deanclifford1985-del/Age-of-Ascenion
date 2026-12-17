@@ -124,7 +124,7 @@ namespace Ascension.Settlers
                 Assign(old,id,Job.Harvester);
                 Until(old,()=>old.Find(id).load>0 && old.Find(id).fraction>0);
                 foreach(var p in old.people)Array.Resize(ref p.bio.training,12);
-                old.foodSchema=0;
+                old.foodSchema=old.careerSchema=0;
                 var b=old.Find(id).bio;
                 b.job=b.history[b.history.Count-1]=Job.Gatherer;
                 b.history.Insert(1,Job.Farmer);

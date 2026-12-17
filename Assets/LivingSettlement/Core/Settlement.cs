@@ -86,6 +86,7 @@ namespace Ascension.Settlers
             nation = faction;
             east = onEastBank;
             rosterVersion = RosterSchema;
+            careerSchema=1;
             nextPersonId = Names.Length + 1;
             for (int i = 0; i < Names.Length; i++) people.Add(NewResident(i+1,Names[i]));
         }
@@ -110,6 +111,7 @@ namespace Ascension.Settlers
                 bio.leadership=28+id*13%27;
                 bio.constitution=54+id*5%22;
             }
+            bio.civilianBase=bio.Attributes();
             bio.names.Add(bio.name);
             bio.history.Add(Job.Idle);
             return new Person { bio = bio };

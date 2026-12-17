@@ -103,7 +103,7 @@ namespace Ascension.Settlers
             {
                 var versions=new[]{slot,new CampaignSlot(root,true,false),new CampaignSlot(root,false,true),new CampaignSlot(root,true,true),
                     new CampaignSlot(root,false,false,false),new CampaignSlot(root,false,false,true)};
-                Check(versions.SelectMany(v=>new[]{v.current,v.expanded,v.compact,v.previous}).Distinct().Count()==24 &&
+                Check(versions.SelectMany(v=>new[]{v.current,v.unified,v.expanded,v.compact,v.previous}).Distinct().Count()==30 &&
                     versions.All(v=>v.ReadPath==v.current),"Six independent scenario slots in each generation");
                 Check(versions[4].previous==Path.Combine(root,"Crownmere-Review-West.json") &&
                     versions[5].previous==Path.Combine(root,"Crownmere-Review-East.json"),

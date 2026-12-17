@@ -1,0 +1,18 @@
+17 passed, 0 failed
+PASS Idle time grants no practice
+PASS All 100 next-point estimates agree with rounded effort
+PASS Lumber five measured effort checkpoints, no civilian stat or military gain
+PASS Miner five measured effort checkpoints, no civilian stat or military gain
+PASS Builder five measured effort checkpoints, no civilian stat or military gain
+PASS Gatherer five measured effort checkpoints, no civilian stat or military gain
+PASS Farmer five measured effort checkpoints, no civilian stat or military gain
+PASS Fisher five measured effort checkpoints, no civilian stat or military gain
+PASS Hunter five measured effort checkpoints, no civilian stat or military gain
+PASS Mixed catches conserve the single practice budget down to one millisecond
+PASS Survey fragments pay for 3600 new tiles and no Leadership
+PASS Equal character XP can represent different verified work with fixed carrying capacity
+PASS Reject civilian credit for unsourced food, military, Idle or negative exploration
+PASS Legacy strengths and scores are retained, no retroactive inheritance
+PASS Only subsequent civilian gains transfer
+PASS New practice snapshot is idempotent
+PASS Malformed ledgers, repeated migration and unearned baselines rejected

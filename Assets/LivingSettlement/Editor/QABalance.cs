@@ -125,8 +125,8 @@ namespace Ascension.Settlers
             Assign(s,3,Job.Harvester);
             if(mode!=0)Assign(s,4,Job.Scout);
             if(mode!=1)Assign(s,5,Job.Scout);
-            if(mode==3)five.bio.training[(int)Job.Scout]=600;
-            if(mode==4)four.bio.training[(int)Job.Scout]=600;
+            if(mode==3){five.bio.training[(int)Job.Scout]=600;SeedWork(five.bio,Job.Scout,75);}
+            if(mode==4){four.bio.training[(int)Job.Scout]=600;SeedWork(four.bio,Job.Scout,75);}
             if(mode==5)four.bio.intelligence=five.bio.intelligence=84;
             int first=-1,author=0,firstTile=-1,same=0,parallel=0;
             int[] before=s.people.Select(p=>p.bio.xp).ToArray();

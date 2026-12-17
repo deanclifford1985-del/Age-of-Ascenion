@@ -1,0 +1,3 @@
+MEASURE V2 West, saved tick 833, workers 5 to 8, population 8 unchanged, food 64 unchanged, 0 stumps retained, 8 wood paid once, XP 96 to 112
+MEASURE V2 East, saved tick 425, workers 5 to 8, population 8 unchanged, food 24 unchanged, 0 stumps retained, 8 wood paid once, XP 32 to 48
+PASS  Both original compact saves upgraded and reloaded

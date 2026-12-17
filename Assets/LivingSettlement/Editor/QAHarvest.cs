@@ -71,7 +71,8 @@ namespace Ascension.Settlers
             Run(s, 2700);
             Check(s.foodDelivered == s.jobs.Where(t=>t.type==SiteType.Berries).Sum(t=>s.InitialYield(t.type,t.cell)) && c.load == 0 && c.work == Work.Waiting && c.blocked.StartsWith("Known food exhausted")
                 && s.jobs.Any(t => t.type == SiteType.Tree && t.complete && s.KnownWalkable(t.cell))
-                && b.bio.strength > 55 && c.bio.wisdom > 57, "Finite harvest, exhausted jobs, felled paths and attribute gains");
+                && b.bio.strength==55 && c.bio.wisdom==57 && b.bio.Skill(Job.Lumber)>0 && c.bio.Skill(Job.Harvester)>0,
+                "Finite harvest, exhausted jobs, felled paths, fixed attributes and earned practice");
             s = Settlement.Start(m);
             a = s.Find(1);
             foreach (var t in s.jobs.Where(t => t.type == SiteType.Tree))

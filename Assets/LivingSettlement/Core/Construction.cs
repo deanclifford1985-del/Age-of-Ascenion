@@ -300,11 +300,14 @@ namespace Ascension.Settlers
             completedProjects++;
             OpenFacility(t);
             int remainder=0;
+            long workRemainder=0;
             foreach(var part in t.contributions)
             {
                 int credit=part.units*60+remainder;
                 remainder=credit%BuildUnits;
-                Find(part.person).bio.Contribute(Job.Builder,credit/BuildUnits,council);
+                long work=(long)part.units*BaseBuildSeconds(t.facility)*1000+workRemainder;
+                workRemainder=work%BuildUnits;
+                Find(part.person).bio.Contribute(Job.Builder,credit/BuildUnits,council,(int)(work/BuildUnits));
             }
             Log(p, $"{DisplayName(t.facility)} opened at {Tile(t.cell)}");
             ReleaseWork(p);

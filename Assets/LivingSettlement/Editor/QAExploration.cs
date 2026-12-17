@@ -19,6 +19,7 @@ namespace Ascension.Settlers
             var s = Settlement.Start(Crownmere());
             var p = s.Find(id);
             p.bio.training[(int)Job.Scout] = training;
+            SeedWork(p.bio,Job.Scout,training/8);
             p.bio.xp = training;
             p.bio.intelligence = intelligence;
             Assign(s, id, Job.Scout);
