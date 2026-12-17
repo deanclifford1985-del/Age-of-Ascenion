@@ -99,7 +99,7 @@ namespace Ascension
         Facility blueprint;
         const float DrawWidth=548;
         static readonly Facility[] Plans={Facility.LumberShed,Facility.Granary,Facility.Farm,Facility.Excavation,
-            Facility.Cottage,Facility.TrainingGrounds,Facility.ArcheryRange};
+            Facility.Cottage,Facility.TrainingGrounds,Facility.ArcheryRange,Facility.Watchtower};
         void ProjectUI()
         {
             float x=HudW-203,y=HudH-87;
@@ -164,18 +164,16 @@ namespace Ascension
                     string gate=Village.Locked(type);
                     bool hovered=hud.Hot(key,card);
                     hud.Skin(card,selected?"Selected":hovered?"Hover":gate!=""?"Disabled":"Button");
-                    hud.ModelBadge(R(card.x+7,card.y+6,51,51),type,selected?Night:Brass);
-                    hud.Text(R(card.x+64,card.y+4,184,28),Settlement.BuildingName(type),17,selected?Night:Ivory,true);
+                    hud.ModelBadge(R(card.x+7,card.y+6,51,51),type,selected?Night:Brass,Village.nation);
+                    hud.Text(R(card.x+64,card.y+4,184,28),Village.DisplayName(type),17,selected?Night:Ivory,true);
                     hud.Text(R(card.x+64,card.y+31,184,25),cost+" wood"+(gate!=""?" · Locked":""),
                         16,selected?Night:gate!=""?Warning:cost>Village.wood?Amber:Sea);
                     if(hovered)hud.tip=Village.Purpose(type)+(gate!=""?"  ·  "+gate:"");
                     hud.Focus(key,card);
                 }
-                hud.Badge(R(x+274,y+265,40,40),"Wood");
-                hud.Text(R(x+324,y+262,184,49),Village.wood+" in stock",17,Amber,true);
                 string locked=Village.Locked(blueprint);
                 int missing=Village.Price(blueprint)-Village.wood;
-                bool builder=Village.people.Exists(p=>!p.bio.dead && !p.bio.commanding && p.Role==Job.Builder && !p.Enrolled);
+                bool builder=Village.HasBuilder;
                 hud.Fill(R(x,y+327,514,1),Brass);
                 hud.Text(R(x,y+334,514,28),Village.Purpose(blueprint),18,Ivory,true);
                 string need=locked!=""?locked:missing>0?"Plan now  ·  Needs "+missing+" more wood":
@@ -187,8 +185,8 @@ namespace Ascension
                     hud.tip="Lumber workers clear the marked trees first. Builders wait for clear land and a route.";
                 return;
             }
-            hud.ModelBadge(R(x+3,y+62,98,98),job.facility,Amber);
-            hud.Text(R(x+116,y+54,235,38),Settlement.BuildingName(job.facility),21,Amber,true,Left,true);
+            hud.ModelBadge(R(x+3,y+62,98,98),job.facility,Amber,Village.nation);
+            hud.Text(R(x+116,y+54,235,38),Village.DisplayName(job.facility),21,Amber,true,Left,true);
             hud.Text(R(x+116,y+92,328,29),"Site "+index+" of "+active+"   ·   "+Village.Tile(job.cell),17,Pale);
             hud.Text(R(x+116,y+123,327,33),job.complete?"Complete":job.clearing?"Clearing site":
                 progress+"%   ·   "+job.paid+" wood reserved",17,job.complete?Sea:Amber,true);
@@ -199,7 +197,7 @@ namespace Ascension
             }
             hud.Meter(R(x,y+175,450,9),progress*.01f,job.complete?Sea:Amber);
             bool confirm=confirmProject==job.id && confirmRemoval==job.complete;
-            string warning=job.complete?"Remove "+Settlement.BuildingName(job.facility)+" without a wood refund?":
+            string warning=job.complete?"Remove "+Village.DisplayName(job.facility)+" without a wood refund?":
                 job.paid>0?$"Return {job.paid} reserved wood?":"Cancel this blueprint?";
             hud.Text(R(x,y+194,448,65),confirm?warning:Village.Progress(job),18,
                 confirm?Warning:job.complete?Sea:Pale,false,Left,false,true);
@@ -257,8 +255,8 @@ namespace Ascension
                     int refunded=target.paid;
                     if(Village.CancelProject(target.id))
                     {
-                        living.Review?.Note(Village,(target.complete?"Removed "+Settlement.BuildingName(target.facility)+" ":"Cancelled blueprint ")+Village.Tile(target.cell));
-                        living.Notice(target.complete?Settlement.BuildingName(target.facility)+" removed.":
+                        living.Review?.Note(Village,(target.complete?"Removed "+Village.DisplayName(target.facility)+" ":"Cancelled blueprint ")+Village.Tile(target.cell));
+                        living.Notice(target.complete?Village.DisplayName(target.facility)+" removed.":
                             refunded>0?$"Blueprint cancelled. {refunded} wood returned.":"Unfunded blueprint cancelled.");
                     }
                     ClearConfirmation();

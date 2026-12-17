@@ -10,7 +10,7 @@ namespace Ascension.Settlers
             Facility.LumberShed=>ShedCost, Facility.Granary=>rules.granaryWood,
             Facility.Excavation=>rules.excavationWood, Facility.Farm=>rules.farmWood,
             Facility.Cottage=>rules.cottageWood, Facility.TrainingGrounds=>rules.groundsWood,
-            Facility.ArcheryRange=>rules.rangeWood,
+            Facility.ArcheryRange=>rules.rangeWood,Facility.Watchtower=>rules.growth.towerWood,
             _=>throw new ArgumentOutOfRangeException(nameof(type))
         };
 
@@ -25,10 +25,23 @@ namespace Ascension.Settlers
             return n;
         }
 
+        public bool HasBuilder=>people.Exists(p=>!p.bio.dead && !p.bio.commanding && p.Role==Job.Builder && !p.Enrolled);
+        public string DisplayName(Facility type)=>nation==Nation.Grove && type==Facility.Watchtower?"Sentinel Tree":BuildingName(type);
+
+        // Completed receipts survive demolition and reload. Multiple copies
+        // (including a rebuild) are one milestone per type, never one per site.
+        public bool Earned(Facility type)
+        {
+            foreach(int id in projects)
+                if(jobs[id].complete && jobs[id].facility==type)return true;
+            return false;
+        }
+
         public string Locked(Facility type)
         {
             if(!founded)return "Found the campsite first";
-            if((uint)type>(uint)Facility.ArcheryRange)return "Unknown building";
+            if((uint)type>(uint)Facility.Watchtower)return "Unknown building";
+            if(type==Facility.Watchtower && !HasBuilder)return "Assign a Builder first";
             if(type!=Facility.TrainingGrounds && type!=Facility.ArcheryRange)return "";
             int cottages=(type==Facility.TrainingGrounds?rules.cottagesForGrounds:rules.cottagesForRange)-Built(Facility.Cottage);
             int sheds=type==Facility.ArcheryRange?rules.shedsForRange-Built(Facility.LumberShed):0;
@@ -46,6 +59,7 @@ namespace Ascension.Settlers
             Facility.Cottage=>"Room for "+rules.cottageCapacity+" residents",
             Facility.TrainingGrounds=>"Trains melee soldiers",
             Facility.ArcheryRange=>"Trains archers",
+            Facility.Watchtower=>"Watches up to "+rules.growth.towerSight+" tiles  ·  Terrain blocks sight",
             _=>""
         };
 

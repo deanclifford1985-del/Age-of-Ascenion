@@ -1,0 +1,28 @@
+25 passed, 0 failed
+PASS Observation requires a founded settlement
+PASS West B38 name, price, labor and Builder requirement
+PASS Unfunded observation has no milestone
+PASS No remote sight during construction
+PASS West crest visible, terrain behind it occluded, no claims or storage
+PASS West same tower sees across a clear horizon inside its trial radius
+PASS Both completed structures contribute sight
+PASS Reload reproduces exact overlapping vision
+PASS Removing one tower preserves its receipt, other observers and memory
+PASS Only unobserved terrain returns to fog
+PASS Destroying the final tower retains explored memory, camp sight and the milestone
+PASS Legacy completed receipts retain milestones after reload
+PASS A rebuild is paid separately
+MEASURE West tower 95 wood, 312 labor ticks after first increment, 845 visible with ridge, 177 returned to memory after one removal, 148 distant visible on either tower
+PASS East B38 name, price, labor and Builder requirement
+PASS Unfunded observation has no milestone
+PASS No remote sight during construction
+PASS East crest visible, terrain behind it occluded, no claims or storage
+PASS East same tower sees across a clear horizon inside its trial radius
+PASS Both completed structures contribute sight
+PASS Reload reproduces exact overlapping vision
+PASS Removing one tower preserves its receipt, other observers and memory
+PASS Only unobserved terrain returns to fog
+PASS Destroying the final tower retains explored memory, camp sight and the milestone
+PASS Legacy completed receipts retain milestones after reload
+PASS A rebuild is paid separately
+MEASURE East tower 95 wood, 312 labor ticks after first increment, 814 visible with ridge, 177 returned to memory after one removal, 141 distant visible on either tower

@@ -19,19 +19,19 @@
 | [2. M1B step 1 · People and careers](#phase-2) | 6 | 0 | 0 |
 | [3. M1B step 2 · Jobs and movement](#phase-3) | 6 | 0 | 2 |
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
-| [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 1 | 0 |
+| [5. M1B step 4 · Construction and storage](#phase-5) | 6 | 0 | 0 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 8 | 0 | 0 |
 | [7. M1B step 6 · Roster and saves](#phase-7) | 9 | 0 | 1 |
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 2 |
 | [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 6 |
-| [10. Population and settlement expansion](#phase-10) | 12 | 1 | 2 |
+| [10. Population and settlement expansion](#phase-10) | 12 | 2 | 1 |
 | [11. Art and presentation](#phase-11) | 29 | 0 | 1 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 2 | 6 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **156 tasks** | **120** | **5** | **31** |
+| **156 tasks** | **121** | **5** | **30** |
 
-**Of the 31 tasks yet to start, 22 are waiting on earlier work and 9 have no open prerequisite.**
+**Of the 30 tasks yet to start, 21 are waiting on earlier work and 9 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -110,7 +110,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 5.3 | <a name="task-5-3"></a>Keep partial work through Builder changes. Return reserved wood once if construction is cancelled. | Completed | — |
 | 5.4 | <a name="task-5-4"></a>A finished Lumber Shed accepts wood. [10.7](#task-10-7) adds other stores. Camp remains the shared fallback. | Completed | — |
 | 5.5 | <a name="task-5-5"></a>Reroute loaded workers after shed loss. Prevent duplicate payment, refunds or lost cargo. | Completed | — |
-| 5.6 | <a name="task-5-6"></a>Construct B38 Watchtower or Sentinel Tree. Verify terrain visibility, fog memory, overlapping vision, destruction and one milestone. | In progress | — |
+| 5.6 | <a name="task-5-6"></a>Build [B38](Review/Production/ConsolidatedM1B/Evidence/Towers/Catalog.png) with a Builder. [Crown](Review/Production/ConsolidatedM1B/Evidence/Towers/Crown.png) and [Grove fixture](Review/Production/ConsolidatedM1B/Evidence/Towers/Grove.png) passed the [west](Review/Production/ConsolidatedM1B/Evidence/Towers/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Towers/East.txt) Windows runs. [25 checks](Review/Production/ConsolidatedM1B/Evidence/Towers/Towers.txt) cover terrain, overlapping vision, fog memory and rebuilds. | Completed | — |
 
 <a name="phase-6"></a>
 
@@ -197,7 +197,7 @@ The current playtest consumes food, checks beds and admits a discovered family a
 | 10.3 | <a name="task-10-3"></a>Consume delivered food at the [live trial rate](Docs/M1B/POPULATION.md). Preserve fractional demand, missed portions and recovery. | Completed | — |
 | 10.4 | <a name="task-10-4"></a>[Families](#task-14-9) cost food. [Paid residents](Docs/M1B/POPULATION.md) reserve gold, food and a bed. [West](Review/Production/ConsolidatedM1B/Evidence/Recruitment/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Recruitment/East.txt) passed 24 Windows checks each, including [quote](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Quote.png), [reservation](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Reserved.png), refund, reload and [first job](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Greta.png). | Completed | — |
 | 10.5 | <a name="task-10-5"></a>[Deploy the Crown wagon](Review/Production/Founding/README.md) with one workforce, stock and entrance. Preserve the campsite quick start. | Completed | — |
-| 10.6 | <a name="task-10-6"></a>Upgrade B02 to B03 in place at settlement level 3. Keep the depot open, preserve existing recruitment quotes and apply the lower price to future orders. Require Builder labor. | Not started | [5.6](#task-5-6) |
+| 10.6 | <a name="task-10-6"></a>Upgrade B02 to B03 in place at settlement level 3. Keep the depot open, preserve existing recruitment quotes and apply the lower price to future orders. Require Builder labor. | In progress | — |
 | 10.7 | <a name="task-10-7"></a>Accept compatible loads at camp, Lumber Shed, Granary or Excavation Site. Check storage opening, removal, loaded rerouting and a single credit. | Completed | — |
 | 10.8 | <a name="task-10-8"></a>Plant a fertile Farm, work elsewhere while crops grow, return for harvest and physically deliver grain. Preserve the field timer and carried grain through reload or Farm loss. | Completed | — |
 | 10.9 | <a name="task-10-9"></a>Reserve a discovered shore and bring catches to food storage. Verify missing tackle, route loss, competition, exhaustion and partial final catches on both banks. | Completed | — |

@@ -225,6 +225,7 @@ namespace Ascension.Settlers
             RecheckPlot(t.cell);
             WakeBuilders();
             StorageChanged();
+            if(t.facility==Facility.Watchtower && t.complete)UpdateSight();
             return true;
         }
 
@@ -241,7 +242,7 @@ namespace Ascension.Settlers
                 if (!paths.Found(t.access)) { reason = "Blueprint entrance blocked"; continue; }
                 if (!Fund(t)) { reason = $"Need {Price(t.facility)-wood} more wood"; continue; }
                 if (!Reserve(p, t, t.access)) { reason = "Entrance in use"; continue; }
-                Log(p, $"Started work on the {BuildingName(t.facility)}   ·   {t.paid} wood reserved");
+                Log(p, $"Started work on the {DisplayName(t.facility)}   ·   {t.paid} wood reserved");
                 Travel(p, Work.Approach, t.access, paths);
                 return;
             }
@@ -253,6 +254,7 @@ namespace Ascension.Settlers
             Facility.LumberShed=>Rates.shed,Facility.Farm=>Rates.farm,Facility.Cottage=>Rates.cottage,
             Facility.Excavation=>Rates.excavation,Facility.Granary=>Rates.granary,
             Facility.TrainingGrounds=>Rates.grounds,Facility.ArcheryRange=>Rates.range,
+            Facility.Watchtower=>rules.growth.towerSeconds,
             _=>throw new ArgumentOutOfRangeException(nameof(type))
         };
 
@@ -297,7 +299,7 @@ namespace Ascension.Settlers
                 remainder=credit%BuildUnits;
                 Find(part.person).bio.Contribute(Job.Builder,credit/BuildUnits,council);
             }
-            Log(p, $"{BuildingName(t.facility)} opened at {Tile(t.cell)}");
+            Log(p, $"{DisplayName(t.facility)} opened at {Tile(t.cell)}");
             ReleaseWork(p);
             p.work = Work.Planning;
             p.due = clock + .2f;

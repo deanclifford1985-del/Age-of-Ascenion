@@ -166,7 +166,7 @@ namespace Ascension.Settlers
         {
             if(!Placing)return false;
             if(!Game.Place(cell,out var problem,ClearTrees,Planned)){Notice(problem);return false;}
-            string structure=Settlement.BuildingName(Planned);
+            string structure=Game.DisplayName(Planned);
             Review?.Note(Game,structure+" planned at "+Game.Tile(cell));
             Placing=false;
             var site=Game.jobs[Game.projects[Game.projects.Count-1]];

@@ -273,7 +273,7 @@ namespace Ascension
             return source;
         }
 
-        readonly Dictionary<Facility,Texture2D> blueprints=new();
+        readonly Dictionary<(Facility,Nation),Texture2D> blueprints=new();
         Texture2D rocks,farmer,miner;
         internal void WorkBadge(Rect rect,bool grain,int border)
         {
@@ -293,11 +293,12 @@ namespace Ascension
             }
             Badge(rect,"",Brass,rocks,true);
         }
-        internal void ModelBadge(Rect r,Facility type,int ring=Brass)
+        internal void ModelBadge(Rect r,Facility type,int ring=Brass,Nation nation=Nation.Crown)
         {
             if(type==Facility.LumberShed){Badge(r,"Shed",ring);return;}
-            if(!blueprints.TryGetValue(type,out var tex))
-                blueprints.Add(type,tex=Workshop.CrownPlots.Carve(type,2,true).Icon(Settlement.BuildingName(type)));
+            var key=(type,nation);
+            if(!blueprints.TryGetValue(key,out var tex))
+                blueprints.Add(key,tex=Workshop.CrownPlots.Carve(type,2,true,nation).Icon(Settlement.BuildingName(type)));
             Badge(r,"",ring,tex,true);
         }
         internal void Badge(Rect r,string key,int ring=Brass,Texture original=null,bool useOriginal=false)

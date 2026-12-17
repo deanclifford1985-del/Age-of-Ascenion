@@ -220,6 +220,59 @@ namespace Ascension
                 Check(exact,"Loaded snapshot identical at replacement");
             }
 
+            if(ShowcasePlayer.Option("-towerProbe"))
+            {
+                if(ShowcasePlayer.Option("-groveFixture"))
+                {
+                    Settlement.Start(w,Nation.Grove,Village.east).Save(living.testSlot);
+                    Check(living.LoadGame() && Village.nation==Nation.Grove,"Load Grove opening in isolated QA slot");
+                    living.SetRate(0);
+                }
+                yield return DrawFrame(4);
+                const Facility tower=Facility.Watchtower;
+                yield return Tap("Build");
+                yield return Tap("Blueprint/"+(int)tower);
+                Check(Village.Locked(tower).Contains("Builder") && hud.Find("Place").key==null,
+                    "Tower locked until a Builder is assigned");
+                Capture("Tower-NeedsBuilder");
+                yield return Tap("CloseBuild");
+                yield return Role(1,Job.Lumber);
+                yield return Role(2,Job.Lumber);
+                yield return Role(3,Job.Harvester);
+                yield return Role(4,Job.Builder);
+                yield return Tap("Deselect");
+                int towerPlot=Enumerable.Range(0,w.n*w.n)
+                    .Where(i=>Village.fog[i]>0 && Village.PlotError(i,type:tower)=="")
+                    .OrderBy(i=>Village.Taxicab(i,Village.Home+7*d)).First();
+                yield return Build(tower,towerPlot);
+                int jobId=Village.projects.Last();
+                AdvanceTo(()=>Village.jobs[jobId].progress>=470,4500);
+                Check(Village.heldWood==95 && !Village.Earned(tower),"No tower bonus while under construction");
+                yield return DrawFrame(6);
+                Capture("Tower-Frame");
+                yield return SaveAndLoad();
+                AdvanceTo(()=>Village.Built(tower)==1,1200);
+                int visible=Village.fog.Count(b=>b==255);
+                Check(Village.Earned(tower) && Village.spentWood==95 && Village.heldWood==0 &&
+                    Village.choices.Count==0 && Village.discoveries.Count==0,"Tower paid once with passive observation only");
+                focus=w.Pos(towerPlot);
+                cam.orthographicSize=6;
+                yield return DrawFrame(12);
+                Capture("Tower-Finished");
+                yield return Tap("Build");
+                if(hud.Find("CancelProject").key==null)yield return Tap("Sites");
+                NonOverlapping();
+                Capture("Tower-Site");
+                yield return Tap("CancelProject");
+                yield return Tap("CancelProject");
+                yield return DrawFrame(4);
+                int lost=visible-Village.fog.Count(b=>b==255);
+                Check(lost>0 && Village.Built(tower)==0 && Village.Earned(tower) && Village.spentWood==95,
+                    "Tower removal retains earned history, restores fog on "+lost+" tiles");
+                Village.Validate();
+                Debug.Log("TRIAL TOWER PASS "+checks+" checks, "+Screen.width+" x "+Screen.height);
+                yield break;
+            }
             if(ShowcasePlayer.Option("-campProbe"))
             {
                 yield return DrawFrame(4);

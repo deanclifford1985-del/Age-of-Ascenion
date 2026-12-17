@@ -25,13 +25,15 @@ namespace Ascension.Workshop
         readonly Transform shading;
         readonly bool camp;
         readonly Facility facility;
+        readonly Nation nation;
         int cropStage=-1;
         int current=-2,detail=-1;
 
-        internal CrownYard(Transform owner,Vector3 where,bool camp,Facility facility=Facility.LumberShed)
+        internal CrownYard(Transform owner,Vector3 where,bool camp,Facility facility=Facility.LumberShed,Nation nation=Nation.Crown)
         {
             this.camp=camp;
             this.facility=facility;
+            this.nation=nation;
             root=Child(owner,camp?"Crown campsite & supplies":Settlement.BuildingName(facility));
             root.position=where;
             shading=Footing.Create(root,true,2.38f);
@@ -56,8 +58,8 @@ namespace Ascension.Workshop
             {
                 frame.transform.localScale=Vector3.one;
                 frame.transform.localRotation=Quaternion.identity;
-                frame.sharedMesh=CrownPlots.Model(facility,crop,tier==2);
-                shadow.sharedMesh=tier<2?CrownPlots.Model(facility,crop,true):null;
+                frame.sharedMesh=CrownPlots.Model(facility,crop,tier==2,nation);
+                shadow.sharedMesh=tier<2?CrownPlots.Model(facility,crop,true,nation):null;
                 surface.sharedMaterial=Accessories(false);
             }
             else if(stage==Finished)

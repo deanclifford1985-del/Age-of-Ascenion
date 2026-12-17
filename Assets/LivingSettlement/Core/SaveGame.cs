@@ -176,7 +176,7 @@ namespace Ascension.Settlers
                     continue;
                 }
                 Require(!t.clearing || !t.complete && t.progress==0 && t.paid==0 && t.owner==0, "clearing");
-                Require((uint)t.facility<=(uint)Facility.ArcheryRange && unique.Contains(i) &&
+                Require((uint)t.facility<=(uint)Facility.Watchtower && unique.Contains(i) &&
                     t.access == Door(t.cell) && (!t.complete && t.paid==0 || t.paid==Price(t.facility))
                     && t.laborRemainder>=0 && t.laborRemainder<BaseBuildSeconds(t.facility)*10000
                     && (!t.complete || t.laborRemainder==0) && t.progress >= 0 && t.progress <= BuildUnits && (t.progress == BuildUnits) == t.complete, "construction");

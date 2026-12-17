@@ -7,16 +7,16 @@ namespace Ascension.Workshop
 {
     // Built from the same painted timber, hardware and cloth as the wagon and
     // construction rig. Reuse one mesh per stage and detail across the village.
-    internal static class CrownPlots
+    internal static partial class CrownPlots
     {
         const int Ash=0x9a5230,Oak=0x663722,Clay=0x954e30,Chalk=0xffdda6,Slate=0x455876,
             Straw=0xffca4e,Reed=0xb9bf43,Loam=0x623b2c,Corn=0xf8b925,Lapis=0x327bc1;
 
-        internal static Mesh Model(Facility use,int crop,bool low)=>
-            WorkshopLibrary.Object($"Crown.{use}.{crop}.{low}",
-                ()=>Carve(use,crop,low).Finish(Settlement.BuildingName(use)));
+        internal static Mesh Model(Facility use,int crop,bool low,Nation nation=Nation.Crown)=>
+            WorkshopLibrary.Object($"{nation}.{use}.{crop}.{low}",
+                ()=>Carve(use,crop,low,nation).Finish(Settlement.BuildingName(use)));
 
-        internal static Sculpt Carve(Facility use,int crop,bool low)
+        internal static Sculpt Carve(Facility use,int crop,bool low,Nation nation=Nation.Crown)
         {
             var s=new Sculpt(low);
             bool farm=use==Facility.Farm,range=use==Facility.ArcheryRange;
@@ -121,6 +121,14 @@ namespace Ascension.Workshop
             Box(V(0,-.137f,0),V(2.73f,.466f,2.64f),farm?Loam:use==Facility.Excavation?Slate:0x906241);
             switch(use)
             {
+                case Facility.Watchtower:
+                    if(nation==Nation.Grove)Sentinel(s,false);
+                    else
+                    {
+                        Watch(s);
+                        Flag(V(0,4.43f,0),.829f);
+                    }
+                    break;
                 case Facility.Cottage:
                     for(int i=0;i<6;i++)Box(V(-.90f+i*.36f,.186f,-.686f),V(.352f,.223f,.395f),i%2==0?Steel:Slate);
                     Wall(1.02f,.228f,1.18f,.24f,1.61f);

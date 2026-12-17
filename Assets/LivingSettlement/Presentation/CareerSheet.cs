@@ -33,7 +33,7 @@ namespace Ascension
             var store=Receiver(p);
             if(p.load>0)return store!=null?store.Name:"Looking for storage";
             if(p.Enrolled)return "Training yard";
-            if(p.work==Work.Building || p.Role==Job.Builder && p.work==Work.Approach)return Settlement.BuildingName(Village.jobs[p.ticket].facility)+" site";
+            if(p.work==Work.Building || p.Role==Job.Builder && p.work==Work.Approach)return Village.DisplayName(Village.jobs[p.ticket].facility)+" site";
             if(p.work==Work.Harvesting || p.work==Work.Approach)
                 return Village.jobs[p.ticket].type switch
                 {

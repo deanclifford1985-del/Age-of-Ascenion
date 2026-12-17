@@ -7,7 +7,7 @@ namespace Ascension.Settlers
     public enum Goods { None, Wood, Food, Stone, Gold }
     public enum SiteType { Tree, Berries, Project, Stone, Gold, Deer, Fish, Crop }
     public enum Mining { Auto, Stone, Gold }
-    public enum Facility { LumberShed, Granary, Excavation, Farm, Cottage, TrainingGrounds, ArcheryRange }
+    public enum Facility { LumberShed, Granary, Excavation, Farm, Cottage, TrainingGrounds, ArcheryRange, Watchtower }
 
     [Serializable]
     public sealed class Ticket
@@ -229,6 +229,14 @@ namespace Ascension.Settlers
             visible.Clear();
             foreach (var store in stores)
                 if (store.active) Illuminate(store.cell, store.Camp ? 11 : 5);
+            // Passive observation precedes Scout XP. A tower never visits a
+            // landmark, settles a choice or awards experience to a resident.
+            foreach (int id in projects)
+            {
+                var tower=jobs[id];
+                if(tower.facility==Facility.Watchtower && tower.complete && !tower.cancelled)
+                    Reveal(tower.cell,rules.growth.towerSight*1000,false,3.3f);
+            }
             foreach (var p in people)
                 if (!p.bio.dead && (p.Role != Job.Scout || p.bio.commanding || p.Enrolled)) Illuminate(p.cell, 5);
             foreach (var p in people)
@@ -660,7 +668,7 @@ namespace Ascension.Settlers
             Work.Hauling => $"Delivering {p.load} {p.cargo} to " + (stores.Find(d=>d.id==p.store)?.Name??"storage"),
             Work.Unloading => p.blocked,
             Work.SteppingAside => "Clearing storage entrance",
-            Work.Building => "Building "+BuildingName(jobs[p.ticket].facility),
+            Work.Building => "Building "+DisplayName(jobs[p.ticket].facility),
             Work.Exploring when p.marker>0 => Order(p.marker)?.Label ?? "Exploring",
             Work.Exploring when p.lookingFor>0 => "Investigating "+map.sites[p.lookingFor-1].k,
             Work.Exploring => "Exploring " + Direction(p.destination) + " frontier",

@@ -49,7 +49,7 @@ namespace Ascension
                     hud.Button("Offer",box,"Hero offer  ·  "+p.bio.name,true);
                     break;
                 }
-            string message=living.Placing?Settlement.BuildingName(living.Planned)+(living.ClearTrees?"  ·  Clear trees":"")+"  ·  Gold marks the door  ·  Esc cancels":living.Feedback;
+            string message=living.Placing?Village.DisplayName(living.Planned)+(living.ClearTrees?"  ·  Clear trees":"")+"  ·  Gold marks the door  ·  Esc cancels":living.Feedback;
             if(message=="")return;
             float maxX=banner?leftEdge-12:tight?right-6:HudW-330;
             float wide=Mathf.Min(687,maxX-329);

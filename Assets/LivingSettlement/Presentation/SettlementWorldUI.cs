@@ -145,7 +145,7 @@ namespace Ascension
             // offset can land on a diamond as the player rotates or zooms.
             occupied.Add(new Rect(bounds.position/ratio,bounds.size/ratio));
             int count=Village.Blockers(cell);
-            string hint=error==""?(count==0?"Place ":"Clear "+count+" first  ·  ")+Settlement.BuildingName(type):error;
+            string hint=error==""?(count==0?"Place ":"Clear "+count+" first  ·  ")+Village.DisplayName(type):error;
             if(error=="" && type==Facility.Excavation)hint+="  ·  "+Village.DepositSurvey(cell);
             if(error=="" && type==Facility.Farm)hint+="  ·  Soil "+w.soil[cell]+"%";
             float width=Mathf.Min(HudW-24,hud.LabelWidth(hint,16)+32);
@@ -221,10 +221,10 @@ namespace Ascension
                 {
                     var t = Village.jobs[i];
                     if (t.cancelled) continue;
-                    string caption=Settlement.BuildingName(t.facility);
+                    string caption=Village.DisplayName(t.facility);
                     if(t.clearing)caption+="  ·  "+Village.ClearingStatus(t);
                     else if(!t.complete)caption+="  "+(t.progress*100/Settlement.BuildUnits)+"%";
-                    Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?2.72f:2.16f)),caption,t.complete ? CrownCanvas.Amber : Jade);
+                    Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?t.facility==Facility.Watchtower?5.52f:2.72f:2.16f)),caption,t.complete ? CrownCanvas.Amber : Jade);
                 }
             }
             if (!near && !hideTags)
