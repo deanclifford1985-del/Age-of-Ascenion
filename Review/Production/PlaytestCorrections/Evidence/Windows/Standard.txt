@@ -1,0 +1,16 @@
+Runtime bdc2dfd   Normal settlement   Hidden Unity window
+Arguments -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile [local test log]
+Loaded and found standard Unity window   True
+Running after 12 additional seconds   True
+Standard WM_CLOSE to test instance only   True
+Exit   0
+
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+    Vendor:          NVIDIA
+    VRAM:            8018 MB
+    Driver:          32.0.16.1060
+Input System module state changed to: Shutdown.

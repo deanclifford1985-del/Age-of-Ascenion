@@ -1,0 +1,160 @@
+PASS   Routine sightings never interrupt the game
+PASS   4x catch-up stops on the discovery tick with two different Scouts
+PASS   One of two opens automatically, keeps focus and ignores the triggering input
+PASS   Both distinct field views captured on first contact
+PASS   Ada, five beds, twelve food and three arrivals, Welcome disabled with exact shortages
+PASS   Backdrop, minimap, camera and gameplay shortcuts cannot click through the report
+PASS   Two of two retains its original view and the clock stays paused
+PASS   Save preserves a deferred and a pending report in the same frame
+PASS   Escape releases the Scout and restores 4x without an award
+PASS   Deferred reports do not reopen on subsequent frames
+PASS   Inbox reopens the first saved report
+PASS   Inbox can page to the other saved report
+PASS   A previously paused game remains paused
+PASS   Mixed report queue loads from the isolated slot
+PASS   Loaded pending case opens once with a known-map fallback and no live camera
+PASS   Ruins pay once while the other Scout's saved choice persists
+PASS   Stored the deferred camp alone for both possible outcomes
+PASS   Only a deliberate decline closes the saved camp without payment
+PASS   Reopen the undecided branch with five residents and twelve food
+PASS   Selected, assigned and dressed 1 Idle
+PASS   Selected, assigned and dressed 5 Idle
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Gatherer
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Cottage proposed during deferral without stock grants
+PASS   Real Builders, Lumber and food deliveries meet both requirements without committing a decision
+PASS   The same deferred group now has an enabled Welcome button
+PASS   Revalidated live cost shared with exactly three arrivals and no second charge
+PASS   A new settlement clears every report view and ID
+PASS   Partial crypt reports the visible swordsman only
+PASS   Escape cannot enter a crypt or consume the key
+PASS   Moving an unseen defender never changes the earlier observation
+PASS   No risk option without a key at confirmation
+PASS   Deliberate risk spends one key, records one relic and retains pause
+PASS   A shared clock continues while a local decision is open
+PASS   Miner can request gold before any deposit is revealed
+PASS   No bypass without facilities
+PASS   Entire connected pane hides
+PASS   Select on map
+PASS   Inspector uses shared Farmer control
+PASS   Left minimap pans without orders
+PASS   Faint terrain cannot expose an encounter
+PASS   Pending marker without a Scout
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Terrain right click opens Scout menu
+PASS   Replace visit with a circular search
+PASS   Selected, assigned and dressed 3 Scout
+PASS   Two Scouts share sectors
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Circular search persists with both Scouts and coverage
+PASS   Cancel a running survey
+PASS   Selected, assigned and dressed 3 Idle
+PASS   Selected, assigned and dressed 5 Idle
+PASS   Tree initially blocks a legal site
+PASS   Standing tree #13 at seven zoom levels
+PASS   Set plan Cottage
+PASS   Placement mode activated for Cottage
+PASS   World placement Cottage at 15, 78 Cottage  ·  Needs Lumber  ·  1 tree left
+PASS   No free bulldozing
+PASS   Selected, assigned and dressed 1 Lumber
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Gatherer
+PASS   Selected, assigned and dressed 4 Builder
+PASS   PartCut tree #13 at seven zoom levels
+PASS   Felled Builder shows zero blockers at tick 329  Rechecking access
+PASS   Felled tree #13 at seven zoom levels
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Reload Builder shows zero blockers at tick 329  Rechecking access
+PASS   Reload tree #13 at seven zoom levels
+PASS   Revalidated cleared land now occupied by the Cottage
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Family appears automatically with a real site preview
+PASS   Later keeps all food and people
+PASS   Selected, assigned and dressed 5 Idle
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   One payment, eight people and eight bodies
+PASS   Distinct arrival actors, portraits and valid ground
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Welcome persists through menu load without a second charge
+PASS   Follow an arrival
+PASS   Re-select an arrival on the world
+PASS   Selected, assigned and dressed 6 Miner
+PASS   Selected, assigned and dressed 7 Farmer
+PASS   Selected, assigned and dressed 8 Lumber
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Clockwise ring sampled in screenshot at 32 of 100 XP, 0 differing pixels of 100
+PASS   Keyboard attribute description
+PASS   Pointer attribute description
+PASS   Newcomers contribute through mining and timber. No Farmer income without a Farm
+PASS   Set plan LumberShed
+PASS   Placement mode activated for LumberShed
+PASS   World placement LumberShed at 14, 84 Lumber Shed  ·  Waiting for Builder  ·  0%
+PASS   Builder claims LumberShed with full reservation
+PASS   Visible LumberShed completed
+PASS   Set plan Farm
+PASS   Placement mode activated for Farm
+PASS   World placement Farm at 19, 74 Farm  ·  Waiting for Builder  ·  0%
+PASS   Builder claims Farm with full reservation
+PASS   Visible Farm completed
+PASS   Farmer reports ripeness on the harvest tick  Harvest ready
+PASS   Set plan Granary
+PASS   Placement mode activated for Granary
+PASS   World placement Granary at 16, 74 Granary  ·  Waiting for Builder  ·  0%
+PASS   Builder claims Granary with full reservation
+PASS   Visible Granary completed
+PASS   Set plan Excavation
+PASS   Placement mode activated for Excavation
+PASS   World placement Excavation at 31, 85 Excavation Site  ·  Waiting for Builder  ·  0%
+PASS   Builder claims Excavation with full reservation
+PASS   Visible Excavation completed
+PASS   Set plan TrainingGrounds
+PASS   Placement mode activated for TrainingGrounds
+PASS   World placement TrainingGrounds at 27, 80 Training Grounds  ·  Needs 82 more wood
+PASS   Builder claims TrainingGrounds with full reservation
+PASS   Visible TrainingGrounds completed
+PASS   Set plan ArcheryRange
+PASS   Placement mode activated for ArcheryRange
+PASS   World placement ArcheryRange at 27, 87 Archery Range  ·  Needs 110 more wood
+PASS   Builder claims ArcheryRange with full reservation
+PASS   Visible ArcheryRange completed
+PASS   All seven buildings through normal controls and Farmer deliveries
+PASS   Paid training 6
+PASS   Paid training 8
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Both trainees walked to drill positions and graduated once
+PASS   Two qualified careers after reloading mid-course
+PASS   Selected, assigned and dressed 8 Gatherer
+PASS   Return from service with history
+PASS   Reset restores the fresh camp, stock and map
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Undiscovered Chest cannot be investigated yet
+PASS   No hidden menu hint for Chest
+PASS   Chest sighted en route, outside interaction range
+PASS   Chest is selectable at its base and on the model above ground
+PASS   Context menu for observed Chest
+PASS   World click marked visible Chest
+PASS   Approach Chest without an automatic choice or key spend
+PASS   Chest opens automatically with a real site preview
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Explicit single reward and XP after reload for Chest
+PASS   Undiscovered Crypt cannot be investigated yet
+PASS   No hidden menu hint for Crypt
+PASS   Crypt sighted en route, outside interaction range
+PASS   Crypt is selectable at its base and on the model above ground
+PASS   Context menu for observed Crypt
+PASS   World click marked visible Crypt
+PASS   Approach Crypt without an automatic choice or key spend
+PASS   Crypt opens automatically with a real site preview
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Deferring crypt through reload keeps key and XP
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Explicit single reward and XP after reload for Crypt

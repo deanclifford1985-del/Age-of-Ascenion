@@ -1,0 +1,11 @@
+tick,person,role,work,cell,load,training_ticks,course,reason
+4355,6,Miner,Planning,15987,8,0,Melee,
+4355,8,Lumber,Planning,12544,0,0,Archer,
+4356,6,Miner,Hauling,15987,8,0,Melee,
+4357,8,Lumber,Mustering,12544,0,0,Archer,
+4407,8,Lumber,Drilling,12531,0,0,Archer,
+4807,8,Archer,Ready,12531,0,0,Idle,
+5112,6,Miner,Planning,12535,0,0,Melee,
+5115,6,Miner,Mustering,12535,0,0,Melee,
+5145,6,Miner,Drilling,13337,0,0,Melee,
+5545,6,Melee,Ready,13337,0,0,Idle,

@@ -1,0 +1,31 @@
+26 passed, 0 failed
+PASS An unclaimed visit waits. No non-Scout or hidden encounter can be targeted
+PASS Scout claims known path
+PASS Reassignment transfers one marker after load
+PASS Destination physically visited
+PASS Selected Scout replaces the old visit
+PASS Inaccessible camp footprint stops after three attempts. Retry and cancel are safe
+PASS A pair of Scouts divide a widening circle
+PASS Survey sectors and coverage restored
+MEASURE West circle r26, 2121 cells, 0 missed, tick 553, Area explored • 100%
+PASS All reachable pockets observed under fog
+PASS Loss releases the marker
+MEASURE West sealed circle failures 3, claims 0, plans 22
+PASS Two blocked Scouts reach the retry limit together
+PASS An explicit retry can restore the pair
+PASS After the route opens the same circle can finish
+PASS An unclaimed visit waits. No non-Scout or hidden encounter can be targeted
+PASS Scout claims known path
+PASS Reassignment transfers one marker after load
+PASS Destination physically visited
+PASS Selected Scout replaces the old visit
+PASS Inaccessible camp footprint stops after three attempts. Retry and cancel are safe
+PASS A pair of Scouts divide a widening circle
+PASS Survey sectors and coverage restored
+MEASURE East circle r26, 2121 cells, 0 missed, tick 655, Area explored • 100%
+PASS All reachable pockets observed under fog
+PASS Loss releases the marker
+MEASURE East sealed circle failures 3, claims 0, plans 22
+PASS Two blocked Scouts reach the retry limit together
+PASS An explicit retry can restore the pair
+PASS After the route opens the same circle can finish

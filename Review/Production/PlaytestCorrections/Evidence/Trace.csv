@@ -1,0 +1,591 @@
+bank,policy,second,population,beds,food,missed,wood,reserved,stone,gold,known_tiles,trees_felled,food_delivered,buildings,trainees,soldiers,idle,waiting,unloading,event
+West,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,4,0,0,Ada Lumber
+West,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,3,0,0,Bram Lumber
+West,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,2,0,0,Cora Gatherer
+West,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,1,0,0,Edric Builder
+West,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,Linn Scout
+West,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,planned LumberShed 14  83
+West,Balanced,9.6,5,5,14,0,0,0,0,0,1236,0,8,0,0,0,0,1,0,first deposit of food
+West,Balanced,10.0,5,5,14,0,0,0,0,0,1274,0,8,0,0,0,0,1,0,sample
+West,Balanced,11.0,5,5,14,0,0,0,0,0,1316,0,8,0,0,0,0,1,0,deferred group
+West,Balanced,20.0,5,5,19,0,16,0,0,0,1457,0,16,0,0,0,0,1,0,sample
+West,Balanced,30.0,5,5,25,0,8,24,0,0,1885,0,24,0,0,0,0,0,0,sample
+West,Balanced,32.9,5,5,24,0,8,24,0,0,2076,1,24,0,0,0,0,0,0,first tree felled
+West,Balanced,40.0,5,5,30,0,24,24,0,0,2145,2,32,0,0,0,0,0,0,sample
+West,Balanced,42.6,5,5,30,0,24,0,0,0,2164,2,32,1,0,0,0,0,0,opened LumberShed
+West,Balanced,45.0,5,5,29,0,24,0,0,0,2183,2,32,1,0,0,0,1,0,planned Cottage 27  83
+West,Balanced,50.0,5,5,36,0,32,0,0,0,2199,2,40,1,0,0,0,1,0,sample
+West,Balanced,55.5,5,5,35,0,40,0,0,0,2246,2,40,1,0,0,0,1,0,first depleted bush
+West,Balanced,60.0,5,5,41,0,56,0,0,0,2269,2,48,1,0,0,0,1,0,sample
+West,Balanced,70.0,5,5,47,0,72,0,0,0,2282,4,56,1,0,0,0,1,0,sample
+West,Balanced,80.0,5,5,52,0,8,80,0,0,2537,4,64,1,0,0,0,0,0,sample
+West,Balanced,90.0,5,5,58,0,24,80,0,0,3042,5,72,1,0,0,0,0,0,sample
+West,Balanced,92.3,5,8,57,0,32,0,0,0,3105,6,72,2,0,0,0,0,0,opened Cottage
+West,Balanced,95.0,5,8,57,0,40,0,0,0,3214,6,72,2,0,0,0,1,0,planned Granary 18  78
+West,Balanced,100.0,5,8,55,0,40,0,0,0,3306,6,72,2,0,0,0,1,0,sample
+West,Balanced,101.0,8,8,27,0,48,0,0,0,3315,6,80,2,0,0,3,1,0,Refugees Welcome
+West,Balanced,101.0,8,8,27,0,48,0,0,0,3315,6,80,2,0,0,2,1,0,Maren Miner
+West,Balanced,101.0,8,8,27,0,48,0,0,0,3315,6,80,2,0,0,1,1,0,Rowan Gatherer
+West,Balanced,101.0,8,8,27,0,48,0,0,0,3315,6,80,2,0,0,0,1,0,Tess Lumber
+West,Balanced,110.0,8,8,24,0,4,60,0,0,3349,6,80,2,0,0,0,0,0,sample
+West,Balanced,120.0,8,8,37,0,28,60,8,0,3800,8,97,2,0,0,0,0,0,sample
+West,Balanced,123.0,8,8,43,0,36,60,8,0,3921,8,105,2,0,0,0,0,0,Chest Take a key
+West,Balanced,126.4,8,8,51,0,44,0,8,0,4067,8,114,3,0,0,0,0,0,opened Granary
+West,Balanced,130.0,8,8,58,0,52,0,8,0,4349,9,122,3,0,0,0,1,0,planned ArcheryRange 30  83
+West,Balanced,130.0,8,8,58,0,52,0,8,0,4349,9,122,3,0,0,0,1,0,sample
+West,Balanced,137.0,8,8,63,0,68,0,8,35,4905,9,130,3,0,0,0,1,0,Ruins Take 35 gold
+West,Balanced,140.0,8,8,70,0,76,0,16,35,5184,9,138,3,0,0,0,1,0,sample
+West,Balanced,140.3,8,8,76,0,76,0,16,35,5224,9,144,3,0,0,0,1,0,opening trio exhausted
+West,Balanced,144.0,8,8,83,0,84,0,16,35,5384,10,153,3,0,0,0,1,0,Crypt Far sight
+West,Balanced,150.0,8,8,81,0,108,0,16,35,6388,10,153,3,0,0,0,1,0,sample
+West,Balanced,160.0,8,8,85,0,132,0,24,35,7713,12,161,3,0,0,0,1,0,sample
+West,Balanced,170.0,8,8,90,0,16,140,24,35,8717,12,170,3,0,0,0,0,0,sample
+West,Balanced,180.0,8,8,103,0,40,140,32,35,9272,13,187,3,0,0,0,0,0,sample
+West,Balanced,184.2,8,8,101,0,40,0,32,35,9729,14,187,4,0,0,0,0,0,opened ArcheryRange
+West,Balanced,185.0,8,8,101,0,0,40,32,35,9799,14,187,4,1,0,0,1,0,Tess enrolled Archer
+West,Balanced,185.0,8,8,101,0,0,40,32,35,9799,14,187,4,1,0,0,1,0,planned Excavation 33  85
+West,Balanced,190.0,8,8,99,0,24,40,32,35,10429,14,187,4,1,0,0,1,0,sample
+West,Balanced,198.0,8,8,112,0,32,40,40,35,11411,15,204,4,1,0,0,1,0,deferred group
+West,Balanced,200.0,8,8,112,0,40,40,40,35,11640,15,204,4,1,0,0,1,0,sample
+West,Balanced,210.0,8,8,116,0,56,40,40,35,12910,15,212,4,1,0,0,1,0,sample
+West,Balanced,214.0,8,8,114,0,56,40,48,35,13185,16,212,4,1,0,0,1,0,Chest Take a key
+West,Balanced,220.0,8,8,121,0,72,40,48,35,13754,17,221,4,1,0,0,1,0,sample
+West,Balanced,226.0,8,8,126,0,80,40,48,70,14557,17,229,4,1,0,0,1,0,Ruins Take 35 gold
+West,Balanced,230.0,8,8,125,0,80,40,48,70,15176,17,229,4,1,0,0,1,0,sample
+West,Balanced,235.0,8,8,132,0,88,0,56,70,15806,18,238,4,0,1,0,1,0,first soldier
+West,Balanced,240.0,8,8,130,0,6,90,56,70,16369,18,238,4,0,1,0,0,0,sample
+West,Balanced,247.9,8,8,134,0,22,0,56,70,17107,19,246,5,0,1,0,0,0,opened Excavation
+West,Balanced,250.0,8,8,141,0,22,0,56,70,17422,19,253,5,0,1,0,1,0,planned Farm 19  74
+West,Balanced,250.0,8,8,141,0,22,0,56,70,17422,19,253,5,0,1,0,1,0,sample
+West,Balanced,260.0,8,8,137,0,38,0,64,70,18289,19,253,5,0,1,0,1,0,sample
+West,Balanced,270.0,8,8,141,0,54,0,80,70,18732,20,261,5,0,1,0,1,0,sample
+West,Balanced,280.0,8,8,146,0,70,0,96,70,19426,21,270,5,0,1,0,1,0,sample
+West,Balanced,290.0,8,8,150,0,86,0,120,70,20258,21,278,5,0,1,0,1,0,sample
+West,Balanced,300.0,8,8,155,0,102,0,136,70,20297,21,287,5,0,1,0,1,0,sample
+West,Balanced,310.0,8,8,165,0,118,0,144,70,20297,21,301,5,0,1,0,1,0,sample
+West,Balanced,320.0,8,8,161,0,14,120,144,70,20427,23,301,5,0,1,0,0,0,sample
+West,Balanced,330.0,8,8,157,0,30,120,144,70,20652,24,301,5,0,1,0,0,0,sample
+West,Balanced,331.4,8,8,164,0,30,0,144,70,20710,24,309,6,0,1,0,0,0,opened Farm
+West,Balanced,332.0,8,8,164,0,30,0,144,78,20710,24,309,6,0,1,0,1,0,Rowan Farmer
+West,Balanced,335.0,8,8,172,0,38,0,144,78,20942,25,318,6,0,1,0,1,0,planned TrainingGrounds 29  79
+West,Balanced,340.0,8,8,170,0,46,0,144,78,21144,25,318,6,0,1,0,1,0,sample
+West,Balanced,350.0,8,8,166,0,62,0,144,78,21588,25,318,6,0,1,0,2,0,sample
+West,Balanced,360.0,8,8,170,0,78,0,144,86,21656,26,326,6,0,1,0,1,0,sample
+West,Balanced,370.0,8,8,182,0,94,0,144,86,21748,27,342,6,0,1,0,1,0,sample
+West,Balanced,380.0,8,8,186,0,110,0,144,94,22327,27,350,6,0,1,0,2,0,sample
+West,Balanced,390.0,8,8,182,0,126,0,144,94,23290,27,350,6,0,1,0,1,0,sample
+West,Balanced,400.0,8,8,187,0,142,0,144,94,23553,29,359,6,0,1,0,1,0,sample
+West,Balanced,410.0,8,8,198,0,18,140,144,102,23584,29,374,6,0,1,0,0,0,sample
+West,Balanced,414.4,8,8,196,0,18,0,144,102,23587,29,374,7,0,1,0,1,0,opened TrainingGrounds
+West,Balanced,420.0,8,8,194,0,26,0,144,102,23681,29,374,7,0,1,0,2,0,sample
+West,Balanced,427.0,8,8,191,0,2,40,144,110,24686,31,374,7,1,1,0,1,0,Bram enrolled Melee
+West,Balanced,430.0,8,8,198,0,2,40,144,110,24967,31,382,7,1,1,0,1,0,sample
+West,Balanced,440.0,8,8,210,0,10,40,144,110,25285,31,398,7,1,1,0,1,0,sample
+West,Balanced,450.0,8,8,206,0,18,40,144,118,25306,31,398,7,1,1,0,2,0,sample
+West,Balanced,460.0,8,8,210,0,26,40,144,118,25323,32,406,7,1,1,0,1,0,sample
+West,Balanced,470.0,8,8,215,0,34,40,144,118,25323,32,415,7,1,1,0,1,0,sample
+West,Balanced,480.0,8,8,226,0,42,0,144,126,25323,32,430,7,0,2,0,2,0,sample
+West,Balanced,490.0,8,8,222,0,50,0,144,126,25346,33,430,7,0,2,0,2,0,sample
+West,Balanced,500.0,8,8,227,0,58,0,144,134,25638,33,439,7,0,2,0,1,0,sample
+West,Balanced,510.0,8,8,238,0,66,0,144,134,25653,33,454,7,0,2,0,1,0,sample
+West,Balanced,520.0,8,8,234,0,74,0,144,142,25704,33,454,7,0,2,0,2,0,sample
+West,Balanced,530.0,8,8,238,0,82,0,144,142,25707,34,462,7,0,2,0,1,0,sample
+West,Balanced,540.0,8,8,243,0,90,0,144,142,25718,34,471,7,0,2,0,1,0,sample
+West,Balanced,550.0,8,8,246,0,98,0,144,150,25718,34,478,7,0,2,0,2,0,sample
+West,Balanced,560.0,8,8,250,0,106,0,144,150,25726,35,486,7,0,2,0,1,0,sample
+West,Balanced,570.0,8,8,255,0,114,0,144,158,25735,35,495,7,0,2,0,1,0,sample
+West,Balanced,580.0,8,8,266,0,122,0,144,158,25735,35,510,7,0,2,0,1,0,sample
+West,Balanced,590.0,8,8,262,0,130,0,144,166,25735,36,510,7,0,2,0,2,0,sample
+West,Balanced,600.0,8,8,267,0,138,0,144,166,25762,36,519,7,0,2,0,1,0,sample
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,4,0,0,Ada Lumber
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,3,0,0,Bram Lumber
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,2,0,0,Cora Gatherer
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,1,0,0,Edric Lumber
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,Linn Scout
+West,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,planned LumberShed 14  83
+West,Aggressive,9.6,5,5,14,0,0,0,0,0,1247,0,8,0,0,0,0,0,0,first deposit of food
+West,Aggressive,10.0,5,5,14,0,0,0,0,0,1285,0,8,0,0,0,0,0,0,sample
+West,Aggressive,11.0,5,5,14,0,0,0,0,0,1327,0,8,0,0,0,0,0,0,deferred group
+West,Aggressive,16.0,5,5,12,0,24,0,0,0,1352,0,8,0,0,0,0,0,0,Edric Builder
+West,Aggressive,20.0,5,5,19,0,0,24,0,0,1470,0,16,0,0,0,0,0,0,sample
+West,Aggressive,30.0,5,5,25,0,16,24,0,0,1896,0,24,0,0,0,0,0,0,sample
+West,Aggressive,31.9,5,5,25,0,16,0,0,0,2037,0,24,1,0,0,0,0,0,opened LumberShed
+West,Aggressive,32.9,5,5,24,0,16,0,0,0,2090,1,24,1,0,0,0,0,0,first tree felled
+West,Aggressive,35.0,5,5,24,0,24,0,0,0,2100,2,24,1,0,0,0,1,0,planned Cottage 27  83
+West,Aggressive,40.0,5,5,30,0,32,0,0,0,2159,2,32,1,0,0,0,1,0,sample
+West,Aggressive,50.0,5,5,36,0,48,0,0,0,2200,3,40,1,0,0,0,1,0,sample
+West,Aggressive,55.5,5,5,35,0,64,0,0,0,2254,3,40,1,0,0,0,1,0,first depleted bush
+West,Aggressive,60.0,5,5,41,0,72,0,0,0,2276,3,48,1,0,0,0,1,0,sample
+West,Aggressive,70.0,5,5,47,0,8,80,0,0,2283,4,56,1,0,0,0,0,0,sample
+West,Aggressive,80.0,5,5,52,0,24,80,0,0,2507,5,64,1,0,0,0,0,0,sample
+West,Aggressive,83.0,5,8,52,0,32,0,0,0,2703,5,64,2,0,0,0,0,0,opened Cottage
+West,Aggressive,85.0,5,8,51,0,32,0,0,0,2812,5,64,2,0,0,0,1,0,planned TrainingGrounds 30  83
+West,Aggressive,90.0,5,8,58,0,48,0,0,0,3051,5,72,2,0,0,0,1,0,sample
+West,Aggressive,100.0,5,8,55,0,64,0,0,0,3296,6,72,2,0,0,0,1,0,sample
+West,Aggressive,101.0,8,8,27,0,64,0,0,0,3310,6,80,2,0,0,3,1,0,Refugees Welcome
+West,Aggressive,101.0,8,8,27,0,64,0,0,0,3310,6,80,2,0,0,2,1,0,Maren Miner
+West,Aggressive,101.0,8,8,27,0,64,0,0,0,3310,6,80,2,0,0,1,1,0,Rowan Gatherer
+West,Aggressive,101.0,8,8,27,0,64,0,0,0,3310,6,80,2,0,0,0,1,0,Tess Lumber
+West,Aggressive,110.0,8,8,24,0,80,0,0,0,3338,7,80,2,0,0,0,1,0,sample
+West,Aggressive,120.0,8,8,37,0,104,0,8,0,3758,8,97,2,0,0,0,1,0,sample
+West,Aggressive,124.0,8,8,52,0,112,0,8,50,3921,8,114,2,0,0,0,1,0,Chest Take 50 gold
+West,Aggressive,130.0,8,8,50,0,128,0,8,50,4265,9,114,2,0,0,0,1,0,sample
+West,Aggressive,138.0,8,8,54,0,12,140,8,85,4905,10,122,2,0,0,0,0,0,Ruins Take 35 gold
+West,Aggressive,140.0,8,8,63,0,12,140,16,85,5094,10,131,2,0,0,0,0,0,sample
+West,Aggressive,148.0,8,8,67,0,36,0,16,85,5800,11,139,3,0,0,0,0,0,opened TrainingGrounds
+West,Aggressive,150.0,8,8,76,0,36,0,16,85,5957,11,148,3,0,0,0,1,0,planned ArcheryRange 29  79
+West,Aggressive,150.0,8,8,76,0,36,0,16,85,5957,11,148,3,0,0,0,1,0,sample
+West,Aggressive,151.0,8,8,75,0,4,40,16,85,6041,11,148,3,1,0,0,1,0,Tess enrolled Melee
+West,Aggressive,154.9,8,8,74,0,4,40,16,85,6355,11,148,3,1,0,0,1,0,opening trio exhausted
+West,Aggressive,160.0,8,8,85,0,20,40,24,85,6695,12,161,3,1,0,0,1,0,sample
+West,Aggressive,170.0,8,8,81,0,36,40,24,85,7476,12,161,3,1,0,0,1,0,sample
+West,Aggressive,180.0,8,8,94,0,52,40,24,85,8151,14,178,3,1,0,0,1,0,sample
+West,Aggressive,190.0,8,8,90,0,68,40,24,85,8379,14,178,3,1,0,0,1,0,sample
+West,Aggressive,198.4,8,8,103,0,76,0,24,85,8774,14,195,3,0,1,0,1,0,first soldier
+West,Aggressive,200.0,8,8,103,0,84,0,24,85,8808,14,195,3,0,1,0,1,0,sample
+West,Aggressive,210.0,8,8,108,0,100,0,24,85,8919,16,204,3,0,1,0,1,0,sample
+West,Aggressive,220.0,8,8,112,0,116,0,32,85,8969,16,212,3,0,1,0,1,0,sample
+West,Aggressive,230.0,8,8,117,0,132,0,32,85,9018,16,221,3,0,1,0,1,0,sample
+West,Aggressive,240.0,8,8,121,0,8,140,40,85,9209,18,229,3,0,1,0,0,0,sample
+West,Aggressive,250.0,8,8,126,0,24,140,40,85,10083,18,238,3,0,1,0,0,0,sample
+West,Aggressive,250.4,8,8,125,0,24,0,40,85,10125,18,238,4,0,1,0,0,0,opened ArcheryRange
+West,Aggressive,255.0,8,8,132,0,32,0,48,85,10480,18,246,4,0,1,0,1,0,planned Granary 34  79
+West,Aggressive,260.0,8,8,130,0,32,0,48,85,10866,18,246,4,0,1,0,1,0,sample
+West,Aggressive,261.0,8,8,138,0,0,40,48,85,10943,18,255,4,1,1,0,1,0,Bram enrolled Archer
+West,Aggressive,270.0,8,8,141,0,0,40,48,85,11610,19,261,4,1,1,0,1,0,sample
+West,Aggressive,280.0,8,8,146,0,8,40,56,85,12379,20,270,4,1,1,0,1,0,sample
+West,Aggressive,290.0,8,8,142,0,16,40,64,85,13042,20,270,4,1,1,0,1,0,sample
+West,Aggressive,300.0,8,8,155,0,24,40,64,85,13260,20,287,4,1,1,0,1,0,sample
+West,Aggressive,310.0,8,8,151,0,32,0,72,85,13705,21,287,4,0,2,0,1,0,sample
+West,Aggressive,320.0,8,8,155,0,40,0,72,85,14512,21,295,4,0,2,0,1,0,sample
+West,Aggressive,327.0,8,8,161,0,48,0,80,120,15157,21,304,4,0,2,0,1,0,Ruins Take 35 gold
+West,Aggressive,330.0,8,8,160,0,48,0,80,120,15435,21,304,4,0,2,0,1,0,sample
+West,Aggressive,340.0,8,8,156,0,64,0,80,120,16203,22,304,4,0,2,0,1,0,sample
+West,Aggressive,341.0,8,8,155,0,64,0,80,170,16210,22,304,4,0,2,0,1,0,Chest Take 50 gold
+West,Aggressive,350.0,8,8,169,0,12,60,88,170,16693,22,321,4,0,2,0,0,0,sample
+West,Aggressive,353.4,8,8,167,0,12,0,88,170,16955,22,321,5,0,2,0,0,0,opened Granary
+West,Aggressive,355.0,8,8,167,0,12,0,88,170,17123,22,321,5,0,2,0,1,0,planned Farm 19  75
+West,Aggressive,358.0,8,8,165,0,12,0,88,170,17350,22,321,5,0,2,0,1,0,deferred group
+West,Aggressive,360.0,8,8,165,0,20,0,88,170,17535,22,321,5,0,2,0,1,0,sample
+West,Aggressive,370.0,8,8,169,0,28,0,96,170,18377,23,329,5,0,2,0,1,0,sample
+West,Aggressive,380.0,8,8,178,0,36,0,104,170,18979,23,342,5,0,2,0,1,0,sample
+West,Aggressive,390.0,8,8,179,0,44,0,104,170,19326,23,347,5,0,2,0,1,0,sample
+West,Aggressive,400.0,8,8,175,0,52,0,112,170,19652,24,347,5,0,2,0,1,0,sample
+West,Aggressive,410.0,8,8,188,0,60,0,112,170,20253,24,364,5,0,2,0,1,0,sample
+West,Aggressive,420.0,8,8,184,0,68,0,120,170,20480,24,364,5,0,2,0,1,0,sample
+West,Aggressive,430.0,8,8,180,0,76,0,120,170,20570,25,364,5,0,2,0,1,0,sample
+West,Aggressive,440.0,8,8,193,0,84,0,128,170,20683,25,381,5,0,2,0,1,0,sample
+West,Aggressive,450.0,8,8,189,0,92,0,128,170,20734,25,381,5,0,2,0,1,0,sample
+West,Aggressive,460.0,8,8,193,0,100,0,136,170,20734,26,389,5,0,2,0,1,0,sample
+West,Aggressive,470.0,8,8,198,0,108,0,144,170,20779,26,398,5,0,2,0,1,0,sample
+West,Aggressive,480.0,8,8,194,0,116,0,144,170,20876,26,398,5,0,2,0,1,0,sample
+West,Aggressive,490.0,8,8,207,0,4,120,144,170,20923,27,415,5,0,2,0,0,0,sample
+West,Aggressive,500.0,8,8,203,0,12,120,144,178,21004,27,415,5,0,2,0,0,0,sample
+West,Aggressive,505.8,8,8,200,0,12,0,144,178,21045,27,415,6,0,2,0,0,0,opened Farm
+West,Aggressive,506.0,8,8,200,0,12,0,144,178,21045,27,415,6,0,2,0,1,0,Rowan Farmer
+West,Aggressive,510.0,8,8,199,0,20,0,144,178,21224,27,415,6,0,2,0,1,0,planned Excavation 38  80
+West,Aggressive,510.0,8,8,199,0,20,0,144,178,21224,27,415,6,0,2,0,1,0,sample
+West,Aggressive,520.0,8,8,212,0,28,0,144,186,21571,28,432,6,0,2,0,1,0,sample
+West,Aggressive,530.0,8,8,208,0,36,0,144,186,21981,28,432,6,0,2,0,2,0,sample
+West,Aggressive,540.0,8,8,204,0,44,0,144,194,22076,28,432,6,0,2,0,1,0,sample
+West,Aggressive,550.0,8,8,217,0,52,0,144,194,22137,29,449,6,0,2,0,1,0,sample
+West,Aggressive,560.0,8,8,220,0,60,0,144,202,22177,29,456,6,0,2,0,1,0,sample
+West,Aggressive,570.0,8,8,216,0,68,0,144,202,22202,29,456,6,0,2,0,2,0,sample
+West,Aggressive,580.0,8,8,220,0,76,0,144,210,22320,30,464,6,0,2,0,1,0,sample
+West,Aggressive,590.0,8,8,225,0,84,0,144,210,22330,30,473,6,0,2,0,1,0,sample
+West,Aggressive,600.0,8,8,236,0,92,0,144,210,22360,30,488,6,0,2,0,1,0,sample
+West,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,4,0,0,Ada Lumber
+West,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,3,0,0,Bram Lumber
+West,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,2,0,0,Cora Gatherer
+West,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,1,0,0,Edric Builder
+West,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,Linn Scout
+West,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,planned LumberShed 14  83
+West,Conservative,9.6,5,5,14,0,0,0,0,0,1236,0,8,0,0,0,0,1,0,first deposit of food
+West,Conservative,10.0,5,5,14,0,0,0,0,0,1274,0,8,0,0,0,0,1,0,sample
+West,Conservative,11.0,5,5,14,0,0,0,0,0,1316,0,8,0,0,0,0,1,0,deferred group
+West,Conservative,20.0,5,5,19,0,16,0,0,0,1457,0,16,0,0,0,0,1,0,sample
+West,Conservative,30.0,5,5,25,0,8,24,0,0,1885,0,24,0,0,0,0,0,0,sample
+West,Conservative,32.9,5,5,24,0,8,24,0,0,2076,1,24,0,0,0,0,0,0,first tree felled
+West,Conservative,40.0,5,5,30,0,24,24,0,0,2145,2,32,0,0,0,0,0,0,sample
+West,Conservative,42.6,5,5,30,0,24,0,0,0,2164,2,32,1,0,0,0,0,0,opened LumberShed
+West,Conservative,45.0,5,5,29,0,24,0,0,0,2183,2,32,1,0,0,0,1,0,planned Granary 18  79
+West,Conservative,50.0,5,5,36,0,32,0,0,0,2199,2,40,1,0,0,0,1,0,sample
+West,Conservative,55.5,5,5,35,0,40,0,0,0,2246,2,40,1,0,0,0,1,0,first depleted bush
+West,Conservative,60.0,5,5,41,0,56,0,0,0,2269,2,48,1,0,0,0,1,0,sample
+West,Conservative,70.0,5,5,47,0,12,60,0,0,2282,4,56,1,0,0,0,0,0,sample
+West,Conservative,80.0,5,5,52,0,28,60,0,0,2537,4,64,1,0,0,0,0,0,sample
+West,Conservative,80.3,5,5,52,0,28,0,0,0,2557,4,64,2,0,0,0,0,0,opened Granary
+West,Conservative,85.0,5,5,51,0,44,0,0,0,2829,4,64,2,0,0,0,1,0,planned Farm 20  75
+West,Conservative,90.0,5,5,58,0,44,0,0,0,3042,5,72,2,0,0,0,1,0,sample
+West,Conservative,100.0,5,5,71,0,60,0,0,0,3306,6,88,2,0,0,0,1,0,sample
+West,Conservative,110.0,5,5,85,0,84,0,0,0,3344,6,104,2,0,0,0,1,0,sample
+West,Conservative,120.0,5,5,98,0,100,0,0,0,3800,8,120,2,0,0,0,1,0,sample
+West,Conservative,123.0,5,5,106,0,108,0,0,0,3921,8,128,2,0,0,0,1,0,Chest Take a key
+West,Conservative,130.0,5,5,112,0,116,0,0,0,4349,8,136,2,0,0,0,1,0,sample
+West,Conservative,130.4,5,5,112,0,116,0,0,0,4370,8,136,2,0,0,0,1,0,opening trio exhausted
+West,Conservative,137.0,5,5,118,0,12,120,0,35,4905,8,144,2,0,0,0,0,0,Ruins Take 35 gold
+West,Conservative,140.0,5,5,117,0,12,120,0,35,5184,8,144,2,0,0,0,0,0,sample
+West,Conservative,144.0,5,5,116,0,20,120,0,35,5384,8,144,2,0,0,0,0,0,Crypt Far sight
+West,Conservative,145.2,5,5,116,0,20,0,0,35,5781,8,144,3,0,0,0,0,0,opened Farm
+West,Conservative,146.0,5,5,116,0,20,0,0,35,5886,8,144,3,0,0,0,1,0,Cora Farmer
+West,Conservative,150.0,5,5,123,0,36,0,0,35,6388,9,152,3,0,0,0,1,0,planned Cottage 27  83
+West,Conservative,150.0,5,5,123,0,36,0,0,35,6388,9,152,3,0,0,0,1,0,sample
+West,Conservative,160.0,5,5,120,0,52,0,0,35,7713,9,152,3,0,0,0,2,0,sample
+West,Conservative,170.0,5,5,118,0,68,0,0,35,8717,10,152,3,0,0,0,1,0,sample
+West,Conservative,180.0,5,5,123,0,4,80,0,35,9272,12,160,3,0,0,0,0,0,sample
+West,Conservative,190.0,5,5,129,0,20,80,0,35,10394,12,168,3,0,0,0,0,0,sample
+West,Conservative,196.7,5,8,127,0,28,0,0,35,11344,12,168,4,0,0,0,1,0,opened Cottage
+West,Conservative,197.0,8,8,91,0,28,0,0,35,11373,12,168,4,0,0,3,2,0,Refugees Welcome
+West,Conservative,197.0,8,8,91,0,28,0,0,35,11373,12,168,4,0,0,2,2,0,Maren Miner
+West,Conservative,197.0,8,8,91,0,28,0,0,35,11373,12,168,4,0,0,1,2,0,Rowan Gatherer
+West,Conservative,197.0,8,8,91,0,28,0,0,35,11373,12,168,4,0,0,0,2,0,Tess Lumber
+West,Conservative,197.0,8,8,91,0,28,0,0,35,11373,12,168,4,0,0,0,1,0,Cora Gatherer
+West,Conservative,197.0,8,8,91,0,28,0,0,35,11373,12,168,4,0,0,0,1,0,Rowan Farmer
+West,Conservative,198.0,8,8,91,0,28,0,0,35,11411,12,168,4,0,0,0,2,0,deferred group
+West,Conservative,200.0,8,8,90,0,36,0,0,35,11640,13,168,4,0,0,0,2,0,planned Excavation 33  85
+West,Conservative,200.0,8,8,90,0,36,0,0,35,11640,13,168,4,0,0,0,2,0,sample
+West,Conservative,210.0,8,8,86,0,60,0,0,35,12910,14,168,4,0,0,0,1,0,sample
+West,Conservative,214.0,8,8,93,0,68,0,0,35,13185,14,177,4,0,0,0,1,0,Chest Take a key
+West,Conservative,220.0,8,8,99,0,76,0,8,35,13754,14,185,4,0,0,0,1,0,sample
+West,Conservative,226.0,8,8,104,0,2,90,8,70,14557,15,192,4,0,0,0,0,0,Ruins Take 35 gold
+West,Conservative,230.0,8,8,102,0,10,90,8,70,15176,16,192,4,0,0,0,1,0,sample
+West,Conservative,236.6,8,8,107,0,26,0,16,70,16006,16,200,5,0,0,0,1,0,opened Excavation
+West,Conservative,240.0,8,8,106,0,34,0,16,70,16371,17,200,5,0,0,0,2,0,planned ArcheryRange 30  83
+West,Conservative,240.0,8,8,106,0,34,0,16,70,16371,17,200,5,0,0,0,2,0,sample
+West,Conservative,250.0,8,8,119,0,58,0,24,70,17387,18,217,5,0,0,0,1,0,sample
+West,Conservative,260.0,8,8,122,0,82,0,40,70,18271,18,224,5,0,0,0,1,0,sample
+West,Conservative,270.0,8,8,126,0,106,0,56,70,18729,20,232,5,0,0,0,2,0,sample
+West,Conservative,280.0,8,8,122,0,130,0,72,70,19377,20,232,5,0,0,0,1,0,sample
+West,Conservative,290.0,8,8,142,0,14,140,88,70,20258,20,256,5,0,0,0,0,0,sample
+West,Conservative,299.4,8,8,146,0,30,0,104,70,20297,21,264,6,0,0,0,1,0,opened ArcheryRange
+West,Conservative,300.0,8,8,146,0,30,0,112,70,20297,21,264,6,0,0,0,2,0,planned TrainingGrounds 29  79
+West,Conservative,300.0,8,8,146,0,30,0,112,70,20297,21,264,6,0,0,0,2,0,sample
+West,Conservative,304.0,8,8,144,0,6,40,112,70,20297,21,264,6,1,0,0,2,0,Tess enrolled Archer
+West,Conservative,310.0,8,8,142,0,14,40,128,70,20297,21,264,6,1,0,0,1,0,sample
+West,Conservative,320.0,8,8,155,0,30,40,144,70,20416,23,281,6,1,0,0,1,0,sample
+West,Conservative,330.0,8,8,158,0,46,40,144,70,20516,25,288,6,1,0,0,2,0,sample
+West,Conservative,340.0,8,8,162,0,62,40,144,70,21071,25,296,6,1,0,0,2,0,sample
+West,Conservative,350.0,8,8,167,0,78,40,144,70,21543,25,305,6,1,0,0,1,0,sample
+West,Conservative,352.2,8,8,174,0,78,0,144,70,21599,26,313,6,0,1,0,1,0,first soldier
+West,Conservative,360.0,8,8,178,0,86,0,144,70,21645,27,320,6,0,1,0,1,0,sample
+West,Conservative,370.0,8,8,182,0,102,0,144,70,21731,27,328,6,0,1,0,2,0,sample
+West,Conservative,380.0,8,8,187,0,118,0,144,78,22175,27,337,6,0,1,0,1,0,sample
+West,Conservative,390.0,8,8,198,0,134,0,144,78,23196,29,352,6,0,1,0,1,0,sample
+West,Conservative,400.0,8,8,194,0,10,140,144,78,23492,29,352,6,0,1,0,1,0,sample
+West,Conservative,404.6,8,8,200,0,18,0,144,86,23548,29,360,7,0,1,0,1,0,opened TrainingGrounds
+West,Conservative,410.0,8,8,198,0,26,0,144,86,23548,29,360,7,0,1,0,1,0,sample
+West,Conservative,418.0,8,8,204,0,2,40,144,86,23576,29,369,7,1,1,0,1,0,Bram enrolled Melee
+West,Conservative,420.0,8,8,210,0,2,40,144,86,23576,29,376,7,1,1,0,1,0,sample
+West,Conservative,430.0,8,8,214,0,10,40,144,94,24800,29,384,7,1,1,0,2,0,sample
+West,Conservative,440.0,8,8,218,0,18,40,144,94,25196,30,392,7,1,1,0,1,0,sample
+West,Conservative,450.0,8,8,223,0,26,40,144,102,25295,30,401,7,1,1,0,1,0,sample
+West,Conservative,460.0,8,8,234,0,34,40,144,102,25312,31,416,7,1,1,0,2,0,sample
+West,Conservative,470.0,8,8,230,0,42,0,144,102,25312,32,416,7,0,2,0,1,0,sample
+West,Conservative,480.0,8,8,243,0,50,0,144,110,25312,32,433,7,0,2,0,1,0,sample
+West,Conservative,490.0,8,8,246,0,50,0,144,110,25335,33,440,7,0,2,0,2,0,sample
+West,Conservative,500.0,8,8,250,0,58,0,144,118,25611,33,448,7,0,2,0,2,0,sample
+West,Conservative,510.0,8,8,255,0,66,0,144,118,25642,33,457,7,0,2,0,1,0,sample
+West,Conservative,520.0,8,8,266,0,74,0,144,126,25693,34,472,7,0,2,0,1,0,sample
+West,Conservative,530.0,8,8,262,0,82,0,144,126,25693,34,472,7,0,2,0,2,0,sample
+West,Conservative,540.0,8,8,267,0,90,0,144,126,25707,34,481,7,0,2,0,1,0,sample
+West,Conservative,550.0,8,8,278,0,98,0,144,134,25707,35,496,7,0,2,0,1,0,sample
+West,Conservative,560.0,8,8,274,0,106,0,144,134,25707,35,496,7,0,2,0,2,0,sample
+West,Conservative,570.0,8,8,287,0,114,0,144,142,25731,35,513,7,0,2,0,1,0,sample
+West,Conservative,580.0,8,8,290,0,122,0,144,142,25733,36,520,7,0,2,0,1,0,sample
+West,Conservative,590.0,8,8,286,0,130,0,144,150,25746,36,520,7,0,2,0,2,0,sample
+West,Conservative,600.0,8,8,290,0,138,0,144,150,25746,36,528,7,0,2,0,1,0,sample
+East,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,4,0,0,Ada Lumber
+East,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,3,0,0,Bram Lumber
+East,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,2,0,0,Cora Gatherer
+East,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,1,0,0,Edric Builder
+East,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,Linn Scout
+East,Balanced,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,planned LumberShed 146  81
+East,Balanced,10.0,5,5,6,0,0,0,0,0,1289,0,0,0,0,0,0,1,0,deferred group
+East,Balanced,10.0,5,5,6,0,0,0,0,0,1289,0,0,0,0,0,0,1,0,sample
+East,Balanced,11.6,5,5,14,0,0,0,0,0,1298,0,8,0,0,0,0,1,0,first deposit of food
+East,Balanced,20.0,5,5,11,0,16,0,0,0,1648,0,8,0,0,0,0,1,0,sample
+East,Balanced,30.0,5,5,17,0,16,0,0,0,1772,0,16,0,0,0,0,1,0,sample
+East,Balanced,40.0,5,5,22,0,8,24,0,0,2038,1,24,0,0,0,0,0,0,first tree felled
+East,Balanced,40.0,5,5,22,0,8,24,0,0,2038,1,24,0,0,0,0,0,0,sample
+East,Balanced,49.0,5,5,20,0,16,0,0,0,2085,2,24,1,0,0,0,0,0,opened LumberShed
+East,Balanced,50.0,5,5,20,0,24,0,0,0,2094,2,24,1,0,0,0,0,0,planned Cottage 133  81
+East,Balanced,50.0,5,5,20,0,24,0,0,0,2094,2,24,1,0,0,0,0,0,sample
+East,Balanced,60.0,5,5,25,0,24,0,0,0,2325,2,32,1,0,0,0,1,0,sample
+East,Balanced,70.0,5,5,31,0,48,0,0,0,2849,2,40,1,0,0,0,1,0,sample
+East,Balanced,73.2,5,5,30,0,56,0,0,0,2887,2,40,1,0,0,0,1,0,first depleted bush
+East,Balanced,80.0,5,5,36,0,64,0,0,0,2980,3,48,1,0,0,0,1,0,sample
+East,Balanced,90.0,5,5,34,0,80,0,0,0,3058,4,48,1,0,0,0,1,0,sample
+East,Balanced,100.0,5,5,39,0,16,80,0,0,3114,4,56,1,0,0,0,0,0,sample
+East,Balanced,107.9,5,8,46,0,32,0,0,0,3118,5,64,2,0,0,0,0,0,opened Cottage
+East,Balanced,110.0,5,8,45,0,32,0,0,0,3180,5,64,2,0,0,0,1,0,planned Granary 143  87
+East,Balanced,110.0,5,8,45,0,32,0,0,0,3180,5,64,2,0,0,0,1,0,sample
+East,Balanced,120.0,5,8,42,0,48,0,0,0,3674,6,64,2,0,0,0,1,0,sample
+East,Balanced,130.0,5,8,48,0,4,60,0,0,4350,6,72,2,0,0,0,0,0,sample
+East,Balanced,140.0,5,8,53,0,20,60,0,0,5205,7,80,2,0,0,0,0,0,sample
+East,Balanced,146.2,5,8,52,0,28,0,0,0,5699,7,80,3,0,0,0,0,0,opened Granary
+East,Balanced,150.0,5,8,59,0,36,0,0,0,5995,7,88,3,0,0,0,1,0,planned ArcheryRange 130  81
+East,Balanced,150.0,5,8,59,0,36,0,0,0,5995,7,88,3,0,0,0,1,0,sample
+East,Balanced,153.0,5,8,58,0,36,0,0,35,6135,8,88,3,0,0,0,1,0,Ruins Take 35 gold
+East,Balanced,158.0,8,8,29,0,44,0,0,35,6566,8,96,3,0,0,3,1,0,Refugees Welcome
+East,Balanced,158.0,8,8,29,0,44,0,0,35,6566,8,96,3,0,0,2,1,0,Maren Miner
+East,Balanced,158.0,8,8,29,0,44,0,0,35,6566,8,96,3,0,0,1,1,0,Rowan Gatherer
+East,Balanced,158.0,8,8,29,0,44,0,0,35,6566,8,96,3,0,0,0,1,0,Tess Lumber
+East,Balanced,160.0,8,8,28,0,52,0,0,35,6734,8,96,3,0,0,0,1,0,sample
+East,Balanced,167.0,8,8,41,0,60,0,0,35,7220,9,112,3,0,0,0,1,0,Chest Take a key
+East,Balanced,170.0,8,8,48,0,68,0,0,35,7221,9,120,3,0,0,0,1,0,sample
+East,Balanced,180.0,8,8,69,0,92,0,8,35,7262,10,145,3,0,0,0,1,0,sample
+East,Balanced,180.5,8,8,77,0,92,0,8,35,7262,10,153,3,0,0,0,1,0,opening trio exhausted
+East,Balanced,181.0,8,8,77,0,92,0,8,35,7262,10,153,3,0,0,0,1,0,Crypt Far sight
+East,Balanced,190.0,8,8,73,0,116,0,16,35,8078,10,153,3,0,0,0,1,0,sample
+East,Balanced,200.0,8,8,78,0,132,0,16,35,8739,10,162,3,0,0,0,1,0,sample
+East,Balanced,210.0,8,8,82,0,16,140,24,35,9509,12,170,3,0,0,0,0,0,sample
+East,Balanced,218.5,8,8,88,0,40,0,24,35,10563,14,179,4,0,0,0,0,0,opened ArcheryRange
+East,Balanced,219.0,8,8,88,0,0,40,32,35,10633,14,179,4,1,0,0,1,0,Tess enrolled Archer
+East,Balanced,220.0,8,8,87,0,0,40,32,35,10808,14,179,4,1,0,0,1,0,planned Excavation 125  79
+East,Balanced,220.0,8,8,87,0,0,40,32,35,10808,14,179,4,1,0,0,1,0,sample
+East,Balanced,230.0,8,8,91,0,16,40,32,35,11833,15,187,4,1,0,0,1,0,sample
+East,Balanced,240.0,8,8,87,0,32,40,40,35,12145,15,187,4,1,0,0,1,0,sample
+East,Balanced,250.0,8,8,91,0,48,40,48,35,13158,15,195,4,1,0,0,1,0,sample
+East,Balanced,255.0,8,8,89,0,56,40,48,35,13842,16,195,4,1,0,0,1,0,deferred group
+East,Balanced,260.0,8,8,87,0,56,40,48,35,14434,17,195,4,1,0,0,1,0,sample
+East,Balanced,265.6,8,8,85,0,72,0,56,35,15129,17,195,4,0,1,0,1,0,first soldier
+East,Balanced,270.0,8,8,91,0,72,0,56,35,15682,17,203,4,0,1,0,1,0,sample
+East,Balanced,280.0,8,8,96,0,88,0,64,35,15992,17,212,4,0,1,0,1,0,sample
+East,Balanced,290.0,8,8,100,0,14,90,64,35,16029,19,220,4,0,1,0,0,0,sample
+East,Balanced,297.3,8,8,106,0,22,0,72,35,16029,19,229,5,0,1,0,0,0,opened Excavation
+East,Balanced,300.0,8,8,105,0,30,0,72,35,16050,19,229,5,0,1,0,1,0,planned Farm 140  89
+East,Balanced,300.0,8,8,105,0,30,0,72,35,16050,19,229,5,0,1,0,1,0,sample
+East,Balanced,310.0,8,8,109,0,46,0,88,35,16056,19,237,5,0,1,0,1,0,sample
+East,Balanced,320.0,8,8,114,0,54,0,104,35,16064,20,246,5,0,1,0,1,0,sample
+East,Balanced,330.0,8,8,118,0,70,0,120,35,16245,21,254,5,0,1,0,1,0,sample
+East,Balanced,340.0,8,8,123,0,86,0,144,35,17482,21,263,5,0,1,0,1,0,sample
+East,Balanced,350.0,8,8,127,0,102,0,144,35,18897,22,271,5,0,1,0,1,0,sample
+East,Balanced,353.0,8,8,126,0,102,0,144,70,19256,22,271,5,0,1,0,1,0,Ruins Take 35 gold
+East,Balanced,360.0,8,8,123,0,118,0,144,70,19923,23,271,5,0,1,0,1,0,sample
+East,Balanced,366.0,8,8,130,0,6,120,144,70,20092,23,280,5,0,1,0,0,0,Chest Take a key
+East,Balanced,370.0,8,8,128,0,14,120,144,78,20209,23,280,5,0,1,0,0,0,sample
+East,Balanced,380.0,8,8,132,0,30,120,144,78,20704,23,288,5,0,1,0,0,0,sample
+East,Balanced,385.0,8,8,130,0,30,0,144,78,21109,24,288,6,0,1,0,0,0,opened Farm
+East,Balanced,385.0,8,8,130,0,30,0,144,78,21109,24,288,6,0,1,0,0,0,Rowan Farmer
+East,Balanced,385.0,8,8,130,0,30,0,144,78,21109,24,288,6,0,1,0,0,0,planned TrainingGrounds 131  77
+East,Balanced,390.0,8,8,137,0,38,0,144,78,21290,25,297,6,0,1,0,1,0,sample
+East,Balanced,400.0,8,8,141,0,54,0,144,86,21295,25,305,6,0,1,0,2,0,sample
+East,Balanced,410.0,8,8,137,0,70,0,144,86,21420,25,305,6,0,1,0,1,0,sample
+East,Balanced,420.0,8,8,149,0,86,0,144,86,21521,27,321,6,0,1,0,1,0,sample
+East,Balanced,430.0,8,8,153,0,102,0,144,94,22023,27,329,6,0,1,0,2,0,sample
+East,Balanced,440.0,8,8,149,0,110,0,144,94,22068,27,329,6,0,1,0,1,0,sample
+East,Balanced,450.0,8,8,162,0,126,0,144,102,22071,28,346,6,0,1,0,1,0,sample
+East,Balanced,460.0,8,8,165,0,2,140,144,102,22149,29,353,6,0,1,0,1,0,sample
+East,Balanced,470.0,8,8,161,0,18,140,144,102,22357,29,353,6,0,1,0,0,0,sample
+East,Balanced,475.8,8,8,176,0,26,0,144,110,22828,30,370,7,0,1,0,0,0,opened TrainingGrounds
+East,Balanced,480.0,8,8,174,0,34,0,144,110,23388,30,370,7,0,1,0,1,0,sample
+East,Balanced,485.0,8,8,179,0,2,40,144,110,23874,30,377,7,1,1,0,1,0,Bram enrolled Melee
+East,Balanced,490.0,8,8,177,0,2,40,144,110,23973,30,377,7,1,1,0,2,0,sample
+East,Balanced,500.0,8,8,181,0,10,40,144,118,24098,31,385,7,1,1,0,2,0,sample
+East,Balanced,510.0,8,8,186,0,18,40,144,118,24098,31,394,7,1,1,0,1,0,sample
+East,Balanced,520.0,8,8,189,0,26,40,144,118,24098,31,401,7,1,1,0,1,0,sample
+East,Balanced,530.0,8,8,193,0,34,40,144,126,24282,32,409,7,1,1,0,2,0,sample
+East,Balanced,540.0,8,8,198,0,42,0,144,126,25225,32,418,7,0,2,0,1,0,sample
+East,Balanced,550.0,8,8,209,0,42,0,144,134,25624,32,433,7,0,2,0,1,0,sample
+East,Balanced,560.0,8,8,205,0,50,0,144,134,25625,33,433,7,0,2,0,2,0,sample
+East,Balanced,570.0,8,8,210,0,58,0,144,134,25721,33,442,7,0,2,0,1,0,sample
+East,Balanced,580.0,8,8,221,0,66,0,144,142,25721,33,457,7,0,2,0,1,0,sample
+East,Balanced,590.0,8,8,217,0,74,0,144,142,25721,33,457,7,0,2,0,2,0,sample
+East,Balanced,600.0,8,8,222,0,82,0,144,150,25721,34,466,7,0,2,0,1,0,sample
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,4,0,0,Ada Lumber
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,3,0,0,Bram Lumber
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,2,0,0,Cora Gatherer
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,1,0,0,Edric Lumber
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,Linn Scout
+East,Aggressive,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,planned LumberShed 146  81
+East,Aggressive,10.0,5,5,6,0,0,0,0,0,1289,0,0,0,0,0,0,0,0,deferred group
+East,Aggressive,10.0,5,5,6,0,0,0,0,0,1289,0,0,0,0,0,0,0,0,sample
+East,Aggressive,11.6,5,5,14,0,0,0,0,0,1298,0,8,0,0,0,0,0,0,first deposit of food
+East,Aggressive,17.0,5,5,12,0,24,0,0,0,1592,0,8,0,0,0,0,0,0,Edric Builder
+East,Aggressive,20.0,5,5,11,0,0,24,0,0,1654,0,8,0,0,0,0,0,0,sample
+East,Aggressive,30.0,5,5,17,0,0,24,0,0,1788,0,16,0,0,0,0,0,0,sample
+East,Aggressive,33.0,5,5,16,0,16,0,0,0,1858,0,16,1,0,0,0,0,0,opened LumberShed
+East,Aggressive,35.0,5,5,16,0,16,0,0,0,1952,0,16,1,0,0,0,1,0,planned Cottage 133  81
+East,Aggressive,40.0,5,5,22,0,16,0,0,0,2038,1,24,1,0,0,0,1,0,first tree felled
+East,Aggressive,40.0,5,5,22,0,16,0,0,0,2038,1,24,1,0,0,0,1,0,sample
+East,Aggressive,50.0,5,5,20,0,32,0,0,0,2144,2,24,1,0,0,0,1,0,sample
+East,Aggressive,60.0,5,5,25,0,48,0,0,0,2591,2,32,1,0,0,0,1,0,sample
+East,Aggressive,70.0,5,5,31,0,64,0,0,0,2881,3,40,1,0,0,0,1,0,sample
+East,Aggressive,73.1,5,5,30,0,72,0,0,0,2910,4,40,1,0,0,0,1,0,first depleted bush
+East,Aggressive,80.0,5,5,36,0,0,80,0,0,2986,4,48,1,0,0,0,0,0,sample
+East,Aggressive,90.0,5,5,34,0,16,80,0,0,3052,4,48,1,0,0,0,0,0,sample
+East,Aggressive,94.9,5,8,41,0,24,0,0,0,3070,4,56,2,0,0,0,0,0,opened Cottage
+East,Aggressive,95.0,5,8,41,0,24,0,0,0,3070,4,56,2,0,0,0,0,0,planned TrainingGrounds 130  81
+East,Aggressive,100.0,5,8,39,0,40,0,0,0,3070,5,56,2,0,0,0,1,0,sample
+East,Aggressive,110.0,5,8,45,0,48,0,0,0,3313,6,64,2,0,0,0,1,0,sample
+East,Aggressive,120.0,5,8,42,0,64,0,0,0,3892,6,64,2,0,0,0,1,0,sample
+East,Aggressive,130.0,5,8,48,0,80,0,0,0,4705,7,72,2,0,0,0,1,0,sample
+East,Aggressive,140.0,5,8,53,0,96,0,0,0,5529,7,80,2,0,0,0,1,0,sample
+East,Aggressive,148.0,5,8,59,0,104,0,0,35,6091,8,88,2,0,0,0,1,0,Ruins Take 35 gold
+East,Aggressive,150.0,5,8,59,0,112,0,0,35,6266,8,88,2,0,0,0,1,0,sample
+East,Aggressive,160.0,5,8,56,0,128,0,0,35,7097,9,88,2,0,0,0,1,0,sample
+East,Aggressive,162.0,8,8,28,0,128,0,0,35,7176,9,96,2,0,0,3,1,0,Refugees Welcome
+East,Aggressive,162.0,8,8,28,0,128,0,0,35,7176,9,96,2,0,0,2,1,0,Maren Miner
+East,Aggressive,162.0,8,8,28,0,128,0,0,35,7176,9,96,2,0,0,1,1,0,Rowan Gatherer
+East,Aggressive,162.0,8,8,28,0,128,0,0,35,7176,9,96,2,0,0,0,1,0,Tess Lumber
+East,Aggressive,162.0,8,8,28,0,128,0,0,85,7176,9,96,2,0,0,0,1,0,Chest Take 50 gold
+East,Aggressive,170.0,8,8,25,0,136,0,0,85,7624,9,96,2,0,0,0,1,0,sample
+East,Aggressive,180.0,8,8,29,0,20,140,8,85,8456,10,104,2,0,0,0,0,0,sample
+East,Aggressive,183.2,8,8,37,0,28,0,8,85,8691,10,113,3,0,0,0,0,0,opened TrainingGrounds
+East,Aggressive,185.0,8,8,36,0,28,0,8,85,8826,10,113,3,0,0,0,1,0,planned ArcheryRange 131  77
+East,Aggressive,190.0,8,8,42,0,4,40,8,85,9206,10,121,3,1,0,0,1,0,Tess enrolled Melee
+East,Aggressive,190.0,8,8,42,0,4,40,8,85,9206,10,121,3,1,0,0,1,0,sample
+East,Aggressive,200.0,8,8,38,0,20,40,16,85,9476,10,121,3,1,0,0,1,0,sample
+East,Aggressive,210.0,8,8,42,0,36,40,16,85,9914,12,129,3,1,0,0,1,0,sample
+East,Aggressive,220.0,8,8,46,0,52,40,24,85,10243,14,137,3,1,0,0,1,0,sample
+East,Aggressive,230.0,8,8,42,0,68,40,24,85,10933,14,137,3,1,0,0,1,0,sample
+East,Aggressive,236.7,8,8,47,0,76,0,32,85,11182,14,145,3,0,1,0,1,0,first soldier
+East,Aggressive,238.1,8,8,47,0,84,0,32,85,11231,14,145,3,0,1,0,1,0,opening trio exhausted
+East,Aggressive,240.0,8,8,46,0,84,0,32,85,11236,14,145,3,0,1,0,1,0,sample
+East,Aggressive,250.0,8,8,59,0,100,0,32,85,11297,16,162,3,0,1,0,1,0,sample
+East,Aggressive,260.0,8,8,55,0,116,0,40,85,11470,16,162,3,0,1,0,1,0,sample
+East,Aggressive,270.0,8,8,68,0,132,0,48,85,11666,16,179,3,0,1,0,1,0,sample
+East,Aggressive,280.0,8,8,64,0,0,140,48,85,11890,18,179,3,0,1,0,0,0,sample
+East,Aggressive,286.0,8,8,70,0,8,140,48,85,12394,18,188,3,0,1,0,0,0,deferred group
+East,Aggressive,290.0,8,8,77,0,16,140,56,85,12675,18,196,3,0,1,0,0,0,sample
+East,Aggressive,290.3,8,8,77,0,16,0,56,85,12688,18,196,4,0,1,0,0,0,opened ArcheryRange
+East,Aggressive,295.0,8,8,75,0,24,0,56,85,13063,18,196,4,0,1,0,1,0,planned Granary 127  85
+East,Aggressive,300.0,8,8,73,0,32,0,56,85,13196,18,196,4,0,1,0,1,0,sample
+East,Aggressive,302.0,8,8,72,0,0,40,56,85,13362,18,196,4,1,1,0,1,0,Bram enrolled Archer
+East,Aggressive,310.0,8,8,86,0,8,40,64,85,14054,19,213,4,1,1,0,1,0,sample
+East,Aggressive,320.0,8,8,82,0,8,40,64,85,14412,20,213,4,1,1,0,1,0,sample
+East,Aggressive,330.0,8,8,87,0,16,40,72,85,14800,20,222,4,1,1,0,1,0,sample
+East,Aggressive,340.0,8,8,91,0,24,40,72,85,14821,20,230,4,1,1,0,1,0,sample
+East,Aggressive,350.0,8,8,96,0,32,0,80,85,14888,21,239,4,0,2,0,1,0,sample
+East,Aggressive,360.0,8,8,100,0,40,0,80,85,15043,21,247,4,0,2,0,1,0,sample
+East,Aggressive,370.0,8,8,105,0,48,0,88,85,15078,21,256,4,0,2,0,1,0,sample
+East,Aggressive,380.0,8,8,107,0,56,0,96,85,15594,21,262,4,0,2,0,1,0,sample
+East,Aggressive,390.0,8,8,112,0,4,60,96,85,16457,22,271,4,0,2,0,0,0,sample
+East,Aggressive,400.0,8,8,108,0,12,60,104,85,17201,22,271,4,0,2,0,0,0,sample
+East,Aggressive,400.5,8,8,108,0,12,0,104,85,17201,22,271,5,0,2,0,0,0,opened Granary
+East,Aggressive,405.0,8,8,126,0,12,0,104,85,17330,22,291,5,0,2,0,1,0,planned Farm 141  89
+East,Aggressive,408.0,8,8,125,0,20,0,104,120,17557,22,291,5,0,2,0,1,0,Ruins Take 35 gold
+East,Aggressive,410.0,8,8,129,0,20,0,104,120,17737,22,296,5,0,2,0,2,0,sample
+East,Aggressive,420.0,8,8,125,0,28,0,112,120,18485,23,296,5,0,2,0,1,0,sample
+East,Aggressive,430.0,8,8,121,0,36,0,112,120,19255,23,296,5,0,2,0,1,0,sample
+East,Aggressive,440.0,8,8,134,0,44,0,120,120,19445,23,313,5,0,2,0,1,0,sample
+East,Aggressive,450.0,8,8,130,0,52,0,120,120,19739,24,313,5,0,2,0,1,0,sample
+East,Aggressive,460.0,8,8,126,0,60,0,128,120,19822,24,313,5,0,2,0,1,0,sample
+East,Aggressive,467.0,8,8,131,0,60,0,128,170,20234,24,321,5,0,2,0,1,0,Chest Take 50 gold
+East,Aggressive,470.0,8,8,139,0,60,0,136,170,20234,24,330,5,0,2,0,1,0,sample
+East,Aggressive,480.0,8,8,135,0,68,0,136,170,20849,25,330,5,0,2,0,1,0,sample
+East,Aggressive,490.0,8,8,131,0,76,0,144,170,21150,25,330,5,0,2,0,1,0,sample
+East,Aggressive,500.0,8,8,144,0,84,0,144,170,21220,25,347,5,0,2,0,1,0,sample
+East,Aggressive,510.0,8,8,140,0,92,0,144,170,21287,26,347,5,0,2,0,1,0,sample
+East,Aggressive,520.0,8,8,144,0,100,0,144,178,21332,26,355,5,0,2,0,1,0,sample
+East,Aggressive,530.0,8,8,149,0,108,0,144,178,22010,26,364,5,0,2,0,1,0,sample
+East,Aggressive,540.0,8,8,145,0,116,0,144,186,22122,27,364,5,0,2,0,1,0,sample
+East,Aggressive,550.0,8,8,158,0,4,120,144,186,22140,27,381,5,0,2,0,0,0,sample
+East,Aggressive,560.0,8,8,154,0,12,120,144,186,22146,27,381,5,0,2,0,0,0,sample
+East,Aggressive,561.1,8,8,153,0,12,0,144,186,22152,27,381,6,0,2,0,0,0,opened Farm
+East,Aggressive,562.0,8,8,153,0,12,0,144,186,22156,27,381,6,0,2,0,1,0,Rowan Farmer
+East,Aggressive,565.0,8,8,152,0,20,0,144,194,22156,27,381,6,0,2,0,1,0,planned Excavation 121  79
+East,Aggressive,570.0,8,8,158,0,20,0,144,194,22157,27,389,6,0,2,0,1,0,sample
+East,Aggressive,580.0,8,8,163,0,28,0,144,194,22341,28,398,6,0,2,0,1,0,sample
+East,Aggressive,590.0,8,8,159,0,36,0,144,202,22487,28,398,6,0,2,0,2,0,sample
+East,Aggressive,600.0,8,8,163,0,44,0,144,202,22696,28,406,6,0,2,0,1,0,sample
+East,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,4,0,0,Ada Lumber
+East,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,3,0,0,Bram Lumber
+East,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,2,0,0,Cora Gatherer
+East,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,1,0,0,Edric Builder
+East,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,Linn Scout
+East,Conservative,0.0,5,5,8,0,0,0,0,0,373,0,0,0,0,0,0,0,0,planned LumberShed 146  81
+East,Conservative,10.0,5,5,6,0,0,0,0,0,1289,0,0,0,0,0,0,1,0,deferred group
+East,Conservative,10.0,5,5,6,0,0,0,0,0,1289,0,0,0,0,0,0,1,0,sample
+East,Conservative,11.6,5,5,14,0,0,0,0,0,1298,0,8,0,0,0,0,1,0,first deposit of food
+East,Conservative,20.0,5,5,11,0,16,0,0,0,1648,0,8,0,0,0,0,1,0,sample
+East,Conservative,30.0,5,5,17,0,16,0,0,0,1772,0,16,0,0,0,0,1,0,sample
+East,Conservative,40.0,5,5,22,0,8,24,0,0,2038,1,24,0,0,0,0,0,0,first tree felled
+East,Conservative,40.0,5,5,22,0,8,24,0,0,2038,1,24,0,0,0,0,0,0,sample
+East,Conservative,49.0,5,5,20,0,16,0,0,0,2085,2,24,1,0,0,0,0,0,opened LumberShed
+East,Conservative,50.0,5,5,20,0,24,0,0,0,2094,2,24,1,0,0,0,0,0,planned Granary 140  86
+East,Conservative,50.0,5,5,20,0,24,0,0,0,2094,2,24,1,0,0,0,0,0,sample
+East,Conservative,60.0,5,5,25,0,24,0,0,0,2256,2,32,1,0,0,0,1,0,sample
+East,Conservative,70.0,5,5,31,0,48,0,0,0,2688,2,40,1,0,0,0,1,0,sample
+East,Conservative,73.2,5,5,30,0,56,0,0,0,2849,2,40,1,0,0,0,1,0,first depleted bush
+East,Conservative,80.0,5,5,36,0,4,60,0,0,2939,3,48,1,0,0,0,0,0,sample
+East,Conservative,90.0,5,5,34,0,20,60,0,0,3039,4,48,1,0,0,0,0,0,sample
+East,Conservative,96.5,5,5,40,0,28,0,0,0,3095,4,56,2,0,0,0,0,0,opened Granary
+East,Conservative,100.0,5,5,39,0,36,0,0,0,3107,4,56,2,0,0,0,1,0,planned Farm 142  89
+East,Conservative,100.0,5,5,39,0,36,0,0,0,3107,4,56,2,0,0,0,1,0,sample
+East,Conservative,110.0,5,5,53,0,52,0,0,0,3114,5,72,2,0,0,0,1,0,sample
+East,Conservative,120.0,5,5,58,0,68,0,0,0,3505,6,80,2,0,0,0,1,0,sample
+East,Conservative,130.0,5,5,72,0,84,0,0,0,4119,6,96,2,0,0,0,1,0,sample
+East,Conservative,140.0,5,5,85,0,100,0,0,0,4959,7,112,2,0,0,0,1,0,sample
+East,Conservative,150.0,5,5,99,0,116,0,0,0,5762,7,128,2,0,0,0,1,0,sample
+East,Conservative,156.0,5,5,105,0,124,0,0,35,6135,8,136,2,0,0,0,1,0,Ruins Take 35 gold
+East,Conservative,159.8,5,5,105,0,12,120,0,35,6464,8,136,2,0,0,0,0,0,opening trio exhausted
+East,Conservative,160.0,5,5,104,0,12,120,0,35,6483,8,136,2,0,0,0,0,0,sample
+East,Conservative,170.0,5,5,110,0,28,120,0,35,7220,9,144,2,0,0,0,0,0,Chest Take a key
+East,Conservative,170.0,5,5,110,0,28,120,0,35,7220,9,144,2,0,0,0,0,0,sample
+East,Conservative,171.5,5,5,110,0,28,0,0,35,7220,9,144,3,0,0,0,0,0,opened Farm
+East,Conservative,172.0,5,5,109,0,28,0,0,35,7220,9,144,3,0,0,0,1,0,Cora Farmer
+East,Conservative,175.0,5,5,109,0,28,0,0,35,7236,9,144,3,0,0,0,1,0,planned Cottage 133  81
+East,Conservative,180.0,5,5,115,0,44,0,0,35,7262,9,152,3,0,0,0,1,0,sample
+East,Conservative,184.0,5,5,114,0,44,0,0,35,7262,10,152,3,0,0,0,1,0,Crypt Far sight
+East,Conservative,190.0,5,5,113,0,52,0,0,35,7706,10,152,3,0,0,0,2,0,sample
+East,Conservative,200.0,5,5,110,0,68,0,0,35,8736,10,152,3,0,0,0,1,0,sample
+East,Conservative,210.0,5,5,116,0,4,80,0,35,9224,11,160,3,0,0,0,0,0,sample
+East,Conservative,220.0,5,5,121,0,20,80,0,35,10379,11,168,3,0,0,0,1,0,sample
+East,Conservative,224.1,5,8,120,0,28,0,0,35,10860,12,168,4,0,0,0,1,0,opened Cottage
+East,Conservative,225.0,8,8,84,0,28,0,0,35,11034,12,168,4,0,0,3,2,0,Refugees Welcome
+East,Conservative,225.0,8,8,84,0,28,0,0,35,11034,12,168,4,0,0,2,2,0,Maren Miner
+East,Conservative,225.0,8,8,84,0,28,0,0,35,11034,12,168,4,0,0,1,2,0,Rowan Gatherer
+East,Conservative,225.0,8,8,84,0,28,0,0,35,11034,12,168,4,0,0,0,2,0,Tess Lumber
+East,Conservative,225.0,8,8,84,0,28,0,0,35,11034,12,168,4,0,0,0,1,0,Cora Gatherer
+East,Conservative,225.0,8,8,84,0,28,0,0,35,11034,12,168,4,0,0,0,1,0,Rowan Farmer
+East,Conservative,225.0,8,8,84,0,28,0,0,35,11034,12,168,4,0,0,0,1,0,planned Excavation 125  79
+East,Conservative,230.0,8,8,82,0,36,0,0,35,11584,13,168,4,0,0,0,2,0,sample
+East,Conservative,240.0,8,8,78,0,60,0,8,35,11928,14,168,4,0,0,0,1,0,sample
+East,Conservative,250.0,8,8,98,0,76,0,8,35,12775,14,192,4,0,0,0,1,0,sample
+East,Conservative,259.0,8,8,95,0,10,90,16,35,13844,16,192,4,0,0,0,1,0,deferred group
+East,Conservative,260.0,8,8,94,0,10,90,16,35,13943,16,192,4,0,0,0,1,0,sample
+East,Conservative,268.6,8,8,99,0,26,0,16,35,15063,16,200,5,0,0,0,0,0,opened Excavation
+East,Conservative,270.0,8,8,98,0,34,0,16,35,15178,16,200,5,0,0,0,1,0,planned ArcheryRange 130  81
+East,Conservative,270.0,8,8,98,0,34,0,16,35,15178,16,200,5,0,0,0,1,0,sample
+East,Conservative,280.0,8,8,111,0,50,0,24,35,15941,17,217,5,0,0,0,1,0,sample
+East,Conservative,290.0,8,8,114,0,74,0,40,35,16002,18,224,5,0,0,0,2,0,sample
+East,Conservative,300.0,8,8,118,0,98,0,56,35,16035,19,232,5,0,0,0,1,0,sample
+East,Conservative,310.0,8,8,123,0,114,0,72,35,16058,20,241,5,0,0,0,1,0,sample
+East,Conservative,320.0,8,8,134,0,138,0,88,35,16066,21,256,5,0,0,0,2,0,sample
+East,Conservative,330.0,8,8,130,0,22,140,112,35,16080,21,256,5,0,0,0,1,0,sample
+East,Conservative,337.8,8,8,135,0,38,0,120,35,16577,23,264,6,0,0,0,0,0,opened ArcheryRange
+East,Conservative,340.0,8,8,143,0,38,0,128,35,16889,23,273,6,0,0,0,1,0,planned TrainingGrounds 131  77
+East,Conservative,340.0,8,8,143,0,38,0,128,35,16889,23,273,6,0,0,0,1,0,sample
+East,Conservative,342.0,8,8,142,0,6,40,128,35,17169,23,273,6,1,0,0,1,0,Tess enrolled Archer
+East,Conservative,350.0,8,8,154,0,14,40,144,35,18359,23,288,6,1,0,0,1,0,sample
+East,Conservative,357.0,8,8,151,0,22,40,144,70,19258,23,288,6,1,0,0,2,0,Ruins Take 35 gold
+East,Conservative,360.0,8,8,150,0,30,40,144,70,19598,23,288,6,1,0,0,2,0,sample
+East,Conservative,370.0,8,8,163,0,46,40,144,70,20094,23,305,6,1,0,0,1,0,Chest Take a key
+East,Conservative,370.0,8,8,163,0,46,40,144,70,20094,23,305,6,1,0,0,1,0,sample
+East,Conservative,380.0,8,8,166,0,62,40,144,78,20478,24,312,6,1,0,0,1,0,sample
+East,Conservative,390.0,8,8,170,0,70,40,144,78,21171,26,320,6,1,0,0,2,0,sample
+East,Conservative,391.0,8,8,170,0,78,0,144,78,21198,26,320,6,0,1,0,2,0,first soldier
+East,Conservative,400.0,8,8,166,0,86,0,144,78,21297,26,320,6,0,1,0,1,0,sample
+East,Conservative,410.0,8,8,186,0,102,0,144,86,21399,27,344,6,0,1,0,1,0,sample
+East,Conservative,420.0,8,8,190,0,118,0,144,86,21457,28,352,6,0,1,0,2,0,sample
+East,Conservative,430.0,8,8,186,0,134,0,144,94,21693,28,352,6,0,1,0,1,0,sample
+East,Conservative,440.0,8,8,199,0,2,140,144,94,22068,28,369,6,0,1,0,0,0,sample
+East,Conservative,446.5,8,8,204,0,18,0,144,94,22068,29,376,7,0,1,0,1,0,opened TrainingGrounds
+East,Conservative,450.0,8,8,202,0,18,0,144,94,22068,30,376,7,0,1,0,2,0,sample
+East,Conservative,460.0,8,8,206,0,34,0,144,102,22143,30,384,7,0,1,0,1,0,sample
+East,Conservative,463.0,8,8,205,0,2,40,144,102,22143,30,384,7,1,1,0,1,0,Bram enrolled Melee
+East,Conservative,470.0,8,8,211,0,2,40,144,102,22267,30,393,7,1,1,0,1,0,sample
+East,Conservative,480.0,8,8,222,0,10,40,144,110,22870,30,408,7,1,1,0,2,0,sample
+East,Conservative,490.0,8,8,218,0,18,40,144,110,23973,31,408,7,1,1,0,1,0,sample
+East,Conservative,500.0,8,8,231,0,26,40,144,110,24098,31,425,7,1,1,0,1,0,sample
+East,Conservative,510.0,8,8,242,0,34,40,144,118,24098,31,440,7,1,1,0,2,0,sample
+East,Conservative,520.0,8,8,238,0,42,0,144,118,24098,32,440,7,0,2,0,1,0,sample
+East,Conservative,530.0,8,8,251,0,50,0,144,118,24098,32,457,7,0,2,0,1,0,sample
+East,Conservative,540.0,8,8,254,0,50,0,144,126,24959,33,464,7,0,2,0,2,0,sample
+East,Conservative,550.0,8,8,250,0,58,0,144,126,25624,33,464,7,0,2,0,1,0,sample
+East,Conservative,560.0,8,8,263,0,66,0,144,134,25624,33,481,7,0,2,0,1,0,sample
+East,Conservative,570.0,8,8,266,0,74,0,144,134,25721,33,488,7,0,2,0,2,0,sample
+East,Conservative,580.0,8,8,270,0,82,0,144,134,25721,33,496,7,0,2,0,1,0,sample
+East,Conservative,590.0,8,8,275,0,90,0,144,142,25721,33,505,7,0,2,0,1,0,sample
+East,Conservative,600.0,8,8,286,0,98,0,144,142,25721,34,520,7,0,2,0,2,0,sample

@@ -1,0 +1,369 @@
+bank,policy,person,job,reason,seconds
+West,Balanced,Ada,Lumber,Storage entrance in use,0.1
+West,Balanced,Edric,Builder,Need 10 more wood,8.4
+West,Balanced,Edric,Builder,Need 102 more wood,2.1
+West,Balanced,Edric,Builder,Need 12 more wood,2.2
+West,Balanced,Edric,Builder,Need 14 more wood,6.3
+West,Balanced,Edric,Builder,Need 16 more wood,6.3
+West,Balanced,Edric,Builder,Need 18 more wood,12.6
+West,Balanced,Edric,Builder,Need 2 more wood,10.5
+West,Balanced,Edric,Builder,Need 20 more wood,6.3
+West,Balanced,Edric,Builder,Need 22 more wood,4.2
+West,Balanced,Edric,Builder,Need 24 more wood,21.0
+West,Balanced,Edric,Builder,Need 26 more wood,8.4
+West,Balanced,Edric,Builder,Need 30 more wood,6.3
+West,Balanced,Edric,Builder,Need 32 more wood,6.3
+West,Balanced,Edric,Builder,Need 34 more wood,10.6
+West,Balanced,Edric,Builder,Need 38 more wood,4.2
+West,Balanced,Edric,Builder,Need 4 more wood,6.4
+West,Balanced,Edric,Builder,Need 40 more wood,10.5
+West,Balanced,Edric,Builder,Need 42 more wood,10.5
+West,Balanced,Edric,Builder,Need 46 more wood,6.3
+West,Balanced,Edric,Builder,Need 48 more wood,2.1
+West,Balanced,Edric,Builder,Need 50 more wood,10.6
+West,Balanced,Edric,Builder,Need 54 more wood,4.2
+West,Balanced,Edric,Builder,Need 56 more wood,10.6
+West,Balanced,Edric,Builder,Need 58 more wood,8.4
+West,Balanced,Edric,Builder,Need 6 more wood,4.2
+West,Balanced,Edric,Builder,Need 62 more wood,6.3
+West,Balanced,Edric,Builder,Need 64 more wood,2.1
+West,Balanced,Edric,Builder,Need 66 more wood,10.6
+West,Balanced,Edric,Builder,Need 70 more wood,4.2
+West,Balanced,Edric,Builder,Need 72 more wood,2.1
+West,Balanced,Edric,Builder,Need 74 more wood,6.3
+West,Balanced,Edric,Builder,Need 78 more wood,6.3
+West,Balanced,Edric,Builder,Need 8 more wood,23.1
+West,Balanced,Edric,Builder,Need 80 more wood,4.2
+West,Balanced,Edric,Builder,Need 82 more wood,8.5
+West,Balanced,Edric,Builder,Need 86 more wood,4.2
+West,Balanced,Edric,Builder,Need 88 more wood,2.1
+West,Balanced,Edric,Builder,Need 90 more wood,6.4
+West,Balanced,Edric,Builder,Need 94 more wood,6.3
+West,Balanced,Edric,Builder,Need 98 more wood,2.1
+West,Balanced,Edric,Builder,Waiting for a blueprint,197.5
+West,Balanced,Linn,Scout,Discovering,5.2
+West,Balanced,Rowan,Farmer,Growing  ·  10s,13.9
+West,Balanced,Rowan,Farmer,Growing  ·  11s,1.0
+West,Balanced,Rowan,Farmer,Growing  ·  12s,17.7
+West,Balanced,Rowan,Farmer,Growing  ·  1s,3.9
+West,Balanced,Rowan,Farmer,Growing  ·  2s,3.8
+West,Balanced,Rowan,Farmer,Growing  ·  3s,14.7
+West,Balanced,Rowan,Farmer,Growing  ·  4s,1.5
+West,Balanced,Rowan,Farmer,Growing  ·  5s,8.6
+West,Balanced,Rowan,Farmer,Growing  ·  6s,8.4
+West,Balanced,Rowan,Farmer,Growing  ·  7s,4.5
+West,Balanced,Rowan,Farmer,Growing  ·  8s,13.7
+West,Balanced,Rowan,Farmer,Growing  ·  9s,4.5
+West,Balanced,Rowan,Farmer,Storage entrance in use,0.1
+West,Balanced,Tess,Lumber,Storage entrance in use,0.6
+West,Aggressive,Cora,Gatherer,Storage entrance in use,0.5
+West,Aggressive,Edric,Builder,Need 100 more wood,10.6
+West,Aggressive,Edric,Builder,Need 104 more wood,8.4
+West,Aggressive,Edric,Builder,Need 108 more wood,8.4
+West,Aggressive,Edric,Builder,Need 112 more wood,4.2
+West,Aggressive,Edric,Builder,Need 12 more wood,27.4
+West,Aggressive,Edric,Builder,Need 120 more wood,6.3
+West,Aggressive,Edric,Builder,Need 128 more wood,2.1
+West,Aggressive,Edric,Builder,Need 136 more wood,6.3
+West,Aggressive,Edric,Builder,Need 14 more wood,8.4
+West,Aggressive,Edric,Builder,Need 16 more wood,8.5
+West,Aggressive,Edric,Builder,Need 20 more wood,19.1
+West,Aggressive,Edric,Builder,Need 22 more wood,10.6
+West,Aggressive,Edric,Builder,Need 24 more wood,10.6
+West,Aggressive,Edric,Builder,Need 28 more wood,29.5
+West,Aggressive,Edric,Builder,Need 30 more wood,10.5
+West,Aggressive,Edric,Builder,Need 32 more wood,8.4
+West,Aggressive,Edric,Builder,Need 36 more wood,27.3
+West,Aggressive,Edric,Builder,Need 38 more wood,10.6
+West,Aggressive,Edric,Builder,Need 4 more wood,23.1
+West,Aggressive,Edric,Builder,Need 40 more wood,8.4
+West,Aggressive,Edric,Builder,Need 44 more wood,21.2
+West,Aggressive,Edric,Builder,Need 46 more wood,10.5
+West,Aggressive,Edric,Builder,Need 48 more wood,8.4
+West,Aggressive,Edric,Builder,Need 52 more wood,18.9
+West,Aggressive,Edric,Builder,Need 54 more wood,8.5
+West,Aggressive,Edric,Builder,Need 56 more wood,10.5
+West,Aggressive,Edric,Builder,Need 6 more wood,9.9
+West,Aggressive,Edric,Builder,Need 60 more wood,27.3
+West,Aggressive,Edric,Builder,Need 62 more wood,10.5
+West,Aggressive,Edric,Builder,Need 64 more wood,4.2
+West,Aggressive,Edric,Builder,Need 68 more wood,12.6
+West,Aggressive,Edric,Builder,Need 70 more wood,10.5
+West,Aggressive,Edric,Builder,Need 72 more wood,6.3
+West,Aggressive,Edric,Builder,Need 76 more wood,14.7
+West,Aggressive,Edric,Builder,Need 8 more wood,10.5
+West,Aggressive,Edric,Builder,Need 80 more wood,2.1
+West,Aggressive,Edric,Builder,Need 84 more wood,12.6
+West,Aggressive,Edric,Builder,Need 88 more wood,8.4
+West,Aggressive,Edric,Builder,Need 92 more wood,19.0
+West,Aggressive,Edric,Builder,Need 96 more wood,2.2
+West,Aggressive,Edric,Builder,Waiting for a blueprint,15.1
+West,Aggressive,Linn,Scout,Discovering,3.8
+West,Aggressive,Maren,Miner,Path blocked,0.1
+West,Aggressive,Maren,Miner,Storage entrance in use,1.3
+West,Aggressive,Maren,Miner,Waiting for Tess to clear,36.0
+West,Aggressive,Rowan,Farmer,Growing  ·  10s,3.9
+West,Aggressive,Rowan,Farmer,Growing  ·  11s,0.9
+West,Aggressive,Rowan,Farmer,Growing  ·  12s,3.5
+West,Aggressive,Rowan,Farmer,Growing  ·  1s,0.6
+West,Aggressive,Rowan,Farmer,Growing  ·  2s,2.0
+West,Aggressive,Rowan,Farmer,Growing  ·  3s,2.8
+West,Aggressive,Rowan,Farmer,Growing  ·  5s,2.4
+West,Aggressive,Rowan,Farmer,Growing  ·  6s,2.7
+West,Aggressive,Rowan,Farmer,Growing  ·  8s,4.9
+West,Aggressive,Rowan,Farmer,Growing  ·  9s,0.3
+West,Aggressive,Rowan,Farmer,Storage entrance in use,0.4
+West,Aggressive,Rowan,Gatherer,Storage entrance in use,0.6
+West,Aggressive,Tess,Lumber,Storage entrance in use,0.1
+West,Conservative,Bram,Lumber,Storage entrance in use,0.1
+West,Conservative,Cora,Farmer,Growing  ·  10s,2.3
+West,Conservative,Cora,Farmer,Growing  ·  11s,1.3
+West,Conservative,Cora,Farmer,Growing  ·  12s,2.6
+West,Conservative,Cora,Farmer,Growing  ·  1s,0.8
+West,Conservative,Cora,Farmer,Growing  ·  2s,0.6
+West,Conservative,Cora,Farmer,Growing  ·  3s,1.6
+West,Conservative,Cora,Farmer,Growing  ·  4s,1.0
+West,Conservative,Cora,Farmer,Growing  ·  5s,0.9
+West,Conservative,Cora,Farmer,Growing  ·  6s,0.3
+West,Conservative,Cora,Farmer,Growing  ·  7s,1.9
+West,Conservative,Cora,Farmer,Growing  ·  8s,1.0
+West,Conservative,Cora,Farmer,Growing  ·  9s,3.1
+West,Conservative,Edric,Builder,Need 10 more wood,6.3
+West,Conservative,Edric,Builder,Need 102 more wood,6.4
+West,Conservative,Edric,Builder,Need 106 more wood,4.2
+West,Conservative,Edric,Builder,Need 110 more wood,8.4
+West,Conservative,Edric,Builder,Need 118 more wood,4.2
+West,Conservative,Edric,Builder,Need 12 more wood,14.8
+West,Conservative,Edric,Builder,Need 126 more wood,6.3
+West,Conservative,Edric,Builder,Need 134 more wood,4.2
+West,Conservative,Edric,Builder,Need 14 more wood,6.3
+West,Conservative,Edric,Builder,Need 2 more wood,4.3
+West,Conservative,Edric,Builder,Need 20 more wood,14.8
+West,Conservative,Edric,Builder,Need 22 more wood,12.6
+West,Conservative,Edric,Builder,Need 24 more wood,12.6
+West,Conservative,Edric,Builder,Need 26 more wood,4.2
+West,Conservative,Edric,Builder,Need 28 more wood,10.6
+West,Conservative,Edric,Builder,Need 30 more wood,6.3
+West,Conservative,Edric,Builder,Need 34 more wood,6.4
+West,Conservative,Edric,Builder,Need 36 more wood,12.7
+West,Conservative,Edric,Builder,Need 38 more wood,8.4
+West,Conservative,Edric,Builder,Need 4 more wood,12.6
+West,Conservative,Edric,Builder,Need 44 more wood,12.6
+West,Conservative,Edric,Builder,Need 46 more wood,8.5
+West,Conservative,Edric,Builder,Need 50 more wood,4.2
+West,Conservative,Edric,Builder,Need 52 more wood,2.1
+West,Conservative,Edric,Builder,Need 54 more wood,10.5
+West,Conservative,Edric,Builder,Need 58 more wood,6.3
+West,Conservative,Edric,Builder,Need 6 more wood,8.4
+West,Conservative,Edric,Builder,Need 60 more wood,6.3
+West,Conservative,Edric,Builder,Need 62 more wood,4.2
+West,Conservative,Edric,Builder,Need 68 more wood,2.1
+West,Conservative,Edric,Builder,Need 70 more wood,6.4
+West,Conservative,Edric,Builder,Need 74 more wood,2.2
+West,Conservative,Edric,Builder,Need 76 more wood,8.4
+West,Conservative,Edric,Builder,Need 78 more wood,4.3
+West,Conservative,Edric,Builder,Need 8 more wood,12.6
+West,Conservative,Edric,Builder,Need 82 more wood,6.3
+West,Conservative,Edric,Builder,Need 86 more wood,4.3
+West,Conservative,Edric,Builder,Need 90 more wood,4.3
+West,Conservative,Edric,Builder,Need 94 more wood,6.3
+West,Conservative,Edric,Builder,Waiting for a blueprint,211.6
+West,Conservative,Linn,Scout,Discovering,4.7
+West,Conservative,Maren,Miner,Storage entrance in use,0.1
+West,Conservative,Maren,Miner,Waiting for Tess to clear,32.1
+West,Conservative,Rowan,Farmer,Growing  ·  10s,21.8
+West,Conservative,Rowan,Farmer,Growing  ·  11s,7.9
+West,Conservative,Rowan,Farmer,Growing  ·  12s,21.5
+West,Conservative,Rowan,Farmer,Growing  ·  1s,3.5
+West,Conservative,Rowan,Farmer,Growing  ·  2s,5.5
+West,Conservative,Rowan,Farmer,Growing  ·  3s,21.0
+West,Conservative,Rowan,Farmer,Growing  ·  4s,10.3
+West,Conservative,Rowan,Farmer,Growing  ·  5s,21.0
+West,Conservative,Rowan,Farmer,Growing  ·  6s,5.1
+West,Conservative,Rowan,Farmer,Growing  ·  7s,6.2
+West,Conservative,Rowan,Farmer,Growing  ·  8s,21.0
+West,Conservative,Rowan,Farmer,Growing  ·  9s,5.4
+West,Conservative,Tess,Lumber,Storage entrance in use,0.6
+East,Balanced,Cora,Gatherer,Storage entrance in use,0.1
+East,Balanced,Edric,Builder,Need 10 more wood,8.4
+East,Balanced,Edric,Builder,Need 102 more wood,4.2
+East,Balanced,Edric,Builder,Need 104 more wood,6.4
+East,Balanced,Edric,Builder,Need 110 more wood,2.1
+East,Balanced,Edric,Builder,Need 12 more wood,6.4
+East,Balanced,Edric,Builder,Need 14 more wood,6.3
+East,Balanced,Edric,Builder,Need 16 more wood,6.3
+East,Balanced,Edric,Builder,Need 18 more wood,12.6
+East,Balanced,Edric,Builder,Need 2 more wood,12.6
+East,Balanced,Edric,Builder,Need 20 more wood,4.2
+East,Balanced,Edric,Builder,Need 22 more wood,4.3
+East,Balanced,Edric,Builder,Need 24 more wood,25.3
+East,Balanced,Edric,Builder,Need 26 more wood,8.4
+East,Balanced,Edric,Builder,Need 28 more wood,4.2
+East,Balanced,Edric,Builder,Need 30 more wood,6.3
+East,Balanced,Edric,Builder,Need 32 more wood,4.2
+East,Balanced,Edric,Builder,Need 34 more wood,12.7
+East,Balanced,Edric,Builder,Need 38 more wood,6.3
+East,Balanced,Edric,Builder,Need 4 more wood,4.2
+East,Balanced,Edric,Builder,Need 40 more wood,12.6
+East,Balanced,Edric,Builder,Need 42 more wood,10.5
+East,Balanced,Edric,Builder,Need 46 more wood,6.3
+East,Balanced,Edric,Builder,Need 48 more wood,4.3
+East,Balanced,Edric,Builder,Need 50 more wood,14.7
+East,Balanced,Edric,Builder,Need 54 more wood,4.2
+East,Balanced,Edric,Builder,Need 56 more wood,16.8
+East,Balanced,Edric,Builder,Need 58 more wood,6.3
+East,Balanced,Edric,Builder,Need 6 more wood,6.3
+East,Balanced,Edric,Builder,Need 62 more wood,6.3
+East,Balanced,Edric,Builder,Need 64 more wood,2.2
+East,Balanced,Edric,Builder,Need 66 more wood,14.8
+East,Balanced,Edric,Builder,Need 70 more wood,4.2
+East,Balanced,Edric,Builder,Need 72 more wood,4.3
+East,Balanced,Edric,Builder,Need 74 more wood,6.3
+East,Balanced,Edric,Builder,Need 78 more wood,6.3
+East,Balanced,Edric,Builder,Need 8 more wood,27.4
+East,Balanced,Edric,Builder,Need 80 more wood,2.1
+East,Balanced,Edric,Builder,Need 82 more wood,14.8
+East,Balanced,Edric,Builder,Need 86 more wood,4.2
+East,Balanced,Edric,Builder,Need 88 more wood,8.4
+East,Balanced,Edric,Builder,Need 90 more wood,6.3
+East,Balanced,Edric,Builder,Need 94 more wood,6.3
+East,Balanced,Edric,Builder,Need 96 more wood,2.1
+East,Balanced,Edric,Builder,Waiting for a blueprint,131.4
+East,Balanced,Linn,Scout,Discovering,3.9
+East,Balanced,Linn,Scout,Waiting for Edric to clear,3.9
+East,Balanced,Linn,Scout,Waiting for Rowan to clear,1.1
+East,Balanced,Rowan,Farmer,Growing  ·  10s,11.9
+East,Balanced,Rowan,Farmer,Growing  ·  11s,2.5
+East,Balanced,Rowan,Farmer,Growing  ·  12s,15.0
+East,Balanced,Rowan,Farmer,Growing  ·  1s,2.9
+East,Balanced,Rowan,Farmer,Growing  ·  2s,5.0
+East,Balanced,Rowan,Farmer,Growing  ·  3s,8.7
+East,Balanced,Rowan,Farmer,Growing  ·  4s,3.8
+East,Balanced,Rowan,Farmer,Growing  ·  5s,11.5
+East,Balanced,Rowan,Farmer,Growing  ·  6s,5.7
+East,Balanced,Rowan,Farmer,Growing  ·  7s,1.3
+East,Balanced,Rowan,Farmer,Growing  ·  8s,9.7
+East,Balanced,Rowan,Farmer,Growing  ·  9s,6.1
+East,Balanced,Rowan,Gatherer,Waiting for Tess to clear,33.5
+East,Aggressive,Ada,Lumber,Storage entrance in use,0.1
+East,Aggressive,Cora,Gatherer,Path blocked,0.5
+East,Aggressive,Cora,Gatherer,Storage entrance in use,0.4
+East,Aggressive,Edric,Builder,Need 100 more wood,16.8
+East,Aggressive,Edric,Builder,Need 104 more wood,10.6
+East,Aggressive,Edric,Builder,Need 108 more wood,6.3
+East,Aggressive,Edric,Builder,Need 112 more wood,4.2
+East,Aggressive,Edric,Builder,Need 116 more wood,2.1
+East,Aggressive,Edric,Builder,Need 12 more wood,27.5
+East,Aggressive,Edric,Builder,Need 120 more wood,6.4
+East,Aggressive,Edric,Builder,Need 128 more wood,4.2
+East,Aggressive,Edric,Builder,Need 136 more wood,2.1
+East,Aggressive,Edric,Builder,Need 16 more wood,8.4
+East,Aggressive,Edric,Builder,Need 20 more wood,23.1
+East,Aggressive,Edric,Builder,Need 24 more wood,10.6
+East,Aggressive,Edric,Builder,Need 28 more wood,33.6
+East,Aggressive,Edric,Builder,Need 32 more wood,8.4
+East,Aggressive,Edric,Builder,Need 36 more wood,27.3
+East,Aggressive,Edric,Builder,Need 4 more wood,25.2
+East,Aggressive,Edric,Builder,Need 40 more wood,10.7
+East,Aggressive,Edric,Builder,Need 44 more wood,31.6
+East,Aggressive,Edric,Builder,Need 46 more wood,3.4
+East,Aggressive,Edric,Builder,Need 48 more wood,10.5
+East,Aggressive,Edric,Builder,Need 52 more wood,23.1
+East,Aggressive,Edric,Builder,Need 54 more wood,10.5
+East,Aggressive,Edric,Builder,Need 56 more wood,10.5
+East,Aggressive,Edric,Builder,Need 60 more wood,27.6
+East,Aggressive,Edric,Builder,Need 62 more wood,10.6
+East,Aggressive,Edric,Builder,Need 64 more wood,10.6
+East,Aggressive,Edric,Builder,Need 68 more wood,10.6
+East,Aggressive,Edric,Builder,Need 70 more wood,10.5
+East,Aggressive,Edric,Builder,Need 72 more wood,8.5
+East,Aggressive,Edric,Builder,Need 76 more wood,18.9
+East,Aggressive,Edric,Builder,Need 8 more wood,12.7
+East,Aggressive,Edric,Builder,Need 80 more wood,2.1
+East,Aggressive,Edric,Builder,Need 84 more wood,16.8
+East,Aggressive,Edric,Builder,Need 88 more wood,8.4
+East,Aggressive,Edric,Builder,Need 92 more wood,14.8
+East,Aggressive,Edric,Builder,Need 96 more wood,4.4
+East,Aggressive,Edric,Builder,Waiting for a blueprint,14.7
+East,Aggressive,Linn,Scout,Discovering,3.4
+East,Aggressive,Linn,Scout,Path blocked,0.7
+East,Aggressive,Rowan,Farmer,Growing  ·  11s,3.1
+East,Aggressive,Rowan,Farmer,Growing  ·  12s,1.0
+East,Aggressive,Rowan,Farmer,Growing  ·  1s,0.7
+East,Aggressive,Rowan,Farmer,Growing  ·  4s,2.4
+East,Aggressive,Rowan,Farmer,Growing  ·  6s,2.4
+East,Aggressive,Rowan,Farmer,Growing  ·  8s,2.4
+East,Aggressive,Rowan,Gatherer,Waiting for Tess to clear,40.0
+East,Conservative,Cora,Farmer,Growing  ·  10s,2.6
+East,Conservative,Cora,Farmer,Growing  ·  11s,1.8
+East,Conservative,Cora,Farmer,Growing  ·  12s,2.3
+East,Conservative,Cora,Farmer,Growing  ·  1s,0.8
+East,Conservative,Cora,Farmer,Growing  ·  2s,1.0
+East,Conservative,Cora,Farmer,Growing  ·  3s,1.1
+East,Conservative,Cora,Farmer,Growing  ·  4s,1.1
+East,Conservative,Cora,Farmer,Growing  ·  5s,1.0
+East,Conservative,Cora,Farmer,Growing  ·  6s,1.5
+East,Conservative,Cora,Farmer,Growing  ·  7s,2.0
+East,Conservative,Cora,Farmer,Growing  ·  8s,2.0
+East,Conservative,Cora,Farmer,Growing  ·  9s,1.5
+East,Conservative,Cora,Gatherer,Storage entrance in use,0.4
+East,Conservative,Edric,Builder,Need 10 more wood,6.4
+East,Conservative,Edric,Builder,Need 102 more wood,8.4
+East,Conservative,Edric,Builder,Need 106 more wood,6.3
+East,Conservative,Edric,Builder,Need 110 more wood,4.2
+East,Conservative,Edric,Builder,Need 118 more wood,6.5
+East,Conservative,Edric,Builder,Need 12 more wood,10.6
+East,Conservative,Edric,Builder,Need 126 more wood,4.2
+East,Conservative,Edric,Builder,Need 134 more wood,6.3
+East,Conservative,Edric,Builder,Need 14 more wood,10.6
+East,Conservative,Edric,Builder,Need 18 more wood,2.1
+East,Conservative,Edric,Builder,Need 2 more wood,4.2
+East,Conservative,Edric,Builder,Need 20 more wood,21.1
+East,Conservative,Edric,Builder,Need 22 more wood,8.4
+East,Conservative,Edric,Builder,Need 24 more wood,14.8
+East,Conservative,Edric,Builder,Need 26 more wood,2.1
+East,Conservative,Edric,Builder,Need 28 more wood,10.6
+East,Conservative,Edric,Builder,Need 30 more wood,10.5
+East,Conservative,Edric,Builder,Need 34 more wood,6.3
+East,Conservative,Edric,Builder,Need 36 more wood,23.1
+East,Conservative,Edric,Builder,Need 38 more wood,6.3
+East,Conservative,Edric,Builder,Need 4 more wood,18.9
+East,Conservative,Edric,Builder,Need 42 more wood,4.2
+East,Conservative,Edric,Builder,Need 44 more wood,10.5
+East,Conservative,Edric,Builder,Need 46 more wood,12.6
+East,Conservative,Edric,Builder,Need 50 more wood,2.1
+East,Conservative,Edric,Builder,Need 52 more wood,4.2
+East,Conservative,Edric,Builder,Need 54 more wood,10.5
+East,Conservative,Edric,Builder,Need 58 more wood,4.2
+East,Conservative,Edric,Builder,Need 6 more wood,6.4
+East,Conservative,Edric,Builder,Need 60 more wood,6.3
+East,Conservative,Edric,Builder,Need 62 more wood,8.4
+East,Conservative,Edric,Builder,Need 66 more wood,6.3
+East,Conservative,Edric,Builder,Need 68 more wood,4.2
+East,Conservative,Edric,Builder,Need 70 more wood,4.2
+East,Conservative,Edric,Builder,Need 76 more wood,4.2
+East,Conservative,Edric,Builder,Need 78 more wood,6.3
+East,Conservative,Edric,Builder,Need 8 more wood,16.8
+East,Conservative,Edric,Builder,Need 82 more wood,6.3
+East,Conservative,Edric,Builder,Need 84 more wood,4.2
+East,Conservative,Edric,Builder,Need 86 more wood,4.2
+East,Conservative,Edric,Builder,Need 90 more wood,4.2
+East,Conservative,Edric,Builder,Need 94 more wood,6.3
+East,Conservative,Edric,Builder,Waiting for a blueprint,162.6
+East,Conservative,Linn,Scout,Discovering,4.0
+East,Conservative,Linn,Scout,Path blocked,0.7
+East,Conservative,Linn,Scout,Waiting for Edric to clear,3.9
+East,Conservative,Rowan,Farmer,Growing  ·  10s,15.3
+East,Conservative,Rowan,Farmer,Growing  ·  11s,7.4
+East,Conservative,Rowan,Farmer,Growing  ·  12s,22.7
+East,Conservative,Rowan,Farmer,Growing  ·  1s,5.9
+East,Conservative,Rowan,Farmer,Growing  ·  2s,10.0
+East,Conservative,Rowan,Farmer,Growing  ·  3s,14.2
+East,Conservative,Rowan,Farmer,Growing  ·  4s,7.2
+East,Conservative,Rowan,Farmer,Growing  ·  5s,16.0
+East,Conservative,Rowan,Farmer,Growing  ·  6s,10.6
+East,Conservative,Rowan,Farmer,Growing  ·  7s,7.9
+East,Conservative,Rowan,Farmer,Growing  ·  8s,14.4
+East,Conservative,Rowan,Farmer,Growing  ·  9s,8.6
+East,Conservative,Rowan,Farmer,Storage entrance in use,0.4
+East,Conservative,Tess,Lumber,Storage entrance in use,1.1

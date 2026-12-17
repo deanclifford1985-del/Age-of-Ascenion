@@ -1,0 +1,14 @@
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+    Vendor:          NVIDIA
+    VRAM:            8018 MB
+    Driver:          32.0.16.1060
+M1B START  Unity 6000.6.9f1, 1920 x 1080, NVIDIA GeForce RTX 3070 Laptop GPU, five idle founders
+M1B FOREST  103/361 canopy samples near 13,76
+M1B GAMEPLAY PASS  100.0s at 4x, 176 wood delivered, 152 free, 55 food, 1 shed, 6594 new tiles, 1 decisions, snapshot restored
+M1B PLAYER LOOP  7263 samples after 5 simulation seconds, median 1.96 ms, p95 10.28 ms
+M1B RENDER PASS  Player-20261217-182304.png
+Input System module state changed to: Shutdown.

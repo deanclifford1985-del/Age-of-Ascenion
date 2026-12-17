@@ -1,0 +1,14 @@
+Windows x64 • Crownmere • Unity 6000.6.9f1
+bdc2dfd97bedc65a039c30851c71b09d9e3772dc
+Development branch    m1b-role-based-settlers
+Design brief         f37e5e1823652a3ecef196a2b7b5d7c26fe870c1
+
+Archive    Age-of-Ascension-Crownmere-Windows-x64.zip
+Bytes      263267270
+SHA-256    05e5d8ce77a57ba4a753586371ad1d68ecb5481d2d6557ae2a94d690803e00c2
+
+Runtime files    188
+Launch scripts   7
+Guide            PLAY.txt
+Optional trials  Crownmere-trials.example.json
+Two extractions, each with 197 matching SHA-256 file checks.

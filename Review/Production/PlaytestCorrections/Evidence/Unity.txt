@@ -1,0 +1,26 @@
+Unity 6000.6.9f1 • Edit Mode • Ascension.SettlementTests
+bdc2dfd97bedc65a039c30851c71b09d9e3772dc
+Clean Unity source extraction    2026-12-17 18:11:54Z to 2026-12-17 18:11:59Z
+result=Passed total=21 passed=21 failed=0 skipped=0 duration=5.5191919
+
+Passed   0.191736 s   Ascension.Tests.CrownmereInterfaceTests.ApprovedIllustrations("Skin",6,36)
+Passed   0.198384 s   Ascension.Tests.CrownmereInterfaceTests.ApprovedIllustrations("Sprites",24,0)
+Passed   0.006409 s   Ascension.Tests.CrownmereInterfaceTests.BothPortraitSetsFollowFounderIds
+Passed   0.004447 s   Ascension.Tests.CrownmereInterfaceTests.ReadableActivityInEarlierSaves("0s Ada  Wood at 16, 80 via 15, 80, INT 70, cost 32","tree")
+Passed   0.000357 s   Ascension.Tests.CrownmereInterfaceTests.ReadableActivityInEarlierSaves("5s Bram  Building at 14, 81, 24 wood reserved","Lumber Shed")
+Passed   0.000230 s   Ascension.Tests.CrownmereInterfaceTests.ReadableActivityInEarlierSaves("12s Linn  Frontier 34, 73, cost 98, 15 routes","Scouting")
+Passed   0.000222 s   Ascension.Tests.CrownmereInterfaceTests.ReadableActivityInEarlierSaves("15s Cora  Delivered 8 Food to Campsite after 2 steps","Delivered 8 Food")
+Passed   0.150586 s   Ascension.Tests.SettlementTests.Crownmere("Careers")
+Passed   0.030410 s   Ascension.Tests.SettlementTests.Crownmere("Jobs")
+Passed   0.123284 s   Ascension.Tests.SettlementTests.Crownmere("Harvest")
+Passed   0.084659 s   Ascension.Tests.SettlementTests.Crownmere("Construction")
+Passed   0.420301 s   Ascension.Tests.SettlementTests.Crownmere("Exploration")
+Passed   1.603850 s   Ascension.Tests.SettlementTests.Crownmere("Integration")
+Passed   0.366668 s   Ascension.Tests.SettlementTests.Crownmere("Orders")
+Passed   0.613065 s   Ascension.Tests.SettlementTests.Crownmere("Encounters")
+Passed   0.119917 s   Ascension.Tests.SettlementTests.Crownmere("Knowledge")
+Passed   0.077994 s   Ascension.Tests.SettlementTests.Crownmere("Clearing")
+Passed   0.368331 s   Ascension.Tests.SettlementTests.Crownmere("Courses")
+Passed   0.388166 s   Ascension.Tests.SettlementTests.Crownmere("Welcome")
+Passed   0.586132 s   Ascension.Tests.SettlementTests.Crownmere("Facilities")
+Passed   0.093328 s   Ascension.Tests.SettlementTests.Crownmere("Production")

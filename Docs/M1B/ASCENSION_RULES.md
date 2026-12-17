@@ -2,6 +2,8 @@
 
 Design brief for playtesting · initial tuning values · Human and Nature
 
+[Playtest corrections](PLAYTEST_CORRECTIONS.md) govern the current control, payment and encounter rules. The selected pane shows six attributes. Career progression can use additional attributes internally. A Scout directive, a family admission and a training enrollment each have separate effects. Directing a Scout, deferring a discovery, waiting for a crop and spending tuition do not award XP. Preserve role skills, command rank and hero eligibility independently. The named abilities and wider combat systems below remain design targets.
+
 ## From worker to hero
 
 A person keeps their unit ID, experience, name history, attributes and trade skills through every career change. Store the model separately from the person's career. A Nature civilian promoted to centaur guard bonds with a grove spirit in the training ceremony. The lower body changes, and the person retains their history. A treewalker is an awakened tree and uses a creature record.
@@ -55,5 +57,3 @@ Only count a save when the protected ally survives the encounter. Exclude friend
 Show a roster filter for career, rank, level, potential and eligibility. A hover card must explain unmet conditions, current chance or ranked progress and the next threshold. Keep offers nonblocking during combat. Broadcast a short hero arrival cue to opponents without exposing the hero's map position. Ring and banner shapes carry rarity when color is unavailable.
 
 Test both factions with the same seed. Verify exact chance math, threshold crossing, save/load, decline, death and slot limits. Test worker-to-Mira retention, two lightning hits maximum, closed forest paths, duplicate cargo IDs and Michael's one-save limit. Record first hero minute, encounter win rate before and after ascension, faction pick rates and missed counterplay cues. All tuning here is proposed. Implement after the exploration and economy milestones supply these events.
-
-

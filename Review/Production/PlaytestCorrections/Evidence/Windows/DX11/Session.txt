@@ -1,0 +1,21 @@
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+    Vendor:   NVIDIA
+    VRAM:     8018 MB
+    Driver:   32.0.16.1060
+TRIAL DEVICE focus True keys True mouse True policy IgnoreFocus
+TRIAL INPUT 12 controls received
+TRIAL FRAME Normal 3276 sampled colors
+TRIAL FIELD Normal,9.00,15.0,2052,5.224,7.867,6.249,10.245,15.035,297,538,374
+TRIAL FRAME Near 4574 sampled colors
+TRIAL FIELD Near,1.80,12.0,1636,4.872,8.250,5.883,10.405,21.450,301,538,383
+TRIAL FRAME Maximum 168 sampled colors
+TRIAL FIELD Maximum,103.00,8.1,747,6.079,13.454,7.213,24.312,51.089,305,538,388
+TRIAL FRAME Delivery 3489 sampled colors
+TRIAL OPENING Delivery,625,42.0,41.4336,8.8856
+TRIAL FIELD Delivery,9.00,20.0,1972,6.043,19.556,7.339,25.526,46.561,305,538,390
+TRIAL FIELD PASS 55.1s at 1x, 72 wood delivered, 48 available, 35 food, 1 shed, 0 exploration responses, 3742 new tiles.
+TRIAL PASS
+Input System module state changed to: Shutdown.

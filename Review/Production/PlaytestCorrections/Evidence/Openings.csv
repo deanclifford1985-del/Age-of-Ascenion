@@ -1,0 +1,7 @@
+bank,policy,seconds,first_food_s,first_tree_s,first_bush_s,starter_patch_out_s,first_empty_pantry_s,first_resident_s,first_soldier_s,population,beds,food,food_delivered,eaten,shared,missed,wood,held,spent,wood_delivered,stone,gold,mined_gold,unproductive_worker_s,civilian_s,downtime_pct,trees,bushes,sites_found,melee,ranged,structures
+West,Balanced,600,9.6,32.9,55.5,140.3,NA,101.0,235.0,8,8,267,519,224,36,0,138,0,734,872,144,166,96,584.0,4004.7,14.58,36,5,15,1,1,7
+West,Aggressive,600,9.6,32.9,55.5,154.9,NA,101.0,198.4,8,8,236,488,224,36,0,92,0,644,736,144,210,40,559.4,3801.7,14.71,30,7,16,1,1,6
+West,Conservative,600,9.6,32.9,55.5,130.4,NA,197.0,352.2,8,8,290,528,210,36,0,138,0,734,872,144,150,80,703.7,3825.5,18.39,36,6,15,1,1,7
+East,Balanced,600,11.6,40.0,73.2,180.5,NA,158.0,265.6,8,8,222,466,216,36,0,82,0,734,816,144,150,80,601.4,3923.7,15.33,34,5,14,1,1,7
+East,Aggressive,600,11.6,40.0,73.1,238.1,NA,162.0,236.7,8,8,163,406,215,36,0,44,0,644,688,144,202,32,545.4,3698.2,14.75,28,6,15,1,1,6
+East,Conservative,600,11.6,40.0,73.2,159.8,NA,225.0,391.0,8,8,286,520,206,36,0,98,0,734,832,144,142,72,660.5,3826.8,17.26,34,6,15,1,1,7

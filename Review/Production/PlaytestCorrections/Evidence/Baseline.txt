@@ -1,0 +1,55 @@
+Opening on 86e26bc with one free Scout for 6000 ticks on each side. A separate production run uses two Lumber and one Gatherer. A tick is 0.1 s. A missing offer is -1.
+
+Berries 18,76 tile 0 cost 12
+Berries 142,84 tile 0 cost 12
+Stone 34,83 tile 0 cost 13
+Stone 126,77 tile 0 cost 13
+Gold 0,78 tile 0 cost 11
+Gold 160,82 tile 0 cost 11
+Deer 21,56 tile 0 cost 10
+Deer 139,104 tile 0 cost 10
+Refugees 13,49 tile 0 cost 10
+Refugees 147,111 tile 0 cost 10
+Chest 7,99 tile 0 cost 13
+Chest 153,61 tile 0 cost 13
+Ruins 23,137 tile 0 cost 10
+Ruins 137,23 tile 0 cost 10
+Fish 56,71 tile 0 cost 12
+Fish 104,89 tile 0 cost 12
+Crypt 34,135 tile 0 cost 11
+Crypt 126,25 tile 0 cost 11
+Gold 54,101 tile 0 cost 12
+Gold 106,59 tile 0 cost 12
+Deer 17,25 tile 0 cost 12
+Deer 143,135 tile 0 cost 12
+Island 80,80 tile 0 cost 11
+West
+Refugees 13, 49   seen tick 673  offered tick 1201   min horizontal distance 0.00
+Refugees 147, 111   seen tick 2408  offered tick 3243   min horizontal distance 2.00
+Chest 7, 99   seen tick 511  offered tick 549   min horizontal distance 1.41
+Chest 153, 61   seen tick 3339  offered tick -1   min horizontal distance 10.00
+Ruins 23, 137   seen tick 385  offered tick 410   min horizontal distance 0.00
+Ruins 137, 23   seen tick 1686  offered tick 1712   min horizontal distance 0.00
+Crypt 34, 135   seen tick 364  offered tick -1   min horizontal distance 9.00
+Crypt 126, 25   seen tick 1719  offered tick 1740   min horizontal distance 1.00
+Population 11, roster 5
+Known bushes at start 1
+60s delivered 64, trees partly cut 2, felled 0, food 48, gatherer Walking to berries
+#5 15, 75 56->24 #11 14, 77 80->40
+180s delivered 216, trees partly cut 1, felled 3, food 128, gatherer No accessible berries
+600s delivered 736, trees partly cut 1, felled 9, food 128, gatherer No accessible berries
+East
+Refugees 13, 49   seen tick 394  offered tick 423   min horizontal distance 1.00
+Refugees 147, 111   seen tick 1120  offered tick 1144   min horizontal distance 1.00
+Chest 7, 99   seen tick 5190  offered tick 5378   min horizontal distance 1.00
+Chest 153, 61   seen tick 1871  offered tick -1   min horizontal distance 6.00
+Ruins 23, 137   seen tick 639  offered tick 658   min horizontal distance 1.00
+Ruins 137, 23   seen tick 1974  offered tick 2007   min horizontal distance 0.00
+Crypt 34, 135   seen tick 4932  offered tick -1   min horizontal distance 4.00
+Crypt 126, 25   seen tick 1991  offered tick -1   min horizontal distance 9.00
+Population 11, roster 5
+Known bushes at start 1
+60s delivered 48, trees partly cut 2, felled 0, food 32, gatherer Delivering 8 Food to Campsite
+#0 146, 83 72->40 #4 146, 84 56->24
+180s delivered 168, trees partly cut 2, felled 2, food 104, gatherer Delivering 8 Food to Campsite
+600s delivered 576, trees partly cut 2, felled 7, food 128, gatherer No accessible berries

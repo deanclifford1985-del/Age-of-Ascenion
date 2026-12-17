@@ -1,0 +1,6 @@
+PASS   Trial file applied before founding and missing fields inherit defaults
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Trial settings survive load
+
+PASS   Invalid trial file rejected with explanation
