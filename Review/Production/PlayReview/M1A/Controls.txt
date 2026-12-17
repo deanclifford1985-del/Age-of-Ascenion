@@ -1,0 +1,11 @@
+PASS  W pan and F fertility
+PASS  S pan
+PASS  D pan
+PASS  A pan
+PASS  Q rotation
+PASS  E rotation
+PASS  Space recenter and F off
+PASS  Wheel in
+PASS  Wheel out
+PASS  Right-click issued visible route
+PASS  Right-click arrival at (29, 81)

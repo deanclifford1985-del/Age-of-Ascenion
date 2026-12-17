@@ -1,0 +1,41 @@
+VIEW 01-Camp  0.0s  0 wood  0 held  0 food  Ada Awaiting a role, Bram Awaiting a role, Cora Awaiting a role, Edric Awaiting a role, Linn Awaiting a role
+PASS Worker and building maps prepared before placement
+PASS Site chosen
+PASS Ada to Lumber
+PASS Bram to Lumber
+PASS Cora to Gatherer
+PASS Edric to Builder
+PASS Linn to Scout
+VIEW 02-Survey  2.8s  0 wood  0 held  0 food  Ada Cutting timber, Bram Cutting timber, Cora Gathering berries, Edric Need 24 more wood, Linn Exploring eastern frontier
+VIEW 03-Felling  2.8s  0 wood  0 held  0 food  Ada Cutting timber, Bram Cutting timber, Cora Gathering berries, Edric Need 24 more wood, Linn Exploring eastern frontier
+VIEW 04-Picking  2.8s  0 wood  0 held  0 food  Ada Cutting timber, Bram Cutting timber, Cora Gathering berries, Edric Need 24 more wood, Linn Exploring eastern frontier
+VIEW 05-Scout  2.8s  0 wood  0 held  0 food  Ada Cutting timber, Bram Cutting timber, Cora Gathering berries, Edric Need 24 more wood, Linn Exploring eastern frontier
+VIEW 05-Cutting  3.4s  0 wood  0 held  0 food  Ada Cutting timber, Bram Cutting timber, Cora Gathering berries, Edric Need 24 more wood, Linn Exploring eastern frontier
+PASS Initial stakes and plan
+VIEW 06-Hauling  8.6s  0 wood  0 held  0 food  Ada Delivering 8 Wood to Campsite, Bram Delivering 8 Wood to Campsite, Cora Delivering 8 Food to Campsite, Edric Need 24 more wood, Linn Exploring eastern frontier
+VIEW 07-Joinery  30.3s  8 wood  24 held  24 food  Ada Cutting timber, Bram Cutting timber, Cora Walking to berries, Edric Constructing Lumber Shed, Linn Exploring northern frontier
+VIEW 07-Frame-1  30.6s  8 wood  24 held  24 food  Ada Cutting timber, Bram Cutting timber, Cora Walking to berries, Edric Constructing Lumber Shed, Linn Exploring northern frontier
+PASS Frame stage 1 with escrow
+VIEW 07-Frame-2  33.0s  8 wood  24 held  24 food  Ada Delivering 8 Wood to Campsite, Bram Cutting timber, Cora Gathering berries, Edric Constructing Lumber Shed, Linn Exploring northern frontier
+PASS Frame stage 2 with escrow
+VIEW 07-Frame-3  35.4s  8 wood  24 held  24 food  Ada Delivering 8 Wood to Campsite, Bram Delivering 8 Wood to Campsite, Cora Gathering berries, Edric Constructing Lumber Shed, Linn Exploring northern frontier
+PASS Frame stage 3 with escrow
+VIEW 07-Frame-4  37.8s  16 wood  24 held  24 food  Ada Walking to timber, Bram Delivering 8 Wood to Campsite, Cora Delivering 8 Food to Campsite, Edric Constructing Lumber Shed, Linn Exploring northern frontier
+PASS Frame stage 4 with escrow
+VIEW 07-Frame-5  40.2s  24 wood  24 held  32 food  Ada Walking to timber, Bram Walking to timber, Cora Walking to berries, Edric Constructing Lumber Shed, Linn Exploring northern frontier
+PASS Frame stage 5 with escrow
+VIEW 08-Shed  49.0s  32 wood  0 held  40 food  Ada Cutting timber, Bram Delivering 8 Wood to Lumber Shed, Cora Searching for berries, Edric Waiting for a blueprint, Linn Exploring northern frontier
+VIEW 09-Trade  49.0s  32 wood  0 held  40 food  Ada Cutting timber, Bram Delivering 8 Wood to Lumber Shed, Cora Searching for berries, Edric Waiting for a blueprint, Linn Exploring northern frontier
+VIEW 10-Play  49.0s  32 wood  0 held  40 food  Ada Cutting timber, Bram Delivering 8 Wood to Lumber Shed, Cora Searching for berries, Edric Waiting for a blueprint, Linn Exploring northern frontier
+VIEW 11-Overview  49.0s  32 wood  0 held  40 food  Ada Cutting timber, Bram Delivering 8 Wood to Lumber Shed, Cora Searching for berries, Edric Waiting for a blueprint, Linn Exploring northern frontier
+PASS Real finished shed
+PASS Cancel delivered store
+PASS Cancelled renderer removed
+PASS Reused vacant site
+PASS Snapshot preserves frame progress
+PASS Cancelled partial frame refunds only reserved wood
+PASS No ghost site or person
+PASS Felled node is passable
+PASS Loaded map keeps felled stump
+VIEW 12-Clearing  90.8s  80 wood  0 held  72 food  Ada Delivering 8 Wood to Campsite, Bram Delivering 8 Wood to Campsite, Cora Gathering berries, Edric Waiting for a blueprint, Linn Exploring southern frontier
+COMPLETE

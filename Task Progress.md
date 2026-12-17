@@ -4,10 +4,11 @@
 
 **Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
-- **Windows playtest** · [Start here](Review/Production/Acceptance/README.md) for launch steps, screenshots, two videos, results and outstanding issues. The standard opening has five idle people and one campsite.
-- **Phase 11** · Approved under [1.8](#task-1-8). The five civilian roles work in Crownmere. The [gallery](Review/Production/Gallery/README.md) contains all 144 visual variants. The [asset tracker](UNIT_ASSET_STATUS.md) records production, testing and remaining issues for each rank. Technical checks are complete. Final visual acceptance remains with the owner.
+- **Windows playtest** · [Start here](Review/Production/PlayReview/README.md) for launch steps, screenshots, two videos, results and outstanding issues. The standard opening has five idle people and one campsite.
+- **Phase 11** · Approved under [1.8](#task-1-8). The five civilian roles work in Crownmere. The [gallery](Review/Production/Gallery/README.md) contains all 144 visual variants. The [asset tracker](UNIT_ASSET_STATUS.md) records production, testing and remaining issues for each rank. The owner authorized this next pass. Rank-by-rank feedback can be recorded against the [new angles](Review/Production/PlayReview/Angles).
 - **Training** · [Three founders train and return to service](Review/Production/Training/README.md) in the optional `-training` scenario. The standard camp still opens with five idle people.
 - **Measured** · [Lumber and Scout results](Review/Production/Balance/README.md) cover eight sites and both banks. The price and progression rates remain unchanged.
+- **Settlement review** · [Compare residents](Review/Production/PlayReview/Roster/01-Roster.png), inspect old skills and try either bank with separate practice saves. The five original founders remain the standard opening.
 - **Review** · [1.6](#task-1-6) still needs the owner’s environment decision. [9.1](#task-9-1) needs independent player feedback.
 
 ## Phase summary
@@ -20,16 +21,16 @@
 | [4. M1B step 3 · Lumber and food](#phase-4) | 5 | 0 | 0 |
 | [5. M1B step 4 · Construction and storage](#phase-5) | 5 | 0 | 0 |
 | [6. M1B step 5 · Autonomous Scouts](#phase-6) | 5 | 0 | 0 |
-| [7. M1B step 6 · Roster and saves](#phase-7) | 7 | 0 | 0 |
-| [8. M1B playtests and Windows build](#phase-8) | 8 | 1 | 1 |
-| [9. Crownmere balance and player review](#phase-9) | 3 | 0 | 5 |
-| [10. Population and settlement expansion](#phase-10) | 2 | 0 | 10 |
-| [11. Art and presentation](#phase-11) | 18 | 0 | 0 |
+| [7. M1B step 6 · Roster and saves](#phase-7) | 8 | 0 | 0 |
+| [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 1 |
+| [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 5 |
+| [10. Population and settlement expansion](#phase-10) | 4 | 0 | 8 |
+| [11. Art and presentation](#phase-11) | 20 | 0 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **110 tasks** | **76** | **2** | **32** |
+| **115 tasks** | **84** | **1** | **30** |
 
-**Of the 32 tasks yet to start, 21 are waiting on earlier work and 11 have no open prerequisite.**
+**Of the 30 tasks yet to start, 21 are waiting on earlier work and 9 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -48,7 +49,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 1.3 | <a name="task-1-3"></a>Implement terrain navigation, fog, the minimap, discovery choices and one-time rewards. | Completed | — |
 | 1.4 | <a name="task-1-4"></a>Build the Crownmere benchmark with its island keep, three crossings, meadow and herald. | Completed | — |
 | 1.5 | <a name="task-1-5"></a>Capture matched views and Editor timings. Verify all 12 crossing cases under fog and full reveal. | Completed | — |
-| 1.6 | <a name="task-1-6"></a>Review the keep, Scout scale, bridges and clearing. The comparison views are ready for the owner’s decision on changes. | In progress | — |
+| 1.6 | <a name="task-1-6"></a>Review the keep, Scout scale, bridges and clearing. The [Crownmere views](Review/Production/PlayReview/M1A) are ready for the owner’s decision on changes. | In progress | — |
 | 1.7 | <a name="task-1-7"></a>[Rebuild transient data on script reload](Review/Production/Acceptance/Reload/README.md). Six reloads passed. The historical indexing error did not recur. | Completed | — |
 | 1.8 | <a name="task-1-8"></a>Owner authorized visual production and unit integration on 16 December 2026. | Completed | — |
 | 1.9 | <a name="task-1-9"></a>Resolve the Scout’s visual overlap with the keep and check fog edges without changing crossing costs. | Not started | [1.6](#task-1-6) |
@@ -131,6 +132,7 @@ M1A keeps its original direct Scout controls in a separate sandbox. M1B systems 
 | 7.5 | <a name="task-7-5"></a>Save and reload routes, cargo, job ownership, fog, decisions, careers and reserved construction costs. | Completed | — |
 | 7.6 | <a name="task-7-6"></a>Reject invalid saves, retain the previous save and reset to five idle founders without erasing the disk slot. | Completed | — |
 | 7.7 | <a name="task-7-7"></a>Document future promotion, title, role-change and save migration hooks. | Completed | — |
+| 7.8 | <a name="task-7-8"></a>Protect original saves and backups. [Pack and validate fog and jobs](Review/Production/PlayReview/README.md#saved-games) without changing queue order, storage or credit. | Completed | — |
 
 <a name="phase-8"></a>
 
@@ -149,7 +151,8 @@ The Windows package opens directly into the settlement. The M1A standalone explo
 | 8.7 | <a name="task-8-7"></a>Fix missing forest rendering in the Windows build. Verify gameplay, camera output and snapshot restoration on Direct3D 12 and 11. | Completed | — |
 | 8.8 | <a name="task-8-8"></a>Package the Windows player and source locally. Verify both extractions, seven captures and the test logs. | Completed | — |
 | 8.9 | <a name="task-8-9"></a>Check the Direct3D 12 info-queue diagnostic on another machine. Record whether it affects play. | Not started | — |
-| 8.10 | <a name="task-8-10"></a>Measure [Windows frame times and input at 1×](Review/Production/Performance/README.md). The [ten-minute trial](Review/Production/Performance/Sustained/README.md) passed 30 restores. Check foreground controls, readability and the longer frame times during startup and reload. | In progress | — |
+| 8.10 | <a name="task-8-10"></a>[Measure foreground input and frame times](Review/Production/PlayReview/README.md#windows-timing) at 1× on both banks. Check startup, HUD visibility and 30 restores against the same older save. Independent feedback is tracked under 9.1. | Completed | — |
+| 8.11 | <a name="task-8-11"></a>[Recompile twice during delivery](Review/Production/PlayReview/Reload/Results.txt). Reassign, reload and match a 600-tick control with one credit. | Completed | — |
 
 <a name="phase-9"></a>
 
@@ -166,7 +169,8 @@ The [paired trials](Review/Production/Balance/README.md) use Crownmere seed 12. 
 | 9.5 | <a name="task-9-5"></a>Play both starts under fog. Record when players choose the island, bypasses or alternative settlement sites. | Not started | — |
 | 9.6 | <a name="task-9-6"></a>Decide whether to change the shed cost, worker timing or store selection using the measured results. | Not started | — |
 | 9.7 | <a name="task-9-7"></a>Review Scout progression and island incentives against exploration choices. | Not started | [9.5](#task-9-5) |
-| 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [8.10](#task-8-10), [9.1](#task-9-1), [9.6](#task-9-6), [9.7](#task-9-7) |
+| 9.8 | <a name="task-9-8"></a>Retest any agreed adjustments and record the M1B gameplay review decision. | Not started | [9.1](#task-9-1), [9.6](#task-9-6), [9.7](#task-9-7) |
+| 9.9 | <a name="task-9-9"></a>Provide [west and east practice sessions](Review/Production/PlayReview/README.md#first-play), separate saves and optional F8 reports for the offline worksheet. Verify both starts with scripted input. | Completed | — |
 
 <a name="phase-10"></a>
 
@@ -177,16 +181,16 @@ The current build tracks delivered food and population. Food consumption, popula
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 10.1 | <a name="task-10-1"></a>Define [food demand, shortages and growth](Docs/M1B/POPULATION.md). Test recruitment coverage and refugee counting without changing live rates. | Completed | — |
-| 10.2 | <a name="task-10-2"></a>Migrate five-founder saves so new people can join without changing existing IDs or careers. | Not started | — |
+| 10.2 | <a name="task-10-2"></a>[Migrate five-founder saves](Docs/M1B/POPULATION.md) and allocate persistent IDs for arrivals. Verify duplicate rejection, household counts, death and an expanded save. Live recruitment remains under 10.4. | Completed | — |
 | 10.3 | <a name="task-10-3"></a>Consume stored food over time and show demand, reserves and shortage effects. | Not started | — |
-| 10.4 | <a name="task-10-4"></a>Add recruitment and population growth. Test new workers and older saves together. | Not started | [10.2](#task-10-2), [10.3](#task-10-3) |
+| 10.4 | <a name="task-10-4"></a>Add recruitment and population growth. Test new workers and older saves together. | Not started | [10.3](#task-10-3) |
 | 10.5 | <a name="task-10-5"></a>[Deploy the Crown wagon](Review/Production/Founding/README.md) with one workforce, stock and entrance. Preserve the campsite quick start. | Completed | — |
 | 10.6 | <a name="task-10-6"></a>Let the camp develop into a functional Keep and preserve storage access through the upgrade. | Not started | — |
 | 10.7 | <a name="task-10-7"></a>Define storage rules for additional resources and test delivery when a store closes. | Not started | — |
 | 10.8 | <a name="task-10-8"></a>Use soil fertility for farming and connect yields to food storage. | Not started | [10.7](#task-10-7) |
 | 10.9 | <a name="task-10-9"></a>Turn discovered fisheries into autonomous fishing jobs with physical deliveries. | Not started | [10.7](#task-10-7) |
 | 10.10 | <a name="task-10-10"></a>Add mining jobs, finite deposits and deliveries to compatible stores. | Not started | [10.7](#task-10-7) |
-| 10.11 | <a name="task-10-11"></a>Add roster sorting and filters for career, rank, level, Strength, speed, skills, potential and eligibility. | Not started | — |
+| 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
 | 10.12 | <a name="task-10-12"></a>Test food supply, growth and new professions from both banks through a full save and reload. | Not started | [10.4](#task-10-4), [10.6](#task-10-6), [10.8](#task-10-8), [10.9](#task-10-9), [10.10](#task-10-10) |
 
 <a name="phase-11"></a>
@@ -215,6 +219,8 @@ The current build tracks delivered food and population. Food consumption, popula
 | 11.16 | <a name="task-11-16"></a>Verify the Windows player and [publish gameplay captures and both recordings](Review/Production/Acceptance/README.md). | Completed | — |
 | 11.17 | <a name="task-11-17"></a>Measure worker foot contact, impact and two-handed cargo grips through role and mesh changes. [Results](Review/Production/Acceptance/README.md#motion-and-contact) | Completed | — |
 | 11.18 | <a name="task-11-18"></a>[Earn all four stages](Review/Production/Acceptance/Progression/Results.txt) in play, reassign with cargo, save and return with one delivery credit. | Completed | — |
+| 11.19 | <a name="task-11-19"></a>[Check the four mounted designs](Review/Production/PlayReview/README.md#movement-and-visibility) in walk and run. Correct planted hoof drift and inspect the founders, equipment and regalia from behind. | Completed | — |
+| 11.20 | <a name="task-11-20"></a>[Stress role changes](Review/Production/PlayReview/Wardrobe/Results.txt) with visible clothes and shadows. Eliminate renderer failures after consecutive switches. | Completed | — |
 
 <a name="phase-12"></a>
 
@@ -251,6 +257,8 @@ The current build supports nominations and saved offers. Playable hero abilities
 | 13.9 | <a name="task-13-9"></a>Compare first hero timing, encounter outcomes and missed cues in mirrored playtests. | Not started | [12.7](#task-12-7), [13.6](#task-13-6), [13.7](#task-13-7), [13.8](#task-13-8) |
 
 ## Verification notes
+
+**Current player** · [Source 1c06b2b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/1c06b2b46a2b2df3c10dbffdd5c784240e54130f) · [Review guide](Review/Production/PlayReview/README.md) · [139 Game view checks](Review/Production/PlayReview/README.md#test-record) · [Saved-game measurements](Review/Production/PlayReview/Restore)
 
 **Phase 11** · [Windows and Unity evidence](Review/Production/Acceptance/README.md) · [Measured performance](Review/Production/Performance/README.md) · [Three recognition passes](Review/Production/Readability/README.md).
 

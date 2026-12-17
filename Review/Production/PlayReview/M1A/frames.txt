@@ -1,0 +1,7 @@
+NVIDIA GeForce RTX 3070 Laptop GPU / 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz / 1920x1080
+west focus (22.00, 0.50, 81.00) camera (22.00, 146.17, -48.64) size 10 scout (22.00, 0.50, 81.00) mean 7.81 median 7.47 p95 9.78 ms
+bridge focus (69.00, 0.00, 80.00) camera (69.00, 145.67, -49.64) size 10 scout (64.00, 1.08, 80.00) mean 7.22 median 7.19 p95 8.85 ms
+island focus (80.00, 0.00, 80.00) camera (80.00, 145.67, -49.64) size 10 scout (64.00, 1.08, 80.00) mean 6.61 median 6.45 p95 8.26 ms
+overview focus (80.00, 0.00, 80.00) camera (80.00, 194.26, 63.00) size 103 scout (64.00, 1.08, 80.00) mean 8.03 median 7.89 p95 9.69 ms
+herald focus (64.00, 1.00, 80.00) camera (174.12, 138.89, -2.98) size 5 scout (64.00, 1.08, 80.00) mean 6.53 median 6.05 p95 9.60 ms
+keep focus (80.00, 2.00, 80.00) camera (28.35, 139.89, -47.85) size 5 scout (64.00, 1.08, 80.00) mean 5.87 median 5.80 p95 6.69 ms

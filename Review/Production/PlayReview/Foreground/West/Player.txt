@@ -1,0 +1,13 @@
+d3d12: failed to query info queue interface (0x80004002).
+TRIAL FIRST frame after update 613.262 ms
+TRIAL SCREEN 01-Opening 1110 sampled colors
+TRIAL INPUT 14 checks
+TRIAL WINDOW Camp,3809,3809,3.014,4.212,4.925,26.489,0
+TRIAL SCREEN Camp 1201 sampled colors
+TRIAL WINDOW Maximum,4104,4104,2.785,3.876,5.130,12.030,0
+TRIAL SCREEN Maximum 217 sampled colors
+TRIAL WINDOW Near,4015,4015,2.899,3.829,4.418,6.917,0
+TRIAL SCREEN Near 1542 sampled colors
+TRIAL WINDOW Work,7438,7438,3.122,4.136,4.774,9.541,0
+TRIAL SCREEN Work 1291 sampled colors
+TRIAL PASS

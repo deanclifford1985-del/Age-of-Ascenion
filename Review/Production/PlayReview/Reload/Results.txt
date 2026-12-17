@@ -1,0 +1,24 @@
+PASS Placed a legal shed in the real settlement
+PASS Bram has a sealed load during construction
+Carrying at tick 305, 8 wood in batch 2, 1 paid, 24 delivered, 24 held, 2444 tiles
+PASS New script domain for Carrying
+PASS Terrain lookup restored
+PASS Exact progress, choices, reservations, cargo and routes at Carrying
+PASS Selected worker, pause and zoom retained
+PASS Test save isolated and unwritten
+PASS One camera and five runtime actors
+PASS Bram has the correct rig
+PASS Reassigned with cargo through restored role event
+Reassigned at tick 305, 8 wood in batch 2, 1 paid, 24 delivered, 24 held, 2444 tiles
+PASS New script domain for Reassigned
+PASS Terrain lookup restored
+PASS Exact progress, choices, reservations, cargo and routes at Reassigned
+PASS Selected worker, pause and zoom retained
+PASS Test save isolated and unwritten
+PASS One camera and five runtime actors
+PASS Bram has the correct rig
+PASS The original trade received the load once
+PASS Construction finished at the original cost
+PASS All saved data match a 600-tick control
+PASS Repeated role changes still fit the same worker
+COMPLETE

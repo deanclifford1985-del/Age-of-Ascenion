@@ -1,0 +1,17 @@
+PASS  Bram carrying wood before training
+PASS  Training via inspector for Bram
+VIEW  01-Returning at 7.1 seconds  0 wood  0 food
+PASS  Training via inspector for Cora
+PASS  Training via inspector for Edric
+PASS  Training after sealed delivery
+PASS  Saved a drill in progress
+VIEW  02-Drill at 13.9 seconds  8 wood  0 food
+VIEW  03-Training at 13.9 seconds  8 wood  0 food
+PASS  Restored the course
+PASS  Restored practice stage
+PASS  Three careers in reserve with no practice XP or command
+VIEW  04-Reserve at 29.9 seconds  8 wood  0 food
+VIEW  05-Company at 29.9 seconds  8 wood  0 food
+PASS  Shared role selector resumes original trade
+PASS  Retained trade resumes productive work without duplicate XP
+COMPLETE

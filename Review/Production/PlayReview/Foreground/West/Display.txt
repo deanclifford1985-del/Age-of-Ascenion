@@ -1,0 +1,1 @@
+TRIAL DISPLAY Direct3D12 1280x720 focused True vsync 0 target -1 scene 2.87ms first update 716.94ms since player start 2.852s

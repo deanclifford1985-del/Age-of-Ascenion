@@ -1,0 +1,8 @@
+Unity 6000.6.9f1   Edit Mode   Ascension.SettlementTests   1c06b2b46a2b2df3c10dbffdd5c784240e54130f
+PASS  Ascension.Tests.SettlementTests.Crownmere("Careers")    0.081058 s
+PASS  Ascension.Tests.SettlementTests.Crownmere("Jobs")    0.026001 s
+PASS  Ascension.Tests.SettlementTests.Crownmere("Harvest")    0.098545 s
+PASS  Ascension.Tests.SettlementTests.Crownmere("Construction")    0.049697 s
+PASS  Ascension.Tests.SettlementTests.Crownmere("Exploration")    0.215981 s
+PASS  Ascension.Tests.SettlementTests.Crownmere("Integration")    0.966489 s
+6 passed, 0 failed, 0 skipped

@@ -1,0 +1,1 @@
+PASS    99 role changes    300 clothes    200 visible shadows    0 errors

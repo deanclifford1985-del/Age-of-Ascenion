@@ -1,17 +1,16 @@
-﻿# Age of Ascension · Crownmere production review
+# Age of Ascension · Crownmere settlement review
 
-**17 December 2026 UTC** · [m1b-role-based-settlers](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/m1b-role-based-settlers) · [Windows player source 8834698](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/8834698f7414332d61b7772c389bf499661ee032) · Unity 6000.6.9f1
+**17 December 2026 UTC** · [m1b-role-based-settlers](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/m1b-role-based-settlers) · [Windows player source 1c06b2b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/1c06b2b46a2b2df3c10dbffdd5c784240e54130f) · Unity 6000.6.9f1
 
-The desktop project is `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension`. Open **Ascension → Open living settlement** and press Play. The Windows package and editable source archives are under `Builds/Crownmere-Phase-11` on this machine. The [launch guide](../Review/Production/Acceptance/README.md) links gameplay, progression, movies and raw tests. Player saves, build output and editor caches stay local.
+The desktop checkout is `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension`. Open **Ascension → Open living settlement** and press Play. The Windows player, worksheet, twelve paired comparisons and Unity and Blender archives are in `Builds/Crownmere-Review`. The [review guide](../Review/Production/PlayReview/README.md) includes footage, measurements and repeatable checks. The [Phase 11 handoff](../Review/Production/Acceptance/README.md) and the earlier local package remain available.
 
-- Five idle people start beside a functioning camp. Assign jobs, place the Lumber Shed, then follow the workers. Careers, tools, loads and outfits follow stable person IDs. The optional wagon and military training openings have separate saves.
-- The [Unit Showcase](../Review/Production/Gallery/README.md) groups 36 roles into 144 rank variants. The [asset ledger](../UNIT_ASSET_STATUS.md) distinguishes live jobs from training and gallery demonstrations. The [12 approved sheets](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts) remain the visual reference. The retired pack is excluded.
-- Six Edit Mode cases, 98 underlying simulation checks and 110 Game view checks passed. See [performance](../Review/Production/Performance/README.md), [recognition](../Review/Production/Readability/README.md) and [paired economy and Scout tests](../Review/Production/Balance/README.md). The Windows build reported zero warnings and errors.
-- [Task Progress](../Task%20Progress.md) records approval of 1.8. The separate environment decision under 1.6 remains open. Maximum zoom, independent player feedback and hardware response are the next review priorities. [Review order](NEXT_PHASE.md)
+- Crownmere starts with five idle founders and one camp. **Settlers → Compare** filters by role and past skill, among other criteria. Selecting a row opens the existing inspector. A player assigns work and places blueprints. Each civilian chooses where to work and how to reach storage.
+- [Task 10.2](../Docs/M1B/POPULATION.md) upgrades five-founder saves, preserves IDs and records future arrivals without changing today's population. An isolated seven-person test verified paging, household counts, individual assignments and save recovery. The standard game has no recruitment command.
+- **First Play West** and **First Play East** have separate practice slots and optional F8 reports. Standard campaign writes use a new folder. Older saves and their backups are retained. [Thirty repeat loads](../Review/Production/PlayReview/Restore) preserved the original jobs, fog, careers and ledger values. A current compact save requires this version or newer.
+- The [gallery](../Review/Production/Gallery/README.md) contains 36 roles and 144 visual variants. Revised mounted motion, equipment, founder cues and renderer handling are covered in [Unit asset status](../UNIT_ASSET_STATUS.md). The playable workforce remains the five Crown roles. The training scenario is optional.
+- **Review gates** remain separate. [Task Progress](../Task%20Progress.md) records technical checks, the owner decision on M1A under 1.6, independent feedback under 9.1 and 9.5 and another Windows machine under 8.9. [Next actions](NEXT_PHASE.md)
 
-The [Editor recovery check](../Review/Production/Acceptance/Reload/README.md) covers six in-play assembly reloads. The old indexing failure did not recur. The Editor-only fix reconnects transient state in the settlement, M1A and the showcase. It does not change the Windows player source.
-
-The development branch includes the earlier systems checkpoint. Main, the separate M1A sandbox and the other local project worktrees are preserved. The older builds and counts below describe earlier milestones.
+The development branch preserves the M1B systems work. The M1A exploration controls are unchanged. The six [new map views](../Review/Production/PlayReview/M1A) use Crownmere at start (22, 81). The main branch and other local worktrees are outside this update. Counts and build paths below refer to historical checkpoints.
 
 ---
 

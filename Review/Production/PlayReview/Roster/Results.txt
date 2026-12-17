@@ -1,0 +1,22 @@
+PASS  Five founders in the standard opening
+PASS  Compare shows five named residents
+PASS  Potential order preserves the planner and save
+PASS  Potential at least 80 finds Linn
+PASS  Lumber and high potential produce a safe empty table
+PASS  Clear and select Lumber finds Ada and Bram
+PASS  A comparison row opens Bram in the existing inspector
+PASS  The shared selector keeps Bram's Lumber skill
+PASS  One household enrollment and one outside arrival, with a duplicate refused
+PASS  The household member was already counted
+PASS  All seven named records have one active body
+PASS  Search former Lumber skill while filtering for current Gatherers
+PASS  Paged comparison reaches residents six and seven
+PASS  Mae opens by persistent ID on sidebar page two
+PASS  The new resident and the founder remain independently assignable
+PASS  Save the expanded roster
+PASS  Reset removes extra bodies and resets paging
+PASS  Load restores all careers and household totals
+PASS  Seven bodies return and the transaction stays claimed
+PASS  Sidebar page two inspects Nell
+PASS  Clean reset restores the normal five-person start
+COMPLETE  21 passed, 0 failed

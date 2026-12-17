@@ -1,0 +1,5 @@
+view,orthoSize,seconds,samples,drawP50ms,drawP95ms,wallP50ms,wallP95ms,wallP99ms,allocatedMiB,reservedMiB,residentMiB
+Normal,9.00,15.1,3676,3.024,3.499,3.751,4.556,5.324,302,538,599
+Near,1.80,12.0,2928,3.014,3.510,3.712,4.568,5.089,303,538,605
+Maximum,103.00,8.1,1683,3.471,4.069,4.180,5.143,5.745,304,538,607
+Delivery,9.00,20.0,4782,3.129,3.666,3.900,4.728,5.297,306,538,608

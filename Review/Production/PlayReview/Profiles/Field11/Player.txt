@@ -1,0 +1,13 @@
+TRIAL DEVICE focus True keys True mouse True policy IgnoreFocus
+TRIAL INPUT 12 controls received
+TRIAL FRAME Normal 3260 sampled colors
+TRIAL FIELD Normal,9.00,15.1,5021,2.360,2.817,2.761,3.347,4.070,294,538,347
+TRIAL FRAME Near 4438 sampled colors
+TRIAL FIELD Near,1.80,12.0,3814,2.506,2.827,2.892,3.286,3.536,294,538,354
+TRIAL FRAME Maximum 231 sampled colors
+TRIAL FIELD Maximum,103.00,8.1,2204,2.804,3.379,3.194,3.936,4.351,294,538,359
+TRIAL FRAME Delivery 3464 sampled colors
+TRIAL OPENING Delivery,1968,42.0,6.8318,3.3128
+TRIAL FIELD Delivery,9.00,20.0,6549,2.416,2.933,2.829,3.519,4.013,294,538,359
+TRIAL FIELD PASS 55.2s at 1x, 72 wood delivered, 48 available, 40 food, 1 shed, 1 exploration responses, 4546 new tiles.
+TRIAL PASS

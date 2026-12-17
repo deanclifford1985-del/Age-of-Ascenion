@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Crownmere · Age of Ascension</title>
+<style>
+:root{--ink:#f5ecd9;--gold:#edc47e;--sea:#8fddd1;--body:#c3d0d3;--rule:#354957;--dim:#95acb7;--panel:#122531}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 48% -10%,#213f50,transparent 49rem),#0a161f;color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1320px,91vw);margin:auto}
+header,footer,nav,.row,.transport,.buttons{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid #8f7952}
+nav{gap:26px}
+nav a,footer a{font-size:14px;color:#daebec}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#a48a5a}
+a:hover,button:hover{color:white;text-decoration-color:white}
+:focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+.brand,.tag,small{font:600 11px/1.6 "Segoe UI",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.brand{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--ink)}
+.brand svg{width:31px;fill:none;stroke:var(--gold);stroke-width:1.8}
+h1,h2,h3{font:400 1.85rem/1.14 Georgia,serif;margin:0}
+h1{font-size:clamp(48px,5.2vw,82px);letter-spacing:-.035em;margin:4px 0 14px}
+h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.015em;margin:4px 0 12px}
+h3{font-size:24px;margin:10px 0}
+p,li{color:var(--body)}
+strong{color:var(--ink);font-weight:600}
+p{margin:0 0 18px}
+.hero{display:grid;grid-template-columns:34fr 66fr;align-items:center;gap:4.5%;padding:40px 0 34px}
+.hero p{font-size:17px;max-width:45ch}
+.action,.buttons a{display:inline-block;background:var(--gold);color:#13222c;text-decoration:none;padding:12px 18px;border:1px solid var(--gold);border-radius:4px;font-weight:650}
+.action:hover,.buttons a:hover{background:#ffe1a7;color:#10202c}
+.buttons{gap:12px;justify-content:start;margin:25px 0 14px}
+.buttons a+a{background:transparent;color:var(--gold);border-color:#957c53}
+.buttons a+a:hover{background:#233c49;color:#fff}
+small{display:block;font-size:10px;letter-spacing:.12em;color:var(--dim)}
+video,img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0a1319}
+.frame{padding:5px;border:1px solid #8b7753;background:#0c161e;box-shadow:0 18px 34px #0003}
+.transport{gap:6px;justify-content:start;margin-top:13px}
+button{cursor:pointer;font:inherit;font-size:14px;color:var(--body);padding:6px 12px;background:#162d3a;border:1px solid #385568;border-radius:4px}
+button[aria-pressed=true]{background:#274352;color:var(--gold);border-color:#a88f5c}
+.transport a{margin-left:auto;font-size:14px}
+#chapters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+#chapters button{border:0;background:transparent;padding:0 6px 0 0;color:var(--sea);font-size:13px}
+#chapters button:hover{text-decoration:underline}
+section{padding:36px 0 42px;border-top:1px solid var(--rule)}
+#play,.how{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start}
+#play article+article{border-left:1px solid var(--rule);padding-left:9%}
+kbd{display:inline-block;background:#1e3847;border:1px solid #56717d;border-radius:4px;padding:0 6px;color:white;font:14px/1.5 Consolas,monospace}
+figure{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 20px;margin-top:22px}
+.gallery img{object-fit:contain;background:#142633;outline:1px solid var(--rule);transition:outline-color .2s}
+.gallery a:hover img{outline-color:var(--gold)}
+figcaption{font-size:14px;color:var(--body);margin-top:7px}
+.gallery a{text-decoration:none}
+.gallery a:hover figcaption{color:var(--gold)}
+#record{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0}
+#record article{border-top:2px solid #8b7753;background:linear-gradient(180deg,#162e3b,transparent);padding:18px}
+#record b{font:normal clamp(24px,2.1vw,35px)/1.2 Georgia,serif;color:var(--gold)}
+#record span{display:block;color:var(--body);font-size:14px;margin-top:7px}
+#sources p{margin-top:8px}
+footer{border-top:1px solid #8f7952;padding:23px 0 40px}
+@media(max-width:970px){.hero{grid-template-columns:1fr;gap:24px}.hero p{max-width:65ch}.gallery,#record{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.gallery,#play,.how{grid-template-columns:1fr;gap:20px}.hero{padding:27px 0}.transport a{margin-left:0}#play article+article{padding:22px 0 0;border-left:0;border-top:1px solid var(--rule)}nav{gap:15px}.buttons{gap:10px}section{padding:28px 0}header{gap:12px}#record{gap:8px}#record article{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 34 35" aria-hidden="true"><path d="M4 9l7 5 6-10 6 10 7-5-4 15H8zM8 28h18M14 31h6"/><path d="m17 12-3 5 3 4 3-4z"/></svg>Age of Ascension</div>
+<nav aria-label="Sections"><a href="#play">Play</a><a href="#gallery">Screenshots</a><a href="#results">Results</a><a href="#sources">Files</a></nav></header>
+<main>
+<div class="hero"><article>
+<div class="tag">Settlement review &nbsp; / &nbsp; 17 Dec 2026</div><h1>Crownmere</h1>
+<p>Five founders share one camp at the edge of the forest. Choose their professions and a site for the Lumber Shed. Watch the settlers find work and bring each load home.</p>
+<div class="buttons"><a href="#play">Launch guide</a><a href="Playtest.html">Player worksheet</a></div>
+<small>Windows x64 &nbsp;·&nbsp; Unity 6 &nbsp;·&nbsp; 1c06b2b</small>
+</article>
+<div><div class="frame"><video id="film" controls preload="metadata" playsinline src="Review/Crownmere.mp4" poster="Review/Gameplay/01-Camp.png" aria-label="Crownmere gameplay"></video></div>
+<div class="transport"><button data-film="Crownmere" aria-pressed="true">Settlement · 0:59</button><button data-film="Workshop" aria-pressed="false">Unit showcase · 0:44</button><a id="video-link" href="Review/Crownmere.mp4">Full video ↗</a></div>
+<div id="chapters" aria-label="Jump to a chapter"></div></div></div>
+<section id="play"><article><div class="tag">01 &nbsp; / &nbsp; Play</div><h3>The original five</h3>
+<p>In File Explorer, open the <strong>Age of Ascension</strong> folder beside this page. Double-click <strong>Age of Ascension.exe</strong>. For the portable version, extract the entire <a href="Age-of-Ascension-Crownmere-Windows-x64.zip">Windows zip</a> first.</p>
+<p>Press <kbd>P</kbd> to pause. Choose <strong>Compare</strong> beside Settlers to sort the roster and inspect previous skills. Select a person to assign a role. Use <kbd>Space</kbd> to follow them and <kbd>H</kbd> to hide labels.</p>
+<a href="Age%20of%20Ascension/PLAY.txt">All controls and scenarios ↗</a>
+</article>
+<article><div class="tag">02 &nbsp; / &nbsp; First play</div><h3>Try the opposite bank</h3>
+<p>Give a new player <strong>First Play West.cmd</strong> or <strong>First Play East.cmd</strong> and the <a href="Playtest.html">offline worksheet</a>. Each start has its own save. Let the player try it before reading the controls.</p>
+<p>In practice, <kbd>F8</kbd> saves an optional text file beside the game in <strong>Review Reports</strong>. Import it on the matching bank and save the notes. Nothing is uploaded.</p>
+<a href="Playtest.html">Open the worksheet ↗</a>
+</article></section>
+<section id="gallery"><div class="row"><div><div class="tag">03 &nbsp; / &nbsp; From the game</div><h2>People at work</h2></div><a href="Crownmere-Comparison.html">Compare all 144 variants with the artwork ↗</a></div>
+<div class="gallery">__SCREENS__</div>
+</section>
+<section id="results"><div class="tag">04 &nbsp; / &nbsp; Test record</div><h2>What changed</h2>
+<div id="record">
+<article><b>139</b><span>Game view checks passed across six test runs</span></article>
+<article><b>39.86 → 9.91 ms</b><span>Median load with the view restored, 30 samples per build</span></article>
+<article><b>88.6% smaller</b><span>Same 5,596 jobs and 25,921 fog cells on disk</span></article>
+<article><b>10.54 / 5.22 ms</b><span>500 figures, p95 frame time on Direct3D 12 / 11</span></article>
+</div>
+<div class="how"><article><h3>Save continuity</h3>
+<p>Older campaigns load when there is no current save for that scenario. This build writes to <strong>Crownmere-v2</strong> and keeps the previous V2 save as a backup. Older versions can still read their own files.</p><a href="Review/Restore/Validation.txt">Migration checks ↗</a></article>
+<article><h3>Still to review</h3>
+<p>The RTX 3070 Laptop GPU passed both graphics runs. Direct3D 12 logged an info-queue message. Try <strong>Direct3D 11.cmd</strong> if needed. A second machine, independent player feedback and the M1A scenery decision remain open.</p><a href="Verification.txt">Test summary ↗</a></article></div>
+</section>
+<section id="sources"><div class="tag">05 &nbsp; / &nbsp; Local files</div><h2>Build and source</h2>
+<p>Extract archives into fresh folders. Open the project in Unity 6000.6.9f1, choose <strong>Ascension → Open living settlement</strong> and press Play. The Blender archive contains the editable base assets.</p>
+<div class="buttons"><a href="Age-of-Ascension-Crownmere-Windows-x64.zip">Windows x64</a><a href="Age-of-Ascension-Unity.zip">Unity project</a><a href="Age-of-Ascension-Blender.zip">Blender sources</a></div></section>
+</main>
+<footer><small>Legacy Defined Games &nbsp; / &nbsp; Age of Ascension</small><nav><a href="Review/Profiles/Verification.txt">Performance</a><a href="Checksums.sha256">File hashes</a><a href="#play">Back to play ↑</a></nav></footer>
+<script>
+const titles=__CUTS__
+const player=document.querySelector("#film"),chapters=document.querySelector("#chapters")
+const options=[...document.querySelectorAll("[data-film]")]
+function selectFilm(name){
+ const field=name==="Crownmere"
+ for(const button of options)button.setAttribute("aria-pressed",String(button.dataset.film===name))
+ const src="Review/"+name+".mp4"
+ if(player.getAttribute("src")!==src){
+   player.pause()
+   player.poster=field?"Review/Gameplay/01-Camp.png":"Review/Angles/Regalia.png"
+   player.src=src
+   player.setAttribute("aria-label",field?"Crownmere gameplay":"Unit showcase")
+   document.querySelector("#video-link").href=src
+   player.load()
+ }
+ chapters.replaceChildren()
+ for(const [frame,label] of titles[name]){
+   const b=document.createElement("button")
+   b.type="button"
+   b.textContent=label
+   b.onclick=()=>{player.currentTime=(frame+0.25)/30;player.play().catch(()=>{})}
+   chapters.appendChild(b)
+ }
+}
+for(const option of options)option.onclick=()=>selectFilm(option.dataset.film)
+selectFilm("Crownmere")
+</script>
+</body>
+</html>

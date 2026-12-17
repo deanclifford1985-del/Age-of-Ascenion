@@ -1,0 +1,11 @@
+frame	section	detail
+0	THE CROWN	Settler     /     Lumberjack     /     Gatherer     /     Builder     /     Ranger
+90	AT WORK	Waiting, chopping, gathering, building and surveying
+264	ON THE MOVE	Pick up    /    Carry    /    Deposit    /    Turn
+468	LUMBERJACK    I – IV	Equipment changes separately from command rank
+600	THE GROVE	Grove Tender     /     Sprite     /     Dryad
+729	CROWN CAVALRY	Mounted Knight III    /    Royal Paladin IV     ·     Walk
+873	GROVE CAVALRY	Centaur III    /    Elder Centaur IV     ·     Run
+1017	FLOWERING CANOPY	Treewalker III     /     Ancient Treewalker IV
+1161	SIEGE WORKSHOP	Catapult III and Trebuchet IV    /    Mechanical study
+1323	End	1323 frames

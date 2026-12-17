@@ -1,0 +1,40 @@
+PASS Bram starts work
+PASS Earned stage 1 only from deposits
+PASS 01-Lumber identity
+PASS 01-Lumber rank and skinned mesh
+PASS 01-Lumber shows sealed cargo before arrival
+VIEW 01-Lumber  8.1s  0 XP  0 Lumber  0 trips  0 wood paid  8 in transit  1 batch  0 last paid
+PASS Earned stage 2 only from deposits
+PASS 02-Lumber identity
+PASS 02-Lumber rank and skinned mesh
+PASS 02-Lumber shows sealed cargo before arrival
+VIEW 02-Lumber  172.5s  208 XP  26 Lumber  13 trips  104 wood paid  8 in transit  14 batch  13 last paid
+PASS Earned stage 3 only from deposits
+PASS 03-Lumber identity
+PASS 03-Lumber rank and skinned mesh
+PASS 03-Lumber shows sealed cargo before arrival
+VIEW 03-Lumber  321.2s  400 XP  50 Lumber  25 trips  200 wood paid  8 in transit  26 batch  25 last paid
+PASS Earned stage 4 only from deposits
+PASS 04-Lumber identity
+PASS 04-Lumber rank and skinned mesh
+PASS 04-Lumber shows sealed cargo before arrival
+VIEW 04-Lumber  480.3s  608 XP  76 Lumber  38 trips  304 wood paid  8 in transit  39 batch  38 last paid
+PASS Gatherer assignment preserves sealed wood
+PASS 05-Gatherer identity
+PASS 05-Gatherer rank and skinned mesh
+PASS 05-Gatherer shows sealed cargo before arrival
+VIEW 05-Gatherer  480.3s  608 XP  76 Lumber  38 trips  304 wood paid  8 in transit  39 batch  38 last paid
+PASS Retained wood visible in new role, saved in test slot
+PASS Restored game with new clothing and cargo
+PASS 06-Restored identity
+PASS 06-Restored rank and skinned mesh
+PASS 06-Restored shows sealed cargo before arrival
+VIEW 06-Restored  480.3s  608 XP  76 Lumber  38 trips  304 wood paid  8 in transit  39 batch  38 last paid
+PASS Restored history, XP and outfit with cargo
+PASS One credit goes to Lumber after changing roles
+PASS Return to Lumber
+PASS 07-Returned identity
+PASS 07-Returned rank and skinned mesh
+VIEW 07-Returned  489.7s  624 XP  78 Lumber  39 trips  312 wood paid  0 in transit  39 batch  39 last paid
+PASS Same person resumes stage IV without cargo or a repeat credit
+COMPLETE

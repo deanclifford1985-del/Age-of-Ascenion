@@ -4,6 +4,8 @@
 
 All 36 professions and four stages per profession appear in the same gallery. Each sheet below is a fresh Unity camera view with the approved row order and ranks I, II, III and IV from left to right. Use the paired links to compare with the original images at the approved commit. The concept artwork is separate from the meshes and textures in the player.
 
+[Player 1c06b2b](../PlayReview/README.md) adds a [rear inspection](../PlayReview/Angles/Reverse.png), [founder comparison](../PlayReview/Angles/Founders.png), [equipment detail](../PlayReview/Angles/Regalia.png), [walk](../PlayReview/Angles/Walk.png) and [run](../PlayReview/Angles/Run.png). The current [visibility check](Gallery.txt) covers all 432 mesh views. The pose table records the earlier animation inventory.
+
 ![144 visible figures in Unity](Overview.png)
 
 ## How to inspect a role

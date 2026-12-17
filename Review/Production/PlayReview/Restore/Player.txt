@@ -1,0 +1,12 @@
+d3d12: failed to query info queue interface (0x80004002).
+TRIAL DISPLAY Direct3D12 1920x1080 focused True vsync 0 target -1 scene 2.75ms first update 717.83ms since player start 2.842s
+TRIAL PRACTICE East 48 wood 32 food 1 responses. Save, reset, load, bank isolation, cargo, report verified.
+TRIAL PASS
+d3d12: failed to query info queue interface (0x80004002).
+TRIAL ORIGINAL 928306 chars 92.77 ms including view restoration
+TRIAL RESTORE 30 exact saves + loads, backup and continuation matched
+TRIAL PASS
+d3d12: failed to query info queue interface (0x80004002).
+TRIAL DISPLAY Direct3D12 1920x1080 focused True vsync 0 target -1 scene 2.82ms first update 714.07ms since player start 2.845s
+TRIAL PRACTICE West 56 wood 32 food 1 responses. Save, reset, load, bank isolation, cargo, report verified.
+TRIAL PASS

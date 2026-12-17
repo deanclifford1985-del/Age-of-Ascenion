@@ -1,0 +1,16 @@
+control,startedFocused,finishedFocused,frames,eventToStateMs,result
+P,True,True,1,2.125,True
+Escape,True,True,1,5.699,True
+H,True,True,1,8.332,True
+H,True,True,1,4.456,True
+Space,True,True,1,6.135,True
+Home,True,True,1,5.508,True
+F,True,True,1,4.696,True
+F,True,True,1,4.621,True
+F2,True,True,1,4.621,True
+F2,True,True,1,3.878,True
+In,True,True,1,5.300,True
+Out,True,True,1,4.777,True
+E,True,True,1,8.414,True
+P,True,True,1,5.356,True
+F8,True,True,1,11.625,True
