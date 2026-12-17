@@ -32,6 +32,11 @@ namespace Ascension
             Destroy(heraldLegs.gameObject);
             halo.name = "Selected settler";
             Build();
+            // A job change or the first completed shed must not trigger a disk
+            // read for a new body or building during the simulation tick.
+            foreach(string job in Wardrobe)
+                Workshop.WorkshopLibrary.Prepare(new Workshop.Costume(job).asset);
+            Workshop.CrownYard.Prepare();
             Workshop.Sunlight.SetTerrain(w,fog);
             campBatch = MakeMesh("Settlement and berry sites");
             living.BeforeStep += RememberPositions;

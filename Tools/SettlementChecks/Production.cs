@@ -74,6 +74,10 @@ Photo("01-Camp",()=>home+new Vector3(-1,.36f,-1.7f),3.2f,-29);
 actions.Enqueue(()=>
 {
     living.TogglePlacement();
+    var materials=Resources.FindObjectsOfTypeAll<Material>();
+    string[] expected={"Settler-I","Lumberjack-I","Builder-I","Gatherer-I","Ranger-I","Crown-Shed","Crown-Camp"};
+    Check(expected.All(name=>materials.Any(m=>m.name==name && m.GetTexture("_BaseMap") &&
+        m.GetTexture("_NormalMap") && m.GetTexture("_Surface"))),"Worker and building maps prepared before placement");
     Check(living.PlaceShed(plot),"Site chosen");
     ticket=s.jobs[s.projects[0]];
     Role(1,Job.Lumber); Role(2,Job.Lumber); Role(3,Job.Gatherer); Role(4,Job.Builder); Role(5,Job.Scout);

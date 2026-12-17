@@ -9,6 +9,13 @@ namespace Ascension.Workshop
     internal sealed class CrownYard
     {
         const int Finished=6;
+        const string Camp="Crown-Camp",Shed="Crown-Shed";
+
+        internal static void Prepare()
+        {
+            WorkshopLibrary.Prepare(Camp);
+            WorkshopLibrary.Prepare(Shed);
+        }
         internal const float BenchTop=.7225f;
         internal static float BenchDepth(float x)=>1.2f+(x-.057f)*Tan(5*Deg2Rad);
         readonly Transform root;
@@ -42,7 +49,7 @@ namespace Ascension.Workshop
             shading.localScale=V(2.91f,1,2.84f)*(stage==0?.55f:1);
             if(stage==Finished)
             {
-                string id=camp?"Crown-Camp":"Crown-Shed";
+                string id=camp?Camp:Shed;
                 var reference=Get(id);
                 var size=reference.detail[0].bounds.size;
                 frame.sharedMesh=reference.detail[tier];

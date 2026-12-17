@@ -91,6 +91,7 @@ namespace Ascension
             cam.aspect=16f/9;
             var skinReady=new WaitForEndOfFrame();
             int answers=0;
+            bool loggedOpening=false;
             try
             {
                 var s=Village;
@@ -154,6 +155,7 @@ namespace Ascension
                     double last=Clock;
                     float origin=s.clock;
                     bool seen=false;
+                    int opening=-1;
                     while(s.clock-origin<interval)
                     {
                         yield return skinReady;
@@ -173,10 +175,18 @@ namespace Ascension
                             last=Clock;
                             continue;
                         }
+                        if(!loggedOpening && s.completedProjects>0 && opening<0)opening=draws.Count;
                         draws.Add(elapsed);walls.Add(wall);clocks.Add(s.clock);
                     }
                     AssertTrial(draws.Count>30,"insufficient frames");
                     double[] draw=draws.ToArray(),wallTime=walls.ToArray();
+                    if(opening>=0)
+                    {
+                        string arrival=Row($"{view},{opening},{clocks[opening]:F1},{wallTime[opening]:F4},{draw[opening]:F4}");
+                        File.WriteAllText(Path.Combine(trial.folder,"Opening.csv"),"view,frame,simTime,intervalMs,drawMs\n"+arrival+"\n");
+                        Debug.Log("TRIAL OPENING "+arrival);
+                        loggedOpening=true;
+                    }
                     string result=Row($"{view},{size:F2},{s.clock-origin:F1},{draw.Length},{Pct(draw,.50):F3},{Pct(draw,.95):F3},{Pct(wallTime,.50):F3},{Pct(wallTime,.95):F3},{Pct(wallTime,.99):F3},{Allocated()},{Reserved()},{Resident()}");
                     Debug.Log("TRIAL FIELD "+result);
                     stats.AppendLine(result);
@@ -186,7 +196,7 @@ namespace Ascension
                     File.WriteAllText(Path.Combine(trial.folder,"Frames.csv"),data.ToString());
                 }
                 s.Validate();
-                AssertTrial(s.completedProjects==1&&s.spentWood==24&&s.woodDelivered==s.wood+24&&s.food>0&&s.discovered>explored,"autonomous delivery");
+                AssertTrial(loggedOpening&&s.completedProjects==1&&s.spentWood==24&&s.woodDelivered==s.wood+24&&s.food>0&&s.discovered>explored,"autonomous delivery");
                 var outcome=Row($"PASS {s.clock-start:F1}s at 1x, {s.woodDelivered} wood delivered, {s.wood} available, {s.food} food, {s.completedProjects} shed, {answers} exploration responses, {s.discovered-explored} new tiles.");
                 Debug.Log("TRIAL FIELD "+outcome);
                 File.WriteAllText(Path.Combine(trial.folder,"Outcome.txt"),outcome+"\n");

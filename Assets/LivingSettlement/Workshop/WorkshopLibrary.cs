@@ -102,6 +102,13 @@ namespace Ascension.Workshop
             }
             return r;
         }
+        // Load the shared rig and its three maps while the new scene is opening.
+        // This creates no visible object and does not touch a campaign or save.
+        internal static void Prepare(string name)
+        {
+            Get(name);
+            Cloth(name);
+        }
         static Material NewPaint(string label) => new Material(Resources.Load<Shader>("CrownWorkshop"))
         {
             name=label, hideFlags=HideFlags.DontSave,enableInstancing=true
