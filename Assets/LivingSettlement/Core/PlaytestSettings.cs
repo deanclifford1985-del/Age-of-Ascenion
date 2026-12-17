@@ -8,6 +8,7 @@ namespace Ascension.Settlers
     [Serializable]
     public sealed class PlaytestSettings
     {
+        public WorkTuning work=new WorkTuning();
         public int campCapacity=5, cottageCapacity=3;
         public int openingFood=8, foodPerMinute=3, welcomePerPerson=12, coverageSeconds=60;
         public int fishFood=144, deerFood=64, escapeEvery=5;
@@ -29,7 +30,10 @@ namespace Ascension.Settlers
                 cottagesForGrounds,cottagesForRange,shedsForRange,escapeEvery})
                 if(value<0||value>10000)throw new InvalidDataException("Expected non-negative trial settings up to 10000");
             if(farmFertility<0||farmFertility>100)throw new InvalidDataException("Fertility is a percentage");
-            return (PlaytestSettings)MemberwiseClone();
+            if(work==null)throw new InvalidDataException("Missing job settings");
+            var result=(PlaytestSettings)MemberwiseClone();
+            result.work=work.CheckedCopy();
+            return result;
         }
     }
 
@@ -72,6 +76,7 @@ namespace Ascension.Settlers
                 {
                     // JsonUtility initializes absent fields as zero.
                     var defaults=new PlaytestSettings();
+                    rules.work=defaults.work;
                     rules.fishFood=defaults.fishFood;
                     rules.deerFood=defaults.deerFood;
                     rules.fishSeconds=defaults.fishSeconds;

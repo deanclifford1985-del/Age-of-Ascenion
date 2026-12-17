@@ -20,7 +20,7 @@ namespace Ascension.Settlers
         public int id, cell, access = -1, owner, remaining, paid;
         public bool cancelled, complete, clearing;
         public string restriction="";
-        public int progress;
+        public int progress, laborRemainder;
         public List<Labour> contributions;
         public bool Open => !cancelled && !complete;
     }
@@ -64,7 +64,6 @@ namespace Ascension.Settlers
         public List<int> route = new List<int>();
         public string reason = "";
         public int Next => cursor < route.Count ? route[cursor] : -1;
-        public int Capacity => 6 + bio.strength / 25;
         public float Speed => (load > 0 ? 17 : 25) + bio.agility * .12f;
         public int Skill => bio.SkillNow;
         public bool Busy => work == Work.Harvesting || work == Work.Building || work == Work.Drilling;
@@ -152,6 +151,7 @@ namespace Ascension.Settlers
             revision = savedRevision;
             orders??=new List<Directive>();
             BindWorld();
+            RebuildViews();
             RestoreResources();
             expansion=1;
             sightDirty = true;
@@ -185,16 +185,28 @@ namespace Ascension.Settlers
             && !obstacles[cell] && MoveCost(cell) > 0;
         public bool Felled(int cell) => cleared[cell];
 
-        internal int Illuminate(int center, int radius, bool memory = false)
+        internal int Illuminate(int center,int radius,bool memory=false)=>
+            Reveal(center,radius*1000,memory,0);
+
+        internal static int SightLimit(int milli)=>(int)(((long)milli*milli-1)/1000000);
+        internal int ScoutRadius(Person p)=>ScoutSight*Rates.Sight(p.bio);
+        public float ScoutRange(Person p)=>ScoutRadius(p)/1000f;
+
+        // The simulation samples the actual terrain only when a real observer
+        // is present. Planning uses only the known fog mask. A beacon or
+        // scripted memory reveal has no observer height.
+        int Reveal(int center,int milli,bool memory,float height)
         {
+            int radius=(milli+999)/1000,limit=SightLimit(milli);
             int added = 0;
             for (int dz = 1 - radius; dz < radius; dz++)
             for (int dx = 1 - radius; dx < radius; dx++)
             {
-                if (dx*dx + dz*dz >= radius*radius) continue;
+                if (dx*dx+dz*dz>limit)continue;
                 int x = X(center) + dx, z = Z(center) + dz;
                 if ((uint)x >= map.n || (uint)z >= map.n) continue;
                 int i = map.ID(x,z);
+                if(fog[i]==255 || height>0 && !SightLine(center,i,true,height))continue;
                 if (fog[i] == 0)
                 {
                     added++;
@@ -222,7 +234,9 @@ namespace Ascension.Settlers
             foreach (var p in people)
                 if (!p.bio.dead && !p.bio.commanding && !p.Enrolled && p.Role == Job.Scout)
                 {
-                    int gain = Illuminate(p.cell, ScoutSight);
+                    int radius=ScoutRadius(p);
+                    int gain=Reveal(p.cell,radius,false,Rates.comparisonRates?0:1.55f);
+                    RecordView(p.cell,SightLimit(radius));
                     if (gain > 0) p.bio.Survey(gain, council);
                 }
             sightDirty = false;
@@ -493,7 +507,9 @@ namespace Ascension.Settlers
         }
 
         public float TravelRate(Person p) =>
-            p.work == Work.Exploring || p.work == Work.Returning ? swiftStep ? 74 : 52 : p.Speed;
+            p.Role==Job.Scout && !p.bio.commanding && !p.Enrolled && p.load==0 &&
+            (p.work==Work.Exploring || p.work==Work.Returning) ?
+            (swiftStep?74:52)*Rates.Walk(p.bio)/1000f : p.Speed;
 
         void Move(Person p)
         {

@@ -171,7 +171,7 @@ namespace Ascension
                 column+=303;
             }
             Condition("Level",b.Level,legend?10:5);
-            Condition("Current skill",b.SkillNow,legend?60:35);
+            Condition("Earned practice",b.EligibilitySkill,legend?60:35);
             Condition("Potential",b.potential,legend?55:30);
             hud.Text(R(x,y+160,880,55),PathGoal(h,b),18,Ivory,false,Left,false,true);
             string reason=council.Requirement(b,h);

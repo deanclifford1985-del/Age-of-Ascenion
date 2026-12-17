@@ -25,7 +25,7 @@ namespace Ascension.Settlers
             q.trade=Job.Lumber;
             q.sort=Column.Skill;
             q.descending=true;
-            Check(IDs()=="2,1" && q.rows[0].skill==50,"Two Lumber careers sort by professional skill independently of command");
+            Check(IDs()=="2,1" && q.rows[0].skill==s.JobSkill(s.Find(2),Job.Lumber) && bram.Skill(Job.Lumber)==50,"Two Lumber careers sort by professional skill independently of command");
             q.minimum[(int)Column.Skill]=35;
             Check(IDs()=="2","Profession and minimum skill intersect");
             q.role=null;

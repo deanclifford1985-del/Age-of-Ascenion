@@ -248,12 +248,33 @@ namespace Ascension.Settlers
             if (!ClearEntrance(p)) Wait(p, reason);
         }
 
+        public int BaseBuildSeconds(Facility type)=>type switch
+        {
+            Facility.LumberShed=>Rates.shed,Facility.Farm=>Rates.farm,Facility.Cottage=>Rates.cottage,
+            Facility.Excavation=>Rates.excavation,Facility.Granary=>Rates.granary,
+            Facility.TrainingGrounds=>Rates.grounds,Facility.ArcheryRange=>Rates.range,
+            _=>throw new ArgumentOutOfRangeException(nameof(type))
+        };
+
+        // The numerator has units of 1/1000 tick of base work. Save the
+        // remainder on the site, so pausing or changing Builder never creates
+        // or destroys fractional labor. Progress still uses the original 1200 units.
+        int BuildStep(Person p,Ticket t)
+        {
+            if(Rates.comparisonRates)return 8+p.bio.agility/20+p.Skill/12;
+            int denominator=BaseBuildSeconds(t.facility)*10000;
+            int increment=t.laborRemainder+BuildUnits*Rates.Rate(p.bio,Job.Builder);
+            t.laborRemainder=increment%denominator;
+            return increment/denominator;
+        }
+
         partial void BuildProject(Person p)
         {
             var t = jobs[p.ticket];
             if (!t.Open || t.owner != p.Id || t.paid != Price(t.facility) || t.access != p.cell || !KnownWalkable(p.cell))
             { Wait(p, "Blueprint entrance blocked"); return; }
-            int units = Min(BuildUnits - t.progress, 8 + p.bio.agility / 20 + p.Skill / 12);
+            int units=Min(BuildUnits-t.progress,BuildStep(p,t));
+            if(units==0)return;
             t.progress += units;
             var entry = t.contributions.Find(e => e.person == p.Id);
             if (entry == null)
@@ -263,13 +284,19 @@ namespace Ascension.Settlers
             }
             entry.units += units;
             if (t.progress < BuildUnits) return;
+            t.laborRemainder=0;
             t.complete = true;
             heldWood -= t.paid;
             spentWood += t.paid;
             completedProjects++;
             OpenFacility(t);
-            foreach (var part in t.contributions)
-                Find(part.person).bio.Contribute(Job.Builder, part.units * 60 / BuildUnits, council);
+            int remainder=0;
+            foreach(var part in t.contributions)
+            {
+                int credit=part.units*60+remainder;
+                remainder=credit%BuildUnits;
+                Find(part.person).bio.Contribute(Job.Builder,credit/BuildUnits,council);
+            }
             Log(p, $"{BuildingName(t.facility)} opened at {Tile(t.cell)}");
             ReleaseWork(p);
             p.work = Work.Planning;

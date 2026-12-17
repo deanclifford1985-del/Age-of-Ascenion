@@ -10,6 +10,7 @@ namespace Ascension.Tests
         // assemblies directly. Keep the existing M1A assembly boundary intact.
         [TestCase("Careers")]
         [TestCase("Jobs")]
+        [TestCase("Skills")]
         [TestCase("Harvest")]
         [TestCase("Construction")]
         [TestCase("Exploration")]

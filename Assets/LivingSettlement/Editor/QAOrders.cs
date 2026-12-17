@@ -63,6 +63,21 @@ namespace Ascension.Settlers
                 Check(s.Find(5).marker==0 && s.Order(lost)?.preferred==0,"Loss releases the marker");
 
                 // Two trapped volunteers must not rejoin each other indefinitely.
+                // A solo Scout formerly paced between two west-bank views
+                // at 55,60 and 55,59 for 565 seconds. Use actual terrain.
+                var solo=Settlement.Start(Crownmere(),east:east);
+                var ranger=solo.Find(5);
+                ranger.bio.training[(int)Job.Scout]=ranger.bio.xp=400;
+                Assign(solo,5,Job.Scout);
+                int one=solo.Mark(SurveyGoal.Sweep,solo.Home+(east?-16:16),5,26);
+                for(int j=0;j<2400 && solo.Order(one)!=null;j++)
+                {
+                    solo.Tick();
+                    if(j==350)solo=Settlement.Restore(solo.Map,solo.DiskSnapshot());
+                    while(solo.NextReport!=null)solo.Later(solo.NextReport.site);
+                }
+                Check(solo.Order(one)==null && solo.surveyedFrom.Count>0,Bank(east)+" solo Scout leaves occluded viewpoints and finishes after reload");
+
                 var blocked=Settlement.Start(Crownmere(),east:east);
                 foreach(int person in new[]{1,5})
                 {

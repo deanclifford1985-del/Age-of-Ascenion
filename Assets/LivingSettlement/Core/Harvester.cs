@@ -152,13 +152,11 @@ namespace Ascension.Settlers
             Travel(p,Work.Approach,bestCell,paths);
         }
 
-        int CapacityFor(Person p,Goods product)=>product==Goods.Food?6+p.bio.wisdom/25:p.Capacity;
         float FoodWork(Person p,Ticket t,int amount,bool planting)
         {
-            if(planting)return rules.plantingSeconds/(1+p.Skill*.008f);
-            if(t.type==SiteType.Deer)return rules.huntSeconds;
-            if(t.type==SiteType.Fish)return rules.fishSeconds;
-            return p.WorkSeconds(Goods.Food,amount);
+            if(!planting)return LaborSeconds(p,t.type,amount);
+            if(Rates.comparisonRates)return rules.plantingSeconds/(1+p.bio.MethodPractice(Job.Farmer)*.008f);
+            return Rates.Seconds(p.bio,Job.Farmer,rules.plantingSeconds);
         }
 
         public int nextHerdTick;

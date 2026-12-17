@@ -241,7 +241,7 @@ namespace Ascension.Settlers
             int count=0,slot=0;
             foreach(var q in people)if(q.marker==m.id && CanScout(q))
             { if(q.Id<p.Id)slot++; count++; }
-            int x=X(m.cell),z=Z(m.cell),r=m.radius,spacing=Max(1,ScoutSight*14/10);
+            int x=X(m.cell),z=Z(m.cell),r=m.radius,spacing=Max(1,ScoutRadius(p)*14/10000);
             double best=double.MaxValue;
             int target=-1;
             reserved=false;
@@ -254,7 +254,7 @@ namespace Ascension.Settlers
                 if(fog[i]!=0)continue;
                 bool taken=false;
                 foreach(var q in people)if(q!=p && q.marker==m.id && q.sweepTarget!=0 &&
-                    q.Next>=0 && SquaredDistance(q.sweepTarget-1,i)<ScoutSight*ScoutSight)
+                    q.Next>=0 && SquaredDistance(q.sweepTarget-1,i)<=SightLimit(ScoutRadius(q)))
                 {taken=true;break;}
                 if(taken){reserved=true;continue;}
                 double angle=Atan2(dx,dz)/(PI*2);
@@ -288,10 +288,10 @@ namespace Ascension.Settlers
                 if(DestinationInUse(p,target)){reserved=true;return -1;}
                 return target;
             }
-            PrepareUnknown();
+            PrepareUnknown(p);
             double best=double.MaxValue;
             int result=-1;
-            float judgement=(p.bio.intelligence+p.bio.Skill(Job.Scout))*.005f;
+            float judgement=(p.bio.intelligence+Rates.ScoutPlan(p.bio))*.005f;
             bool inSight=fog[target]!=0;
             if(inSight && !search && !investigate && !KnownWalkable(target))return -1;
             int start=Taxicab(p.cell,target);
@@ -302,7 +302,7 @@ namespace Ascension.Settlers
                 bool interaction=investigate && InRange(cell,target);
                 int gain=interaction?0:PotentialReveal(cell);
                 if(!interaction && gain==0)continue;
-                if(!interaction && Taxicab(cell,target)>start+ScoutSight*2)continue;
+                if(!interaction && Taxicab(cell,target)>start+2*radiusWidths.Length)continue;
                 if(DestinationInUse(p,cell)){reserved=true;continue;}
                 double score=interaction ? -100000+paths.Cost(cell) :
                     Sqrt(gap)*15 + paths.Cost(cell)*(.18+.28*judgement) - gain*.065*judgement;

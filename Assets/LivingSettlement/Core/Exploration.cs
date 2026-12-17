@@ -12,20 +12,58 @@ namespace Ascension.Settlers
 
     public sealed partial class Settlement
     {
+        // Terrain elevations are static. Revisiting an observed viewpoint
+        // at the same or a smaller radius cannot reveal an occluded pocket.
+        // Record only actual observations, never guesses about hidden terrain.
+        // The 161 × 161 cell index and squared reach fit in 16 bits each.
+        public List<int> surveyedFrom=new();
+        [NonSerialized] int[] viewIndex;
+        void RebuildViews()
+        {
+            surveyedFrom??=new List<int>();
+            viewIndex=new int[fog.Length];
+            for(int i=0;i<surveyedFrom.Count;i++)
+            {
+                int cell=surveyedFrom[i]>>16,limit=surveyedFrom[i]&65535;
+                if((uint)cell>=fog.Length || fog[cell]==0 || viewIndex[cell]!=0 || limit<1 || limit>1296)
+                    throw new System.IO.InvalidDataException("Invalid Scout observation");
+                viewIndex[cell]=i+1;
+            }
+        }
+        bool SeenFrom(int cell,int limit)=>viewIndex[cell]>0 &&
+            (surveyedFrom[viewIndex[cell]-1]&65535)>=limit;
+        void RecordView(int cell,int limit)
+        {
+            if(SeenFrom(cell,limit))return;
+            int entry=(cell<<16)|limit;
+            if(viewIndex[cell]>0)surveyedFrom[viewIndex[cell]-1]=entry;
+            else
+            {
+                surveyedFrom.Add(entry);
+                viewIndex[cell]=surveyedFrom.Count;
+            }
+        }
+
         [NonSerialized] int[] unknown;
         [NonSerialized] int[] radiusWidths;
         [NonSerialized] int unknownRevision = -1;
 
         // Sum rows of the *fog mask*, never terrain or resources. Prefix counts
         // let each candidate measure a full circular field of view in O(radius).
-        void PrepareUnknown()
+        [NonSerialized] int lastLimit;
+        void PrepareUnknown(Person p)
         {
-            int n = map.n, r = ScoutSight;
+            int n=map.n,milli=ScoutRadius(p),r=(milli+999)/1000,limit=SightLimit(milli);
             if (unknown == null) unknown = new int[n*(n+1)];
             if (radiusWidths == null || radiusWidths.Length != r)
             {
-                radiusWidths = new int[r];
-                for (int z = 0; z < r; z++) radiusWidths[z] = (int)Sqrt(r*r - z*z - 1);
+                radiusWidths=new int[r];
+                lastLimit=-1;
+            }
+            if(lastLimit!=limit)
+            {
+                lastLimit=limit;
+                for(int z=0;z<r;z++)radiusWidths[z]=(int)Sqrt(limit-z*z);
             }
             if (unknownRevision == revision) return;
             unknownRevision = revision;
@@ -39,7 +77,8 @@ namespace Ascension.Settlers
 
         int PotentialReveal(int target)
         {
-            int result = 0, n = map.n, x = X(target), z = Z(target), r = ScoutSight;
+            if(SeenFrom(target,lastLimit))return 0;
+            int result = 0, n = map.n, x = X(target), z = Z(target), r = radiusWidths.Length;
             for (int y = Max(0,z-r+1); y <= Min(n-1,z+r-1); y++)
             {
                 int row = y*(n+1), w = radiusWidths[Abs(y-z)];
@@ -59,13 +98,13 @@ namespace Ascension.Settlers
         float Coordination(Person p, int cell)
         {
             float factor = 1;
-            int r = ScoutSight;
             foreach (var other in people)
             {
                 if (other == p || other.work != Work.Exploring || other.destination < 0) continue;
                 int d = SquaredDistance(cell,other.destination);
-                if (d < r*r) return 0;
-                if (d < 4*r*r) factor *= .5f;
+                int limit=SightLimit(Max(ScoutRadius(p),ScoutRadius(other)));
+                if(d<=limit)return 0;
+                if(d<=4*limit)factor*=.5f;
             }
             return factor;
         }
@@ -89,7 +128,7 @@ namespace Ascension.Settlers
 
         int FindFrontier(Person p, bool wide, out bool competing)
         {
-            int iq = p.bio.intelligence, skill = p.bio.Skill(Job.Scout);
+            int iq = p.bio.intelligence, skill = Rates.ScoutPlan(p.bio);
             float judgement = iq * .006f + skill * .004f;
             int budget = wide ? fog.Length : 350 + iq * 6 + skill * 5;
             paths.Search(this, p.cell, false, budget);
@@ -136,7 +175,7 @@ namespace Ascension.Settlers
                 Wait(p, "No reachable frontier", 12);
                 return;
             }
-            PrepareUnknown();
+            PrepareUnknown(p);
             int target = FindFrontier(p, false, out _);
             if (target < 0)
             {

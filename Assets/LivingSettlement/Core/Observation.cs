@@ -29,18 +29,18 @@ namespace Ascension.Settlers
         // A view from above cannot confer vision beyond the Scout. Trace to
         // near ground level through known terrain, using the same elevation
         // samples as the rendered Crownmere surface. Unknown cover wins.
-        bool SightLine(int eye,int target)
+        bool SightLine(int eye,int target,bool observing=false,float height=1.55f)
         {
             int x=X(eye),z=Z(eye);
             int dx=X(target)-x,dz=Z(target)-z;
             int steps=2*Max(Abs(dx),Abs(dz));
-            float start=map.elevation[eye]+1.55f, end=map.elevation[target]+.28f;
+            float start=map.elevation[eye]+height, end=map.elevation[target]+.28f;
             for(int k=1;k<steps;k++)
             {
                 float t=(float)k/steps;
                 int cell=map.ID((int)Round(x+t*dx),(int)Round(z+t*dz));
                 if(cell==eye || cell==target)continue;
-                if(fog[cell]!=255 || map.elevation[cell]>start+t*(end-start))return false;
+                if((!observing && fog[cell]!=255) || map.elevation[cell]>start+t*(end-start))return false;
             }
             return true;
         }

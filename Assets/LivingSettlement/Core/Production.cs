@@ -25,7 +25,7 @@ namespace Ascension.Settlers
             _=>throw new InvalidOperationException("No harvest for "+t.type)
         };
 
-        static int Batch(Person p,Ticket t)=>Min(t.remaining,Product(t)==Goods.Food?6+p.bio.wisdom/25:p.Capacity);
+        int Batch(Person p,Ticket t)=>Min(t.remaining,CapacityFor(p,Product(t)));
 
         public bool Prefer(int id,Mining priority)
         {

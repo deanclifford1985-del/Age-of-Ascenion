@@ -23,7 +23,7 @@ namespace Ascension.Settlers
             {
                 var b = p.bio;
                 person = p;
-                skill = trade.HasValue ? b.Skill(trade.Value) : b.SkillNow;
+                skill=s.JobSkill(p,trade??p.Role);
                 speed = s.TravelRate(p);
                 ready = b.CanPromote ? Eligible.Command : Eligible.None;
                 // Qualifying for a future check isn't a nomination or a roll.

@@ -8,19 +8,31 @@ namespace Ascension.Settlers
     {
         public int evaluated, predictedOut, predictedHaul;
         public float expectedRate;
-
-        public float WorkSeconds(Goods goods, int amount)
-        {
-            var role = goods==Goods.Wood?Job.Lumber:goods!=Goods.Food?Job.Miner:Job.Harvester;
-            float aptitude = goods != Goods.Food ? bio.strength : bio.wisdom;
-            float rate = (role==Job.Miner?1.05f:goods == Goods.Wood ? 1.3f : 1.55f)
-                + aptitude * .012f + bio.Skill(role) * .019f;
-            return .65f + amount / rate;
-        }
     }
 
     public sealed partial class Settlement
     {
+        // A capacity change affects how much can leave in one trip, never
+        // a node's yield. Cost partial and larger loads in nominal batches.
+        public float LaborSeconds(Person p,SiteType type,int amount)
+        {
+            Job job=type==SiteType.Tree?Job.Lumber:type is SiteType.Gold or SiteType.Stone?Job.Miner:Method(type);
+            int seconds=type switch
+            {
+                SiteType.Tree=>Rates.chopping,SiteType.Stone=>Rates.stone,SiteType.Gold=>Rates.gold,
+                SiteType.Crop or SiteType.Berries=>Rates.gathering,
+                SiteType.Fish=>rules.fishSeconds,SiteType.Deer=>rules.huntSeconds,
+                _=>throw new InvalidOperationException("No labor for "+type)
+            };
+            if(!Rates.comparisonRates)return Rates.Seconds(p.bio,job,(float)seconds*amount/Rates.nominalBatch);
+            if(type is SiteType.Fish or SiteType.Deer)return seconds;
+            bool food=Career.FoodMethod(job);
+            int aptitude=food?p.bio.wisdom:p.bio.strength;
+            int practice=food?p.bio.MethodPractice(job):p.bio.Skill(job);
+            float rate=(job==Job.Miner?1.05f:food?1.55f:1.3f)+aptitude*.012f+practice*.019f;
+            return .65f+amount/rate;
+        }
+
         [NonSerialized] List<Ticket> candidates;
 
         public Ticket Node(int cell) => nodeAt.TryGetValue(cell, out var node) ? node : null;
@@ -44,7 +56,6 @@ namespace Ascension.Settlers
         partial void PlanWorker(Person p)
         {
             bool woodcutting = p.Role == Job.Lumber;
-            var kind = woodcutting ? SiteType.Tree : SiteType.Berries;
             bool mining=p.Role==Job.Miner;
             int known=0, active=0, unclaimed=0;
             int budget = 2 + p.bio.intelligence / 6;
@@ -57,7 +68,7 @@ namespace Ascension.Settlers
             // unreachable and reserved work before applying the planning budget.
             foreach (var t in jobs)
             {
-                if(mining ? !Matches(t.type,p.priority) : t.type!=kind)continue;
+                if(mining ? !Matches(t.type,p.priority) : t.type!=SiteType.Tree)continue;
                 known++;
                 if(!t.Open || t.remaining<=0)continue;
                 active++;
@@ -102,7 +113,7 @@ namespace Ascension.Settlers
                     if (other.ticket >= 0 && Taxicab(jobs[other.ticket].access, approach) < 3) crowd += .85f;
                     if (drop.id == other.store && other.load > 0) crowd += .24f;
                 }
-                float time = p.WorkSeconds(good, amount) + rough * (1 - accuracy)
+                float time = LaborSeconds(p,t.type,amount) + rough * (1 - accuracy)
                     + (travel + carry + crowd) * accuracy + .3f;
                 float rate = amount / time;
                 if (rate <= high) continue;
@@ -112,12 +123,12 @@ namespace Ascension.Settlers
                 preferred = drop;
                 p.predictedOut = outward;
                 p.predictedHaul = haul;
-                p.expectedRate = amount / (p.WorkSeconds(good, amount) + travel + carry + crowd + .3f);
+                p.expectedRate = amount / (LaborSeconds(p,t.type,amount) + travel + carry + crowd + .3f);
             }
             if (best == null || !Reserve(p, best, access))
             {
                 if (ClearEntrance(p)) return;
-                string resource=woodcutting?"timber":!mining?"berries":p.priority==Mining.Auto?"minerals":
+                string resource=woodcutting?"timber":p.priority==Mining.Auto?"minerals":
                     p.priority==Mining.Gold?"gold":"stone";
                 Wait(p,known==0?$"No known {resource} — scouting needed":
                     active==0?$"Known {resource} exhausted — scout for more":
@@ -126,7 +137,7 @@ namespace Ascension.Settlers
                 return;
             }
             p.store = preferred.id;
-            p.workNeeded = p.WorkSeconds(Product(best),Batch(p,best));
+            p.workNeeded = LaborSeconds(p,best.type,Batch(p,best));
             p.reason = $"{p.evaluated} options, {preferred.Name}, {p.expectedRate:0.00}/s";
             Log(p, $"{Product(best)} at {Tile(best.cell)} via {Tile(access)}, INT {p.bio.intelligence}, " +
                 $"cost {p.predictedOut}+{p.predictedHaul}, {p.workNeeded:0.0}s work, {p.reason}");

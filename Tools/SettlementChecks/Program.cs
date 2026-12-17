@@ -7,6 +7,11 @@ try
         Console.WriteLine(QualityChecks.Balance("Builds/Production/BalanceDotNet"));
         return;
     }
+    if(args.Length==2 && args[0]=="--skills")
+    {
+        Console.WriteLine(QualityChecks.SkillTrials(args[1]));
+        return;
+    }
     if (args.Length==2 && args[0]=="--legacy")
     {
         LegacyTrials.Verify(args[1]);

@@ -29,6 +29,8 @@ namespace Ascension.Settlers
         public int FoodCredit=>training[(int)Job.Harvester]+training[(int)Job.Gatherer]+
             training[(int)Job.Farmer]+training[(int)Job.Fisher]+training[(int)Job.Hunter];
 
+        public int MethodPractice(Job method)=>Min(100,MethodCredit(method)/8);
+
         int BestFoodPractice
         {
             get

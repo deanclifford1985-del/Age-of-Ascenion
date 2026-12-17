@@ -1,0 +1,9 @@
+MEASURE V2 West, saved tick 833, workers 5 to 8, population 8 unchanged, food 64 unchanged, 0 stumps retained, 8 wood paid once, XP 96 to 112
+MEASURE V2 East, saved tick 425, workers 5 to 8, population 8 unchanged, food 24 unchanged, 0 stumps retained, 8 wood paid once, XP 32 to 48
+PASS  Both original compact saves upgraded and reloaded
+MEASURE V2 West, saved tick 1203, workers 5 to 8, population 8 unchanged, food 96 unchanged, 1 stumps retained, 8 wood paid once, XP 144 to 160
+MEASURE V2 East, saved tick 1360, workers 5 to 11, population 11 unchanged, food 80 unchanged, 1 stumps retained, 8 wood paid once, XP 128 to 144
+PASS  Both original compact saves upgraded and reloaded
+MEASURE V3 West, tick 2624, 6 residents, 144 food XP retained, berry claim 3, delivered grain 8 once, carrier XP 32 to 48
+MEASURE V3 East, tick 3028, 6 residents, 112 food XP retained, berry claim 3, delivered grain 8 once, carrier XP 32 to 48
+PASS  Both original compact saves upgraded and reloaded
