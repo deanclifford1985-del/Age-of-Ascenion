@@ -438,6 +438,7 @@ namespace Ascension.Settlers
                 p.lifetimeGold+=p.load;
             }
             p.trips++;
+            p.RememberDelivery(ticks);
             Log(p, $"Delivered {p.load} {p.cargo} to {drop.Name} after {p.carriedSteps} steps");
             p.bio.Contribute(p.cargoTrade, p.load * 2, council, DeliveryLabor(p));
             p.cargoTrade=Job.Idle;
@@ -448,6 +449,7 @@ namespace Ascension.Settlers
             p.destination = -1;
             p.work = Work.Planning;
             p.due = clock + .3f;
+            CheckDeliveryQuote(p);
             return true;
         }
 
@@ -597,6 +599,7 @@ namespace Ascension.Settlers
                     if(p.Enrolled)CancelCourse(p.Id);
                     continue;
                 }
+                if(p.confirmService)continue;
                 if (p.Next >= 0) Move(p);
                 else if (p.work == Work.Drilling) Drill(p);
                 else if (p.work == Work.Harvesting) WorkNode(p);
@@ -613,7 +616,7 @@ namespace Ascension.Settlers
             {
                 int k = (i + nextPlanner) % people.Count;
                 var p = people[k];
-                if (p.bio.dead || p.due > clock + .0001f || (p.work != Work.Waiting && p.work != Work.Planning)) continue;
+                if (p.bio.dead || p.confirmService || p.due > clock + .0001f || (p.work != Work.Waiting && p.work != Work.Planning)) continue;
                 nextPlanner = (k + 1) % people.Count;
                 Decide(p);
                 break;

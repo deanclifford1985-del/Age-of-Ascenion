@@ -45,6 +45,8 @@ namespace Ascension.Settlers
                 s.Tick();
                 Check(archer.Role==Job.Archer && archer.work==Work.Ready && s.heldWood==0 &&
                     s.graduated==1 && archer.bio.xp==prior+load*2 && archer.bio.stars==0 &&
+                    archer.bio.InheritanceApplied && archer.bio.graduation.course==Job.Archer &&
+                    archer.bio.graduation.Total>0 && archer.bio.graduation.tuition==40 && archer.bio.militaryXP==0 &&
                     archer.bio.history.SequenceEqual(new[]{Job.Idle,Job.Lumber,Job.Archer}),
                     "Exactly four hundred drill ticks. Civilian history, XP and rank stay separate");
                 Check(!s.Issue(2,CivilianOrder.AssignRole,Job.Lumber) && archer.Military,"Graduates stay in service");

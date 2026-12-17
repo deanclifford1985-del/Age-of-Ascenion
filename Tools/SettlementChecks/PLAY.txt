@@ -15,10 +15,14 @@ exports a text summary to Review Reports beside the game. It lists in-game
 decisions, delays and aggregate frame times. Nothing is sent automatically.
 
 1. Pause with P. Select a person in the roster, by name, or on the map.
-   Use the illustrated buttons at the bottom to assign a role.
+   Use the buttons beside the portrait or right-click a world target to
+   assign a job and choose the first priority. Hover to preview the job.
+   A new profession lasts at least five game minutes. The timer beside
+   the name shows when Idle, a new profession or training becomes available.
+   Retarget within the same job for free. Pausing freezes the timer.
 
-   Ada and Bram       Lumber
-   Cora               Gatherer
+   Ada and Bram       Lumberjack
+   Cora               Harvester
    Edric              Builder
    Linn               Scout
 
@@ -28,7 +32,9 @@ decisions, delays and aggregate frame times. Nothing is sent automatically.
    and cargo. Goods enter stock only when a worker unloads them.
 
 3. Select a Scout to direct that person. With anyone else selected, the
-   first available Scout takes the request. Right-click the map or minimap.
+   first free Scout takes a survey request. Shift + right-click the map
+   or right-click the minimap. Right-click unexplored ground with a civilian
+   selected to assign Scout and survey a circle of 24 tiles.
    Visit sets a destination. Explore around here searches a circle of 12,
    24 or 40 tiles. A second Scout can share the search. Click a discovered
    encounter on the ground to investigate it. Select Scouts below the
@@ -59,22 +65,33 @@ decisions, delays and aggregate frame times. Nothing is sent automatically.
 BUILDINGS AND PROFESSIONS     /     DEFAULT TRIAL PRICES IN WOOD
 
     24  Lumber Shed         Wood delivery point
-    60  Granary             Local berry and grain deliveries
+    60  Granary             Accepts all food
     80  Cottage             Adds 3 beds when complete
     90  Excavation Site     Accepts stone and gold. Check local access.
+    95  Watchtower          Passive sight. Needs a Builder.
    120  Farm                Needs fertile ground. Press F to inspect soil.
    140  Training Grounds    Melee course. Requires a finished Cottage.
    140  Archery Range       Archer course. Requires a Cottage and Shed.
 
 The camp accepts all goods. Miner can favour Stone or Gold or use Auto.
-Scouting can reopen work for anyone waiting for a new source. Farmers
-plant, wait for growth, harvest and physically deliver food. A field needs
-a Farmer to produce. Fishing, hunting and advanced combat are future work.
+Scouting can reopen work for anyone waiting for a new source. Harvesters
+gather berries, farm, hunt and fish. Planting starts crop growth. A worker
+must return to harvest and deliver food. Advanced combat is future work.
 
-Select a resident and choose Training. Each course reserves 40 wood.
-A trainee delivers cargo first, then walks to a drill position and trains
-for 40 seconds. Cancel to release unspent tuition. Graduates go on reserve.
-Assign a civilian role to return to work. No special launch option is needed.
+Select Camp to recruit an idle resident. A free bed, 40 gold, 40 food
+and a minute of spare rations after arrival are required. The first order
+needs at least 58 food. Allow 60 seconds. Check access if intake stalls.
+A completed Cottage and two distinct non-housing building types unlock the
+Keep. A Builder uses 360 wood to upgrade the existing camp. The next order
+costs 32 gold and 32 food, plus the usual food reserve.
+
+Select Training and a course. Review the projected attributes, staffing
+and the delivery estimate. Cancel or choose Begin Training to reserve 40
+wood. Trainees deliver existing cargo first. Confirm again if that changes
+the award. They walk to the yard and drill for 40 seconds. Cancel before
+graduation for a refund. Military service is permanent, including reserves.
+Only first graduation grants Career Inheritance. Character XP is retained.
+Military XP starts at zero. Review the award under Service record.
 
 SELECTED PERSON
 
@@ -103,9 +120,10 @@ Scale starts at 90%. Choose 85%, 90%, 100% or 110%. You can switch between
 the illustrated faces and the original founder portraits. These settings
 stay on this PC across launches and do not change camera zoom.
 Load and Reset require a second click within six seconds. A fresh start
-leaves the disk save untouched until you press Save. The game continues
-with a menu open. Use P if you want time to stop.
-Load looks in Crownmere-v3, then Crownmere-v2, then the original location.
+leaves the disk save untouched until you press Save. The ordinary menu
+keeps time running. Use P to pause. Scout Reports and training confirmations
+pause local play and restore the previous speed when closed.
+Load looks in Crownmere-v6, then V5 through V2 and the original location.
 Campaign and practice saves have separate slots. Save writes the new slot
 and keeps the prior version of that slot as a .bak. Loading an older save
 enrolls already welcomed residents for free and keeps the old harvest map.
@@ -131,7 +149,7 @@ Unit Showcase.cmd   (-showcase)   View all 144 stage variants. Click a figure.
 
 Wagon Opening.cmd   (-wagon)      Found the campsite from the Crown wagon.
 Career Training.cmd (-training)   Free, short practice courses at camp.
-  Qualified founders enter reserve and can go back to their civilian job.
+  Qualified founders enter permanent military service in that save.
   Each scenario uses its own save slot. The showcase has no campaign save.
 
 The gallery also previews future trades, military units and the Grove.

@@ -86,7 +86,7 @@ namespace Ascension.Settlers
             nation = faction;
             east = onEastBank;
             rosterVersion = RosterSchema;
-            careerSchema=1;
+            careerSchema=serviceSchema=1;
             nextPersonId = Names.Length + 1;
             for (int i = 0; i < Names.Length; i++) people.Add(NewResident(i+1,Names[i]));
         }

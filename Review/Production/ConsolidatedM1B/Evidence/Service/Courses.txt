@@ -1,0 +1,25 @@
+22 passed, 0 failed
+PASS West standard starting roles cannot bypass training
+PASS Archery opens independently. Two tuition reservations with cargo retained
+PASS Distinct drill places after exactly one productive delivery
+PASS Voluntary cancellation releases exactly one fee
+PASS Training progress and fee persist. No early qualification
+PASS Exactly four hundred drill ticks. Civilian history, XP and rank stay separate
+PASS Graduates stay in service
+PASS Both completed buildings can train concurrently
+PASS Range loss refunds only its own active trainee and restores the job
+PASS Both paths qualify. No service rewards or training at a removed range
+PASS Switching work during a course refunds once
+MEASURE West paid courses 2, training spend 80, construction spend 384, held 0
+PASS East standard starting roles cannot bypass training
+PASS Archery opens independently. Two tuition reservations with cargo retained
+PASS Distinct drill places after exactly one productive delivery
+PASS Voluntary cancellation releases exactly one fee
+PASS Training progress and fee persist. No early qualification
+PASS Exactly four hundred drill ticks. Civilian history, XP and rank stay separate
+PASS Graduates stay in service
+PASS Both completed buildings can train concurrently
+PASS Range loss refunds only its own active trainee and restores the job
+PASS Both paths qualify. No service rewards or training at a removed range
+PASS Switching work during a course refunds once
+MEASURE East paid courses 2, training spend 80, construction spend 384, held 0

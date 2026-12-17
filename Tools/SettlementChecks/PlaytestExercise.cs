@@ -227,6 +227,128 @@ namespace Ascension
                 Check(exact,"Loaded snapshot identical at replacement");
             }
 
+            if(ShowcasePlayer.Option("-promotionProbe"))
+            {
+                IEnumerator Yard(Facility facility)
+                {
+                    int around=Village.HomeDoor;
+                    int place=Enumerable.Range(0,w.n*w.n).Where(i=>Village.fog[i]>0 &&
+                        Village.Taxicab(i,around)<20 && Village.PlotError(i,type:facility)=="")
+                        .OrderBy(i=>Village.Taxicab(i-w.n*2,around)).First();
+                    yield return Build(facility,place);
+                    AdvanceTo(()=>Village.Built(facility)==1,6200);
+                    yield return DrawFrame();
+                }
+                IEnumerator Enter(string action)
+                {
+                    for(int i=0;hud.focus!=action && i<4;i++)yield return KeyTap(Key.Tab);
+                    Check(hud.focus==action,"Keyboard selects "+action);
+                    yield return KeyTap(Key.Enter);
+                }
+                void OfferCheck(string label)
+                {
+                    Check(sheet==Sheet.Promotion && hud.Find("BeginTraining").key!=null &&
+                        hud.Find("CancelPromotion").key!=null && hud.Find("Person/1").key==null &&
+                        living.Rate==0,"Modal captures controls and pauses the simulation");
+                    var body=GetComponentsInChildren<Text>().Select(t=>t.text).ToList();
+                    Check(body.Any(t=>t.Contains("Permanent military service")) && body.Contains("Fishing") &&
+                        body.Contains("Constitution") && body.Any(t=>t.Contains("Est. output lost")) &&
+                        !body.Any(t=>t.EndsWith("…")),"Read all six attributes, eight trades, cost and warning");
+                    NonOverlapping();
+                    Capture(label);
+                }
+                yield return Role(1,Job.Lumber);
+                yield return Role(2,Job.Lumber);
+                yield return Role(3,Job.Harvester);
+                yield return Role(4,Job.Builder);
+                yield return Yard(Facility.Cottage);
+                yield return Yard(Facility.TrainingGrounds);
+                AdvanceTo(()=>Village.wood>=120 && Village.ticks>=3000,4500);
+                yield return Tap("Person/5");
+                yield return Tap("Training");
+                string untouched=Village.Snapshot();
+                yield return Tap("Course/8");
+                OfferCheck("IdlePreview");
+                Check(forecast.Total==0 && Village.EstimatedLoss(living.Selected)=="Unavailable",
+                    "No invented production estimate or award for an idle resident");
+                yield return KeyTap(Key.Escape);
+                Check(sheet==Sheet.Training && untouched==Village.Snapshot(),"Escape closes preview with no mutation");
+                yield return Tap("Close");
+
+                // Inspect only a clone to select a reproducible delivery whose
+                // earned practice will change the proposed attribute award.
+                var founder=Village.Find(1);
+                bool changes=false;
+                for(int i=0;i<12 && !changes;i++)
+                {
+                    AdvanceTo(()=>founder.load>0,3000);
+                    var copy=Settlement.Restore(w,Village.DiskSnapshot());
+                    var priorAward=Inheritance.Preview(copy.Find(1).bio);
+                    for(int k=0;k<2000 && copy.Find(1).load>0;k++)copy.Tick();
+                    changes=!priorAward.bonus.SequenceEqual(Inheritance.Preview(copy.Find(1).bio).bonus);
+                    if(!changes)AdvanceTo(()=>founder.load==0,2000);
+                }
+                Check(changes && Village.WorkersLeft(founder)==1 && Village.EstimatedLoss(founder).Contains("wood/min"),
+                    "One other Lumberjack and a measured wood estimate");
+                yield return DrawFrame();
+                yield return Tap("Person/1");
+                yield return Tap("Training");
+                yield return Tap("Course/8");
+                int wallet=Village.wood;
+                int held=Village.heldWood;
+                var initialQuote=forecast;
+                OfferCheck("PaidPreview");
+                yield return Tap("CancelPromotion");
+                Check(!founder.Enrolled && Village.wood==wallet && Village.heldWood==held,"Pointer cancellation preserves tuition and job");
+                yield return Tap("Course/8");
+                yield return Enter("BeginTraining");
+                Check(!Modal && founder.Enrolled && founder.load>0 && Village.wood==wallet-40 &&
+                    Village.heldWood==held+40 && !founder.Military,"Enter enrolls exactly once, keeping cargo");
+                AdvanceTo(()=>Village.PendingApproval==founder);
+                yield return DrawFrame();
+                OfferCheck("RevisedPreview");
+                Check(amended && !initialQuote.bonus.SequenceEqual(forecast.bonus) &&
+                    founder.load==0 && founder.drillTicks==0,"Last delivery changes award and requests confirmation");
+                int[] finalAward=forecast.bonus;
+                yield return Enter("BeginTraining");
+                Check(!Modal && !founder.confirmService && Village.heldWood==held+40,"Revised confirmation does not debit again");
+                AdvanceTo(()=>founder.drillTicks>=190);
+                yield return SaveAndLoad();
+                founder=Village.Find(1);
+                AdvanceTo(()=>founder.Role==Job.Melee);
+                yield return DrawFrame();
+                Check(founder.bio.graduation.bonus.SequenceEqual(finalAward) && founder.bio.militaryXP==0 &&
+                    Village.graduated==1 && hud.Find("Role/1").key==null,"Exact displayed award at graduation after mid-course reload");
+                Capture("PermanentService");
+                yield return Tap("Career");
+                yield return Tap("CareerTab/1");
+                yield return Tap("Graduation");
+                Check(reviewRecord && sheet==Sheet.Promotion && hud.Find("BeginTraining").key==null &&
+                    forecast.bonus.SequenceEqual(finalAward),"Read-only receipt accessible from Career history");
+                NonOverlapping();
+                Capture("Graduation");
+                yield return Tap("CancelPromotion");
+                yield return Tap("Close");
+                yield return Yard(Facility.LumberShed);
+                yield return Yard(Facility.ArcheryRange);
+                AdvanceTo(()=>Village.wood>=40,3000);
+                yield return Tap("Person/1");
+                yield return Tap("Training");
+                yield return Tap("Course/9");
+                Check(forecast.Total==0 && founder.bio.graduation.bonus.SequenceEqual(finalAward),"Reclassification offers no new inheritance");
+                Capture("Veteran");
+                yield return Tap("BeginTraining");
+                AdvanceTo(()=>founder.Role==Job.Archer);
+                Check(Village.graduated==2 && founder.bio.graduation.course==Job.Melee &&
+                    founder.bio.graduation.bonus.SequenceEqual(finalAward) && founder.bio.militaryXP==0,
+                    "Second course retains the original award and service ledger");
+                yield return SaveAndLoad();
+                Check(Village.Find(1).Role==Job.Archer && !Village.Issue(1,CivilianOrder.AssignRole,Job.Builder),
+                    "Reloaded veteran remains in permanent service");
+                Debug.Log("TRIAL PROMOTION PASS "+checks+" checks, "+Screen.width+" x "+Screen.height);
+                yield break;
+            }
+
             if(ShowcasePlayer.Option("-dutyProbe"))
             {
                 int Target(SiteType type,int omit=-1)=>Village.jobs.First(t=>t.type==type && t.cell!=omit &&
@@ -1027,6 +1149,9 @@ namespace Ascension
                 yield return Tap("Training");
                 Capture("Training-"+id);
                 yield return Tap(id==6?"Course/8":"Course/9");
+                Check(sheet==Sheet.Promotion && !Village.Find(id).Enrolled && living.Rate==0,"Review inheritance before payment "+id);
+                Capture("Inheritance-"+id);
+                yield return Tap("BeginTraining");
                 Check(!Modal && Village.Find(id).Enrolled && Village.Find(id).tuition==40,"Paid training "+id);
             }
             // A loaded carrier can graduate later than the other candidate. Track both

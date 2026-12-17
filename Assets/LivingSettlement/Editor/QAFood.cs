@@ -131,7 +131,8 @@ namespace Ascension.Settlers
                 b.training[(int)Job.Gatherer]=377;
                 b.training[(int)Job.Farmer]=66;
                 b.xp=443;
-                var restored=Settlement.Restore(old.Map,old.DiskSnapshot());
+                // Test the legacy state directly. A current V6 envelope must reject a missing ledger.
+                var restored=Settlement.Restore(old.Map,old.Snapshot());
                 var r=restored.Find(id);
                 var original=old.Find(id);
                 Check(r.Role==Job.Harvester && r.bio.history.Contains(Job.Farmer) && r.bio.history.Contains(Job.Gatherer) &&

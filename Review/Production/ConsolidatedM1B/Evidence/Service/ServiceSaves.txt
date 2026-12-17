@@ -1,0 +1,56 @@
+45 passed, 0 failed
+PASS West V4 Carrier exact prices, population, clock and no retroactive lock
+PASS West Carrier every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+PASS Only new productive effort qualifies on a grandfathered record
+MEASURE V4 West Carrier, tick 3534, 0 prior courses, 0 prior graduates, cargo 8, held 0
+PASS West V4 During exact prices, population, clock and no retroactive lock
+PASS West During every record grandfathered once, original file unchanged
+PASS Old course is resumable through the last pre-graduation tick
+PASS Grandfathered drill graduates once with no retroactive award
+MEASURE V4 West During, tick 3803, 0 prior courses, 0 prior graduates, cargo 0, held 40
+PASS West V4 Reserve exact prices, population, clock and no retroactive lock
+PASS West Reserve every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 West Reserve, tick 4003, 1 prior courses, 1 prior graduates, cargo 0, held 0
+PASS West V4 Returned exact prices, population, clock and no retroactive lock
+PASS West Returned every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+MEASURE V4 West Returned, tick 4095, 1 prior courses, 1 prior graduates, cargo 8, held 0
+PASS West V4 Historical exact prices, population, clock and no retroactive lock
+PASS West Historical every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 West Historical, tick 4496, 2 prior courses, 2 prior graduates, cargo 0, held 0
+PASS East V4 Carrier exact prices, population, clock and no retroactive lock
+PASS East Carrier every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+PASS Only new productive effort qualifies on a grandfathered record
+MEASURE V4 East Carrier, tick 3812, 0 prior courses, 0 prior graduates, cargo 8, held 0
+PASS East V4 During exact prices, population, clock and no retroactive lock
+PASS East During every record grandfathered once, original file unchanged
+PASS Old course is resumable through the last pre-graduation tick
+PASS Grandfathered drill graduates once with no retroactive award
+MEASURE V4 East During, tick 4074, 0 prior courses, 0 prior graduates, cargo 0, held 40
+PASS East V4 Reserve exact prices, population, clock and no retroactive lock
+PASS East Reserve every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 East Reserve, tick 4274, 1 prior courses, 1 prior graduates, cargo 0, held 0
+PASS East V4 Returned exact prices, population, clock and no retroactive lock
+PASS East Returned every record grandfathered once, original file unchanged
+PASS Only an actual civilian can change jobs while delivering old cargo
+PASS Old cargo is deposited once, reserve history stays closed
+MEASURE V4 East Returned, tick 4373, 1 prior courses, 1 prior graduates, cargo 8, held 0
+PASS East V4 Historical exact prices, population, clock and no retroactive lock
+PASS East Historical every record grandfathered once, original file unchanged
+PASS Existing and previously returned graduates stay in service
+MEASURE V4 East Historical, tick 4793, 2 prior courses, 2 prior graduates, cargo 0, held 0
+PASS Actual V5 Windows file keeps half the timer and the new practice ledger
+PASS V5 continuation and the rewritten save unlock at 300 seconds with identical results
+PASS A current V6 file with missing service records is never remigrated
+PASS Ambiguous command history retained and flagged, never silently converted
+PASS Interrupted write leaves the previous file and separate slots intact
+PASS Recovery from the physical backup reproduces exactly one graduation
+PASS Truncated current slot does not silently revert to an earlier campaign

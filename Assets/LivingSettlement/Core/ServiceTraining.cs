@@ -10,7 +10,7 @@ namespace Ascension.Settlers
         public Job course;
         public int drillTicks, yard, tuition; // completed project ID + 1, zero for camp practice
         public bool Enrolled => course != Job.Idle;
-        public bool Military => Settlement.IsService(Role);
+        public bool Military => bio.InService;
     }
 
     public sealed partial class Settlement
@@ -95,6 +95,8 @@ namespace Ascension.Settlers
             LeaveScout(p);
             ReleaseWork(p);
             p.firstTask=0;
+            p.quotedBonus=Inheritance.Preview(p.bio).bonus;
+            p.confirmService=false;
             p.course=trade;
             p.drillTicks=0;
             p.work=Work.Planning;
@@ -113,6 +115,8 @@ namespace Ascension.Settlers
             p.tuition=p.yard=0;
             WakeBuilders();
             p.course=Job.Idle;
+            p.quotedBonus=Array.Empty<int>();
+            p.confirmService=false;
             p.drillTicks=0;
             p.work=p.Military ? Work.Ready : p.Role==Job.Idle ? Work.Idle : Work.Planning;
             ResumeDuty(p);
@@ -155,18 +159,40 @@ namespace Ascension.Settlers
 
         void Drill(Person p)
         {
-            if(!p.Enrolled || p.destination!=p.cell || !DrillPlace(p,p.cell))
+            if(!p.Enrolled || p.confirmService)return;
+            if(!RightYard(p) || p.tuition!=Tuition || heldWood<p.tuition ||
+                p.bio.dead || p.bio.commanding || !ValidCourse(p.course))
+            {
+                CancelCourse(p.Id);
+                return;
+            }
+            if(p.load>0 || p.destination!=p.cell || !DrillPlace(p,p.cell))
             {
                 Wait(p,"Training place changed");
                 return;
             }
-            if(++p.drillTicks<TrainingTicks)return;
+            if(p.drillTicks+1<TrainingTicks){p.drillTicks++;return;}
             Job trained=p.course;
+            // The last drill is the single commit point. Outstanding shares
+            // of a completed building can also change the original forecast.
+            if(!p.Military)
+            {
+                var outcome=Inheritance.Preview(p.bio);
+                if(QuoteChanged(p,outcome))
+                {
+                    p.confirmService=true;
+                    p.blocked="Confirm the revised training offer";
+                    return;
+                }
+                p.bio.Graduate(outcome,trained,ticks,p.tuition);
+            }
             graduated++;
             heldWood-=p.tuition;
             spentWood+=p.tuition;
             p.tuition=p.yard=0;
             p.course=Job.Idle;
+            p.quotedBonus=Array.Empty<int>();
+            p.confirmService=false;
             p.drillTicks=0;
             ReleaseWork(p);
             p.bio.job=trained;

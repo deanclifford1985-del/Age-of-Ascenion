@@ -125,6 +125,11 @@ namespace Ascension
             Total(5,"Allies saved",b.Count(Deed.Save));
             Total(6,"Stone delivered",p.lifetimeStone);
             Total(7,"Gold delivered",p.lifetimeGold);
+            if(b.InheritanceApplied)
+            {
+                hud.Button("Graduation",R(col,y+355,407,52),"Graduation record    ·    +"+b.graduation.Total+" inherited");
+                return;
+            }
             hud.Text(R(col,y+343,407,75),b.stars>=4?"Highest command rank reached.":
                 !p.Military?"Military experience is required for command.":
                 b.CanPromote?"Eligible for the next command star.":
@@ -134,7 +139,7 @@ namespace Ascension
 
         static string PathGoal(Hero h,Career b) => h switch
         {
-            Hero.Mira=>$"Scout, Gatherer, Builder or Fisher. Resolve three discovery types ({b.Count(Deed.Discovery)}/3).",
+            Hero.Mira=>$"Scout, Harvester or Builder. Resolve three discovery types ({b.Count(Deed.Discovery)}/3).",
             Hero.Michael=>$"Save five allies ({b.Count(Deed.Save)}/5) across two defenses ({b.Count(Deed.Objective)}/2).",
             Hero.Elara=>"Serve in melee or command and hold a contested site for 30 seconds.",
             Hero.Orin=>$"Train as a caster and interrupt two casts ({b.Count(Deed.Interrupt)}/2).",
@@ -220,15 +225,10 @@ namespace Ascension
                 case "Accept":case "Decline":
                     if(b.offer!=Hero.None)council.Resolve(b,key=="Accept");
                     break;
+                case "Graduation":if(b.InheritanceApplied)ShowPromotion(p,b.graduation.course,false,true);break;
                 case "CancelCourse":Village.CancelCourse(p.Id);break;
                 case "Course":
-                    if(!Village.BeginCourse(p.Id,(Job)n,(Job)n==Job.Centaur))
-                        living.Notice("Training unavailable. Check the route to the facility.");
-                    else if(!Village.practice)
-                    {
-                        OpenSheet(Sheet.Closed);
-                        living.Notice(p.Name+" enrolled  ·  "+p.tuition+" wood reserved");
-                    }
+                    ShowPromotion(p,(Job)n,false);
                     break;
             }
         }

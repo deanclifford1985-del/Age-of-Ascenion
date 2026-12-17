@@ -315,6 +315,16 @@ namespace Ascension
                 return;
             }
 
+            if(p.Military)
+            {
+                hud.Text(R(x+587,y+12,366,41),"Permanent service",23,Amber,true,Left,true);
+                hud.Text(R(x+588,y+53,364,35),"Service level   "+b.MilitaryLevel+"     ·     "+b.militaryXP+" military XP",17,Sea,true);
+                hud.Text(R(x+588,y+85,365,30),b.InheritanceApplied?"Career Inheritance    +"+b.graduation.Total:
+                    b.service==ServiceOrigin.Hired?"Hired soldier":"Earlier service retained",17,Pale);
+                hud.Button("Training",R(x+586,y+119,158,44),p.Enrolled?"Drill progress":"Training",false,!b.commanding);
+                hud.Button("ServiceHistory",R(x+751,y+119,207,44),"Service record");
+                return;
+            }
             bool miner=p.Role==Job.Miner && !p.Enrolled;
             float step=miner?59:78;
             for(int i=0;i<=Trades.Length;i++)

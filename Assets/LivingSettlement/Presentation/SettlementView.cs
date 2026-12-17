@@ -218,14 +218,15 @@ namespace Ascension
             if(recording)return;
 #endif
             SyncReports();
-            bool reading=ReportActive;
+            SyncPromotion();
+            bool reading=ReportActive || sheet==Sheet.Promotion;
             var k = Keyboard.current;
             var mouse = Mouse.current;
             float dt = Time.unscaledDeltaTime;
             living.Review?.Frame(Application.isFocused,living.Rate,dt);
             bool activating = hud!=null && hud.focus!="";
             bool handled = HudInput(k, mouse);
-            bool captured=reading || ReportActive || reportFrame==Time.frameCount;
+            bool captured=reading || ReportActive || sheet==Sheet.Promotion || reportFrame==Time.frameCount;
             if (!captured && k != null)
             {
                 if (k.f8Key.wasPressedThisFrame) living.ExportReview();

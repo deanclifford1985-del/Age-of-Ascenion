@@ -60,17 +60,22 @@ namespace Ascension.Settlers
         public Aptitude Natural(Career b,Job j)
         {
             const string i="Intelligence",s="Strength",d="Dexterity",c="Constitution",a="Agility",w="Wisdom";
+            // The roster can still compare a veteran's former trade. An
+            // inherited military attribute must never improve that record.
+            var baseline=b.InheritanceApplied?b.civilianBase:null;
+            int str=baseline?[0]??b.strength,agi=baseline?[1]??b.agility,con=baseline?[2]??b.constitution;
+            int intel=baseline?[3]??b.intelligence,dex=baseline?[4]??b.dexterity,wis=baseline?[5]??b.wisdom;
             return j switch
             {
-                Job.Builder=>new Aptitude(building,i,b.intelligence,d,b.dexterity,s,b.strength),
-                Job.Lumber=>new Aptitude(lumber,s,b.strength,a,b.agility,c,b.constitution),
-                Job.Miner=>new Aptitude(mining,s,b.strength,c,b.constitution,d,b.dexterity),
-                Job.Scout=>new Aptitude(scouting,i,b.intelligence,a,b.agility,w,b.wisdom),
-                Job.Harvester=>new Aptitude(harvesting,a,b.agility,i,b.intelligence,w,b.wisdom),
-                Job.Gatherer=>new Aptitude(berries,a,b.agility,d,b.dexterity,w,b.wisdom),
-                Job.Farmer=>new Aptitude(farming,w,b.wisdom,c,b.constitution,i,b.intelligence),
-                Job.Hunter=>new Aptitude(hunting,a,b.agility,d,b.dexterity,i,b.intelligence),
-                Job.Fisher=>new Aptitude(fishing,d,b.dexterity,w,b.wisdom,i,b.intelligence),
+                Job.Builder=>new Aptitude(building,i,intel,d,dex,s,str),
+                Job.Lumber=>new Aptitude(lumber,s,str,a,agi,c,con),
+                Job.Miner=>new Aptitude(mining,s,str,c,con,d,dex),
+                Job.Scout=>new Aptitude(scouting,i,intel,a,agi,w,wis),
+                Job.Harvester=>new Aptitude(harvesting,a,agi,i,intel,w,wis),
+                Job.Gatherer=>new Aptitude(berries,a,agi,d,dex,w,wis),
+                Job.Farmer=>new Aptitude(farming,w,wis,c,con,i,intel),
+                Job.Hunter=>new Aptitude(hunting,a,agi,d,dex,i,intel),
+                Job.Fisher=>new Aptitude(fishing,d,dex,w,wis,i,intel),
                 _=>default
             };
         }

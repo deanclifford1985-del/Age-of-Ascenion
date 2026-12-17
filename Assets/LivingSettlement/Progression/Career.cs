@@ -80,7 +80,7 @@ namespace Ascension.Settlers
 
         public bool Recall()
         {
-            if (dead || commanding || stars == 0) return false;
+            if (dead || !InService || commanding || stars == 0) return false;
             commanding = true;
             return true;
         }
@@ -88,7 +88,7 @@ namespace Ascension.Settlers
         public void Contribute(Job trade, int amount, Council council, int milliseconds=0)
         {
             // Food credit must identify a method so a delivery can never be counted twice.
-            if (dead || trade is Job.Idle or Job.Harvester || (uint)trade>=TradeCount ||
+            if (dead || InService || trade is Job.Idle or Job.Harvester || (uint)trade>=TradeCount ||
                 amount<0 || milliseconds<0 || Settlement.IsService(trade))return;
             if(milliseconds>0)Practice(trade,milliseconds);
             if(amount==0)return;
@@ -103,7 +103,7 @@ namespace Ascension.Settlers
 
         public void Survey(int newlySeen, Council council)
         {
-            if(newlySeen<=0 || dead)return;
+            if(newlySeen<=0 || dead || InService)return;
             scoutRemainder += newlySeen;
             // Twelve genuinely new tiles represent 0.2 base seconds of scouting.
             Contribute(Job.Scout, scoutRemainder / 12, council, scoutRemainder/12*200);

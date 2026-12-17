@@ -5,6 +5,7 @@ using System.IO;
 using UnityEngine;
 #else
 using System.Text.Json;
+using System.Text.Json.Serialization;
 #endif
 
 namespace Ascension.Settlers
@@ -20,12 +21,39 @@ namespace Ascension.Settlers
 #endif
         }
 
+#if !UNITY_5_3_OR_NEWER
+        // JsonUtility writes byte arrays as integers. The command-line
+        // checker also reads its own historical base64 fixtures.
+        sealed class SavedBytes : JsonConverter<byte[]>
+        {
+            public override byte[] Read(ref Utf8JsonReader reader,Type type,JsonSerializerOptions options)
+            {
+                if(reader.TokenType==JsonTokenType.String)return reader.GetBytesFromBase64();
+                if(reader.TokenType!=JsonTokenType.StartArray)throw new JsonException("Expected saved bytes");
+                var data=new List<byte>();
+                while(reader.Read())
+                {
+                    if(reader.TokenType==JsonTokenType.EndArray)return data.ToArray();
+                    data.Add(reader.GetByte());
+                }
+                throw new JsonException("Truncated saved array");
+            }
+
+            public override void Write(Utf8JsonWriter writer,byte[] value,JsonSerializerOptions options)
+                =>writer.WriteBase64StringValue(value);
+        }
+        static readonly JsonSerializerOptions ReadOptions=new JsonSerializerOptions
+        {
+            IncludeFields=true,Converters={new SavedBytes()}
+        };
+#endif
+
         static T ReadJson<T>(string json)
         {
 #if UNITY_5_3_OR_NEWER
             return JsonUtility.FromJson<T>(json);
 #else
-            return JsonSerializer.Deserialize<T>(json, new JsonSerializerOptions { IncludeFields = true });
+            return JsonSerializer.Deserialize<T>(json,ReadOptions);
 #endif
         }
 
@@ -36,7 +64,7 @@ namespace Ascension.Settlers
         {
             if (string.IsNullOrWhiteSpace(json)) throw new InvalidDataException("Empty settlement file");
             var s = ReadJson<Settlement>(json);
-            if (s?.version == DiskVersion || s?.version==4 || s?.version==3 || s?.version==2) s = Expand(world, ReadJson<DiskSave>(json));
+            if (s?.version == DiskVersion || s?.version==5 || s?.version==4 || s?.version==3 || s?.version==2) s = Expand(world, ReadJson<DiskSave>(json));
             if (s == null || s.version != Version || s.founded == s.wagon || s.seed != world.seed
                 || s.stores == null || s.stores.Count == 0 || s.stores[0].cell != world.StartCell(s.east))
                 throw new InvalidDataException("This save is not a matching Crownmere settlement");
@@ -46,6 +74,7 @@ namespace Ascension.Settlers
             s.MigratePractice();
             s.Bind(world);
             s.EnrolLegacyHouseholds();
+            s.MigrateService();
             if(s.growthSchema==0)
             {
                 s.otherGold=s.gold-s.goldDelivered;
@@ -78,7 +107,7 @@ namespace Ascension.Settlers
             }
 
             Require(ticks >= 0 && people.Count >= Names.Length && stores[0].Camp && HomeDoor == Home - 2 * map.n, "founders");
-            Require(careerSchema==1 && foodSchema==1 && rosterVersion == RosterSchema && nextPersonId > Names.Length &&
+            Require(serviceSchema==1 && careerSchema==1 && foodSchema==1 && rosterVersion == RosterSchema && nextPersonId > Names.Length &&
                 nextPersonId == people.Count + 1 && refugees==0 &&
                 (!wagon || people.Count == Names.Length && refugees == 0), "resident ledger");
             Require(founded != wagon && (wagon
@@ -107,12 +136,14 @@ namespace Ascension.Settlers
                     p.admissionKey > 0 && admissions.Add(p.admissionKey), "admission key");
                 Require(p.Id >= 1 && p.Id < nextPersonId && ids.Add(p.Id) && b.ValidPractice() && b.ValidEffort() &&
                     b.names.Count > 0 && b.history.Count > 0 && b.job == b.history[b.history.Count-1], "person");
+                Require(ValidService(p),"service record");
+                Require(ValidDeliveries(p),"deliveries");
                 Require((uint)b.stars <= 4 && (!b.commanding || b.stars>0), "command rank");
                 Require(b.nation==nation && (Civilian(b.job) || ValidCourse(b.job)),
                     "current career");
                 bool drill=p.work==Work.Drilling, muster=p.work==Work.Mustering;
                 Require(p.Enrolled
-                    ? founded && ValidCourse(p.course) && p.course!=p.Role && !b.dead && !b.commanding &&
+                    ? founded && ValidCourse(p.course) && (p.course!=p.Role || b.service==ServiceOrigin.PriorService) && !b.dead && !b.commanding &&
                         p.ticket<0 && p.drillTicks>=0 && p.drillTicks<TrainingTicks &&
                         p.tuition==Tuition && RightYard(p) &&
                         (drill || muster || p.work==Work.Planning || p.work==Work.Waiting ||

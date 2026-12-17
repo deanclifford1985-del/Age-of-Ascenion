@@ -16,8 +16,9 @@ namespace Ascension.Settlers
         // previous manual pause or Unity's global time scale.
         int requestedRate=1;
         internal bool ReportOpen { get; set; }
+        internal bool PromotionOpen { get; set; }
         internal bool SharedClock { get; set; }
-        public int Rate => ReportOpen && !SharedClock ? 0 : requestedRate;
+        public int Rate => (ReportOpen || PromotionOpen) && !SharedClock ? 0 : requestedRate;
         public bool Placing { get; private set; }
         public Facility Planned { get; private set; }
         public bool ClearTrees { get; private set; }
@@ -51,7 +52,7 @@ namespace Ascension.Settlers
             Game.RoleChanged += Forward;
             Select(Game.people.Find(p=>!p.bio.dead)?.Id ?? 1);
             pendingTicks = 0;
-            ReportOpen=false;
+            ReportOpen=PromotionOpen=false;
             requestedRate=1;
             Replaced?.Invoke();
         }
@@ -185,7 +186,7 @@ namespace Ascension.Settlers
         internal void Advance(float delta)
         {
             if (Time.unscaledTime > feedbackUntil || Game.ticks >= feedbackTick) Feedback = "";
-            if(Rate==0 || !SharedClock && Game.NextReport!=null)return;
+            if(Rate==0 || !SharedClock && (Game.NextReport!=null || Game.PendingApproval!=null))return;
             pendingTicks += (double)Mathf.Min(delta, .25f)*Rate*Settlement.TicksPerSecond;
             while (pendingTicks >= 1)
             {
@@ -193,7 +194,7 @@ namespace Ascension.Settlers
                 Game.Tick();
                 Review?.Observe(Game);
                 pendingTicks -= 1;
-                if(!SharedClock && Game.NextReport!=null)
+                if(!SharedClock && (Game.NextReport!=null || Game.PendingApproval!=null))
                 {
                     // Stop at the producing tick even during a 4x catch-up
                     // frame. Never fast-forward through the decision on resume.
@@ -228,7 +229,8 @@ namespace Ascension.Settlers
                 if(loaded.practice!=TrainingScenario)throw new InvalidDataException("Use the matching training or settlement save.");
                 Adopt(loaded);
                 Review?.Begin(Game,"Loaded a saved settlement");
-                Notice(path==SavePath?"Restored your saved settlement.":"Earlier save restored. Saving here keeps the original file.");
+                Notice(loaded.serviceNotes!=""?"Check Activity log for earlier service records.":
+                    path==SavePath?"Restored your saved settlement.":"Earlier save restored. Saving here keeps the original file.");
                 return true;
             }
             catch (Exception error) { Notice("Load failed. " + error.Message); return false; }

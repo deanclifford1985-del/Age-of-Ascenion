@@ -1,0 +1,58 @@
+53 passed, 0 failed
+PASS Five founders fill the initial beds
+PASS No order before founding
+PASS 39 gold is insufficient
+PASS 57 food is insufficient
+PASS 40 gold and 40 food in escrow with 18 food remaining, a single bed held and no new demand yet
+PASS Halfway save keeps the admission key, paid terms and potential
+PASS Cancellation releases only the outstanding payment and bed
+PASS A cancellation cannot reroll an applicant
+PASS A stale cancellation cannot affect a new reservation
+PASS Coverage is checked again at the gate
+PASS Supply recovery creates the original applicant exactly once
+PASS Reloaded admission neither repeats nor earns idle XP
+PASS Paid resident earns only real work credit
+PASS Blocked gate retains the pending order at the exact boundary
+PASS An open gate admits one resident to a safe tile
+PASS Completed transaction round trips exactly
+PASS Altered food amount rejected
+PASS Changed candidate rejected
+PASS Unknown admission rejected
+PASS Escrow duplication rejected
+PASS Illegal progress rejected
+PASS West a queued bed blocks a family of three in an eight-person camp
+PASS Cottage loss evicts nobody
+PASS An unhoused arrival waits without another charge
+PASS Rehousing resumes the exact candidate after save and reload
+PASS West paid idle arrival enters Melee without a civilian commitment
+PASS West Melee arrival walks to the correct yard and completes 399 ticks
+PASS West paid Melee reload reproduces one graduation without inventing practice or losing identity
+PASS West paid idle arrival enters Archer without a civilian commitment
+PASS West Archer arrival walks to the correct yard and completes 399 ticks
+PASS West paid Archer reload reproduces one graduation without inventing practice or losing identity
+PASS Family quote includes a queued bed and all nine mouths
+PASS Rescue costs only food and does not spend or replace a paid ticket
+PASS Concurrent admission retains all four distinct arrivals and one quoted price
+MEASURE West rescue plus admission, population 9, welcome 36 food, paid 40 gold and 40 food, candidate Greta potential 78
+PASS Quick discovery does not end commitment
+PASS Founder switches to the known vein at five minutes
+PASS West founder reassignment funds forty gold with camp storage and no windfall
+MEASURE West five founders only, 40 gold delivered by 502.7s, 80 Mining XP, 0 structures
+PASS East a queued bed blocks a family of three in an eight-person camp
+PASS Cottage loss evicts nobody
+PASS An unhoused arrival waits without another charge
+PASS Rehousing resumes the exact candidate after save and reload
+PASS East paid idle arrival enters Melee without a civilian commitment
+PASS East Melee arrival walks to the correct yard and completes 399 ticks
+PASS East paid Melee reload reproduces one graduation without inventing practice or losing identity
+PASS East paid idle arrival enters Archer without a civilian commitment
+PASS East Archer arrival walks to the correct yard and completes 399 ticks
+PASS East paid Archer reload reproduces one graduation without inventing practice or losing identity
+PASS Family quote includes a queued bed and all nine mouths
+PASS Rescue costs only food and does not spend or replace a paid ticket
+PASS Concurrent admission retains all four distinct arrivals and one quoted price
+MEASURE East rescue plus admission, population 9, welcome 36 food, paid 40 gold and 40 food, candidate Greta potential 78
+PASS Quick discovery does not end commitment
+PASS Founder switches to the known vein at five minutes
+PASS East founder reassignment funds forty gold with camp storage and no windfall
+MEASURE East five founders only, 40 gold delivered by 514.6s, 80 Mining XP, 0 structures

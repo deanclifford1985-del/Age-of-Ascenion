@@ -217,10 +217,12 @@ namespace Ascension
             {
                 yield return Tap("Training");
                 yield return Tap("Course/8");
+                yield return Tap("BeginTraining");
                 Check(living.Selected.Enrolled && hud.Find("CancelCourse").key!=null,"Start a course");
                 yield return Tap("CancelCourse");
                 Check(!living.Selected.Enrolled,"Cancel a course");
                 yield return Tap("Course/9");
+                yield return Tap("BeginTraining");
                 AdvanceTo(()=>living.Selected.Role==Job.Archer);
                 yield return DrawFrame();
                 Check(!living.Selected.Enrolled && living.Selected.Military,"Automatic training completion");

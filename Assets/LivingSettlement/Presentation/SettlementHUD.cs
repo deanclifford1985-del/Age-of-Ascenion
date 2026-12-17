@@ -22,7 +22,7 @@ namespace Ascension
             else if(job is Job.Farmer or Job.Miner)hud.WorkBadge(r,job==Job.Farmer,border);
             else hud.Badge(r,(uint)job<Tools.Length?Tools[(int)job]:"Career",border);
         }
-        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, Survey, ScoutLog, Camp }
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, Survey, ScoutLog, Camp, Promotion }
         Sheet sheet;
         CrownCanvas hud;
         int projectIndex, confirmProject=-1, scalePercent, listStart, visibleRows, careerTab, historyPage;
@@ -43,6 +43,7 @@ namespace Ascension
         {
             ClearReportViews();
             living.ReportOpen=false;
+            ClearPromotion();
             reportFrame=-1;
             seenSurveyNote=Village.surveyNote;
             seenIntake=Village.arrivalNote;
@@ -77,6 +78,7 @@ namespace Ascension
 
         void OpenSheet(Sheet value)
         {
+            if(sheet==Sheet.Promotion && value!=Sheet.Promotion)ClearPromotion();
             sheet=value;
             picker=-1;
             journalPage=historyPage=careerTab=0;
@@ -90,6 +92,7 @@ namespace Ascension
         void CancelPanel()
         {
             if(ReportActive){DeferReport();return;}
+            if(sheet==Sheet.Promotion){CancelPromotion();return;}
             if(confirmation!="" || confirmProject>=0){ClearConfirmation();return;}
             if(picker>=0){picker=-1;hud?.ClearInput();return;}
             if(Modal){OpenSheet(Sheet.Closed);return;}
@@ -147,7 +150,7 @@ namespace Ascension
         }
         bool HudInput(Keyboard k,Mouse mouse)
         {
-            if(reportFrame==Time.frameCount)return true;
+            if(reportFrame==Time.frameCount || promotionFrame==Time.frameCount)return true;
             if(hud==null || !hud.Visible || hidePanels)
             {
                 if(living.Placing && k!=null && k.escapeKey.wasPressedThisFrame)living.TogglePlacement();
@@ -160,7 +163,7 @@ namespace Ascension
             if(k!=null)
             {
                 if(k.escapeKey.wasPressedThisFrame){CancelPanel();return true;}
-                if(!ReportActive && k.f3Key.wasPressedThisFrame)
+                if(!ReportActive && sheet!=Sheet.Promotion && k.f3Key.wasPressedThisFrame)
                 {
                     OpenSheet(sheet==Sheet.Details ? Sheet.Closed : Sheet.Details);
                     return true;
@@ -242,6 +245,15 @@ namespace Ascension
 
         void HudCommand(string key)
         {
+            if(sheet==Sheet.Promotion)
+            {
+                if(promotionFrame!=Time.frameCount)
+                {
+                    if(key=="CancelPromotion")CancelPromotion();
+                    if(key=="BeginTraining")SubmitPromotion();
+                }
+                return;
+            }
             if(ReportActive && (reportFrame==Time.frameCount ||
                 key!="Later" && key!="Choose/0" && key!="Choose/1" &&
                 key!="ChangeChoice/-1" && key!="ChangeChoice/1"))return;
@@ -267,6 +279,14 @@ namespace Ascension
                     OpenSheet(Sheet.OrdersLog);
                     break;
                 case "Training":if(HasPerson && Village.founded)OpenSheet(Sheet.Training);break;
+                case "ServiceHistory":
+                    if(HasPerson && living.Selected.Military)
+                    {
+                        var p=living.Selected;
+                        if(p.bio.InheritanceApplied)ShowPromotion(p,p.bio.graduation.course,false,true);
+                        else {OpenSheet(Sheet.Career);careerTab=1;}
+                    }
+                    break;
                 case "Career":if(HasPerson)OpenSheet(Sheet.Career);break;
                 case "Details":OpenSheet(Sheet.Details);break;
                 case "Home":FocusHome();break;
@@ -310,6 +330,7 @@ namespace Ascension
         void DrawSettlement()
         {
             SyncReports();
+            SyncPromotion();
             CollectReportViews();
             if(hidePanels){hud?.Hide();return;}
             Preferences();

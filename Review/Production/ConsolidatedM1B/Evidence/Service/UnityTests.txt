@@ -1,0 +1,34 @@
+Unity 6000.6.9f1, EditMode, ServiceEdit03.xml
+result=Passed  total=32  passed=32  failed=0  skipped=0  duration=14.129894  start-time=2026-12-17 20:59:32Z  end-time=2026-12-17 20:59:46Z
+Passed  ApprovedIllustrations("Skin",6,36)  0.145972 s
+Passed  ApprovedIllustrations("Sprites",24,0)  0.176006 s
+Passed  BothPortraitSetsFollowFounderIds  0.006561 s
+Passed  ReadableActivityInEarlierSaves("0s Ada  Wood at 16, 80 via 15, 80, INT 70, cost 32","tree")  0.003377 s
+Passed  ReadableActivityInEarlierSaves("5s Bram  Building at 14, 81, 24 wood reserved","Lumber Shed")  0.000344 s
+Passed  ReadableActivityInEarlierSaves("12s Linn  Frontier 34, 73, cost 98, 15 routes","Scouting")  0.000223 s
+Passed  ReadableActivityInEarlierSaves("15s Cora  Delivered 8 Food to Campsite after 2 steps","Delivered 8 Food")  0.000138 s
+Passed  Crownmere("Careers")  0.118792 s
+Passed  Crownmere("Jobs")  0.033808 s
+Passed  Crownmere("Skills")  0.126031 s
+Passed  Crownmere("Practice")  0.417253 s
+Passed  Crownmere("Commitments")  5.876634 s
+Passed  Crownmere("Ranking")  0.042440 s
+Passed  Crownmere("Harvest")  0.076085 s
+Passed  Crownmere("Construction")  0.097314 s
+Passed  Crownmere("Exploration")  0.591605 s
+Passed  Crownmere("Integration")  1.261020 s
+Passed  Crownmere("Orders")  0.627746 s
+Passed  Crownmere("Encounters")  0.446339 s
+Passed  Crownmere("Reports")  0.036291 s
+Passed  Crownmere("Knowledge")  0.129120 s
+Passed  Crownmere("Clearing")  0.047569 s
+Passed  Crownmere("Courses")  0.230185 s
+Passed  Crownmere("Inheritance")  0.318702 s
+Passed  Crownmere("ServiceSaves")  0.320389 s
+Passed  Crownmere("Welcome")  0.313343 s
+Passed  Crownmere("Recruitment")  0.899206 s
+Passed  Crownmere("Towers")  0.333449 s
+Passed  Crownmere("Upgrades")  0.299662 s
+Passed  Crownmere("Facilities")  0.484544 s
+Passed  Crownmere("Production")  0.053986 s
+Passed  Crownmere("Food")  0.549777 s

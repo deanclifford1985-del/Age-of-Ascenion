@@ -10,8 +10,8 @@ namespace Ascension.Settlers
     // the compact format. A corrupt current slot must surface an error.
     internal readonly struct CampaignSlot
     {
-        internal readonly string current, previous, compact, expanded, unified;
-        internal string ReadPath => File.Exists(current)?current:File.Exists(unified)?unified:File.Exists(expanded)?expanded:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
+        internal readonly string current, previous, compact, expanded, unified, commitments;
+        internal string ReadPath => File.Exists(current)?current:File.Exists(commitments)?commitments:File.Exists(unified)?unified:File.Exists(expanded)?expanded:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
         internal CampaignSlot(string root,bool wagon,bool training,bool? reviewEast=null)
         {
             string name=reviewEast.HasValue ? (reviewEast.Value?"Crownmere-Review-East.json":"Crownmere-Review-West.json") :
@@ -21,15 +21,16 @@ namespace Ascension.Settlers
             compact=Path.Combine(root,"Crownmere-v2",name);
             expanded=Path.Combine(root,"Crownmere-v3",name);
             unified=Path.Combine(root,"Crownmere-v4",name);
-            current=Path.Combine(root,"Crownmere-v5",name);
+            commitments=Path.Combine(root,"Crownmere-v5",name);
+            current=Path.Combine(root,"Crownmere-v6",name);
         }
     }
 
     public sealed partial class Settlement
     {
-        // V5 preserves the last pre-commitment campaign in its own folder.
+        // Keep every pre-inheritance save slot intact, including interim V5 builds.
         // Preserve version 1 simulation IDs and the original order of discovery.
-        internal const int DiskVersion = 5;
+        internal const int DiskVersion = 6;
         const int RecordBytes = 8;
 
         [Serializable]
@@ -91,10 +92,11 @@ namespace Ascension.Settlers
             var s = file.state;
             int cells = world.cost.Length;
             InvalidDataException Corrupt() => new InvalidDataException("Damaged settlement map or job list");
-            if (file.version != DiskVersion && file.version!=4 && file.version!=3 && file.version!=2 || s == null || s.version != Version || s.seed != world.seed ||
+            if (file.version != DiskVersion && file.version!=5 && file.version!=4 && file.version!=3 && file.version!=2 || s == null || s.version != Version || s.seed != world.seed ||
                 s.jobs == null || s.fog == null || s.fog.Length != 0 || string.IsNullOrEmpty(file.map) ||
                 file.map.Length > 4*((cells*(1+RecordBytes)+2)/3)) throw Corrupt();
 
+            if(file.version==DiskVersion && (s.serviceSchema!=1 || s.careerSchema!=1))throw Corrupt();
             byte[] bytes;
             try { bytes = Convert.FromBase64String(file.map); }
             catch (FormatException) { throw Corrupt(); }

@@ -15,7 +15,7 @@ namespace Ascension
         // unobserved models and never intercept a chest or crypt.
         int WorkTarget(Vector2 point,int ground)
         {
-            if(ground<0 || !HasPerson || !Village.founded || hudMap.Contains(point) ||
+            if(ground<0 || !HasPerson || living.Selected.Military || !Village.founded || hudMap.Contains(point) ||
                 Keyboard.current?.shiftKey.isPressed==true || Village.KnownEncounter(ground)>=0)return -1;
             foreach(var resident in residents.Values)
                 if(!hideTags && resident.label.Contains(point/ProjectUnits))return -1;
@@ -52,7 +52,8 @@ namespace Ascension
         void PreviewWork(int ground)
         {
             int cell=WorkTarget(hud.pointer,ground);
-            if(cell<0 || hud.focus!="")return;
+            if(cell<0 || hud.focus!="" || hud.pointer.y<TopY+BarSize || hud.pointer.x<8 ||
+                hud.pointer.x>HudW-8 || hud.pointer.y>HudH-8)return;
             var p=living.Selected;
             if(p!=previewWorker || cell!=previewCell || Village.ticks!=previewTick || (int)p.Role!=previewRole)
             {

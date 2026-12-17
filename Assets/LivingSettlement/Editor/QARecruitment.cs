@@ -126,6 +126,38 @@ namespace Ascension.Settlers
                 game.gold==40 && game.GoldBalanced && game.FoodBalanced && game.Capacity==8,
                 "Rehousing resumes the exact candidate after save and reload");
 
+            // Fork the exact same purchased arrival after rehousing. Each
+            // course must be reachable independently and preserve the receipt.
+            string admission=game.DiskSnapshot();
+            foreach(var trade in new[]{Job.Melee,Job.Archer})
+            {
+                var route=Settlement.Restore(game.Map,admission);
+                if(trade==Job.Archer)Construct(route,Facility.LumberShed);
+                var yard=Construct(route,trade==Job.Melee?Facility.TrainingGrounds:Facility.ArcheryRange);
+                Until(route,()=>route.wood>=route.Tuition,3000);
+                var person=route.Find(6);
+                string name=person.Name;
+                int spent=route.spentWood;
+                Check(person.Role==Job.Idle && route.DutyLeft(person)==0 && person.bio.xp==0 &&
+                    route.Enroll(6,trade,Inheritance.Preview(person.bio)) && route.heldWood==40,
+                    side+" paid idle arrival enters "+trade+" without a civilian commitment");
+                Until(route,()=>person.drillTicks==399,3000);
+                Check(person.yard==yard.id+1 && route.DrillPlace(person,person.cell) &&
+                    route.paidArrivals==1 && !person.Military && route.spentWood==spent,
+                    side+" "+trade+" arrival walks to the correct yard and completes 399 ticks");
+                var end=Settlement.Restore(route.Map,route.DiskSnapshot());
+                route.Tick();
+                end.Tick();
+                Check(route.Snapshot()==end.Snapshot() && route.paidArrivals==1 && route.recruitmentGold==40 &&
+                    route.recruitmentFood==40 && route.graduated==1 && route.spentWood==spent+40 &&
+                    route.heldWood==0 && person.Military && person.Role==trade && person.admissionKey==fixedKey &&
+                    person.Name==name && person.bio.potential==potential && person.bio.InheritanceApplied &&
+                    person.bio.graduation.Total==0 && person.bio.militaryXP==0 &&
+                    !route.Issue(6,CivilianOrder.AssignRole,Job.Lumber),
+                    side+" paid "+trade+" reload reproduces one graduation without inventing practice or losing identity");
+                route.Validate();
+            }
+
             // Admit a separate rescued group while a paid ticket is in flight.
             var s=Hiring(220,40,9,east);
             var map=s.Map;

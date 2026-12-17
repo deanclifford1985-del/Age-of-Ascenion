@@ -14,7 +14,7 @@ namespace Ascension
             Founder(p,R(x,y,64,64),Amber);
             hud.Text(R(x+78,y,608,33),p.Name+"   ·   "+p.Role+"   ·   Level "+p.bio.Level,21,Ivory,true);
             string status=p.bio.commanding?"Stand down before training":p.work==Work.Discovering?"Resolve the discovery first":
-                p.Enrolled?Village.Action(p):p.Military?"Permanent service  ·  change military class here":
+                p.Enrolled?Village.Action(p):p.Military?"Permanent service  ·  Military XP "+p.bio.militaryXP+"  ·  Level "+p.bio.MilitaryLevel:
                 Village.DutyLeft(p)>0?Village.DutyNotice(p)+" before training":
                 Village.wood+" wood available  ·  "+Village.heldWood+" reserved";
             hud.Text(R(x+78,y+35,611,31),status,17,Sea,true);
@@ -41,7 +41,7 @@ namespace Ascension
             Row(y+229,Job.Archer,grove?"Dryad":"Longbowman");
             hud.Fill(R(x,y+364,690,1),Ice);
             hud.Text(R(x,y+372,690,46),"Cargo is delivered first. Cancel training for a full wood refund.",17,Pale,false,Left,false,true);
-            hud.Text(R(x,y+427,690,36),"Graduation is permanent. Cancel before the final drill to keep a civilian.",17,Amber);
+            hud.Text(R(x,y+427,690,36),"Graduation is permanent. Review inheritance before you enroll.",17,Amber);
         }
 
         void TrainingUI(Rect r)

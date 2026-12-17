@@ -4,7 +4,7 @@ try
 {
     if (Array.IndexOf(args,"--balance") >= 0)
     {
-        Console.WriteLine(QualityChecks.Balance("Builds/Production/BalanceDotNet"));
+        Console.WriteLine(QualityChecks.Balance(args.Length==2 && args[0]=="--balance"?args[1]:"Builds/Production/BalanceDotNet"));
         return;
     }
     if(args.Length==2 && args[0]=="--practice")

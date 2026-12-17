@@ -2,6 +2,12 @@
 
 Use Unity 6000.6.9f1 with Windows x64 support. The input and screenshot probes here belong only in **disposable copies** of the Unity project. Keep the owner's editor and campaign slots separate. The ordinary Windows build includes neither these probes nor the test window resizer.
 
+## Permanent service and commitments
+
+- Run `-checkCorrections -dutyProbe` with `-probeSmall` and separately with `-east`. Check right-click priorities, Shift for survey requests, exact 4× ticks, the 299.9-second boundary, mid-lock reload, sealed loads and the final-worker warning.
+- Run `-checkCorrections -promotionProbe` at 720p and 1080p. Use original (unmodified) costs and normal facilities. Verify the keyboard, pointer cancellation, a changed quote after a real delivery, both drill yards, mid-course reload, the read-only receipt and permanent reclassification.
+- The original first-load and simultaneously arriving report fixtures model residents with a pre-existing profession. These short fixtures are separate from the timed commitment and opening tests.
+
 ## Settlement expansion
 
 Use a disposable project matching the [corrections player](../../Review/Production/PlaytestCorrections/README.md). Copy `HudResolution.cs`, `HudSamples.cs`, `HudExercise.cs` and `PlaytestExercise.cs` from this directory into that copy's Assets folder. Build with **Ascension → Build Windows settlement**. Put the historical V1 Comparison.json described below beside this temporary player for the comparison tests. Use a writable output folder. Do not use personal saves.
@@ -36,7 +42,7 @@ Use the new disposable executable with the same window flags and `-hudExercise`.
 | `-hudExercise -firstPlay -reviewTrial` | West practice bank and automated local F8 report |
 | `-hudExercise -firstPlay -east -reviewTrial` | East practice bank with a mirrored building site |
 | `-hudExercise -wagon` | Unpack the wagon before assigning professions |
-| `-hudExercise -training` | Start, cancel, complete and return from training |
+| `-hudExercise -training` | Preview, cancel, complete and verify permanent reserve duty |
 | `-hudExercise -wagon -training` | Both optional openings together |
 
 Loading returns the simulation to 1×. During slow frames a Scout can earn experience before the next pause. The test records both ticks and XP, verifies the full state immediately on replacement and compares the paused state to an independent replay. It checks title acceptance at the paused XP and command rank.

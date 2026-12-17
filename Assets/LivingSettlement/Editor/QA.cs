@@ -69,6 +69,8 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Towers") Towers();
             if (name == "All" || name == "Upgrades") Upgrades();
             if (name == "All" || name == "Courses") Courses();
+            if (name == "All" || name == "Inheritance") InheritanceChecks();
+            if (name == "All" || name == "ServiceSaves") ServiceSaves();
             if (log.Count == 0) throw new ArgumentException("No checks found for " + name);
             return log.Count(s => s.StartsWith("PASS", StringComparison.Ordinal)) + " passed, 0 failed\n" + string.Join("\n", log);
         }

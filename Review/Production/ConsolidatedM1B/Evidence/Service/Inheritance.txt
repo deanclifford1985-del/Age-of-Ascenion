@@ -1,0 +1,48 @@
+43 passed, 0 failed
+PASS Maximum aptitude alone grants nothing
+PASS 100 Chopping plus 50 Mining gives 18 Strength, 6 Agility, 6 Constitution, 2 Dexterity
+PASS Four food methods contribute once. Strength takes the tie ahead of Agility
+PASS All eight trades reach the total cap after per-stat caps
+PASS Available headroom limits every attribute
+PASS One free attribute cannot take more than 25 points
+PASS Stable attribute ID breaks remainder ties
+PASS Preview, wrong ID, enrollment and cancellation grant no award
+PASS Begin melee on the same individual
+PASS No premature graduation
+PASS Single event with exact civilian snapshot, bonuses and independent zero military XP
+PASS Inherited attributes cannot inflate historical civilian skill
+PASS Reserve duty closes the civilian record and all civilian order paths
+PASS Military command and reclassification remain available
+PASS Second class, command and hero title cannot pay again
+PASS Receipt and military XP survive a second reload
+PASS Altered or replayed conversion receipts rejected
+PASS A hired military record has no path to civilian work
+PASS Hired soldiers cannot receive civilian inheritance
+PASS West melee route independent of ranged and the shed
+PASS Idle founder can enroll immediately with no invented output estimate
+PASS Late cancellation releases a single fee without inheritance
+PASS West working forecast uses measured deposits and counts the other available Lumberjack
+PASS Last receipt settled exactly once
+PASS Yard loss returns worker with original attributes and tuition once
+PASS Final pre-graduation state holds only the quoted tuition
+PASS Melee tuition and inherited attributes commit together
+PASS Reload after graduation cannot spend twice
+MEASURE West paid melee tuition 40, award 4/2/1/0/0/0, previous civilian XP 432, military XP 0
+PASS Stale cargo quote cannot authorize a changed bonus
+PASS Revised quote waits across reload and is accepted once
+PASS Actual archer inheritance matches the refreshed quote
+MEASURE West re-confirmation at delivery, 3/1/1/0/0/0 to 3/2/1/0/0/0
+PASS East melee route independent of ranged and the shed
+PASS Idle founder can enroll immediately with no invented output estimate
+PASS Late cancellation releases a single fee without inheritance
+PASS East working forecast uses measured deposits and counts the other available Lumberjack
+PASS Last receipt settled exactly once
+PASS Yard loss returns worker with original attributes and tuition once
+PASS Final pre-graduation state holds only the quoted tuition
+PASS Melee tuition and inherited attributes commit together
+PASS Reload after graduation cannot spend twice
+MEASURE East paid melee tuition 40, award 4/2/1/0/0/0, previous civilian XP 448, military XP 0
+PASS Stale cargo quote cannot authorize a changed bonus
+PASS Revised quote waits across reload and is accepted once
+PASS Actual archer inheritance matches the refreshed quote
+MEASURE East re-confirmation at delivery, 3/1/1/0/0/0 to 3/2/1/0/0/0

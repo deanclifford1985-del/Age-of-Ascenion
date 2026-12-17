@@ -109,6 +109,7 @@ namespace Ascension
                 case Sheet.Survey:SurveyMenuUI();break;
                 case Sheet.ScoutLog:SurveyLog(Dialog("Scout log",916,652));break;
                 case Sheet.Training:TrainingUI(Dialog("Training yard",748,574));break;
+                case Sheet.Promotion:PromotionUI();break;
                 case Sheet.Roster:RosterComparison(Dialog("Compare settlers",1060,691));break;
             }
         }

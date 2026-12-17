@@ -58,17 +58,16 @@ namespace Ascension.Settlers
             var source=Settlement.Start(map,Nation.Crown,east);
             var site=RequestShed(source,x,z);
             LumberCrew(source,true);
-            Until(source,()=>site.paid==Settlement.ShedCost);
-            Assign(source,1,Job.Idle); Assign(source,2,Job.Idle);
-            Until(source,()=>site.complete && source.people.All(p=>p.load==0));
-            Assign(source,4,Job.Idle);
-            // Same skills, depleted trees, money, known terrain and positions.
-            // Remove storage without refund before either pair resumes chopping.
+            Until(source,()=>site.complete,3000);
+            // Same skills, trees, ongoing commitments, cargo and routes. Remove
+            // the finished store on just one fork. No worker is reassigned.
+            string checkpoint=source.DiskSnapshot();
             foreach(bool retain in new[]{false,true})
             {
-                var g=Clone(source);
+                var g=Settlement.Restore(map,checkpoint);
                 if(!retain&&!g.CancelProject(site.id))throw new InvalidOperationException("Could not remove control storage");
-                LumberCrew(g,false);
+                if(g.wood!=source.wood || g.spentWood!=Settlement.ShedCost ||
+                    g.DutyLeft(g.Find(1))!=source.DutyLeft(source.Find(1)))throw new Exception("Unmatched storage control");
                 var m=new Sample(g);
                 for(int i=1;i<=6000;i++)
                 {
