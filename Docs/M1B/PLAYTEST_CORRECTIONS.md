@@ -1,0 +1,63 @@
+# Crownmere playtest corrections • 17 December 2026
+
+Implement in the active M1B Unity project. This owner feedback supersedes conflicting earlier design rules. Read AGENTS.md, Task Progress.md, Docs/M1B/POPULATION.md, Docs/M1B/SERVICE.md and Docs/Production/BUILDINGS.md. Inspect local changes and branch divergence first. Preserve ongoing work, scene GUIDs, existing saves, the five-founder opening and separate M1A sandbox. No reset, force push or main changes. Work in the normal playable settlement, not just test flags or an isolated demo.
+
+## 1. Scout directives and missed encounters
+
+Update AGENTS.md, the command layer, UI and tests for the new exception to tasks 6 and 7.2. Keep role assignment and autonomous execution. No direct movement or harvesting orders for other civilian jobs.
+
+- A player may mark a destination, click an already discovered chest, crypt or other encounter to mark it for investigation, or right-click terrain or minimap and choose Explore around here. A destination means visit the point. An area means search the surrounding region. Offer clear feedback, cancel, replace and resume automatic scouting. Preserve ordinary left-click minimap camera navigation. Never leak hidden targets via the context menu.
+- Route to the selected Scout when specified. Otherwise let one available Scout claim the marker. Show pending when no Scout is available. Release and requeue on reassignment, loss or path failure. Report inaccessible objectives and use bounded retries. Persist orders and progress. Avoid duplicated claims.
+- Search from the marked center in widening circular sweeps. Space adjacent passes using actual sight range, route around terrain and patch reachable missed pockets. Divide sectors among Scouts. Intelligence and experience improve path choice without bypassing fog. Display radius and completion. Resume ordinary exploration when finished.
+- Reproduce walking past a chest and crypt. Check detection during movement, including fast simulation, not only at waypoints. Record every newly visible encounter and keep unresolved choices reachable even if several appear together. Automatically approach safe reachable discoveries during free scouting. Preserve explicit orders and interrupt for decisions when needed. Marked chests should be approached and claimed once in interaction range under existing reward rules. Never silently commit a Scout to dangerous crypt entry, spend resources or decide a player choice. Alert the player, retain deferred sites, resume after resolution. No repeated XP or rewards on reload.
+
+## 2. Shared discoveries and real depletion
+
+- Scouts record observed forests, berries, fish, deer, stone and gold deposits in persistent faction knowledge. Store location, type, last observed availability and access state. Show discovered resources on the map with tooltips. Respect fog and stale information. Do not expose undiscovered nodes or give workers omniscience.
+- Eligible workers use shared knowledge to calculate the best reachable source and compatible store by complete delivery trip. Replan when a source runs dry, a Scout finds another patch, a store opens or a path changes. If none exists show the actual reason, e.g. “No known berries — scouting needed.” Automatically wake waiting workers. Recording fish and deer does not unlock fishing or hunting early.
+- Generate new berry patches as three separate finite bushes close together on valid, reachable ground. Start with one accessible trio on each opening side. Preserve old map saves and depletion. Test that a waiting Gatherer restarts without reassignment after discovering another trio.
+- Reopen task 4.1 as a regression. Trace actual tree ID, amount harvested, remaining yield, render instances at every zoom, colliders, navigation and placement occupancy. Reduce stock at harvest, credit only delivered cargo. A finished tree must visibly disappear from all render paths and remain gone after reload. Clear its path and footprint. Decorative stumps must not block placement. Retire stale reservations without losing carried goods. Exhaust berries and deposits consistently. Check partial harvest and simultaneous workers.
+- Make land clearing intentional. Let the player designate a settlement clearing area or propose a blocked blueprint with a clear-first option. Lumber workers autonomously fell trees and deliver wood. No instant free bulldozing. Show remaining blockers. Revalidate the whole footprint, doorway, access and unrelated terrain restrictions before construction. Prove a previously tree-blocked legal site can be built on afterward.
+
+## 3. Jobs, logistics and Build menu
+
+Complete storage compatibility and delivery changes under 10.7. Keep the existing Lumber Shed. Show costs, prerequisites, shortages, placement, progress, cancellation and valid storage types. Apply reservations and refunds once. Builders autonomously claim construction. All new options must be reachable in the standard Windows game.
+
+| Building | Playable result |
+|---|---|
+| B09 Granary | Near berries or farms, accepts food locally. Gatherers and Farmers choose it where efficient. Camp remains fallback. Compare haul time before and after. |
+| B11 Excavation Site | Use the Mining Camp slot for the initial site serving both stone and gold. Show deposit access at placement. Accept local mineral deliveries. Preserve a later Quarry specialization. |
+| B08 Farm | Implement Farmer assignment, fertile soil, planting, growth, harvest, repeat production and physical food deliveries. No passive free food. |
+| B17 Cottage / House | Increases population capacity only when finished. Show current and maximum population. Losing housing blocks new intake without deleting existing people. |
+| B19 Training Grounds | Unlock and construct a melee training facility. Connect to existing military career logic. |
+| B21 Archery Range | Unlock and construct a separate ranged training facility. Connect to archer careers. |
+
+Add Miner and Farmer to both roster and inspector through the shared role system. Miner priorities are Auto, Stone and Gold. Route, extract, carry, deposit and earn trade XP. Track stone separately. Gold joins the existing treasury once. Preserve Intelligence, role proficiency, cargo, storage loss handling and save compatibility. No manual node clicking required. Keep the role strip readable using an expanded role menu if needed.
+
+## 4. Welcoming hungry settlers
+
+Replace the household-only behavior under 7.4. Complete the relevant food and enrollment rules in 10.3–10.4. Show group size, food required, stock remaining, housing and projected demand before confirmation. Offer Welcome, Later and Decline. Insufficient food or space keeps a deferred encounter available and explains the shortage. Never charge on discovery or deferral.
+
+On success, charge food once. Each arrival gets a unique persistent person ID, name, attributes, portrait, selectable world actor at an accessible arrival point and an immediately assignable idle roster entry. Count each person once. Five founders plus three arrivals must yield eight residents and eight controllable people. Migrate previously welcomed households without charging again or incrementing population twice. Save and reload before and after acceptance. Prevent duplicate rewards, charges, people or background XP.
+
+Future discovered military groups use a separate gold Hire transaction. Do not charge gold for rescued civilians or confuse hiring an outsider with training an existing resident. No need to spawn military encounters yet.
+
+## 5. Training and the selected-unit HUD
+
+Reuse 12.2 training, without requiring -training in normal play. Show locked facilities and their unlock conditions. Require the appropriate completed building for each course. Walk autonomously to an available drill position. Preserve ID, existing cargo delivery, civilian XP and history through training, cancellation, destroyed facilities, return to work and reload. Avoid an instant military job bypass.
+
+Use the latest chosen compact design. One connected bottom pane with identity, current activity, Career and Follow at left. Center the selected person's portrait within the stat cluster. Strength, Intelligence and Leadership curve down the left. Agility, Wisdom and Potential curve down the right. Use existing icons and live numbers with hover and keyboard descriptions. Wrap a thin clockwise yellow current-level XP ring around the portrait, with level badge below. Remove the redundant linear XP bar. Use actual level thresholds. Put roles at right. Keep the minimap clear, default 90% scale and check 720p, 1080p and ultrawide. Hide together on deselection. No baked-in example values.
+
+## Trial tuning only
+
+Expose the following as experimental settings for the opening playtest. Reuse established live rules where they exist and document conflicts. These are proposals for measurement, not approved permanent balance.
+
+- Camp capacity 5. Cottage +3 for 80 wood. Granary 60 wood. Farm 120 wood. Excavation Site 90 wood. No mineral prerequisite for the first site.
+- Start with 12 food per welcomed person, or 36 for three, plus one minute of food coverage after admission at a trial 3 food per resident per minute. At eight residents that requires 60 stored food before the offer, leaving 24. Test opening supply and first delivery to avoid unavoidable starvation. Tune separately from ordinary outside recruitment.
+- Try unlocking Training Grounds after one Cottage for 140 wood. Unlock Archery Range after a Cottage and Lumber Shed for 140 wood. Both may be pursued independently. Avoid requiring a Keep or mandatory melee training before archers. Test 40 wood and 40 seconds per trainee as a separate trial setting.
+
+## Evidence and handoff
+
+Reproduce the reported bugs first. Implement in testable increments and continue through the remaining work. Test fixed seeds from both banks, fog enabled, normal and accelerated play, save/load mid-task, exhausted resources, two competing Scouts and no Scout. Test the same chest and crypt during ordinary exploration and directed sweeps. Verify worker recovery, resource conservation, legal building placement after felling, all six buildings, food admission, roster control and both courses. Run the existing regression suite. Verify a fresh normal Windows build with screenshots and logs, not only simulation tests.
+
+Replay balanced, aggressive and conservative ten-minute openings. Record first food, depletion, first new resident, time to first soldier, population, food shortfalls, wood, stone, gold and worker downtime. Keep modeled forecasts separate from observed results. Update Task Progress.md and superseded documentation, preserve numbered history, record the build path and commit, and list anything not tested. Do not mark first-time player review complete on the basis of automated checks.
