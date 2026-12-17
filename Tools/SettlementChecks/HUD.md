@@ -22,11 +22,14 @@ Use the new disposable executable with the same window flags and `-hudExercise`.
 | `-hudExercise -hudResume` | 110% and original portraits survive relaunch. Clear only the two test keys |
 | `-hudExercise -hudSmall` | Standard opening at 720p, including 85% and 110% |
 | `-hudExercise -hudWide` | Standard opening at 3440 × 1440 |
+| `-hudExercise -hudWide -delayedLoad` | Repeat with a 12 fps target while restoring a hero offer. Compare the exact save at replacement, then independently replay the elapsed ticks before testing acceptance |
 | `-hudExercise -firstPlay -reviewTrial` | West practice bank and automated local F8 report |
 | `-hudExercise -firstPlay -east -reviewTrial` | East practice bank with a mirrored building site |
 | `-hudExercise -wagon` | Unpack the wagon before assigning professions |
 | `-hudExercise -training` | Start, cancel, complete and return from training |
 | `-hudExercise -wagon -training` | Both optional openings together |
+
+Loading returns the simulation to 1×. During slow frames a Scout can earn experience before the next pause. The test records both ticks and XP, verifies the full state immediately on replacement and compares the paused state to an independent replay. It checks title acceptance at the paused XP and command rank.
 
 For continuous checks, also copy `HudTiming.cs` to the disposable player project and build. Use `-hudTiming` for 2560 × 1440 or `-hudTiming -hudSmall` for 1280 × 720. The first minute runs at 1× with the HUD visible and a 60 fps target. The trial records frame intervals, focus state, short labels and stock conservation. Screenshot capture and later speed and camera changes occur outside the timed interval. These hidden-window samples do not establish foreground performance on another machine.
 

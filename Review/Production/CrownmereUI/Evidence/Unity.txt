@@ -1,0 +1,18 @@
+Unity 6000.6.9f1   Edit Mode   Ascension.SettlementTests
+Game source deb0caa43944672734010b12e7222e090f8be452
+
+13 passed, 0 failed, 0 skipped
+
+PASS   ApprovedIllustrations("Skin",6,36)
+PASS   ApprovedIllustrations("Sprites",24,0)
+PASS   BothPortraitSetsFollowFounderIds
+PASS   ReadableActivityInEarlierSaves("0s Ada  Wood at 16, 80 via 15, 80, INT 70, cost 32","tree")
+PASS   ReadableActivityInEarlierSaves("5s Bram  Building at 14, 81, 24 wood reserved","Lumber Shed")
+PASS   ReadableActivityInEarlierSaves("12s Linn  Frontier 34, 73, cost 98, 15 routes","Scouting")
+PASS   ReadableActivityInEarlierSaves("15s Cora  Delivered 8 Food to Campsite after 2 steps","Delivered 8 Food")
+PASS   Crownmere("Careers")
+PASS   Crownmere("Jobs")
+PASS   Crownmere("Harvest")
+PASS   Crownmere("Construction")
+PASS   Crownmere("Exploration")
+PASS   Crownmere("Integration")

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crownmere • Windows gameplay review</title>
+<style>
+:root{color-scheme:dark;--ink:#081623;--navy:#122a40;--ivory:#fff3d5;--gold:#f5c77b;--dim:#b0c6d6;--sea:#86e3ce;--edge:#3b5568}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(130deg,#132d44 0,transparent 40rem),var(--ink);color:var(--ivory);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1890px;margin:auto;padding:clamp(12px,2vw,38px)}
+header,.actions,.summary,.tools,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header,.actions,footer{justify-content:space-between}
+header{margin-bottom:20px;border-bottom:1px solid #766647;padding-bottom:18px}
+.brand{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:650}
+h1{font:normal clamp(26px,3vw,44px)/1.1 Georgia,serif;margin:5px 0 0}
+button,select,a{color:inherit;font:inherit}
+button,select,.open{cursor:pointer;border:1px solid var(--edge);border-radius:5px;padding:8px 14px;background:var(--navy);text-decoration:none;font-weight:600}
+button:hover,select:hover,.open:hover{border-color:var(--gold);color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tools{gap:7px}
+label,.summary,footer,.caption{color:var(--dim);font-size:15px}
+select{margin-left:7px;color:var(--ivory)}
+strong{color:var(--sea);font-variant-numeric:tabular-nums}
+.summary div{padding:1px 18px;border-left:1px solid var(--edge)}
+.summary strong{display:block;font-size:22px}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;margin:14px auto 0;border:1px solid #886f40;background:#081523;max-height:74vh;max-width:100%;--split:50%}
+.stage img{display:block;position:absolute;width:100%;height:100%;object-fit:fill;inset:0;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;inset-block:0;left:var(--split);background:var(--gold);width:2px;box-shadow:0 0 4px black}
+#divider b{position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);font-size:22px;line-height:39px;text-align:center;border-radius:50%;width:40px;background:var(--ink);color:var(--gold);border:2px solid}
+#slide{position:absolute;inset:0;opacity:0;cursor:ew-resize;touch-action:pan-y;width:100%;height:100%;margin:0}
+#slide::-webkit-slider-thumb{width:1px;height:100vh;appearance:none}
+.stage:focus-within{outline:3px solid var(--sea);outline-offset:3px}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+#progress{margin:10px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+#progress a,footer a{color:var(--gold)}
+#views{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#views button{font-size:15px;padding:7px 13px}
+.caption{max-width:90ch;margin:13px 0}
+footer{border-top:1px solid var(--edge);margin-top:20px;padding-top:15px}
+[hidden]{display:none!important}
+@media(max-width:760px){.summary div{padding:0 10px 0 0;border:0}.summary strong{font-size:18px}.summary,label,.caption{font-size:14px}.actions{gap:10px}button,select,.open{padding:6px 9px}header{margin-bottom:14px}select{margin-left:2px}.tools{gap:4px}}
+</style>
+<main>
+<header>
+<div><div class="brand">Age of Ascension &nbsp; / &nbsp; Legacy Defined Games</div>
+<h1>Crownmere gameplay</h1></div>
+<div class="summary" id="metrics">
+<div>Previous HUD<strong id="was">45.69%</strong></div>
+<div>New HUD at 90%<strong id="now">25.62%</strong></div>
+<div>Panel area saved<strong id="gain">43.93%</strong></div>
+</div>
+</header>
+<div class="actions">
+<div class="tools" id="modes">
+<button data-mode="before">Before</button>
+<button data-mode="compare" aria-pressed="true">Compare</button>
+<button data-mode="after">After</button>
+</div>
+<div class="tools" id="options">
+<label>Resolution <select id="resolution">
+<option value="1280x720">1280 × 720</option>
+<option value="1920x1080" selected>1920 × 1080</option>
+<option value="2560x1440">2560 × 1440</option>
+<option value="3440x1440">3440 × 1440</option>
+</select></label>
+<label id="scaleLabel">UI scale <select id="scale">
+<option>85%</option><option selected>90%</option><option>100%</option><option>110%</option>
+</select></label>
+</div>
+<a class="open" id="native" href="After/1920x1080-90.png">Open full size ↗</a>
+</div>
+<div class="stage" id="stage">
+<img id="current" src="After/1920x1080-90.png" alt="Ada carrying wood to the camp in the new interface" draggable="false">
+<img id="old" src="Before/1920x1080.png" alt="The previous interface in the same game state" draggable="false">
+<div id="divider" aria-hidden="true"><b>↔</b></div>
+<input type="range" min="0" max="100" value="50" id="slide" aria-label="Percentage showing the previous interface">
+</div>
+<div id="progress"><a id="left" href="Before/1920x1080.png">Previous HUD</a>
+<span id="help" aria-live="polite">Drag the divider or focus it and use the arrow keys.</span>
+<a id="right" href="After/1920x1080-90.png">New HUD</a></div>
+<nav id="views" aria-label="Gameplay screenshots"></nav>
+<p class="caption" id="caption" aria-live="polite"></p>
+<footer><span>Unity 6000.6.9f1 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Crownmere, west bank</span>
+<a href="Evidence/Coverage.csv">View panel measurements</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const figures=[[45.68,26.01,43.07],[45.69,25.62,43.93],[45.70,25.62,43.94],[37.85,19.56,48.31]];
+const gallery=[
+ ["Opening","Gameplay/Morning.png","The five founders start idle with one campsite. The player can choose a profession for each person."],
+ ["Live settlement","Gameplay/Settlement.png","Both woodcutters now have a nearby Lumber Shed. Ada is selected and the camera remains at its opening zoom."],
+ ["Clear view","Gameplay/Field.png","Clearing selection hides the command dock. The roster and world labels can be folded away independently."],
+ ["Career record","Gameplay/Progression.png","After deliveries, the overview separates attributes, profession skill, personal XP and command rank."],
+ ["History","Gameplay/Lifetime.png","Reassignment preserves the earlier trade. Lifetime totals count completed work."],
+ ["Legendary path","Gameplay/Eligibility.png","The preferred hero path shows its actual thresholds and outstanding deeds."],
+ ["Placement","Gameplay/Blueprint.png","The placement preview marks a 3 × 3 plot with a separate entrance. The settlement chooses the Builder."],
+ ["Construction","Gameplay/Construction.png","The top bar already excludes the 24 reserved wood from the available balance. The drawer separates new plans from work in progress."],
+ ["Blocked work","Gameplay/Blocked.png","A blueprint can wait for stock. The roster and the selected Builder explain the delay."],
+ ["Discovery","Gameplay/Discovery.png","The Scout waits for a decision. Other people continue their assignments while time is running."],
+ ["Comparison","Gameplay/Compare.png","Select a row to inspect a resident. Role, skill, eligibility and minimum filters operate on the same people."],
+ ["Menu","Gameplay/Menu.png","Save, Load, Reset, interface scale and the original portrait option are together in the settlement menu."],
+ ["Original portraits","Gameplay/OriginalPortraits.png","The alternative founder set follows the same IDs through changes of job."],
+ ["Closer view","Gameplay/Follow.png","The camera follows Ada in ordinary play. The matched comparison uses the opening camera."],
+ ["Strategic view","Gameplay/Shields.png","At distance, the clickable profession shields take the place of nameplates."],
+ ["Nameplates off","Gameplay/SettlementQuiet.png","H clears the nameplates while the clock, economy, roster and selected worker stay visible."],
+ ["Reserved wood","Gameplay/Reservation.png","The first 24 wood is held for a shed. Available wood is zero while Edric waits for work to start."],
+ ["Storage","Gameplay/Storage.png","At 100% the shed opens for deliveries. Ada and Bram are both carrying wood to the new store."],
+ ["Activity log","Gameplay/Log.png","Cargo in transit appears separately from stored goods. The game records work and exploration as they happen."],
+ ["Multiple alerts","Gameplay/CompetingPanels.png","A Scout waits for a decision alongside an unfunded project at the largest interface scale."],
+ ["Long name","Gameplay/LongCareer.png","This 12-resident test fixture checks roster scrolling and name wrapping in Career record."],
+ ["Developer view","Gameplay/Developer.png","F3 opens diagnostics. Inspect paths and planning details here during tests."]
+];
+let mode="compare",picture=null;
+function setMode(next,view=null){
+ mode=next;picture=view;
+ for(const button of el("modes").querySelectorAll("button"))button.setAttribute("aria-pressed",button.dataset.mode===mode);
+ [...el("views").children].forEach((button,i)=>button.setAttribute("aria-pressed",picture===gallery[i]));
+ refresh();
+}
+function resize(w,h){
+ const limit=Math.max(280,innerHeight*.74);
+ el("stage").style.width=Math.min(el("stage").parentElement.clientWidth-parseFloat(getComputedStyle(el("stage").parentElement).paddingLeft)*2,limit*w/h)+"px";
+ el("stage").style.aspectRatio=w+"/"+h;
+}
+function move(){
+ const pct=mode==="compare"?el("slide").value:mode==="before"?"100":"0";
+ el("stage").style.setProperty("--split",pct+"%");
+ el("divider").hidden=mode!=="compare"||+pct===0||+pct===100;
+ el("slide").setAttribute("aria-valuetext",pct+"% previous, "+(100-pct)+"% new");
+}
+function refresh(){
+ const size=el("resolution").value;
+ const scale=el("scale").value;
+ const before="Before/"+size+".png",after="After/"+size+"-"+parseInt(scale)+".png";
+ const showing=picture?picture[1]:after;
+ const fig=figures[el("resolution").selectedIndex];
+ ["was","now","gain"].forEach((key,i)=>el(key).textContent=fig[i].toFixed(2)+"%");
+ el("metrics").hidden=!!picture||scale!=="90%";
+ el("options").hidden=!!picture;
+ el("scaleLabel").hidden=mode==="before";
+ el("progress").hidden=mode!=="compare";
+ el("slide").hidden=mode!=="compare";
+ el("old").hidden=!!picture||mode==="after";
+ el("current").src=showing;
+ el("current").alt=picture?picture[2]:"New Crownmere interface at "+scale;
+ el("old").src=before;
+ el("left").href=before;el("right").href=after;
+ el("native").href=mode==="before"?before:showing;
+ el("native").textContent=mode==="compare"?"Full-size after ↗":"Open full size ↗";
+ el("caption").textContent=picture?picture[2]:"Same save, camera and selected settler. Ada carries eight wood at tick 86. The percentages measure the area covered by the main panels, excluding world labels and shadows.";
+ el("help").textContent="Drag the divider or use the arrow keys. Left shows the previous HUD.";
+ resize(...(picture?[16,9]:size.split("x").map(Number)));move();
+}
+for(const shot of gallery){
+ const button=document.createElement("button");button.textContent=shot[0];
+ button.addEventListener("click",()=>setMode("gallery",shot));el("views").append(button);
+}
+el("modes").querySelectorAll("button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+el("slide").oninput=move;
+el("resolution").onchange=el("scale").onchange=refresh;
+el("current").onload=()=>{if(picture)resize(el("current").naturalWidth,el("current").naturalHeight)};
+window.onresize=()=>{if(picture)resize(el("current").naturalWidth,el("current").naturalHeight);else resize(...el("resolution").value.split("x").map(Number))};
+setMode("compare");
+</script>
+</html>

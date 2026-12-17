@@ -1,0 +1,6 @@
+PASS   Default 90 percent and illustrated founders
+PASS   Exactly five idle settlers before any assignment
+PASS   Start a course
+PASS   Cancel a course
+PASS   Automatic training completion
+PASS   Return to a civilian profession

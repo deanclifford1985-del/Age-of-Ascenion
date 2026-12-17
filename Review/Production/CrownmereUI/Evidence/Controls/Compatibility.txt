@@ -1,0 +1,111 @@
+PASS   Default 90 percent and illustrated founders
+PASS   Exactly five idle settlers before any assignment
+PASS   Founded camp and first resident selected
+PASS   Speed 4x
+PASS   Pause stops the simulation
+PASS   P resumes the previous rate
+PASS   Speed 2x
+PASS   Speed 1x
+PASS   Roster hides individual controls
+PASS   Deselect removes command dock and ring
+PASS   Roster selection by persistent ID
+PASS   Follow selected resident
+PASS   Minimap pans the camera only
+PASS   Center on camp
+PASS   Roster scroll does not zoom
+PASS   Releasing over a different role cancels the press
+PASS   Dedicated settlement menu
+PASS   Modal scroll does not zoom
+PASS   Modal backdrop absorbs minimap click
+PASS   UI scale 85 saved without camera changes
+PASS   UI scale 100 saved without camera changes
+PASS   UI scale 110 saved without camera changes
+PASS   UI scale 90 saved without camera changes
+PASS   Original founder option
+PASS   Developer details on F3
+PASS   Detailed planning log only on request
+PASS   F2 hides interface
+PASS   F2 restores interface
+PASS   Keyboard focuses first visible button
+PASS   Keyboard activates focused button
+PASS   Escape clears focus before deselection
+PASS   Escape deselects after all layers close
+PASS   A visible nameplate
+PASS   Click a person by world label
+PASS   World body selection without labels
+PASS   Strategic zoom has clickable shields
+PASS   Click a strategic shield
+PASS   First reset click only asks for confirmation
+PASS   Escape dismisses the confirmation first
+PASS   Confirmed reset restores five founders
+PASS   Roster to dock and stable portrait for Ada
+PASS   Roster to dock and stable portrait for Bram
+PASS   Roster to dock and stable portrait for Cora
+PASS   Roster to dock and stable portrait for Edric
+PASS   Roster to dock and stable portrait for Linn
+PASS   Exactly one change event per new assignment
+PASS   No right-click or direct civilian orders, including Scout
+PASS   Carried wood awards no production or XP
+PASS   Save through menu to isolated slot
+PASS   Reassignment preserves in-flight batch and career
+PASS   Deposit credits previous trade once after reassignment
+PASS   Load asks for confirmation without mutating play
+PASS   Load restores the original cargo and experience
+PASS   Reloaded cargo cannot pay twice
+PASS   Rejoining the trade retains earned XP
+PASS   Only delivered wood and food reach stores
+PASS   Open character overview and proficiency
+PASS   View history and lifetime accomplishments
+PASS   Cycle preferred path without granting a title or rank
+PASS   Nominate separately from eligibility
+PASS   Withdraw nomination
+PASS   Sort and filter on Potential
+PASS   Filter by role
+PASS   Compare prior profession
+PASS   Inspect filtered row by persistent ID
+PASS   Player log hides planning costs
+PASS   Page the activity log
+PASS   Place mode begins only through the drawer
+PASS   Header click cannot place a structure
+PASS   Escape cancels placement first
+PASS   Invalid plot spends nothing
+PASS   Exactly 24 wood reserved once
+PASS   Second unfunded blueprint never subtracts the first reserve
+PASS   Previous site reaches funded blueprint
+PASS   Next site returns to unfunded blueprint
+PASS   Unfunded cancellation releases no stock
+PASS   First cancellation preserves reserve
+PASS   Confirmation returns 24 wood once
+PASS   Second placement uses only the returned reserve
+PASS   Automatic Builder claims and progresses
+PASS   View site moves only the camera
+PASS   Completed shed opens storage and charges only once
+PASS   Storage removal keeps cargo, with no refund of spent cost
+PASS   Rerouted delivery reaches camp
+PASS   Productive work advances level and skill
+PASS   Legendary eligibility uses the preferred path
+PASS   Unfunded blueprint reports a blocked Builder
+PASS   Two autonomous Scouts choose separate destinations
+PASS   Fog opens through autonomous exploration
+PASS   Choice opens on demand
+PASS   Escape preserves unresolved discovery
+PASS   Choice records the site and returns to settlement
+PASS   Scout resumes independently
+PASS   Larger population creates a bounded roster
+PASS   Scroll a row, preserve camera zoom
+PASS   Select a long name in the scrolled roster
+PASS   Career shows full name for shortened roster rows
+PASS   Page to the last resident
+PASS   Offscreen row and repeated portrait remain distinct by ID
+PASS   Expanded comparison pages
+PASS   Threshold fixture produces a real council offer
+PASS   Offer opens the matching career
+PASS   Declining records the check
+INFO   Restore tick 0 and 2072 XP. Paused at tick 0 and 2072 XP.
+PASS   Saved snapshot matches at load before the resumed clock advances
+PASS   Saved offer survives reload
+PASS   Independent replay matches all state including XP over the resumed ticks
+PASS   Accepting a title closes the offer exactly once
+PASS   The same person and portrait hold the title
+PASS   Accepting a title preserves XP and command rank
+PASS   Alternative portraits and 110 percent saved for relaunch

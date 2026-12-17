@@ -1,0 +1,12 @@
+case,options,passed,failed,saveLoad
+Delayed,-hudExercise -hudWide -delayedLoad,110,0,Restore tick 0 and 2072 XP. Paused at tick 2 and 2079 XP.
+Wide,-hudExercise -hudWide,110,0,Restore tick 0 and 2072 XP. Paused at tick 0 and 2072 XP.
+Normal,-hudExercise,110,0,Restore tick 0 and 2072 XP. Paused at tick 0 and 2072 XP.
+Settings,-hudExercise -hudResume,1,0,
+Minimum,-hudExercise -hudSmall,110,0,Restore tick 0 and 2072 XP. Paused at tick 0 and 2072 XP.
+Compatibility,-force-d3d11 -hudExercise,110,0,Restore tick 0 and 2072 XP. Paused at tick 0 and 2072 XP.
+West,-hudExercise -firstPlay -reviewTrial,112,0,Restore tick 0 and 2072 XP. Paused at tick 0 and 2072 XP.
+East,-hudExercise -firstPlay -east -reviewTrial,112,0,Restore tick 0 and 2072 XP. Paused at tick 0 and 2072 XP.
+Training,-hudExercise -training,6,0,
+Wagon,-hudExercise -wagon,5,0,
+Both,-hudExercise -wagon -training,9,0,

@@ -4,11 +4,11 @@
 
 **Crownmere is playable.** All six M1B systems steps are complete. Players assign roles and place buildings. Settlers choose their own jobs, routes and destinations.
 
-- **Windows playtest** · [Start here](Review/Production/PlayReview/README.md) for launch steps, screenshots, two videos, results and outstanding issues. The standard opening has five idle people and one campsite.
+- **Windows playtest** · [Crownmere interface and launch guide](Review/Production/CrownmereUI/README.md) · [Gameplay](Review/Production/CrownmereUI/Gameplay/Settlement.png) · [Before and after](Review/Production/CrownmereUI/README.md#screen-coverage). The [earlier review](Review/Production/PlayReview/README.md) remains available.
 - **Phase 11** · Approved under [1.8](#task-1-8). The five civilian roles work in Crownmere. The [gallery](Review/Production/Gallery/README.md) contains all 144 visual variants. The [asset tracker](UNIT_ASSET_STATUS.md) records production, testing and remaining issues for each rank. The owner authorized this next pass. Rank-by-rank feedback can be recorded against the [new angles](Review/Production/PlayReview/Angles).
 - **Training** · [Three founders train and return to service](Review/Production/Training/README.md) in the optional `-training` scenario. The standard camp still opens with five idle people.
 - **Measured** · [Lumber and Scout results](Review/Production/Balance/README.md) cover eight sites and both banks. The price and progression rates remain unchanged.
-- **Settlement review** · [Compare residents](Review/Production/PlayReview/Roster/01-Roster.png), inspect old skills and try either bank with separate practice saves. The five original founders remain the standard opening.
+- **Settlement review** · [Compare residents](Review/Production/CrownmereUI/Gameplay/Compare.png), inspect old skills and try either bank with separate practice saves. The five original founders remain the standard opening.
 - **Review** · [1.6](#task-1-6) still needs the owner’s environment decision. [9.1](#task-9-1) needs independent player feedback.
 
 ## Phase summary
@@ -25,10 +25,10 @@
 | [8. M1B playtests and Windows build](#phase-8) | 10 | 0 | 1 |
 | [9. Crownmere balance and player review](#phase-9) | 4 | 0 | 5 |
 | [10. Population and settlement expansion](#phase-10) | 4 | 0 | 8 |
-| [11. Art and presentation](#phase-11) | 20 | 0 | 0 |
+| [11. Art and presentation](#phase-11) | 28 | 0 | 0 |
 | [12. Military careers and Field Generals](#phase-12) | 2 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
-| **115 tasks** | **84** | **1** | **30** |
+| **123 tasks** | **92** | **1** | **30** |
 
 **Of the 30 tasks yet to start, 21 are waiting on earlier work and 9 have no open prerequisite.**
 
@@ -221,6 +221,14 @@ The current build tracks delivered food and population. Food consumption, popula
 | 11.18 | <a name="task-11-18"></a>[Earn all four stages](Review/Production/Acceptance/Progression/Results.txt) in play, reassign with cargo, save and return with one delivery credit. | Completed | — |
 | 11.19 | <a name="task-11-19"></a>[Check the four mounted designs](Review/Production/PlayReview/README.md#movement-and-visibility) in walk and run. Correct planted hoof drift and inspect the founders, equipment and regalia from behind. | Completed | — |
 | 11.20 | <a name="task-11-20"></a>[Stress role changes](Review/Production/PlayReview/Wardrobe/Results.txt) with visible clothes and shadows. Eliminate renderer failures after consecutive switches. | Completed | — |
+| 11.21 | <a name="task-11-21"></a>Use the [approved Crownmere artwork](Docs/Production/Crownmere-UI/README.md) in Unity. Import 24 illustrations and six sliced skins. Keep both sets of founder portraits keyed by ID. | Completed | — |
+| 11.22 | <a name="task-11-22"></a>Reduce the [resource bar](Review/Production/CrownmereUI/After/1920x1080-90.png) and move saves into the [menu](Review/Production/CrownmereUI/Gameplay/Menu.png). Remember 85%, 90%, 100% and 110% locally with 90% as the default. | Completed | — |
+| 11.23 | <a name="task-11-23"></a>Fold and scroll the [roster](Review/Production/CrownmereUI/Gameplay/Settlement.png), inspect people by ID and assign professions in a shared dock. Preserve autonomy. [Clear selection](Review/Production/CrownmereUI/Gameplay/Field.png) to free the bottom of the map. | Completed | — |
+| 11.24 | <a name="task-11-24"></a>Show [attributes and skills](Review/Production/CrownmereUI/Gameplay/Progression.png), [career history](Review/Production/CrownmereUI/Gameplay/Lifetime.png), lifetime totals and [hero eligibility](Review/Production/CrownmereUI/Gameplay/Eligibility.png) on request. Keep diagnostics under F3. | Completed | — |
+| 11.25 | <a name="task-11-25"></a>Expand [Build](Review/Production/CrownmereUI/Gameplay/Construction.png) for placement, costs, requirements and progress. Verify the 24-wood reservation, cancellation and completed storage. | Completed | — |
+| 11.26 | <a name="task-11-26"></a>Reconnect the live minimap, activity log, comparison, training and [Scout decisions](Review/Production/CrownmereUI/Gameplay/Discovery.png). Test input blocking, cargo, save, restore and reset in the [Windows player](Review/Production/CrownmereUI/Evidence/Controls/Normal.txt). | Completed | — |
+| 11.27 | <a name="task-11-27"></a>Compare [matched captures](Review/Production/CrownmereUI/README.md#screen-coverage) at 720p, 1080p, 1440p and 3440 × 1440. Check [all four UI scales](Review/Production/CrownmereUI/After/Readability.csv) without changing camera zoom. | Completed | — |
+| 11.28 | <a name="task-11-28"></a>Build the [Windows x64 player](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/deb0caa43944672734010b12e7222e090f8be452) from verified sources. Check the [Unity tests](Review/Production/CrownmereUI/Evidence/Unity.txt), both graphics backends, extracted ZIP, screenshots and [release evidence](Review/Production/CrownmereUI/README.md#verification). | Completed | — |
 
 <a name="phase-12"></a>
 
@@ -258,7 +266,11 @@ The current build supports nominations and saved offers. Playable hero abilities
 
 ## Verification notes
 
-**Current player** · [Source 1c06b2b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/1c06b2b46a2b2df3c10dbffdd5c784240e54130f) · [Review guide](Review/Production/PlayReview/README.md) · [139 Game view checks](Review/Production/PlayReview/README.md#test-record) · [Saved-game measurements](Review/Production/PlayReview/Restore)
+**Current player** · [Source deb0caa](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/deb0caa43944672734010b12e7222e090f8be452) · [Windows verification](Review/Production/CrownmereUI/README.md#verification) · [Matched captures](Review/Production/CrownmereUI/README.md#screen-coverage) · [Gameplay tests](Review/Production/CrownmereUI/Evidence/Controls/Normal.txt)
+
+At 1920 × 1080 with Ada selected, the panels cover 25.62% of the screen, down from 45.69%. [Across all four resolutions](Review/Production/CrownmereUI/Evidence/Coverage.csv) the reduction is 43.07% to 48.31% with the same save and camera. All 144 measured views kept labels at 14 pixels or larger. [Independent feedback](#task-9-1) and the [second-machine check](#task-8-9) remain open.
+
+**Previous player** · [Source 1c06b2b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/1c06b2b46a2b2df3c10dbffdd5c784240e54130f) · [Review guide](Review/Production/PlayReview/README.md) · [139 Game view checks](Review/Production/PlayReview/README.md#test-record) · [Saved-game measurements](Review/Production/PlayReview/Restore)
 
 **Phase 11** · [Windows and Unity evidence](Review/Production/Acceptance/README.md) · [Measured performance](Review/Production/Performance/README.md) · [Three recognition passes](Review/Production/Readability/README.md).
 

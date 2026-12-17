@@ -590,20 +590,40 @@ namespace Ascension
             Check(careerTab==2 && sheet==Sheet.Career && hud.Find("Accept").key!=null,"Offer opens the matching career");
             Capture("HeroOffer");
             Village.Save(living.testSlot);
+            string offerSnapshot=Village.Snapshot();
+            int savedTick=Village.ticks,savedXp=bio.xp;
+            bool exactRestore=false;
+            // Load resumes the clock at 1x. Record the instant of replacement
+            // independently of rendering delays between input frames.
+            void ObserveRestore() => exactRestore=Village.Snapshot()==offerSnapshot;
+            living.Replaced+=ObserveRestore;
             yield return Tap("Decline");
             Check(bio.title==Hero.None && bio.checks[0].declined,"Declining records the check");
             yield return Tap("Close");
             yield return Tap("Menu");
             yield return Tap("Load");
+            if(ShowcasePlayer.Option("-delayedLoad"))Application.targetFrameRate=12;
             yield return Tap("Load");
             living.SetRate(0);
+            living.Replaced-=ObserveRestore;
+            Application.targetFrameRate=60;
             yield return DrawFrame();
-            Check(Village.Find(1).bio.offer==Hero.Mira,"Saved offer survives reload");
+            var restored=Village.Find(1);
+            int pausedXp=restored.bio.xp;
+            string delta=$"Restore tick {savedTick} and {savedXp} XP. Paused at tick {Village.ticks} and {pausedXp} XP.";
+            Debug.Log("TRIAL "+delta);
+            File.AppendAllText(report,"INFO   "+delta+"\n");
+            Check(exactRestore,"Saved snapshot matches at load before the resumed clock advances");
+            Check(restored.bio.offer==Hero.Mira,"Saved offer survives reload");
+            var replay=Settlement.Restore(Village.Map,offerSnapshot);
+            for(int t=savedTick;t<Village.ticks;t++)replay.Tick();
+            Check(replay.Snapshot()==Village.Snapshot(),"Independent replay matches all state including XP over the resumed ticks");
             yield return Tap("Offer");
             yield return Tap("Accept");
             var hero=Village.Find(1);
-            Check(hero.bio.title==Hero.Mira && hero.bio.xp==bio.xp && hero.bio.stars==0 && hero.Id==1 &&
-                residents[1].portrait==identity && hud.Find("Accept").key==null,"Title retains identity, experience and independent rank");
+            Check(hero.bio.title==Hero.Mira && hud.Find("Accept").key==null,"Accepting a title closes the offer exactly once");
+            Check(hero.Id==1 && hero==restored && residents[1].portrait==identity,"The same person and portrait hold the title");
+            Check(hero.bio.xp==pausedXp && hero.bio.stars==0,"Accepting a title preserves XP and command rank");
             yield return Tap("Close");
             yield return Tap("Menu");
             yield return Tap("Portraits");

@@ -1,0 +1,5 @@
+PASS   Default 90 percent and illustrated founders
+PASS   Exactly five idle settlers before any assignment
+PASS   Wagon starts with professions locked
+PASS   Found camp starts unpacking
+PASS   Unpacking opens the store and role selector
