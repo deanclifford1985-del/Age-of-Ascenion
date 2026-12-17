@@ -54,8 +54,8 @@ namespace Ascension.Settlers
                 int trees = 0, fruit = 0;
                 foreach (var t in s.jobs)
                 {
-                    if (t.type == SiteType.Tree) trees += 56 + (t.cell*73%5)*8 - t.remaining;
-                    if (t.type == SiteType.Berries) fruit += 128 - t.remaining;
+                    if (t.type == SiteType.Tree) trees += s.InitialYield(t.type,t.cell)-t.remaining;
+                    if (t.type == SiteType.Berries) fruit += s.InitialYield(t.type,t.cell)-t.remaining;
                 }
                 foreach (var p in s.people)
                 {
@@ -68,7 +68,7 @@ namespace Ascension.Settlers
                     throw new Exception("Resource ledger diverged at tick " + tick);
             }
             if (s.woodDelivered < 300 || s.foodDelivered < 100 || s.completedProjects < 2 || saves < 10)
-                throw new Exception("Autonomy stalled in extended playtest");
+                throw new Exception($"Autonomy stalled at {s.woodDelivered} wood, {s.foodDelivered} food, {s.completedProjects} projects, {saves} saves");
             return $"PASS  {end/10} simulated seconds, {end/60} inventory audits, {assignments} role changes, " +
                 $"{placed} blueprints, {s.completedProjects} built, {removals} cancellations or removals, {saves} reloads, " +
                 $"{resolved} choices, {s.discovered} explored, {s.woodDelivered} wood, {s.foodDelivered} food";

@@ -52,6 +52,10 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Construction") Construction();
             if (name == "All" || name == "Exploration") Exploration();
             if (name == "All" || name == "Integration") { Integration(); Rations(); Founding(); }
+            if (name == "All" || name == "Orders") Orders();
+            if (name == "All" || name == "Encounters") Encounters();
+            if (name == "All" || name == "Knowledge") Knowledge();
+            if (name == "All" || name == "Clearing") Clearing();
             if (log.Count == 0) throw new ArgumentException("No checks found for " + name);
             return log.Count(s => s.StartsWith("PASS", StringComparison.Ordinal)) + " passed, 0 failed\n" + string.Join("\n", log);
         }

@@ -4,9 +4,11 @@
 
 The project owner requests game features and reviews the result. The development chat delivers code via GitHub branches. Local Codex integrates and tests changes on the Windows PC using Unity and, when needed, Blender. Local changes may include valuable work from a previous session.
 
-## Permanent design rule for Age of Ascension
+## Settlement controls • 17 December 2026
 
-Players decide **who does what**. Each person chooses how to do the job. This applies to settlers, lumberjacks, gatherers, builders, scouts and every future civilian profession. The roster and unit inspector assign responsibilities through the same command. A player can place a settlement blueprint or resolve an encounter. A civilian independently chooses its work site, route, tools, storage and next task. Never expose direct movement, waypoint or target orders for these people, including through the minimap or the command layer.
+Read [the playtest corrections](Docs/M1B/PLAYTEST_CORRECTIONS.md) first. They supersede older M1B decisions wherever they conflict. Players choose **who does what**. The roster and inspector share a role command. Workers choose routes, tasks, tools, resources, delivery sites and work positions. Players place buildings and designate clearing at settlement level. Never send a civilian directly to move, follow a waypoint, gather from a node or build on command.
+
+**Scouts alone can receive exploration objectives.** Offer a visit, an investigation of a known encounter or a circular search from the terrain or minimap context menu. Prefer a selected eligible Scout. Otherwise queue the marker for a free Scout. Ordinary left-click on the minimap still pans. Preserve fog, reservations, progress and deferred choices. Never reveal hidden content through a menu or silently spend a key, accept a family or choose a reward. Keep safe automatic scouting available after cancellation or completion.
 
 The separate M1A exploration sandbox preserves its historical direct controls for regression testing. The owner authorized M1B systems on `m1b-systems` from `m1b-role-based-settlers` with five idle people at a founded camp. Read `Docs/M1B/IMPLEMENTATION.md` and `Docs/M1B/ASCENSION_RULES.md` before changing the settlement.
 

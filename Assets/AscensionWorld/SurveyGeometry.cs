@@ -279,7 +279,9 @@ namespace Ascension
             }
             mat.SetFloat("_Crownmere",map==12?1:0);
             // Small verge clusters leave both bridge mouths and the founding area clear.
-            if(map==12) for(int k=0;k<52;k++)
+            // The separate survey keeps its original decorative verge. In
+            // settlements every visible tree must correspond to a harvestable tile.
+            if(map==12 && !living) for(int k=0;k<52;k++)
             {
                 float a=k*2*Mathf.PI/52;
                 if(Mathf.Abs(Mathf.Sin(a))<.38f || k%7<2) continue;
@@ -349,7 +351,7 @@ namespace Ascension
             BuildBridges();
             foreach (var site in w.sites)
             {
-                if (living && site.k == "Berries") continue; // Depletable sites use a separate batch.
+                if (living && site.k is "Berries" or "Stone" or "Gold") continue; // Depletable sites use a separate batch.
                 draw.anchor = new Vector2(site.x,site.z);
                 BuildSite(site);
             }

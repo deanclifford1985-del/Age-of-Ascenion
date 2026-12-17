@@ -29,6 +29,7 @@ namespace Ascension.Settlers
             if(!founded || map==null || p==null || p.bio.dead || p.bio.commanding || p.Enrolled || p.Role==trade ||
                 !ValidCourse(trade) || bond!=(trade==Job.Centaur) || choices.Exists(c=>c.person==id))
                 return false;
+            LeaveScout(p);
             ReleaseWork(p);
             p.course=trade;
             p.drillTicks=0;

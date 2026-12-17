@@ -290,7 +290,19 @@ namespace Ascension
             foreach(var store in Village.stores)if(store.active)Marker(Point(w.Pos(store.cell)),7,Amber);
             foreach(var v in residents.Values)Marker(Point(v.body.position),3,0xffffff);
             if(HasPerson){Marker(Point(scout),8,Night);Marker(Point(scout),6,Sea);}
-            hud.Button("Home",R(x+10,y+195,180,31),Village.wagon?"Center on wagon":"Center on camp",false,true,16);
+            foreach(int i in Village.KnownSites)
+            {
+                int cell=w.Site(w.sites[i]);
+                if(Village.KnownEncounter(cell)<0)continue;
+                var a=Point(w.Pos(cell));
+                Marker(a,8,Night);
+                Marker(a,5,Village.Guarded(i)?Alert:Amber);
+            }
+            DrawOrders(true);
+            hud.Button("Home",R(x+10,y+195,83,31),Village.wagon?"Wagon":"Camp",false,true,16);
+            hud.Button("Surveys",R(x+97,y+195,93,31),"Scouts",false,true,16);
+            if(hudMap.Contains(hud.pointer) || hud.Find("Surveys").rect.Contains(hud.pointer) || hud.focus=="Surveys")
+                hud.tip="Left-click to pan. Right-click to mark a visit or search. Open Scouts for saved sites and orders.";
         }
     }
 }

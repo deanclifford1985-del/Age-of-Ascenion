@@ -10,14 +10,15 @@ namespace Ascension.Settlers
     // the compact format. A corrupt current slot must surface an error.
     internal readonly struct CampaignSlot
     {
-        internal readonly string current, previous;
-        internal string ReadPath => File.Exists(current) || !File.Exists(previous) ? current : previous;
+        internal readonly string current, previous, compact;
+        internal string ReadPath => File.Exists(current)?current:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
         internal CampaignSlot(string root,bool wagon,bool training)
         {
             string name=training ? wagon ? "Crownmere-Wagon-Training.json" : "Crownmere-Training.json" :
                 wagon ? "Crownmere-Wagon.json" : "Crownmere-M1B.json";
             previous=Path.Combine(root,name);
-            current=Path.Combine(root,"Crownmere-v2",name);
+            compact=Path.Combine(root,"Crownmere-v2",name);
+            current=Path.Combine(root,"Crownmere-v3",name);
         }
     }
 
@@ -25,7 +26,7 @@ namespace Ascension.Settlers
     {
         // Only the disk envelope changes. Version 1 of the simulation, every
         // persistent ID, and the order in which jobs were discovered survive.
-        internal const int DiskVersion = 2;
+        internal const int DiskVersion = 3;
         const int RecordBytes = 8;
 
         [Serializable]
@@ -70,7 +71,7 @@ namespace Ascension.Settlers
                 writer.Write((byte)t.remaining);
                 int flags = t.type == SiteType.Berries ? 1 : 0;
                 if (t.contributions != null) flags |= 2;
-                writer.Write((byte)flags);
+                writer.Write((byte)(flags|((int)t.lastAccess<<2)));
             }
             writer.Flush();
             int length = (int)block.Length;
@@ -87,7 +88,7 @@ namespace Ascension.Settlers
             var s = file.state;
             int cells = world.cost.Length;
             InvalidDataException Corrupt() => new InvalidDataException("Damaged settlement map or job list");
-            if (file.version != DiskVersion || s == null || s.version != Version || s.seed != world.seed ||
+            if (file.version != DiskVersion && file.version!=2 || s == null || s.version != Version || s.seed != world.seed ||
                 s.jobs == null || s.fog == null || s.fog.Length != 0 || string.IsNullOrEmpty(file.map) ||
                 file.map.Length > 4*((cells*(1+RecordBytes)+2)/3)) throw Corrupt();
 
@@ -117,11 +118,11 @@ namespace Ascension.Settlers
                 int owner = reader.ReadUInt16();
                 int remaining = reader.ReadByte();
                 int flags = reader.ReadByte();
-                if (cell >= cells || access >= cells || flags > 3) throw Corrupt();
+                if (cell >= cells || access >= cells || flags > (file.version==2?3:15)) throw Corrupt();
                 s.jobs.Add(new Ticket
                 {
                     id=i, cell=cell, access=access, owner=owner, remaining=remaining,
-                    type=(flags&1)==0 ? SiteType.Tree : SiteType.Berries, complete=remaining==0,
+                    lastAccess=(AccessReport)(flags>>2), type=(flags&1)==0 ? SiteType.Tree : SiteType.Berries, complete=remaining==0,
                     contributions=(flags&2)==0 ? null : new List<Labour>()
                 });
             }

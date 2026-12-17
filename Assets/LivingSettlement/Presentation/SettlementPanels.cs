@@ -182,7 +182,7 @@ namespace Ascension
             }
             if(sheet==Sheet.Discovery)
             {
-                if(shownDecision==null || Village.choices.Count==0 || Village.choices[0]!=shownDecision)return;
+                if(shownDecision==null || !Village.choices.Contains(shownDecision))return;
                 var c=shownDecision;
                 if(key=="ViewChoice")
                 {

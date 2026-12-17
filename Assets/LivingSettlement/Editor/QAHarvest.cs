@@ -47,7 +47,7 @@ namespace Ascension.Settlers
             Assign(s, 3, Job.Gatherer);
             Run(s, 3);
             Check(a.ticket >= 0 && b.ticket >= 0 && a.ticket != b.ticket && s.jobs[a.ticket].access != s.jobs[b.ticket].access
-                && m.tiles[s.jobs[a.ticket].cell] == 1 && s.jobs[c.ticket].cell == m.ID(18,76)
+                && m.tiles[s.jobs[a.ticket].cell] == 1 && s.jobs[c.ticket].type == SiteType.Berries && s.fruitCells.Contains(s.jobs[c.ticket].cell)
                 && s.jobs.All(t => s.fog[t.cell] > 0), "Distinct real timber reservations and known berry node");
             var wood = s.jobs[a.ticket];
             int supply = wood.remaining;
@@ -69,7 +69,7 @@ namespace Ascension.Settlers
                 && c.bio.xp == c.lifetimeFood * 2 && b.bio.xp == b.lifetimeWood * 2 && s.haulSteps > 0,
                 "Stock reconciles with physical deliveries of wood and berries");
             Run(s, 2700);
-            Check(s.food == 128 && c.load == 0 && c.work == Work.Waiting && c.blocked == "No accessible berries"
+            Check(s.food == s.jobs.Where(t=>t.type==SiteType.Berries).Sum(t=>s.InitialYield(t.type,t.cell)) && c.load == 0 && c.work == Work.Waiting && c.blocked.StartsWith("Known berries exhausted")
                 && s.jobs.Any(t => t.type == SiteType.Tree && t.complete && s.KnownWalkable(t.cell))
                 && b.bio.strength > 55 && c.bio.wisdom > 57, "Finite harvest, exhausted jobs, felled paths and attribute gains");
             s = Settlement.Start(m);

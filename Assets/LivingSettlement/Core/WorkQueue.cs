@@ -5,14 +5,16 @@ using static System.Math;
 namespace Ascension.Settlers
 {
     public enum Goods { None, Wood, Food }
-    public enum SiteType { Tree, Berries, Shed }
+    public enum SiteType { Tree, Berries, Shed, Stone, Gold, Deer, Fish }
 
     [Serializable]
     public sealed class Ticket
     {
         public SiteType type;
+        public AccessReport lastAccess;
         public int id, cell, access = -1, owner, remaining, paid;
-        public bool cancelled, complete;
+        public bool cancelled, complete, clearing;
+        public string restriction="";
         public int progress;
         public List<Labour> contributions;
         public bool Open => !cancelled && !complete;
@@ -81,9 +83,10 @@ namespace Ascension.Settlers
         public int Home => stores[0].cell;
         public int HomeDoor => stores[0].door;
 
-        public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false)
+        public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false,
+            PlaytestSettings settings=null)
         {
-            var s = new Settlement { seed = map.seed };
+            var s = new Settlement { seed = map.seed, expansion=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
             if (wagon)
             {
                 if (faction != Nation.Crown) throw new ArgumentException("The settlement wagon belongs to the Crown");
@@ -124,7 +127,7 @@ namespace Ascension.Settlers
             Footprint(Home, true);
             foreach (var job in jobs)
             {
-                if (job.type == SiteType.Shed) { if (!job.cancelled) Footprint(job.cell, true); }
+                if (job.type == SiteType.Shed) { if (!job.cancelled && !job.clearing) Footprint(job.cell, true); }
                 else
                 {
                     nodeAt.Add(job.cell, job);
@@ -132,7 +135,10 @@ namespace Ascension.Settlers
                 }
             }
             revision = savedRevision;
+            orders??=new List<Directive>();
             BindWorld();
+            RestoreResources();
+            expansion=1;
             sightDirty = true;
             visualRevision++;
             fogRevision++;
@@ -183,7 +189,7 @@ namespace Ascension.Settlers
                 }
                 if (!memory && fog[i] != 255) { visible.Add(i); fog[i] = 255; }
             }
-            if (added > 0) revision++;
+            if (added > 0){revision++;RefreshApproaches();}
             return added;
         }
 
@@ -456,8 +462,18 @@ namespace Ascension.Settlers
         {
             int target = p.Next;
             if (!KnownWalkable(target) || Taxicab(p.cell, target) != 1)
-            { Wait(p, "Path blocked", .2f); return; }
-            if (YieldToWorker(p,target)) return;
+            {
+                if(p.marker>0)PathFailure(p,Order(p.marker));
+                p.lookingFor=0;
+                Wait(p, "Path blocked", .2f);
+                return;
+            }
+            if (YieldToWorker(p,target))
+            {
+                if(p.marker>0 && ++p.stalledAt>=40) PathFailure(p,Order(p.marker));
+                return;
+            }
+            p.stalledAt=0;
             p.blocked = "";
             float speed = TravelRate(p);
             p.fraction += Step * speed / MoveCost(target);
@@ -506,6 +522,7 @@ namespace Ascension.Settlers
             ticks++;
             if (wagon) { Unpack(); return; }
             plannedThisTick = false;
+            Dispatch();
             council.Tick(clock);
             foreach (var p in people)
             {
@@ -517,6 +534,7 @@ namespace Ascension.Settlers
                 else if (p.work == Work.Unloading && p.due <= clock) Arrive(p);
             }
             if (sightDirty) UpdateSight();
+            if(ticks%5==0)AdvanceClearings();
             if (plannedThisTick) return;
             for (int i = 0; i < people.Count; i++)
             {
@@ -539,6 +557,7 @@ namespace Ascension.Settlers
             {
                 var t = jobs[id];
                 if (!t.Open || t.owner != 0) continue;
+                if(t.clearing)continue;
                 if (t.paid == 0 && wood < ShedCost) return $"Need {ShedCost-wood} more wood";
                 return "Checking the building site";
             }
@@ -566,6 +585,8 @@ namespace Ascension.Settlers
             Work.Unloading => p.blocked,
             Work.SteppingAside => "Clearing storage entrance",
             Work.Building => "Constructing Lumber Shed",
+            Work.Exploring when p.marker>0 => Order(p.marker)?.Label ?? "Exploring",
+            Work.Exploring when p.lookingFor>0 => "Investigating "+map.sites[p.lookingFor-1].k,
             Work.Exploring => "Exploring " + Direction(p.destination) + " frontier",
             Work.Returning => "Returning to camp",
             Work.Discovering => "Awaiting discovery choice",

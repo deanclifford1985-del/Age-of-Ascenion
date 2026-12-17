@@ -23,17 +23,6 @@ namespace Ascension.Settlers
     {
         [NonSerialized] List<Ticket> candidates;
 
-        partial void Learned(int cell)
-        {
-            // Register a resource only the first time a friendly observer sees it.
-            bool landmark = sitesByCell.TryGetValue(cell, out int index);
-            if (landmark) { knownSites.Add(index); knownSites.Sort(); }
-            if (map.tiles[cell] == 1)
-                Enqueue(SiteType.Tree, cell, 56 + (cell * 73 % 5) * 8);
-            else if (landmark && map.sites[index].k == "Berries")
-                Enqueue(SiteType.Berries, cell, 128);
-        }
-
         public Ticket Node(int cell) => nodeAt.TryGetValue(cell, out var node) ? node : null;
 
         int Access(int cell, KnownPaths field)
@@ -57,16 +46,30 @@ namespace Ascension.Settlers
             bool woodcutting = p.Role == Job.Lumber;
             var kind = woodcutting ? SiteType.Tree : SiteType.Berries;
             var good = woodcutting ? Goods.Wood : Goods.Food;
+            int known=0, active=0, unclaimed=0;
             int budget = 2 + p.bio.intelligence / 6;
             p.evaluated = 0;
             candidates ??= new List<Ticket>(20);
             candidates.Clear();
+            bool clearing=false;
             paths.Search(this, p.cell);
             // A cheap shortlist precedes detailed travel and yield estimates. Skip
             // unreachable and reserved work before applying the planning budget.
             foreach (var t in jobs)
             {
-                if (t.type != kind || !t.Open || t.owner != 0 || t.remaining <= 0) continue;
+                if(t.type!=kind)continue;
+                known++;
+                if(!t.Open || t.remaining<=0)continue;
+                active++;
+                if(t.owner!=0)continue;
+                unclaimed++;
+                bool urgent=ClearPriority(t);
+                if(clearing && !urgent)continue;
+                if(!clearing && urgent && Access(t.cell,paths)>=0)
+                {
+                    clearing=true;
+                    candidates.Clear();
+                }
                 int range = Taxicab(p.cell, t.cell);
                 if (candidates.Count == budget && range >= Taxicab(p.cell, candidates[budget - 1].cell)) continue;
                 if (Access(t.cell, paths) < 0) continue;
@@ -113,9 +116,11 @@ namespace Ascension.Settlers
             if (best == null || !Reserve(p, best, access))
             {
                 if (ClearEntrance(p)) return;
-                Wait(p, candidates.Count == 0
-                    ? woodcutting ? "No accessible timber" : "No accessible berries"
-                    : "No reachable storage");
+                string resource=woodcutting?"timber":"berries";
+                Wait(p,known==0?$"No known {resource} — scouting needed":
+                    active==0?$"Known {resource} exhausted — scout for more":
+                    unclaimed==0?$"All {resource} in use":
+                    candidates.Count==0?"No accessible "+resource:"No reachable storage");
                 return;
             }
             p.store = preferred.id;
@@ -137,12 +142,15 @@ namespace Ascension.Settlers
             var cargo = t.type == SiteType.Tree ? Goods.Wood : Goods.Food;
             int amount = Min(t.remaining, cargo == Goods.Wood ? p.Capacity : 6 + p.bio.wisdom / 25);
             t.remaining -= amount;
+            visualRevision++;
             if (t.remaining == 0)
             {
                 t.complete = true;
                 if (t.type == SiteType.Tree) cleared[t.cell] = true;
+                t.access=-1;
+                QueueApproaches(t.cell);
+                RefreshApproaches();
                 revision++;
-                visualRevision++;
                 fogRevision++;
             }
             Seal(p, cargo, amount);

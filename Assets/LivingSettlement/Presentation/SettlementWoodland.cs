@@ -91,14 +91,21 @@ namespace Ascension
             detailedBerries.Clear();
             foreach(var site in w.sites)
             {
-                if(site.k!="Berries")continue;
+                if(site.k is not ("Stone" or "Gold"))continue;
                 int id=w.Site(site);
-                if(Village.Node(id)?.complete==true)continue;
+                if(Village.Node(id)?.complete!=false)continue;
+                draw.anchor=new Vector2(site.x,site.z);
+                BuildSite(site);
+            }
+            foreach(int id in Village.fruitCells)
+            {
+                if(Village.Node(id)?.complete!=false)continue;
                 if(near&&Village.fog[id]==255)
                 {
                     detailedBerries.Add(id);
                     continue;
                 }
+                var site=new Landmark{k="Berries",x=id%w.n,z=id/w.n};
                 draw.anchor=new Vector2(site.x,site.z);
                 BuildSite(site);
             }
@@ -115,7 +122,7 @@ namespace Ascension
             foreach(int id in detailedTrees)
             {
                 var slot=forest[id];
-                groups[slot.kind][slot.slot/512].matrices[slot.slot%512]=Village.Felled(id)?buried:slot.original;
+                groups[slot.kind][slot.slot/512].matrices[slot.slot%512]=StandingTree(id,slot.original);
             }
             detailedTrees.Clear();
             if(!near)return;
@@ -160,6 +167,8 @@ namespace Ascension
                     if(Village.KnownWalkable(id))Brush(Woodland.Stubble,frame,coarse);
                     continue;
                 }
+                float amount=ResourceScale(id);
+                if(amount<1)frame=frame*Matrix4x4.Scale(Vector3.one*amount);
                 detailedTrees.Add(id);
                 groups[info.kind][info.slot/512].matrices[info.slot%512]=buried;
                 // The original scout depth offset put a whole worker above foreground
@@ -188,6 +197,7 @@ namespace Ascension
                 var local=inverse*(w.Pos(id)-center);
                 if(Abs(local.x)>halfWidth+1||Abs(local.y)>h+1.5f)continue;
                 var t=Matrix4x4.TRS(w.Pos(id),Quaternion.Euler(0,id*31%360,0),Vector3.one);
+                t=t*Matrix4x4.Scale(Vector3.one*(.78f*ResourceScale(id)));
                 Brush(Woodland.Berry,t,low); Brush(Woodland.Roots,t,low);
             }
             foreach(var batch in woodland)batch?.Submit(ref settings);

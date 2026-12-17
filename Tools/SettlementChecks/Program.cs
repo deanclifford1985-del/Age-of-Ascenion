@@ -7,6 +7,11 @@ try
         Console.WriteLine(QualityChecks.Balance("Builds/Production/BalanceDotNet"));
         return;
     }
+    if (args.Length==2 && args[0]=="--group")
+    {
+        Console.WriteLine(QualityChecks.RunGroup(args[1]));
+        return;
+    }
     Console.WriteLine(QualityChecks.RunAll());
     if (Array.IndexOf(args,"--long") >= 0) Console.WriteLine(QualityChecks.Endurance());
 }

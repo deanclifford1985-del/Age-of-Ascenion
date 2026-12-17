@@ -35,7 +35,7 @@ namespace Ascension
             foreach(int id in Village.projects)
             {
                 var t=Village.jobs[id];
-                if(t.cancelled)
+                if(t.cancelled || t.clearing)
                 {
                     if(yards.Remove(id,out var retired))retired.Release();
                     continue;

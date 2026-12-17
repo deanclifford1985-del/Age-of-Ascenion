@@ -16,10 +16,16 @@ namespace Ascension
             bool tight=buildOpen && HasPerson && HudH<923 && ActiveProject(0)!=null;
             if(tight)right-=392;
             float leftEdge=right-326;
-            bool banner=Village.choices.Count>0;
+            if(seenSurveyNote!=Village.surveyNote)
+            {
+                seenSurveyNote=Village.surveyNote;
+                if(!string.IsNullOrEmpty(seenSurveyNote) && living.Feedback=="")living.Notice(seenSurveyNote);
+            }
+            var pending=Village.choices.Find(d=>!d.deferred);
+            bool banner=pending!=null;
             if(banner)
             {
-                var c=Village.choices[0];
+                var c=pending;
                 var box=R(right-326,top,326,83);
                 hud.Panel("Decisions",box);
                 string who=Village.Find(c.person).Name;
@@ -28,6 +34,7 @@ namespace Ascension
                 hud.Button("Discovery",R(right-166,top+38,153,34),"Review choice",true,true,16);
                 top+=91;
             }
+            SurveyAlerts(right,ref top,ref banner);
             foreach(var p in Village.people)
                 if(p.bio.offer!=Hero.None && !p.bio.dead)
                 {
@@ -88,7 +95,9 @@ namespace Ascension
                 case Sheet.OrdersLog:LogUI(Dialog(diagnosticLog?"Planning log":"Settlement activity",804,633));break;
                 case Sheet.Career:CareerUI(Dialog("Career record",932,706));break;
                 case Sheet.Details:DiagnosticsUI(Dialog("Developer details",792,492));break;
-                case Sheet.Discovery:DiscoveryUI(Dialog("Exploration decision",684,330));break;
+                case Sheet.Discovery:DiscoveryUI(Dialog("Exploration decision",734,408));break;
+                case Sheet.Survey:SurveyMenuUI();break;
+                case Sheet.ScoutLog:SurveyLog(Dialog("Scout log",916,652));break;
                 case Sheet.Training:TrainingUI(Dialog("Training yard",748,574));break;
                 case Sheet.Roster:RosterComparison(Dialog("Compare settlers",1060,691));break;
             }
@@ -178,8 +187,16 @@ namespace Ascension
             float x=r.x,y=r.y;
             hud.Text(R(x,y,r.width,44),Village.Find(c.person).Name+" found "+c.kind,24,Ivory,true,Left,true);
             hud.Text(R(x,y+44,r.width,53),c.Explanation,19,Pale,false,Left,false,true);
-            hud.Text(R(x,y+101,r.width,36),living.Rate==0?"Time is paused. The Scout resumes after your choice.":"The Scout will continue after you decide.",17,Sea);
+            hud.Text(R(x,y+101,r.width,36),c.deferred?"Saved for later. Answer whenever you are ready.":living.Rate==0?"Time is paused. The Scout resumes after your choice.":"The Scout will continue after you decide.",17,Sea);
             hud.Button("ViewChoice",R(x,y+160,154,48),"View site");
+            hud.Button("Later",R(x,y+237,154,44),c.deferred?"Saved":"Later",false,!c.deferred);
+            int count=Village.choices.Count;
+            if(count>1)
+            {
+                hud.Button("ChangeChoice/-1",R(x+318,y+237,58,44),"‹",false,true,25);
+                hud.Text(R(x+380,y+237,216,44),$"Decision {Village.choices.IndexOf(c)+1} of {count}",18,Pale,true,Center);
+                hud.Button("ChangeChoice/1",R(x+600,y+237,58,44),"›",false,true,25);
+            }
             hud.Button("Choose/0",R(x+164,y+160,c.Right==""?468:228,48),c.Left,true);
             if(c.Right!="")hud.Button("Choose/1",R(x+402,y+160,230,48),c.Right);
         }

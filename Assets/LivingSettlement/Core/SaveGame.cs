@@ -36,10 +36,11 @@ namespace Ascension.Settlers
         {
             if (string.IsNullOrWhiteSpace(json)) throw new InvalidDataException("Empty settlement file");
             var s = ReadJson<Settlement>(json);
-            if (s?.version == DiskVersion) s = Expand(world, ReadJson<DiskSave>(json));
+            if (s?.version == DiskVersion || s?.version==2) s = Expand(world, ReadJson<DiskSave>(json));
             if (s == null || s.version != Version || s.founded == s.wagon || s.seed != world.seed
                 || s.stores == null || s.stores.Count == 0 || s.stores[0].cell != world.StartCell(s.east))
                 throw new InvalidDataException("This save is not a matching Crownmere settlement");
+            s.RestoreSettings();
             s.MigrateRoster();
             s.Bind(world);
             s.Validate();
@@ -137,12 +138,13 @@ namespace Ascension.Settlers
                 Require(t.id == i && fog[t.cell] != 0 && (t.owner == 0 || t.Open && Find(t.owner)?.ticket == i), "reservation");
                 if (t.type != SiteType.Shed)
                 {
-                    Require((t.type == SiteType.Tree || t.type == SiteType.Berries) &&
-                        t.remaining >= 0 && (t.remaining == 0) == t.complete &&
-                        (t.type == SiteType.Tree ? map.tiles[t.cell] == 1 :
-                        sitesByCell.TryGetValue(t.cell, out int site) && map.sites[site].k == "Berries"), "resource");
+                    Require(t.remaining>=0 && (t.remaining==0)==t.complete &&
+                        (uint)t.lastAccess<=(uint)AccessReport.Depleted &&
+                        (t.type==SiteType.Tree?map.tiles[t.cell]==1:t.type==SiteType.Berries?fruitCells.Contains(t.cell):
+                        sitesByCell.TryGetValue(t.cell,out int site) && map.sites[site].k==t.type.ToString()),"resource");
                     continue;
                 }
+                Require(!t.clearing || !t.complete && t.progress==0 && t.paid==0 && t.owner==0, "clearing");
                 Require(unique.Contains(i) && t.access == Door(t.cell) && (t.paid == 0 || t.paid == ShedCost)
                     && t.progress >= 0 && t.progress <= BuildUnits && (t.progress == BuildUnits) == t.complete, "construction");
                 if (t.complete) paid += t.paid;
@@ -160,6 +162,20 @@ namespace Ascension.Settlers
                     && store.door == t.access && store.cell == t.cell, "storage");
             }
             Require(completedProjects == stores.Count - 1 && paid == completedProjects * ShedCost, "completed sheds");
+            unique.Clear();
+            foreach(var m in orders)
+            {
+                Require(m.id>0 && m.id<=lastMarker && unique.Add(m.id) && (uint)m.cell<fog.Length &&
+                    (uint)m.goal<=(uint)SurveyGoal.Investigate && m.failures>=0 && m.failures<=3 &&
+                    (m.preferred==0 || CanScout(Find(m.preferred))) &&
+                    (m.goal==SurveyGoal.Sweep ? m.radius>=6 && m.radius<=48 && m.mapped>=0 && m.mapped<=m.total :
+                        m.radius==0 && AssignedScouts(m)<=1) &&
+                    (m.goal!=SurveyGoal.Investigate || (uint)m.site<map.sites.Length &&
+                       fog[m.cell]>0 && map.Site(map.sites[m.site])==m.cell && IsEncounter(map.sites[m.site].k)), "Scout marker");
+            }
+            foreach(var p in people)
+                Require((p.marker==0 || CanScout(p) && Order(p.marker)!=null) &&
+                    (uint)p.sweepTarget<=fog.Length && (uint)p.lookingFor<=map.sites.Length,"Scout claim");
             unique.Clear();
             foreach (int index in discoveries)
                 Require(unique.Add(index) && fog[map.Site(map.sites[index])] > 0, "encounter");

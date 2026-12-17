@@ -18,63 +18,148 @@ namespace Ascension.Settlers
         public List<int> projects = new List<int>();
         int Door(int center) => center - 2 * map.n;
 
-        public string PlotError(int center)
+        public static bool Inside(Basin world,int center,int cell) =>
+            Abs(center%world.n-cell%world.n)<=1 && Abs(center/world.n-cell/world.n)<=1;
+        bool Needed(int center,int cell)=>cell==Door(center) || Inside(map,center,cell);
+        public int Blockers(int center)
         {
-            if (!founded) return "Found the campsite before placing a building";
-            if (center < 0 || X(center) < 1 || X(center) >= map.n-1 || Z(center) < 2 || Z(center) >= map.n-1)
-                return "Choose a site inside the map";
-            for (int dz = -1; dz <= 1; dz++)
-            for (int dx = -1; dx <= 1; dx++)
+            if((uint)center>=fog.Length)return 0;
+            int n=0;
+            for(int dz=-2;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)
             {
-                int i = center + dx + dz * map.n;
-                if (fog[i] == 0) return "Explore the whole site first";
-                if (!KnownWalkable(i) || map.Water(i) || sitesByCell.ContainsKey(i))
-                    return "Needs 3 x 3 clear land";
-                foreach (var store in stores)
-                    if (store.active && store.door == i) return "Keep the storage entrance clear";
-                foreach (int id in projects)
-                    if (jobs[id].Open && jobs[id].access == i) return "Keep the blueprint entrance clear";
-                foreach (var p in people)
-                    if (p.cell == i || p.Next == i || p.Enrolled && p.destination==i || p.ticket >= 0 && jobs[p.ticket].access == i)
-                        return "Occupied by a settler";
+                if(dz==-2 && dx!=0)continue;
+                int cell=center+dz*map.n+dx;
+                if(Node(cell) is {type:SiteType.Tree,complete:false})n++;
             }
-            int door = Door(center);
+            return n;
+        }
+
+        bool ClearPriority(Ticket t)
+        {
+            if(t.type!=SiteType.Tree)return false;
+            foreach(int index in projects)
+            {
+                var site=jobs[index];
+                if(site.Open && site.clearing && Needed(site.cell,t.cell))return true;
+            }
+            return false;
+        }
+
+        public string PlotError(int center,bool clearFirst=false,int ignore=-1)
+        {
+            if(!founded)return "Found the campsite before placing a building";
+            if((uint)center>=fog.Length || X(center)<1 || X(center)>=map.n-1 ||
+                Z(center)<2 || Z(center)>=map.n-1)return "Choose a site inside the map";
+            int door=Door(center);
+            string occupied="";
+            int trees=0;
+            for(int dz=-2;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)
+            {
+                if(dz==-2 && dx!=0)continue;
+                int cell=center+dx+dz*map.n;
+                bool entry=cell==door;
+                if(fog[cell]==0)return "Explore the whole site first";
+                var node=Node(cell);
+                bool tree=node is {type:SiteType.Tree,complete:false};
+                if(tree)trees++;
+                if(obstacles[cell] || map.Water(cell) || (!tree && !KnownWalkable(cell)) ||
+                    node is {complete:false} && !tree || sitesByCell.ContainsKey(cell) && node?.complete!=true)
+                    return entry?"Needs an open south entrance":"Needs 3 x 3 clear land";
+                foreach(var store in stores)
+                    if(store.active && store.door==cell)return "Keep the storage entrance clear";
+                foreach(int id in projects)
+                {
+                    if(id==ignore || jobs[id].cancelled)continue;
+                    if(jobs[id].access==cell)return "Keep the blueprint entrance clear";
+                    if(jobs[id].clearing && Inside(map,jobs[id].cell,cell))return "Clearing already planned";
+                }
+                foreach(var p in people)
+                {
+                    if(p.bio.dead)continue;
+                    if(p.Enrolled && p.destination==cell)return "Keep the training place clear";
+                    if(!entry && (p.cell==cell || p.Next==cell || p.ticket>=0 && jobs[p.ticket].access==cell))
+                        occupied="Occupied by a settler";
+                }
+            }
+            if(trees>0)return clearFirst?"":$"Clear {trees} trees first";
+            return occupied;
+        }
+
+        // Until lumber is physically harvested, no terrain or access costs change.
+        // Check connectivity on the resulting map before committing the footprint.
+        string CommitFootprint(int center)
+        {
+            int door=Door(center);
+            var camp=stores[0].Routes(this);
+            if(!camp.Found(door))return "No known route from camp";
+            Footprint(center,true);
+            paths.Search(this,HomeDoor);
+            bool usable=paths.Found(door);
             foreach(var p in people)
-                if (p.Enrolled && p.destination==door) return "Keep the training place clear";
-            if (!KnownWalkable(door) || map.Water(door) || sitesByCell.ContainsKey(door))
-                return "Needs an open south entrance";
+                if(!p.bio.dead && camp.Found(p.cell) && !paths.Found(p.cell))usable=false;
+            foreach(int id in projects)
+                if(!jobs[id].cancelled && camp.Found(jobs[id].access) && !paths.Found(jobs[id].access))usable=false;
+            if(!usable)
+            {
+                Footprint(center,false);
+                return "This site cuts off access";
+            }
+            RecheckPlot(center);
             return "";
         }
 
-        // The player supplies a settlement site only. No worker can be addressed here.
-        public bool Place(int center, out string reason)
+        void RecheckPlot(int center)
         {
-            reason = PlotError(center);
-            if (reason.Length > 0) return false;
-            int door = Door(center);
-            var camp = stores[0].Routes(this);
-            if (!camp.Found(door)) { reason = "No known route from camp"; return false; }
-            Footprint(center, true);
-            paths.Search(this, HomeDoor);
-            bool usable = paths.Found(door);
-            foreach (var p in people)
-                if (camp.Found(p.cell) && !paths.Found(p.cell)) usable = false;
-            foreach (int id in projects)
-                if (!jobs[id].cancelled && camp.Found(jobs[id].access) && !paths.Found(jobs[id].access)) usable = false;
-            if (!usable)
+            for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)
+                QueueApproaches(center+dx+map.n*dz);
+            RefreshApproaches();
+            WakeWorkers();
+        }
+
+        public bool Place(int center,out string reason,bool clearFirst=false)
+        {
+            reason=PlotError(center,clearFirst);
+            if(reason.Length!=0)return false;
+            bool waiting=clearFirst && Blockers(center)>0;
+            if(!waiting)
             {
-                Footprint(center, false);
-                reason = "This site cuts off access";
-                return false;
+                reason=CommitFootprint(center);
+                if(reason.Length!=0)return false;
             }
-            var t = Enqueue(SiteType.Shed, center, 0);
-            t.access = door;
-            t.contributions = new List<Labour>();
+            var t=Enqueue(SiteType.Shed,center,0);
+            t.access=Door(center);
+            t.contributions=new List<Labour>();
+            t.clearing=waiting;
             projects.Add(t.id);
-            Fund(t);
+            if(waiting)WakeWorkers();
+            else Fund(t);
             WakeBuilders();
             visualRevision++;
             return true;
+        }
+
+        void AdvanceClearings()
+        {
+            foreach(int id in projects)
+            {
+                var t=jobs[id];
+                if(!t.Open || !t.clearing || Blockers(t.cell)>0)continue;
+                t.restriction=PlotError(t.cell,false,id);
+                if(t.restriction=="")t.restriction=CommitFootprint(t.cell);
+                if(t.restriction!="")continue;
+                t.clearing=false;
+                Fund(t);
+                WakeBuilders();
+                visualRevision++;
+            }
+        }
+
+        public string ClearingStatus(Ticket t)
+        {
+            int count=Blockers(t.cell);
+            if(count==0)return string.IsNullOrEmpty(t.restriction)?"Rechecking access":t.restriction;
+            bool working=people.Exists(p=>p.Role==Job.Lumber && !p.bio.dead && !p.Enrolled);
+            return (working?"Clearing":"Needs Lumber")+"  ·  "+count+(count==1?" tree left":" trees left");
         }
 
         bool Fund(Ticket t)
@@ -106,6 +191,7 @@ namespace Ascension.Settlers
                     p.work = Work.Planning;
                 }
             }
+            WakeWorkers();
             sightDirty = true;
             visualRevision++;
         }
@@ -135,7 +221,8 @@ namespace Ascension.Settlers
                 }
             }
             t.cancelled = true;
-            Footprint(t.cell, false);
+            if(!t.clearing)Footprint(t.cell,false);
+            RecheckPlot(t.cell);
             WakeBuilders();
             StorageChanged();
             return true;
@@ -149,6 +236,7 @@ namespace Ascension.Settlers
             {
                 var t = jobs[id];
                 if (!t.Open || t.owner != 0) continue;
+                if(t.clearing){reason=ClearingStatus(t);continue;}
                 if (!searched) { paths.Search(this, p.cell); searched = true; }
                 if (!paths.Found(t.access)) { reason = "Blueprint entrance blocked"; continue; }
                 if (!Fund(t)) { reason = $"Need {ShedCost-wood} more wood"; continue; }

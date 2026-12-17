@@ -16,7 +16,7 @@ namespace Ascension
         static readonly string[] Faces={"Ada","Bram","Cora","Edric","Linn"};
         static readonly string[] Tools={"Camp","Lumber","Food","Builder","Scout"};
         static readonly string[] JobNames={"Idle","Lumber","Gatherer","Builder","Scout"};
-        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery }
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, Survey, ScoutLog }
         Sheet sheet;
         CrownCanvas hud;
         int projectIndex, confirmProject=-1, scalePercent, listStart, visibleRows, careerTab, historyPage;
@@ -35,6 +35,9 @@ namespace Ascension
 
         void ResetPanels()
         {
+            seenSurveyNote=Village.surveyNote;
+            surveyCell=-1;
+            logPage=0;
             projectIndex=Village.projects.Count-1;
             roster.Clear();
             listStart=rosterPage=historyPage=journalPage=careerTab=0;
@@ -64,7 +67,7 @@ namespace Ascension
             journalPage=historyPage=careerTab=0;
             buildOpen=mapDrag=scrollDrag=false;
             if(living.Placing)living.TogglePlacement();
-            shownDecision=value==Sheet.Discovery && Village.choices.Count>0 ? Village.choices[0] : null;
+            shownDecision=value==Sheet.Discovery && Village.choices.Count>0 ? (Village.choices.Find(c=>!c.deferred)??Village.choices[0]) : null;
             ClearConfirmation();
             hud?.ClearInput();
         }
@@ -122,7 +125,7 @@ namespace Ascension
 
         // One input router owns the click from press to release. Capturing the
         // semantic ID protects re-sorting rows, closing panels and people moving
-        // beneath a button. No UI command takes a civilian target or waypoint.
+        // beneath a button. Only the survey desk takes an exploration objective.
         static Vector2 TopLeft(Mouse m)
         {
             if(m==null)return new Vector2(-200,-200);
@@ -166,6 +169,28 @@ namespace Ascension
                 }
             }
             if(mouse==null)return blocked;
+            if(mouse.rightButton.wasPressedThisFrame)
+            {
+                if(Modal || living.Placing){CancelPanel();return true;}
+                if(!blocked || hudMap.Contains(q))
+                {
+                    int cell=SurveyPoint(q);
+                    if(hudMap.Contains(q) && Village.KnownEncounter(cell)<0)
+                    {
+                        float best=6;
+                        foreach(int i in Village.KnownSites)
+                        {
+                            int at=w.Site(w.sites[i]);
+                            if(Village.KnownEncounter(at)<0)continue;
+                            var pos=hudMap.position+new Vector2(Village.X(at),160-Village.Z(at))*(hudMap.width/160);
+                            float d=Vector2.Distance(pos,q);
+                            if(d<best){best=d;cell=at;}
+                        }
+                    }
+                    SurveyMenu(cell,q);
+                }
+                return true;
+            }
             float wheel=mouse.scroll.ReadValue().y;
             if(wheel!=0 && !Modal && !rosterFolded && hudList.Contains(q))
                 listStart=Mathf.Clamp(listStart+(wheel>0?-1:1),0,listLimit);
@@ -234,6 +259,7 @@ namespace Ascension
                     int split=key.IndexOf('/');
                     int n=split>0?int.Parse(key.Substring(split+1),System.Globalization.CultureInfo.InvariantCulture):0;
                     string verb=split>0?key.Substring(0,split):key;
+                    if(ScoutAction(verb,n))return;
                     switch(verb)
                     {
                         case "Speed":living.SetRate(n);returnSpeed=n;break;
@@ -258,11 +284,12 @@ namespace Ascension
             Preferences();
             hud??=new CrownCanvas(transform);
             if(!HasPerson && (sheet==Sheet.Career || sheet==Sheet.Training))OpenSheet(Sheet.Closed);
-            if(sheet==Sheet.Discovery && (Village.choices.Count==0 || Village.choices[0]!=shownDecision))
+            if(sheet==Sheet.Discovery && !Village.choices.Contains(shownDecision))
                 OpenSheet(Sheet.Closed);
             if(Time.unscaledTime>=confirmUntil)ClearConfirmation();
             hud.Begin(scalePercent,TopLeft(Mouse.current));
             hud.allowInput=!Modal;
+            if(!Modal)DrawOrders(false);
             HeaderUI();
             RosterUI();
             MapUI();
@@ -273,7 +300,7 @@ namespace Ascension
             {
                 hud.allowInput=true;
                 hud.modalStart=hud.controls.Count;
-                hud.Fill(R(0,0,HudW,HudH),0x020b17,.58f);
+                hud.Fill(R(0,0,HudW,HudH),0x020b17,sheet==Sheet.Survey?.18f:.58f);
                 MiddleUI();
             }
             else WorldUI();

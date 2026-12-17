@@ -100,15 +100,42 @@ namespace Ascension
             forest[i] = (kind, slot, groups[kind][slot/512].matrices[slot%512]);
         }
 
+        byte[] fullCanopy;
+        float ResourceScale(int cell)
+        {
+            var t=Village.Node(cell);
+            if(t==null)return 1;
+            if(t.complete)return 0;
+            float fill=Mathf.Clamp01((float)t.remaining/Village.InitialYield(t.type,cell));
+            return .66f+.34f*fill;
+        }
+
+        Matrix4x4 StandingTree(int cell,Matrix4x4 original)
+        {
+            float amount=ResourceScale(cell);
+            return amount<=0?buried:amount>=1?original:original*Matrix4x4.Scale(Vector3.one*amount);
+        }
+
         void RefreshVillage()
         {
+            if(fullCanopy==null)
+            {
+                fullCanopy=new byte[surface.Length];
+                for(int i=0;i<surface.Length;i++)fullCanopy[i]=surface[i].a;
+            }
+            for(int i=0;i<surface.Length;i++)surface[i].a=fullCanopy[i];
             foreach (var pair in forest)
             {
                 var slot = pair.Value;
-                bool felled = Village.Felled(pair.Key);
-                groups[slot.kind][slot.slot/512].matrices[slot.slot%512] = felled
-                    ? Matrix4x4.Translate(Vector3.down * 1000) : slot.original;
+                int cell=pair.Key;
+                groups[slot.kind][slot.slot/512].matrices[slot.slot%512]=StandingTree(cell,slot.original);
+                if(!Village.Felled(cell))continue;
+                surface[cell].a=0;
+                if(cell%w.n<w.n-1 && surface[cell+1].a==99)surface[cell+1].a=0;
+                if(cell>=w.n && surface[cell-w.n].a==65)surface[cell-w.n].a=0;
             }
+            land.SetPixels32(surface);
+            land.Apply(false);
             appliedTerrain = Village.visualRevision;
         }
 
@@ -127,6 +154,8 @@ namespace Ascension
                 int id = w.Site(landmark);
                 if (seen[id].r > 0 && Village.Node(id)?.complete != true) displayed[id].b = 220;
             }
+            foreach(int cell in Village.fruitCells)
+                if(seen[cell].r>0 && Village.Node(cell)?.complete==false)displayed[cell].b=220;
             fog.SetPixels32(displayed);
             fog.Apply(false);
             mini.SetPixels32(pixels);

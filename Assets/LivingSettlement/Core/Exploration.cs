@@ -98,11 +98,11 @@ namespace Ascension.Settlers
             competing = false;
             p.projectedReveal = 0;
             p.evaluated = 0;
-            // Short-sighted scouts commit to the first promising sliver of fog.
-            // Veterans compare deeper routes, discount recent stops and amortize
-            // each stop across a larger expected field of view.
-            int threshold = wide ? 1 : 24 + (int)(judgement * 100);
-            int limit = 6 + iq/2 + skill;
+            // Novices look for large unexplored regions. Experienced Scouts
+            // include smaller missed pockets and can reconsider the detour cost
+            // more accurately. The fallback can always reach the final cell.
+            int threshold=wide ? 1 : 24+(int)((1f-judgement)*230);
+            int limit = 6 + iq/2 + 2*skill;
             foreach (int i in paths.reached)
             {
                 if (i == p.cell) continue;
@@ -113,9 +113,9 @@ namespace Ascension.Settlers
                 int cost = paths.Cost(i);
                 float avoidance = 1;
                 for (int j = p.trail.Count - 1; j >= Max(0,p.trail.Count - 1 - skill/10); j--)
-                    if (SquaredDistance(i,p.trail[j]) < 13*13) { avoidance = 1 - skill * .008f; break; }
+                    if (SquaredDistance(i,p.trail[j]) < 13*13) { avoidance = 1 - skill * .002f; break; }
                 float score = gain * split * avoidance * LandmarkFactor(i, judgement)
-                    / (cost + 8 + skill * .65f);
+                    / (cost + 8 + 64*(1-judgement));
                 if (score > highest)
                 {
                     best = i;
@@ -130,7 +130,7 @@ namespace Ascension.Settlers
         partial void PlanScout(Person p)
         {
             ScoutStep(p);
-            if (p.work == Work.Discovering) return;
+            if (p.work == Work.Discovering || FollowDirective(p) || InvestigateNearby(p)) return;
             if (p.cell == HomeDoor && p.exhaustedRevision == revision)
             {
                 Wait(p, "No reachable frontier", 12);
@@ -162,6 +162,13 @@ namespace Ascension.Settlers
         partial void ResolveArrival(Person p)
         {
             if (p.work == Work.Returning) { Wait(p, "No reachable frontier", 12); return; }
+            var m=Order(p.marker);
+            if(m!=null)
+            {
+                if(m.goal==SurveyGoal.Visit && p.cell==m.cell)FinishMarker(m,"Destination reached");
+                else if(m.goal==SurveyGoal.Investigate && InRange(p.cell,m.cell))FinishMarker(m,"Site reached");
+            }
+            p.sweepTarget=p.lookingFor=0;
             p.destination = -1;
             p.work = Work.Planning;
             p.due = clock;

@@ -112,8 +112,7 @@ namespace Ascension.Settlers
             return null;
         }
 
-        // All civilian input paths terminate here. There is deliberately no target
-        // coordinate on this API. A blueprint belongs to the settlement, not a worker.
+        // Assign responsibilities here. Only ScoutOrders.Mark accepts a survey objective.
         public bool Issue(int id, CivilianOrder order, Job role = Job.Idle)
         {
             if (!founded || order != CivilianOrder.AssignRole || (uint)role > (uint)Job.Scout) return false;
@@ -122,6 +121,7 @@ namespace Ascension.Settlers
             if (p.Enrolled) CancelCourse(id);
             else if (p.Role == role) return false;
             if (p.Role == role) return true;
+            LeaveScout(p);
             ReleaseWork(p);
             p.bio.job = role;
             p.bio.history.Add(role);
@@ -140,6 +140,7 @@ namespace Ascension.Settlers
             var p = Find(id);
             if (!founded || p == null || p.bio.dead || p.Enrolled) return false;
             if (!(standDown ? p.bio.StandDown() : advance ? p.bio.Appoint() : p.bio.Recall())) return false;
+            LeaveScout(p);
             ReleaseWork(p);
             p.work = p.bio.commanding ? Work.Command : p.Military ? Work.Ready : Work.Planning;
             ResumeDuty(p);

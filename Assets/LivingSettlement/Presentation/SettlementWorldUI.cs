@@ -40,7 +40,14 @@ namespace Ascension
                 float d=Vector2.Distance(pointer,center);
                 if(d<distance){distance=d;target=p.Id;}
             }
-            if(target>0)InspectPerson(target,"world");
+            if(target>0){InspectPerson(target,"world");return;}
+            int pickedSite=SurveyPoint(point/hud.U);
+            int index=Village.KnownEncounter(pickedSite);
+            if(index>=0)
+            {
+                if(Village.DecisionAt(index) is Decision choice)ShowDecision(choice);
+                else RequestMarker(SurveyGoal.Investigate,pickedSite);
+            }
             else ClearSelection();
         }
 
@@ -251,8 +258,7 @@ namespace Ascension
                 var node = Village.Node(pick);
                 if (node != null)
                 {
-                    caption = (node.type == SiteType.Tree ? "Timber" : "Berries") + "   /   " + node.remaining;
-                    if (node.owner != 0) caption += "   /   " + Village.Find(node.owner).bio.name;
+                    caption=Village.ResourceDescription(pick);
                 }
                 else if (Village.sitesByCell.TryGetValue(pick, out int index))
                     caption = w.sites[index].k + (Village.discoveries.Contains(index) ? "   /   Recorded" : "");
