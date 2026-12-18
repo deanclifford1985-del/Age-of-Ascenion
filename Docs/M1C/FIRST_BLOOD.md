@@ -24,3 +24,11 @@ The [trial configuration](../../Tools/SettlementChecks/Crownmere-trials.example.
 Attribute contributions round to the nearest integer. A zero attack channel stays zero. Accuracy minus target evasion gives a hit chance bounded by 15% and 98%. Each nonzero channel loses 90% of the matching defense, rounded, with a minimum of one point on a hit.
 
 [Combat checks](../../Assets/LivingSettlement/Editor/QACombatStats.cs) graduate three professions, load a played Checkpoint B settlement, make a Bronze Sword and follow the bonus between two people.
+
+## Engagements
+
+Each fixed step is 100 ms. A unit reserves the far end of its step before moving and releases the previous cell on arrival. Groups assign a separate destination to each member. The two armies know the terrain within the battle boundary. A surveyed cell in the mist does not reveal the troops occupying it. Sight follows living members of the same force. Losing sight of a designated target ends live pursuit at the last observed position.
+
+A melee strike needs the target to remain in reach through windup. An arrow or spell launches before its impact and can miss a moving target. Death during flight does not erase an arrow already loosed. Damage is capped at the health left. All attacks due on a tick leave their sources before impacts resolve. Morale responds to injury, nearby casualties, the loss of an officer and recovery time. A shaken soldier with no direct instruction can withdraw. Move, Hold and direct retreat have priority.
+
+A fallen person leaves the active roster, vacates their bed and releases work, enrollment and group claims. The identity and its career remain available to the match. Unpaid cargo yields no stock. The equipment ledger records loss with the wearer's ID.
