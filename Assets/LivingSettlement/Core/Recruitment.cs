@@ -146,7 +146,12 @@ namespace Ascension.Settlers
         public void SetAutoRecruit(bool enabled)
         {
             autoRecruit=enabled && founded && !wagon;
-            arrivalNote=autoRecruit?"Auto on  ·  Cancel an order to turn off":"Auto off  ·  Existing orders kept";
+            arrivalNote=autoRecruit?"Auto on  ·  Cancelling turns it off":"Auto off  ·  Orders kept";
+        }
+
+        public void SetRecruitReserve(int seconds)
+        {
+            rules.growth.autoReserveSeconds=Max(0,Min(10000,seconds));
         }
 
         void AdvanceRecruit()
@@ -235,7 +240,10 @@ namespace Ascension.Settlers
                     continue;
                 }
                 duration(member.admissionKey,member.recruitedAt,member.paidGold,member.paidFood,member.applicant);
-                Require(!member.fromHousehold && member.Name==ApplicantName(member.applicant));
+                // A later title changes the display name. Legacy admissions predate
+                // the new name sequence and retain the identity already in the save.
+                Require(!member.fromHousehold && (member.admissionKey<=RecruitmentKey+legacySerial ||
+                    member.bio.names[0]==ApplicantName(member.applicant)));
                 count++;
                 paidG+=member.paidGold;
                 paidF+=member.paidFood;

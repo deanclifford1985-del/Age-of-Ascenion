@@ -34,7 +34,9 @@ namespace Ascension.Settlers
             Run(s,10);
             Check(s.HeldBeds==1 && s.food==46,"Refund stays spendable");
             s=Hiring(120,0);
-            s.rules.growth.autoReserveSeconds=120;
+            s.SetRecruitReserve(-30);
+            Check(s.rules.growth.autoReserveSeconds==0,"Auto reserve cannot be negative");
+            s.SetRecruitReserve(120);
             s.SetAutoRecruit(true);
             Run(s,4);
             Check(s.HeldBeds==2 && s.food==70 && s.Quote.Automatic==false && s.Quote.reserve==48 &&
@@ -58,6 +60,14 @@ namespace Ascension.Settlers
                 "Turning off auto finishes existing orders only");
             foreach(bool east in new[]{false,true})
             {
+                var worker=Settlement.Start(Crownmere(),east:east);
+                Assign(worker,3,Job.Harvester);
+                Until(worker,()=>worker.foodDelivered>0);
+                Check(worker.RecentFood==worker.foodDelivered && worker.RecentFood==8,
+                    "Recent income counts deposits only, excluding founding and upkeep");
+                Run(worker,600);
+                Check(worker.RecentFood==worker.foodDelivered-8 && worker.FoodBalanced,
+                    "The rolling minute expires the first deposit at precisely 600 ticks");
                 SurvivingBeds(east);
                 LegacyCamp(east);
             }

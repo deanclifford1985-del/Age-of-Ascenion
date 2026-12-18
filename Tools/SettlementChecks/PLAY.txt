@@ -1,4 +1,4 @@
-AGE OF ASCENSION     /     CROWNMERE
+AGE OF ASCENSION     /     CROWNMERE     /     PHASE 15
 Legacy Defined Games     |     Windows x64     |     Unity 6000.6.9f1
 Development build {revision}     /     m1b-role-based-settlers
 
@@ -6,7 +6,7 @@ GET STARTED
 
 Extract the entire folder before launching. Leave the executable, data folder
 and runtime libraries together. Double-click Age of Ascension.exe for the
-standard opening with five idle settlers and one campsite.
+standard opening with five idle settlers, eight beds and 40 Food.
 
 For an uncoached session, open First Play West.cmd or First Play East.cmd
 and use the companion worksheet. Stop reading this guide here for now.
@@ -26,8 +26,9 @@ decisions, delays and aggregate frame times. Nothing is sent automatically.
    Edric              Builder
    Linn               Scout
 
-2. Resume with P. Watch food and delivered wood. The camp has 5 beds.
-   Build a Cottage for 3 more beds. A Lumber Shed shortens wood deliveries.
+2. Select Campfire and Recruit +1 to reserve 25 Food and one bed now.
+   Resume with P. Your new settler arrives idle after 30 game seconds.
+   A Lumber Shed shortens wood deliveries. A Cottage adds five beds.
    Settlers pick routes and jobs. Reassignment preserves the person, skills
    and cargo. Goods enter stock only when a worker unloads them.
 
@@ -50,8 +51,8 @@ decisions, delays and aggregate frame times. Nothing is sent automatically.
 
    Take a key from a chest to enter a guarded crypt. Choosing either relic
    spends one key. A family of 3 needs 3 free beds
-   and, at the first intake, at least 60 stored food. Welcome shares 36 and
-   leaves at least a minute of food for 8. Each arrival can work immediately.
+   and, with just five founders and no orders, 60 available Food. Share 36 and
+   keep a minute of Food for all eight. Orders count toward that reserve.
    Hover Food to check demand and missed meals. Decline closes that offer.
 
 5. Open Build and choose a building, then Place blueprint. Click a valid
@@ -66,7 +67,7 @@ BUILDINGS AND PROFESSIONS     /     DEFAULT TRIAL PRICES IN WOOD
 
     24  Lumber Shed         Wood delivery point
     60  Granary             Accepts all food
-    80  Cottage             Adds 3 beds when complete
+    60  Cottage             Adds 5 beds when complete
     90  Excavation Site     Accepts stone and gold. Check local access.
     95  Watchtower          Passive sight. Needs a Builder.
    120  Farm                Needs fertile ground. Press F to inspect soil.
@@ -78,12 +79,27 @@ Scouting can reopen work for anyone waiting for a new source. Harvesters
 gather berries, farm, hunt and fish. Planting starts crop growth. A worker
 must return to harvest and deliver food. Advanced combat is future work.
 
-Select Camp to recruit an idle resident. A free bed, 40 gold, 40 food
-and a minute of spare rations after arrival are required. The first order
-needs at least 58 food. Allow 60 seconds. Check access if intake stalls.
+CAMPFIRE
+
+Click the camp or the Campfire button. Recruit +1 reserves 25 Food and a
+bed. No Gold or mine is needed. Starting with 40 leaves 15 for meals.
+A low Food warning still lets you buy a settler. Upkeep is 3 Food per
+resident per minute. Last 60s shows actual deliveries.
+
+Recruit +5 takes as many as you can afford and house, up to five orders
+including the active one. They arrive in order, 30 seconds apart. Click
+Cancel on a row to release its Food and bed and switch off automatic
+recruitment. When full, finish a Cottage. If access is blocked, clear the
+entrance. Progress is kept while waiting. Each arrival starts idle.
+
+Auto starts off. Switch it on to keep recruiting while you have room and
+Food. The default reserve covers one minute of upkeep including the queue
+and the next arrival. Use - and + to change it in 30-second steps. Turning
+Auto off keeps current orders. A family has its own reserve.
+
 A completed Cottage and two distinct non-housing building types unlock the
-Keep. A Builder uses 360 wood to upgrade the existing camp. The next order
-costs 32 gold and 32 food, plus the usual food reserve.
+Keep. A Builder uses 360 Wood to upgrade the original Campfire. Existing
+orders keep their terms. New orders cost 22 Food and take 27 seconds.
 
 Select Training and a course. Review the projected attributes, staffing
 and the delivery estimate. Cancel or choose Begin Training to reserve 40
@@ -123,10 +139,11 @@ Load and Reset require a second click within six seconds. A fresh start
 leaves the disk save untouched until you press Save. The ordinary menu
 keeps time running. Use P to pause. Scout Reports and training confirmations
 pause local play and restore the previous speed when closed.
-Load looks in Crownmere-v6, then V5 through V2 and the original location.
+Load looks in Crownmere-v7, then V6 through V2 and the original location.
 Campaign and practice saves have separate slots. Save writes the new slot
 and keeps the prior version of that slot as a .bak. Loading an older save
-enrolls already welcomed residents for free and keeps the old harvest map.
+keeps the original slot, residents, receipts and remaining order times.
+A pending older order keeps its price, including any Gold already held.
 
 OPTIONAL BALANCE TRIALS
 
@@ -134,6 +151,8 @@ Copy Crownmere-trials.example.json beside the executable and name the copy
 Crownmere-trials.json. Edit integer values with a text editor, then start a
 new settlement or reset. The example by itself changes nothing. Each save
 retains its own rules. Invalid ranges use the defaults and show a notice.
+A is the default. For B, change the first growth.seconds entry to 45.
+For C, start from the example and change the first growth.food entry to 35.
 Remove or rename your copy to go back to defaults for new settlements.
 
 EXTRA SCENES AND SCENARIOS

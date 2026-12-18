@@ -100,7 +100,7 @@ namespace Ascension
         {
             switch(sheet)
             {
-                case Sheet.Camp:CampUI(Dialog("Crownmere  ·  "+Village.HomeName,944,592));break;
+                case Sheet.Camp:CampUI(Dialog("Crownmere  ·  "+Village.HomeName,1128,688));break;
                 case Sheet.Menu:MenuUI(Dialog("Settlement menu",724,544));break;
                 case Sheet.OrdersLog:LogUI(Dialog(diagnosticLog?"Planning log":"Settlement activity",804,633));break;
                 case Sheet.Career:CareerUI(Dialog("Career record",932,706));break;

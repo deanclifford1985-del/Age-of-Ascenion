@@ -8,6 +8,7 @@ namespace Ascension.Settlers
         static void Ranking()
         {
             var s=Settlement.Start(Crownmere());
+            s.rules.campCapacity=12; // Exercise all twelve ranking positions in this fixture.
             for(int i=6;i<=12;i++)
                 if(!s.TryAdmit(8700+i,"Tester "+i,false,out _))throw new InvalidOperationException("Test admission "+i);
             Assign(s,2,Job.Lumber);

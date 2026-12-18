@@ -34,7 +34,7 @@ namespace Ascension.Settlers
         public Facility facility;
         public bool Camp => id == 0;
         [NonSerialized] internal string promoted;
-        public string Name => Camp ? promoted??"Campsite" : Settlement.BuildingName(facility);
+        public string Name => Camp ? promoted??"Campfire" : Settlement.BuildingName(facility);
         public bool Accepts(Goods cargo) => active && cargo!=Goods.None && (Camp ||
             facility==Facility.LumberShed && cargo==Goods.Wood || facility==Facility.Granary && cargo==Goods.Food ||
             facility==Facility.Excavation && cargo is Goods.Stone or Goods.Gold);
@@ -151,7 +151,7 @@ namespace Ascension.Settlers
                     if (job.type == SiteType.Tree && job.complete) cleared[job.cell] = true;
                 }
             }
-            stores[0].promoted=HomeTier==2?UpgradeName:null;
+            stores[0].promoted=HomeName;
             revision = savedRevision;
             orders??=new List<Directive>();
             BindWorld();

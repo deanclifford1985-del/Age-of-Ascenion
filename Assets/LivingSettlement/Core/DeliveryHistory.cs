@@ -24,6 +24,18 @@ namespace Ascension.Settlers
 
     public sealed partial class Settlement
     {
+        public int RecentFood
+        {
+            get
+            {
+                int total=0;
+                foreach(var p in people)
+                    foreach(var d in p.recent)
+                        if(d.tick>ticks-60*TicksPerSecond && d.kind==Goods.Food)total+=d.quantity;
+                return total;
+            }
+        }
+
         public int WorkersLeft(Person trainee)
         {
             int count=0;

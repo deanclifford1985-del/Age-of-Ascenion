@@ -231,10 +231,10 @@ namespace Ascension
             {
                 string bank=Village.east?"East":"West";
                 string input=Path.Combine(Path.GetDirectoryName(Application.dataPath),"States");
-                foreach(int minute in new[]{10,20})
+                foreach(int minute in new[]{10,20,30})
                 foreach(string plan in new[]{"Balanced","Aggressive","Conservative"})
                 {
-                    string key=bank+"-"+plan+"-"+minute;
+                    string key="A-"+bank+"-"+plan+"-"+minute;
                     string file=Path.Combine(input,key+".json");
                     var source=Settlement.Load(w,file);
                     Check(source.east==Village.east && source.founded && !source.wagon && source.ticks==Settlement.DeployDuration+600*minute &&
@@ -259,7 +259,7 @@ namespace Ascension
                     hideTags=false;
                     yield return DrawFrame(4);
                     yield return Tap("Person/"+(plan=="Aggressive"?5:4));
-                    Check(Village.people.All(p=>residents.ContainsKey(p.Id)) && Village.Find(2).Role==Job.Miner &&
+                    Check(Village.people.All(p=>residents.ContainsKey(p.Id)) && Village.Find(2).Role==Job.Lumber &&
                         Village.Find(5).Military==(plan=="Aggressive"),key+" worker identity and Scout service");
                     NonOverlapping();
                     Capture(key);
@@ -604,8 +604,9 @@ namespace Ascension
                 yield return DrawFrame(4);
                 Check(homeTag.width>0,"Readable camp on the starting map");
                 yield return TapAt(homeTag.center*Scale);
-                Check(sheet==Sheet.Camp && !HasPerson && hud.Find("Recruit").key==null &&
-                    Village.Quote.reason.Contains("Cottage"),"Select the camp in the world and explain the five-bed limit");
+                Check(sheet==Sheet.Camp && !HasPerson && hud.Find("Recruit").key!=null &&
+                    Village.FreeBeds==3 && Village.Quote.priceGold==0 && Village.Quote.priceFood==25,
+                    "Select the Campfire with three empty beds and immediate Food-only admission");
                 NonOverlapping();
                 Capture("Camp-Opening");
                 yield return Tap("Close");
@@ -618,46 +619,35 @@ namespace Ascension
                     .Where(i=>Village.fog[i]>0 && Village.Taxicab(Village.Home,i)<18 && Village.PlotError(i,type:facility)=="")
                     .OrderBy(i=>Village.Taxicab(i-w.n*2,around)).First();
                 yield return Build(Facility.Cottage,PlotNear(Facility.Cottage,Village.Home+6*d));
-                yield return TapAt(MapAt(Site(1,78)),MouseButton.Right);
-                yield return Tap("Visit");
-                int deposit=Site(0,78);
-                AdvanceTo(()=>Village.Node(deposit)!=null && Village.ticks>=3000,4000);
-                yield return Role(5,Job.Idle);
-                yield return Role(2,Job.Miner);
-                yield return Tap("Mining/2");
-                AdvanceTo(()=>Village.Quote.Allowed && Village.food>=75,6500,false);
-                Check(Village.Population==5 && Village.gold==Village.goldDelivered && Village.gold>=40 &&
-                    Village.Built(Facility.Cottage)==1,"Five founders raised the full price at the original camp");
+                AdvanceTo(()=>Village.Built(Facility.Cottage)==1 && Village.food>=75,6500);
+                Check(Village.Population==5 && Village.gold==0 && Village.Quote.Allowed &&
+                    Village.Capacity==13,"Five founders lodged at a Campfire and a Cottage without mining");
                 yield return Tap("Camp");
                 Check(sheet==Sheet.Camp && hud.Find("Recruit").key!=null,"Camp shortcut with enough stock and housing");
                 Capture("Camp-Funded");
                 int funds=Village.gold,supply=Village.food;
                 yield return Tap("Recruit");
-                Check(!Village.order.Active && Village.gold==funds && Village.food==supply,"Price shown before confirmation");
-                Capture("Camp-Confirm");
-                yield return Tap("Recruit");
+                yield return DrawFrame();
                 int candidate=Village.order.potential;
                 int paidKey=Village.order.key;
-                Check(Village.order.Active && Village.gold==funds-40 && Village.food==supply-40 &&
-                    Village.FreeBeds==2 && hud.Find("Recruit").key==null,"One confirmed queue and one reserved bed");
-                yield return Tap("CancelRecruit");
-                yield return Tap("CancelRecruit");
+                Check(Village.order.Active && Village.gold==funds && Village.food==supply-25 &&
+                    Village.FreeBeds==7 && Village.HeldFood==25,"One queue entry and one reserved bed");
+                yield return Tap("CancelRecruit/"+paidKey);
                 Check(!Village.order.Active && Village.gold==funds && Village.food==supply &&
                     Village.Quote.potential==candidate,"Refund in full without reroll");
                 yield return Tap("Recruit");
-                yield return Tap("Recruit");
                 Check(Village.order.key!=paidKey && Village.order.Active,"New receipt, same candidate");
-                AdvanceTo(()=>Village.order.progress>=300);
+                AdvanceTo(()=>Village.order.progress>=150);
                 yield return DrawFrame();
                 Capture("Camp-Queued");
                 yield return Tap("Close");
                 yield return SaveAndLoad();
                 yield return Tap("Camp");
-                Check(Village.order.progress>=300 && Village.order.Active && Village.order.potential==candidate,"Load the same quoted recruit");
+                Check(Village.order.progress==150 && Village.order.Active && Village.order.potential==candidate,"Load the same quoted recruit");
                 AdvanceTo(()=>Village.paidArrivals==1,1700);
                 yield return DrawFrame(4);
                 Check(Village.Population==6 && Village.Find(6).bio.potential==candidate &&
-                    Village.Find(6).Role==Job.Idle && Village.FreeBeds==2 && residents.ContainsKey(6),
+                    Village.Find(6).Role==Job.Idle && Village.FreeBeds==7 && residents.ContainsKey(6),
                     "Arrival joins world and roster in the same update");
                 yield return Tap("Close");
                 yield return Role(6,Job.Lumber);
@@ -665,7 +655,7 @@ namespace Ascension
                 yield return Tap("Home");
                 yield return DrawFrame(5);
                 Capture("Camp-NewWorker");
-                Check(Village.recruitmentGold==40 && Village.recruitmentFood==40 && Village.GoldBalanced &&
+                Check(Village.recruitmentGold==0 && Village.recruitmentFood==25 && Village.GoldBalanced &&
                     Village.FoodBalanced && Village.Find(6).bio.xp>0,"One intake charge and productive work");
                 if(ShowcasePlayer.Option("-upgradeProbe"))
                 {
@@ -677,7 +667,7 @@ namespace Ascension
                     yield return Build(Facility.LumberShed,PlotNear(Facility.LumberShed,anchor-6*d));
                     AdvanceTo(()=>Village.Built(Facility.LumberShed)==1,3300);
                     yield return Build(Facility.Watchtower,PlotNear(Facility.Watchtower,anchor+6*w.n));
-                    AdvanceTo(()=>Village.SettlementLevel==3 && Village.wood>=360,15000);
+                    AdvanceTo(()=>Village.SettlementLevel==3 && Village.wood>=360 && Village.DutyLeft(Village.Find(4))==0,15000);
                     yield return Tap("Camp");
                     Check(hud.Find("Upgrade").key!=null && Village.UpgradeLock=="" && Village.HomeTier==1,
                         "Two distinct completed types, level 3 upgrade enabled");
@@ -714,7 +704,7 @@ namespace Ascension
                     AdvanceTo(()=>Village.HomeTier==2);
                     yield return DrawFrame(6);
                     Check(Village.Home==anchor && Village.HomeDoor==depot && Village.heldWood==0 &&
-                        Village.Quote.priceFood==32 && Village.Quote.priceGold==32 &&
+                        Village.Quote.priceFood==22 && Village.Quote.priceGold==0 &&
                         hud.Find("Upgrade").key==null && hud.Find("CancelUpgrade").key==null && yards.Count==3,
                         "One hub changes tier and price at completion");
                     Capture("Keep-Discount");
@@ -745,7 +735,7 @@ namespace Ascension
             }
             if(ShowcasePlayer.Option("-invalidProbe"))
             {
-                Check(Village.Capacity==5 && Village.food==8 && Village.TrainingTicks==400 && Village.Tuition==40 &&
+                Check(Village.Capacity==8 && Village.food==40 && Village.TrainingTicks==400 && Village.Tuition==40 &&
                     living.Feedback.Contains("Invalid Crownmere-trials"),"Invalid trial file rejected with explanation");
                 Debug.Log("TRIAL FALLBACK PASS "+checks);
                 yield break;
@@ -808,8 +798,8 @@ namespace Ascension
                     "Both distinct field views captured on first contact");
                 var quote=Village.WelcomeQuote;
                 Check(hud.Find("Choose/0").key==null && quote.stock==12 && quote.Required==60 &&
-                    quote.cost==36 && quote.reserve==24 && quote.Reason=="Needs 3 more beds and 48 more food",
-                    "Ada, five beds, twelve food and three arrivals, Welcome disabled with exact shortages");
+                    quote.cost==36 && quote.reserve==24 && quote.Reason=="Needs 48 more food",
+                    "Ada, eight beds, twelve food and three arrivals, Welcome disabled with exact shortages");
                 Capture("Report-Ada");
                 yield return TapAt(MapAt(Village.Home));
                 yield return TapAt(MapAt(Village.Home),MouseButton.Right);
@@ -870,7 +860,7 @@ namespace Ascension
                     .OrderBy(i=>Village.Taxicab(Village.HomeDoor,i)).First();
                 living.TogglePlacement(Facility.Cottage);
                 Check(living.PlaceBuilding(cottage),"Cottage proposed during deferral without stock grants");
-                AdvanceTo(()=>Village.Capacity==8 && Village.food>=Village.WelcomeQuote.Required,6000,false);
+                AdvanceTo(()=>Village.Capacity==13 && Village.food>=Village.WelcomeQuote.Required,6000,false);
                 yield return DrawFrame();
                 Check(!Modal && Village.NextReport==null && Village.DecisionAt(camp).deferred &&
                     Village.foodDelivered>0 && Village.Built(Facility.Cottage)==1 &&
@@ -1083,7 +1073,7 @@ namespace Ascension
             yield return SaveAndLoad();
             yield return Observe("Reload",0);
             AdvanceTo(()=>Village.Built(Facility.Cottage)>0);
-            Check(Village.Capacity==8 && Village.jobs[Village.projects.Last()].cell==plot && Village.obstacles[tree],
+            Check(Village.Capacity==13 && Village.jobs[Village.projects.Last()].cell==plot && Village.obstacles[tree],
                 "Revalidated cleared land now occupied by the Cottage");
             focus=w.Pos(plot);
             cam.orthographicSize=5.4f;
@@ -1278,7 +1268,7 @@ namespace Ascension
             living.SetRate(0);
             yield return DrawFrame();
             Check(Village.Population==5 && Village.people.All(p=>p.Role==Job.Idle) && Village.projects.Count==0 &&
-                Village.orders.Count==0 && Village.welcomeSpent==0 && Village.food==8 && !Village.Felled(tree),
+                Village.orders.Count==0 && Village.welcomeSpent==0 && Village.food==40 && !Village.Felled(tree),
                 "Reset restores the fresh camp, stock and map");
             // Start again with the actual sites of this map. A blind destination
             // never authorizes a reward. Only click a site once it is in sight.

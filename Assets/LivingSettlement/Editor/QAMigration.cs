@@ -113,20 +113,30 @@ namespace Ascension.Settlers
                 File.WriteAllText(slot.previous+".bak","preserve");
                 Check(slot.ReadPath==slot.previous && Settlement.Load(game.Map,slot.ReadPath).Snapshot()==source,
                     "Load can continue an earlier campaign before its first compact save");
+                string prior=File.ReadAllText("Review/Production/Phase15/Fixtures/West.json");
+                Directory.CreateDirectory(Path.GetDirectoryName(slot.service));
+                File.WriteAllText(slot.service,prior);
+                File.WriteAllText(slot.service+".bak","older backup");
+                var restored=Settlement.Load(game.Map,slot.ReadPath);
+                Check(slot.ReadPath==slot.service && restored.HeldGold==40 && restored.order.progress==300,
+                    "Load prefers the V6 slot including a pending order over the original fallback");
                 for(int i=0;i<3;i++) { game.Tick(); game.Save(slot.current); }
                 Check(slot.ReadPath==slot.current && Settlement.Load(game.Map,slot.ReadPath).ticks==3 &&
                     Settlement.Load(game.Map,slot.current+".bak").ticks==2 &&
+                    File.ReadAllText(slot.service)==prior && File.ReadAllText(slot.service+".bak")=="older backup" &&
                     File.ReadAllText(slot.previous)==source && File.ReadAllText(slot.previous+".bak")=="preserve",
-                    "Three compact saves preserve the old campaign, its backup and the latest compact backup");
+                    "Three V7 saves preserve the original, V6 slot, both earlier backups and the latest V7 backup");
                 File.WriteAllText(slot.current,"");
                 Check(slot.ReadPath==slot.current,"Damage cannot silently roll a current campaign back to the earlier slot");
             }
             finally
             {
-                foreach(string name in new[]{slot.current,slot.previous})
+                foreach(string name in new[]{slot.current,slot.previous,slot.service})
                     foreach(string suffix in new[]{"",".writing",".bak"}) File.Delete(name+suffix);
                 var sub=Path.GetDirectoryName(slot.current);
                 if(Directory.Exists(sub)) Directory.Delete(sub);
+                var service=Path.GetDirectoryName(slot.service);
+                if(Directory.Exists(service)) Directory.Delete(service);
                 Directory.Delete(root);
             }
         }

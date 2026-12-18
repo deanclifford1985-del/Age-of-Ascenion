@@ -257,7 +257,7 @@ namespace Ascension
             if(ReportActive && (reportFrame==Time.frameCount ||
                 key!="Later" && key!="Choose/0" && key!="Choose/1" &&
                 key!="ChangeChoice/-1" && key!="ChangeChoice/1"))return;
-            if(key!="Load" && key!="Reset" && key!="CancelProject" && key!="Recruit" && key!="CancelRecruit" &&
+            if(key!="Load" && key!="Reset" && key!="CancelProject" &&
                 key!="Upgrade" && key!="CancelUpgrade")ClearConfirmation();
             switch(key)
             {
@@ -291,8 +291,7 @@ namespace Ascension
                 case "Details":OpenSheet(Sheet.Details);break;
                 case "Home":FocusHome();break;
                 case "Camp":InspectCamp();break;
-                case "Recruit":ChangeAdmission(false);break;
-                case "CancelRecruit":ChangeAdmission(true);break;
+                case "Recruit":case "RecruitFive":case "AutoRecruit":ChangeAdmission(key);break;
                 case "Upgrade":RequestUpgrade(false);break;
                 case "CancelUpgrade":RequestUpgrade(true);break;
                 case "Follow":if(follow)follow=false;else FollowSelected();break;
@@ -309,6 +308,7 @@ namespace Ascension
                     if(ScoutAction(verb,n))return;
                     switch(verb)
                     {
+                        case "CancelRecruit":case "Reserve":ChangeAdmission(verb,n);break;
                         case "Speed":living.SetRate(n);returnSpeed=n;break;
                         case "Scale":
                             if(System.Array.IndexOf(Sizes,n)>=0){scalePercent=n;ApplySetting(ScaleKey,n);}

@@ -182,7 +182,7 @@ namespace Ascension
                     hud.Text(R(a,top,189,32),label,17,Pale);
                     hud.Text(R(a+190,top,b-190,32),value,18,ok?Ivory:Warning,true,Right);
                 }
-                Fact(0,Village.order.Active?"1 bed reserved":"Housing",$"{Village.Population}/{offer.capacity} now   ·   {offer.after} after",offer.after<=offer.capacity);
+                Fact(0,Village.order.Active?Village.HeldBeds+(Village.HeldBeds==1?" bed held":" beds held"):"Housing",$"{Village.Population}/{offer.capacity} now   ·   {offer.after} after",offer.after<=offer.capacity);
                 Fact(1,"Food in store",$"{offer.stock} of {offer.Required} required",offer.stock>=offer.Required);
                 Fact(2,"Welcome cost",$"{offer.cost} food   ·   {offer.reserve} reserve");
                 if(offer.Remaining<0)Fact(3,"Demand for "+offer.after,offer.demand+" food/min");

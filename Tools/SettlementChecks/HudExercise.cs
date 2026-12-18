@@ -592,6 +592,7 @@ namespace Ascension
             yield return Tap("Reset");
             living.SetRate(0);
             yield return DrawFrame();
+            Village.rules.campCapacity=12; // Twelve-person roster scroll fixture.
             int newcomers=0;
             foreach(string name in new[]{"Ellowen the Cartographer of the Western Marches","Fenna","Hollis","Eamon","Orla","Kieran","Mae"})
             {

@@ -42,7 +42,7 @@ namespace Ascension.Settlers
             assigned = 0;
             if (!founded || wagon || map == null || rosterVersion != RosterSchema ||
                 key <= 0 || nextPersonId <= Names.Length || nextPersonId == int.MaxValue ||
-                string.IsNullOrWhiteSpace(name) || household && refugees <= 0 ||
+                string.IsNullOrWhiteSpace(name) || (household ? refugees <= 0 : FreeBeds <= 0) ||
                 people.Exists(p=>p.admissionKey==key) || !stores[0].active) return false;
             int cell = ArrivalCell();
             if (cell < 0) return false;

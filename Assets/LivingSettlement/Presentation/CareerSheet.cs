@@ -42,7 +42,7 @@ namespace Ascension
                     SiteType.Gold=>"Gold deposit",SiteType.Stone=>"Stone deposit",_=>"Timber stand"
                 };
             if(p.work==Work.Exploring)return Village.Direction(p.destination)+" frontier";
-            if(p.work==Work.Returning)return "Campsite";
+            if(p.work==Work.Returning)return Village.HomeName;
             if(p.work==Work.Discovering)return "Discovery site";
             return "No active trip";
         }

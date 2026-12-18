@@ -208,6 +208,15 @@ namespace Ascension.Settlers
                     !route.Issue(6,CivilianOrder.AssignRole,Job.Lumber),
                     side+" paid "+trade+" reload reproduces one graduation without inventing practice or losing identity");
                 route.Validate();
+                // A title changes DisplayName. The original admission belongs
+                // to the person, even after military service and a promotion.
+                person.bio.title=Hero.Orin;
+                person.bio.names.Add(person.Name);
+                var veteran=Settlement.Restore(route.Map,route.DiskSnapshot());
+                Check(veteran.Find(6).Name!=name && veteran.Find(6).bio.names[0]==name &&
+                    veteran.Find(6).admissionKey==fixedKey && veteran.recruitmentFood==25 &&
+                    veteran.graduated==1 && veteran.Find(6).bio.InheritanceApplied,
+                    side+" original recruit receipt survives a later title without another award");
             }
 
             // Admit a separate rescued group while a paid ticket is in flight.
@@ -217,6 +226,19 @@ namespace Ascension.Settlers
             Assign(s,5,Job.Scout);
             s.Mark(SurveyGoal.Visit,map.Site(map.sites[site]),5);
             Until(s,()=>s.DecisionAt(site)!=null);
+            var queueFirst=Settlement.Restore(map,s.DiskSnapshot());
+            queueFirst.rules.campCapacity=8;
+            var familyFirst=Settlement.Restore(map,queueFirst.DiskSnapshot());
+            int pantry=queueFirst.food;
+            Check(queueFirst.WelcomeQuote.Allowed && queueFirst.Recruit() && !queueFirst.Resolve(site,0) &&
+                queueFirst.HeldBeds==1 && queueFirst.Welcomed==0 && queueFirst.food==pantry-25 &&
+                queueFirst.CancelRecruit(queueFirst.order.key) && queueFirst.Resolve(site,0) &&
+                queueFirst.food==pantry-36 && queueFirst.Population==8 && queueFirst.FoodBalanced,
+                "A simultaneous family offer relinquishes a queued bed and retries after the refund");
+            Check(familyFirst.Resolve(site,0) && !familyFirst.Recruit() && familyFirst.HeldBeds==0 &&
+                familyFirst.Population==8 && familyFirst.FreeBeds==0 && familyFirst.food==pantry-36 &&
+                !familyFirst.TryAdmit(9091,"Extra",false,out _) && familyFirst.FoodBalanced,
+                "Accepting the family first leaves no ninth bed for any other intake");
             Check(s.Recruit() && s.WelcomeQuote.Allowed && s.WelcomeQuote.Required==63 &&
                 s.WelcomeQuote.after==9 && s.WelcomeQuote.demand==27,"Family quote includes a queued bed and all nine mouths");
             var locked=s.order;

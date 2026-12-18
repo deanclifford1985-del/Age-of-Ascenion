@@ -23,7 +23,7 @@ Preserve each person from civilian through army service and command. Award XP fo
 
 ## Follow-on sequence
 
-- The current build includes the [population and food rules](POPULATION.md), housing, shared storage, mining, farming and roster comparison. The camp offers paid recruitment and a Builder-led Keep upgrade. Harvesters can fish. Later tiers are data only.
+- The current build includes the [population and food rules](POPULATION.md), housing, shared storage, mining, farming and roster comparison. Phase 15 replaces earlier intake costs. The Campfire offers a five-order Food-only queue, optional automatic recruitment and a Builder-led Keep upgrade. Start with eight beds and 40 Food. Each completed Cottage adds five beds. Harvesters can fish. Later tiers are data only.
 - Continue service from the normal melee and archer courses and the caster practice scenario. Future work includes one-to-four-star promotions, Field Generals, leadership meetings, loyalty and delegation. Players give strategic objectives. Generals choose timing and composition. Preview five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker.
 - Preserve refugees, abandoned settlements, chests, guarded crypts, relics, rich fishing and rare island opportunities as exploration goals.
 

@@ -39,7 +39,7 @@ namespace Ascension.Settlers
             }
         }
         public int HomeTier=>UpgradeSite?.complete==true?2:1;
-        public string HomeName=>HomeTier==2?UpgradeName:nation==Nation.Grove?"Sacred Clearing":"Encampment";
+        public string HomeName=>HomeTier==2?UpgradeName:nation==Nation.Grove?"Sacred Clearing":"Campfire";
         public string UpgradeName=>nation==Nation.Grove?"Heartwood Sanctuary":"Keep";
 
         // Use a work position on the original perimeter. No second building
