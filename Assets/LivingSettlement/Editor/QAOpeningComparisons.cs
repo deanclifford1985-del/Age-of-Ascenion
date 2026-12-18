@@ -11,29 +11,35 @@ namespace Ascension.Settlers
             "military_s,worker_wood,all_wood_delivered,wood_left,held,spent_since_arrival,food_left,additional_shortage,"+
             "xp,chopping,award,total,estimate_before,refreshed,replay";
 
-        // Branch only after recording the real Aggressive result. A late arrival
-        // can supply the comparison but can never change the ten-minute row.
-        sealed partial class OpeningTrial
+        // Independent default-price control. Wait for the yard so the three
+        // assignments branch from exactly the same real sixth arrival.
+        static string CourseControl(bool east)
         {
-            public string FirstPaid()=>ArrivalState??
-                throw new Exception("No paid arrival for comparison on "+side);
-
-            string ContinuePlan(bool reload)
+            var s=Settlement.Start(Crownmere(),east:east,wagon:true);
+            if(!s.DeployWagon())throw new Exception("No wagon deployment");
+            Run(s,Settlement.DeployDuration);
+            Job[] trades={Job.Lumber,Job.Lumber,Job.Harvester,Job.Builder,Job.Scout};
+            for(int i=0;i<trades.Length;i++)
+                if(!s.Issue(i+1,CivilianOrder.AssignRole,trades[i]))throw new Exception("Initial assignment");
+            void AdvanceUntil(Func<bool> ready)
             {
-                while(now<2*TrialTicks)
+                for(int n=0;n<12000 && !ready();n++)
                 {
-                    if(reload && (now is 6000 or 7790 or 9401 or 11374))
-                        s=Settlement.Restore(s.Map,s.DiskSnapshot());
-                    Decide();
                     s.Tick();
-                    Observe();
-                    if(now%100==0)Review();
+                    while(s.NextReport!=null)
+                        if(!s.Later(s.NextReport.site))throw new Exception("Scout decision");
                 }
-                if((s.HomeTier==2)!=(keepDone>=0) || s.Built(Facility.Keep)>1)
-                    throw new Exception("Keep tier mismatch");
-                return Csv(side,Key,Seconds(now),Seconds(keepStart),Seconds(keepDone),Seconds(soldier),
-                    paid,s.graduated,s.food,s.shortfall,s.wood,s.heldWood,s.gold,s.completedProjects,"identical");
+                if(!ready())throw new Exception("Course control timed out");
             }
+            var shed=RequestShed(s,east?146:14,east?79:81);
+            AdvanceUntil(()=>shed.complete);
+            var house=SiteAt(s,Facility.Cottage);
+            AdvanceUntil(()=>house.complete);
+            var yard=SiteAt(s,Facility.TrainingGrounds);
+            AdvanceUntil(()=>yard.complete && s.CourseGate(Job.Melee)=="" && s.Quote.Allowed);
+            if(!s.Recruit())throw new Exception("Control admission");
+            AdvanceUntil(()=>s.Population==6);
+            return s.DiskSnapshot();
         }
 
         static void CompareArrival(bool east,string state,List<string> rows)

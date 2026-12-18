@@ -11,7 +11,7 @@ namespace Ascension.Settlers
     public static partial class QualityChecks
     {
         enum Policy { Balanced, Aggressive, Conservative }
-        const int TrialTicks=6000;
+        const int TrialTicks=18000;
         static string Csv(params object[] cells)
         {
             string Field(object o)
@@ -22,38 +22,43 @@ namespace Ascension.Settlers
             return string.Join(",",cells.Select(Field));
         }
 
-        sealed partial class OpeningTrial
+        sealed class OpeningTrial
         {
             readonly Policy plan;
-            readonly bool east,keepChopping;
-            readonly string side;
+            readonly bool east;
+            readonly string side,preset;
             readonly List<Facility> orders;
             readonly SortedDictionary<string,int> delayed=new SortedDictionary<string,int>();
             readonly List<string> events=new List<string>();
             readonly List<string> enlistments=new List<string>();
-            readonly int delay;
             readonly int[] bushes;
             readonly int origin;
             Settlement s;
             int now=>s.ticks-origin;
             int firstFood=-1,firstTree=-1,firstBush=-1,emptyTrio=-1,emptyPantry=-1;
-            int mineKnown=-1,switched=-1,gold=-1,hire=-1,arrival=-1,training=-1,soldier=-1;
-            int firstEligible=-1,keepStart=-1,keepDone=-1,lossEstimateTick=-1;
-            int treeCount,bushCount,projects,stationary,workerTicks,lockedWait,blockedSwitch,blockedIdle;
-            int lastRevision=-1,firstShortage=-1,mining,scoutTicks,lowestFood,shortageTime;
-            int priorGold,paid,trained,productionBefore,enrollmentLock,enrollmentIdle;
-            string foregone="Unavailable",buyStatus="",firstBonus="NA";
-            string Key=>keepChopping?"KeepLumber":delay>0?"DelayScout":plan.ToString();
+            int hire=-1,arrival=-1,training=-1,soldier=-1;
+            int keepStart=-1,keepDone=-1,firstCottage=-1,firstFull=-1,firstShortage=-1;
+            int treeCount,bushCount,projects,stationary,workerTicks,lockedWait;
+            int lastRevision=-1,lowestFood,shortageTime,underMinute,paid,trained;
+            int booked,housingStall,fullQueue,queueTime,emptyHousing,emptyPrice,emptyReserve,emptyOther;
+            int mining,scoutTicks;
+            int peakQueue,ordersIssued,chargedCamp,chargedKeep,delayedByLock;
+            string firstBonus="NA";
+            string Key=>plan.ToString();
             bool Rush=>plan==Policy.Aggressive;
             int Goal=>Rush?3:plan==Policy.Balanced?2:1;
-            public OpeningTrial(bool east,Policy plan,int delay=0,bool keepChopping=false)
+
+            public OpeningTrial(bool east,Policy plan,string preset)
             {
                 this.plan=plan;
                 this.east=east;
-                this.delay=delay;
-                this.keepChopping=keepChopping;
+                this.preset=preset;
+                var settings=new PlaytestSettings();
+                if(preset=="B")settings.growth.seconds[0]=45;
+                else if(preset=="C")settings.growth.food[0]=35;
+                else if(preset!="A")throw new ArgumentException("Unknown preset");
                 side=Bank(east);
-                s=Settlement.Start(Crownmere(),east:east,wagon:true);
+                s=Settlement.Start(Crownmere(),east:east,wagon:true,settings:settings);
                 if(!s.DeployWagon())throw new Exception("Wagon");
                 Run(s,Settlement.DeployDuration);
                 origin=s.ticks;
@@ -61,6 +66,9 @@ namespace Ascension.Settlers
                     origin!=Settlement.DeployDuration || s.gold!=0 || s.stone!=0 || s.wood!=0 || s.practice)
                     throw new Exception("Unexpected opening");
                 lowestFood=s.food;
+                if(s.food!=40 || s.Capacity!=8 || s.HeldBeds!=0 || s.autoRecruit || s.Quote.priceGold!=0 ||
+                    s.rules.foodPerMinute!=3 || s.rules.growth.autoReserveSeconds!=60)
+                    throw new Exception("Unexpected Campfire terms");
                 bushes=s.jobs.Where(t=>t.type==SiteType.Berries).Select(t=>t.id).ToArray();
                 Note("Founded on tick "+origin+" with "+bushes.Length+" known bushes");
                 Job[] trades={Job.Lumber,Job.Lumber,Job.Harvester,Job.Builder,Job.Scout};
@@ -81,13 +89,26 @@ namespace Ascension.Settlers
                 var shed=RequestShed(s,east?146:14,east?79:81);
                 if(s.Price(shed.facility)!=24)throw new Exception("Shed price changed");
                 Note("Assigned 2 Lumber / 1 Harvester / 1 Builder / 1 Scout. Edge visit. B06 "+s.Tile(shed.cell));
+                if(!s.Recruit())throw new Exception("No initial order");
+                hire=now;
+                s.SetAutoRecruit(true);
+                LogOrder();
+            }
+
+            void LogOrder()
+            {
+                var ticket=s.RecruitAt(s.HeldBeds-1);
+                if(ticket.key<=0 || ticket.gold!=0 || s.admissionSerial!=++ordersIssued)
+                    throw new Exception("Order mismatch");
+                peakQueue=Math.Max(peakQueue,s.HeldBeds);
+                Note($"Ordered {ticket.name} for {ticket.food} Food, {ticket.duration/10}s, tier {ticket.tier}, {s.HeldBeds} held");
             }
 
             void Note(string message)
             {
-                events.Add(Csv(side,Key,Seconds(now),s.Population,s.Capacity,s.food,s.shortfall,s.wood,s.heldWood,
+                events.Add(Csv(preset,side,Key,Seconds(now),s.Population,s.Capacity,s.food,s.shortfall,s.wood,s.heldWood,
                     s.stone,s.gold,s.goldDelivered,s.discovered,s.foodDelivered,s.completedProjects,
-                    s.people.Count(p=>p.Enrolled),s.graduated,s.DutyLeft(s.Find(2))/10.0,s.HomeTier,message));
+                    s.HeldBeds,s.HeldFood,s.people.Count(p=>p.Enrolled),s.graduated,s.HomeTier,message));
             }
 
             Ticket Vein()=>s.jobs.Where(t=>t.type==SiteType.Gold && t.Open && s.fog[t.cell]!=0 &&
@@ -95,9 +116,11 @@ namespace Ascension.Settlers
 
             void Build()
             {
-                if(s.projects.Count!=s.completedProjects || orders.Count==0)return;
-                if(plan==Policy.Balanced && orders[0]==Facility.Watchtower && s.Capacity<5+Goal)
+                if(s.projects.Count!=s.completedProjects)return;
+                if(plan==Policy.Balanced && s.FreeBeds<=0 && s.Built(Facility.Cottage)==1 &&
+                    s.Built(Facility.TrainingGrounds)>0 && !orders.Contains(Facility.Cottage))
                     orders.Insert(0,Facility.Cottage);
+                if(orders.Count==0)return;
                 if(Rush && orders[0]!=Facility.Farm && orders.Contains(Facility.Farm) && s.food<s.Demand)
                 {
                     orders.Remove(Facility.Farm);
@@ -147,18 +170,44 @@ namespace Ascension.Settlers
                     if(p.Role==Job.Miner)mining++;
                     if(p.Role==Job.Scout)scoutTicks++;
                     bool waits=Waiting(p);
-                    if(p.Id==2 && !keepChopping && mineKnown>=0 && switched<0 && s.DutyLeft(p)>0)
-                    {
-                        blockedSwitch++;
-                        if(waits)blockedIdle++;
-                    }
                     if(!waits)continue;
                     stationary++;
                     if(s.DutyLeft(p)>0)lockedWait++;
-                    string reason=Csv(side,Key,p.Id,p.Name,p.Role,string.IsNullOrEmpty(p.blocked)?p.work.ToString():p.blocked);
+                    string reason=Csv(preset,side,Key,p.Id,p.Name,p.Role,string.IsNullOrEmpty(p.blocked)?p.work.ToString():p.blocked);
                     delayed.TryGetValue(reason,out int total);
                     delayed[reason]=total+1;
                 }
+            }
+
+            // Count complete 100 ms intervals. Housing pressure can coexist with
+            // a busy queue. Idle reasons below are mutually exclusive.
+            void ObserveQueue()
+            {
+                if(s.HeldBeds==Settlement.RecruitLimit)fullQueue++;
+                var q=s.Quote;
+                if(s.FreeBeds<=0)
+                {
+                    if(firstFull<0){firstFull=now;Note("All beds occupied or held");}
+                    booked++;
+                    if(s.HeldBeds<Settlement.RecruitLimit && q.Remainder>=q.reserve)housingStall++;
+                }
+                if(s.order.Active && s.Population<s.Capacity && s.KnownWalkable(s.HomeDoor) &&
+                    s.order.progress<s.order.duration)queueTime++;
+                else if(s.FreeBeds<=0)emptyHousing++;
+                else if(s.food<q.priceFood)emptyPrice++;
+                else if(s.food-q.priceFood<q.reserve)emptyReserve++;
+                else emptyOther++;
+            }
+
+            // Same intake and staffing policy across A, B and C. No compulsory
+            // mining assignment. A new worker can take a known vein only when
+            // there is already a depot and the settlement has enough labor.
+            void Staff(Person p)
+            {
+                Job role=p.Id%2==0?Job.Harvester:Job.Lumber;
+                if(p.Id==11 && s.Built(Facility.Excavation)>0 && Vein()!=null)role=Job.Miner;
+                if(!s.Issue(p.Id,CivilianOrder.AssignRole,role))throw new Exception("Worker assignment "+p.Id);
+                Note($"Assigned {p.Name} to {role}");
             }
 
             void Observe()
@@ -180,28 +229,24 @@ namespace Ascension.Settlers
                 if(firstShortage<0 && s.shortfall>0){firstShortage=now;Note("First unmet ration");}
                 if(s.food==0)shortageTime++;
                 lowestFood=Math.Min(lowestFood,s.food);
-                if(s.goldDelivered!=priorGold)
-                {
-                    if(gold<0)gold=now;
-                    priorGold=s.goldDelivered;
-                    Note("Gold deposited");
-                }
+                if(s.food<s.Demand)underMinute++;
+                if(s.admissionSerial!=ordersIssued)LogOrder();
                 if(s.completedProjects>projects)
                 {
                     var t=s.jobs[s.projects[projects++]];
                     if(!t.complete)throw new Exception("Unexpected project order");
                     if(t.facility==Facility.Keep)keepDone=now;
+                    if(t.facility==Facility.Cottage && firstCottage<0)firstCottage=now;
                     Note("Completed "+t.facility);
                 }
                 if(s.paidArrivals>paid)
                 {
                     paid=s.paidArrivals;
-                    if(arrival<0)
-                    {
-                        arrival=now;
-                        if(plan==Policy.Aggressive && delay==0)ArrivalState=s.DiskSnapshot();
-                    }
-                    Note("Arrived "+s.people.Last().Name);
+                    if(arrival<0)arrival=now;
+                    var resident=s.people.Last();
+                    if(resident.recruitedAt==1)chargedCamp++;else chargedKeep++;
+                    Note($"Arrived {resident.Name} at tier {resident.recruitedAt}");
+                    Staff(resident);
                 }
                 if(s.graduated>trained)
                 {
@@ -212,7 +257,7 @@ namespace Ascension.Settlers
                             throw new Exception("Unverified conversion");
                         string award=string.Join("/",g.bonus);
                         if(soldier<0){soldier=now;firstBonus=award;}
-                        enlistments.Add(Csv(side,Key,veteran.Name,veteran.Id,Seconds(now),g.xp,
+                        enlistments.Add(Csv(preset,side,Key,veteran.Name,veteran.Id,Seconds(now),g.xp,
                             string.Join("/",g.earned),award,g.Total,string.Join("/",veteran.bio.Attributes()),g.tuition));
                         Note("Graduated "+veteran.Name+" +"+g.Total+" ("+award+")");
                         trained++;
@@ -238,69 +283,26 @@ namespace Ascension.Settlers
 
             void Decide()
             {
-                var bram=s.Find(2);
-                if(mineKnown<0 && Vein()!=null)
-                {
-                    mineKnown=now;
-                    Note("First known accessible gold");
-                    if(!keepChopping && s.DutyLeft(bram)>0 && (s.AssignFirst(2,Vein().cell) || bram.Role!=Job.Lumber))
-                        throw new Exception("Miner bypassed commitment");
-                }
-                if(!keepChopping && switched<0 && mineKnown>=0 && now>=Settlement.DutyTicks-1)
-                {
-                    var next=Vein();
-                    if(next!=null)
-                    {
-                        var idea=s.PreviewAssignment(2,next.cell);
-                        if(idea.role!=Job.Miner)throw new Exception("Lost deposit");
-                        if(idea.Allowed && s.AssignFirst(2,next.cell))
-                        {
-                            if(now<Settlement.DutyTicks)throw new Exception("Premature switch");
-                            switched=now;
-                            Note("Bram to Miner at "+s.Tile(next.cell)+" after "+bram.lifetimeWood+" wood. Recent output "+foregone);
-                        }
-                        else if(now==Settlement.DutyTicks-1)Note("Miner change still locked");
-                    }
-                }
-                if(now==Settlement.DutyTicks-1)
-                {
-                    lossEstimateTick=now;
-                    productionBefore=bram.lifetimeWood;
-                    foregone=s.EstimatedLoss(bram);
-                }
-                if(paid<Goal && s.Quote.Allowed)
-                {
-                    if(!s.Recruit())throw new Exception("Admission declined");
-                    if(hire<0)hire=now;
-                    Note("Ordered "+s.order.name+" for "+s.order.gold+" gold and "+s.order.food+" food");
-                }
                 if(s.CourseGate(Job.Melee)=="")
                 {
                     var scout=s.Find(5);
-                    if(Rush && firstFood>=0 && mineKnown>=0 && s.food>=s.Demand && !scout.Enrolled && !scout.Military)
+                    if(Rush && firstFood>=0 && s.food>=s.Demand && !scout.Enrolled && !scout.Military)
                     {
-                        if(s.DutyLeft(scout)>0)
-                        {
-                            if(enrollmentLock++==0)
-                            {
-                                Note("Funded Scout course blocked by commitment");
-                                if(s.Enroll(5,Job.Melee,Inheritance.Preview(scout.bio)))
-                                    throw new Exception("Early Scout training");
-                            }
-                            if(Waiting(scout))enrollmentIdle++;
-                        }
-                        else
-                        {
-                            if(firstEligible<0){firstEligible=now;Note("Scout eligible for service");}
-                            if(now>=firstEligible+delay)Train(scout);
-                        }
+                        if(s.DutyLeft(scout)==0)Train(scout);
+                        else delayedByLock++;
                     }
+                    // Keep the first two Harvesters at work. Enlist established
+                    // woodcutters first, never an arrival under commitment.
+                    int remaining=Goal-s.people.Count(p=>p.Id>5 && (p.Enrolled || p.Military));
                     foreach(var p in s.people)
-                        if(p.Id>5 && !p.Enrolled && !p.Military && p.Role==Job.Idle &&
-                            s.CourseGate(Job.Melee)=="")Train(p);
+                    {
+                        if(remaining==0 || s.CourseGate(Job.Melee)!="")break;
+                        if(p.Id<=5 || p.Enrolled || p.Military || p.Role!=Job.Lumber || s.DutyLeft(p)!=0)continue;
+                        Train(p);
+                        if(p.Enrolled)remaining--;
+                    }
                 }
-                if(now%10==0 || projects==s.completedProjects && s.projects.Count==projects &&
-                    orders.Count>0 && orders[0]==Facility.Keep && s.wood>=s.Price(Facility.Keep))Build();
+                if(now%10==0)Build();
             }
 
             void Train(Person p)
@@ -311,8 +313,6 @@ namespace Ascension.Settlers
                 if(training<0)training=now;
                 Note("Training "+p.Name+" from "+p.Role+" with +"+quote.Total+" and recent output "+loss);
             }
-
-            public string ArrivalState { get; private set; }
 
             static string Fingerprint(string json)
             {
@@ -325,82 +325,99 @@ namespace Ascension.Settlers
                 s.Validate();
                 Reconcile(s);
                 if(!s.GoldBalanced || s.otherGold!=0 || s.Welcomed!=0 || s.welcomeSpent!=0 ||
+                    !s.autoRecruit || s.recruitmentGold!=0 || s.HeldGold!=0 || s.legacySerial!=0 ||
+                    s.recruitmentFood!=chargedCamp*s.rules.growth.food[0]+chargedKeep*22 ||
                     s.Population!=5+s.paidArrivals || s.graduated!=trained || s.people.Count(p=>p.Role==Job.Builder)!=1 ||
                     s.goldDelivered!=s.people.Sum(p=>p.lifetimeGold) || s.stone!=s.stoneDelivered ||
-                    s.jobs.Any(t=>t.type==SiteType.Project && t.cancelled))
-                    throw new Exception("Economy invariant "+side+" "+Key+" at "+Seconds(now));
+                    s.jobs.Any(t=>t.type==SiteType.Project && t.cancelled) ||
+                    (s.HomeTier==2)!=(keepDone>=0) || s.Built(Facility.Keep)>1 ||
+                    queueTime+emptyHousing+emptyPrice+emptyReserve+emptyOther!=now ||
+                    s.HeldBeds+paid!=s.admissionSerial || s.FreeBeds<0 || s.foodEaten+s.shortfall<now/40)
+                    throw new Exception("Economy invariant "+preset+" "+side+" "+Key+" at "+Seconds(now));
             }
 
-            public string Play(bool replay)
+            public const string Header="preset,bank,policy,minutes,camp_food,camp_seconds,first_order_s,first_arrival_s,"+
+                "first_course_s,first_soldier_s,first_bonus,first_food_s,first_tree_s,first_bush_s,starting_patch_out_s,"+
+                "first_empty_s,first_missed_s,first_cottage_s,first_all_beds_s,keep_start_s,keep_done_s,"+
+                "population,civilians,trainees,soldiers,goal_soldiers,beds,held_beds,available_beds,food,held_food,"+
+                "food_delivered,eaten,missed,lowest_food,empty_s,under_minute_s,wood,held_wood,spent_wood,wood_delivered,stone,gold,"+
+                "orders,arrivals,camp_arrivals,keep_arrivals,recruitment_food,recruitment_gold,peak_queue,full_queue_s,"+
+                "beds_booked_s,housing_stall_s,working_queue_s,queue_idle_s,idle_housing_s,idle_price_s,idle_reserve_s,idle_other_s,"+
+                "lumber,harvesters,builders,scouts,miners,idle_roles,waiting_worker_s,worker_s,downtime_pct,waiting_locked_s,"+
+                "scout_s,miner_s,scout_course_locked_s,trees,bushes,tiles,structures,completed,next,recruitment_status";
+            string Result()
             {
-                while(now<TrialTicks)
+                int Workers(Job role)=>s.people.Count(p=>!p.Enrolled && !p.Military && p.Role==role);
+                int trainees=s.people.Count(p=>p.Enrolled);
+                int active=s.people.Count(p=>!p.Enrolled && !p.Military);
+                if(active+trainees+trained!=s.Population || chargedCamp+chargedKeep!=paid)
+                    throw new Exception("Workforce mismatch");
+                string done=string.Join(" ",s.projects.Select(k=>s.jobs[k]).Where(t=>t.complete).Select(t=>t.facility));
+                string next=s.projects.Count>projects?s.jobs[s.projects[projects]].facility+" in progress":
+                    orders.Count>0?orders[0].ToString():"Plan finished";
+                return Csv(preset,side,Key,now/600,s.rules.growth.food[0],s.rules.growth.seconds[0],Seconds(hire),Seconds(arrival),
+                    Seconds(training),Seconds(soldier),firstBonus,Seconds(firstFood),Seconds(firstTree),Seconds(firstBush),Seconds(emptyTrio),
+                    Seconds(emptyPantry),Seconds(firstShortage),Seconds(firstCottage),Seconds(firstFull),Seconds(keepStart),Seconds(keepDone),
+                    s.Population,active,trainees,trained,Goal+(Rush?1:0),s.Capacity,s.HeldBeds,s.FreeBeds,s.food,s.HeldFood,
+                    s.foodDelivered,s.foodEaten,s.shortfall,lowestFood,Seconds(shortageTime),Seconds(underMinute),
+                    s.wood,s.heldWood,s.spentWood,s.woodDelivered,s.stone,s.gold,
+                    ordersIssued,paid,chargedCamp,chargedKeep,s.recruitmentFood,s.recruitmentGold,peakQueue,Seconds(fullQueue),
+                    Seconds(booked),Seconds(housingStall),Seconds(queueTime),Seconds(now-queueTime),Seconds(emptyHousing),
+                    Seconds(emptyPrice),Seconds(emptyReserve),Seconds(emptyOther),
+                    Workers(Job.Lumber),Workers(Job.Harvester),Workers(Job.Builder),Workers(Job.Scout),Workers(Job.Miner),Workers(Job.Idle),
+                    Seconds(stationary),Seconds(workerTicks),(100d*stationary/workerTicks).ToString("F2",CultureInfo.InvariantCulture),
+                    Seconds(lockedWait),Seconds(scoutTicks),Seconds(mining),Seconds(delayedByLock),
+                    treeCount,bushCount,s.discovered,s.completedProjects,done,next,
+                    s.order.Active?"In progress":s.Quote.automaticReason);
+            }
+
+            int reloads;
+            void PlayTo(int until,bool replay)
+            {
+                while(now<until)
                 {
                     Decide();
                     ObserveWorkers();
+                    ObserveQueue();
                     s.Tick();
                     Observe();
-                    if(now%100==0){Review();Note("Sample");}
-                    // Same decisions and observation cadence on both paths.
-                    if(replay && (now is 731 or 2567 or 2999 or 3000 or 3877 or 4749 or 5521))
+                    if(now%100==0)Review();
+                    if(replay && (now is 159 or 299 or 731 or 2567 or 2999 or 3000 or 3877 or 4749 or
+                        5521 or 6000 or 7790 or 9401 or 11374 or 12000 or 13077 or 14713 or 16311 or 17919))
                     {
-                        string json=s.DiskSnapshot();
-                        var loaded=Settlement.Restore(s.Map,json);
+                        var loaded=Settlement.Restore(s.Map,s.DiskSnapshot());
                         if(loaded.Snapshot()!=s.Snapshot())throw new InvalidDataException("Reload at "+now);
                         s=loaded;
+                        reloads++;
                     }
                 }
-                Review();
-                if(now!=TrialTicks || lossEstimateTick!=2999 || s.foodEaten+s.shortfall<150)
-                    throw new InvalidDataException("Trial duration");
-                var pending=s.projects.Select(i=>s.jobs[i]).FirstOrDefault(t=>t.Open);
-                var next=pending==null?orders.FirstOrDefault():pending.facility;
-                buyStatus=paid>=Goal?"Intake target met":s.order.Active?"Recruit queued":s.Quote.reason;
-                string why=pending!=null?(pending.paid>0?"Under construction":"Waiting for wood"):
-                    orders.Count==0?"Done":next==Facility.Keep?s.UpgradeLock:s.Locked(next);
-                Note("Finish. "+buyStatus+". "+(why=="Done"?"Built all":next+" "+why));
-                return Csv(side,Key,Seconds(now),Seconds(firstFood),Seconds(firstTree),Seconds(firstBush),Seconds(emptyTrio),
-                    Seconds(emptyPantry),Seconds(firstShortage),Seconds(mineKnown),Seconds(switched),Seconds(gold),Seconds(hire),Seconds(arrival),
-                    Seconds(firstEligible),Seconds(training),Seconds(soldier),firstBonus,Seconds(keepStart),Seconds(keepDone),
-                    s.Population,s.Capacity,s.food,s.foodDelivered,s.foodEaten,s.shortfall,lowestFood,Seconds(shortageTime),
-                    s.wood,s.heldWood,s.spentWood,s.woodDelivered,s.stone,s.gold,s.goldDelivered,s.recruitmentGold,s.recruitmentFood,
-                    s.order.gold,s.order.food,Seconds(mining),mining==0?"NA":(s.goldDelivered*600.0/mining).ToString("F2",CultureInfo.InvariantCulture),
-                    productionBefore,foregone,s.Find(2).lifetimeWood,Seconds(scoutTicks),Seconds(lockedWait),Seconds(blockedSwitch),
-                    Seconds(blockedIdle),Seconds(enrollmentLock),Seconds(enrollmentIdle),Seconds(stationary),Seconds(workerTicks),(stationary*100.0/workerTicks).ToString("F2",CultureInfo.InvariantCulture),
-                    treeCount,bushCount,s.discovered,s.discoveries.Count,paid,s.graduated,s.people.Count(p=>p.Enrolled),Goal+(Rush?1:0),
-                    s.completedProjects,string.Join("/",s.projects.Where(i=>s.jobs[i].complete).Select(i=>s.jobs[i].facility)),
-                    orders.Count==0 && pending==null?"Done":next.ToString(),why,buyStatus);
+                if(now!=until || hire!=0 || arrival!=s.rules.growth.seconds[0]*10)
+                    throw new InvalidDataException("Opening timing mismatch");
             }
 
-            public void WriteResult(List<string> output,List<string> trace,List<string> stalls,List<string> graduates,List<string> proof,
-                List<string> followup=null,string folder=null)
+            public void WriteResult(List<string> output,List<string> trace,List<string> stalls,
+                List<string> graduates,List<string> proof,string folder)
             {
-                string result=Play(false);
-                var repeat=new OpeningTrial(east,plan,delay,keepChopping);
-                string rerun=repeat.Play(true);
-                if(result!=rerun || !events.SequenceEqual(repeat.events) || !delayed.SequenceEqual(repeat.delayed) ||
-                    !enlistments.SequenceEqual(repeat.enlistments) || s.Snapshot()!=repeat.s.Snapshot() || ArrivalState!=repeat.ArrivalState)
-                    throw new InvalidDataException("Replay divergence in "+side+" "+Key);
-                proof.Add(Csv(side,Key,7,events.Count,Fingerprint(s.Snapshot()),Fingerprint(repeat.s.Snapshot()),"identical"));
-                output.Add(result);
-                trace.AddRange(events);
-                foreach(var pair in delayed)stalls.Add(pair.Key+","+Seconds(pair.Value));
-                graduates.AddRange(enlistments);
-                if(followup==null)return;
-                void SaveReview(int minutes)
+                var repeat=new OpeningTrial(east,plan,preset);
+                for(int tick=6000;tick<=TrialTicks;tick+=6000)
                 {
-                    string path=Path.Combine(folder,"States",side+"-"+Key+"-"+minutes+".json");
+                    PlayTo(tick,false);
+                    repeat.PlayTo(tick,true);
+                    string row=Result();
+                    string full=s.Snapshot(),loaded=repeat.s.Snapshot();
+                    if(row!=repeat.Result() || !events.SequenceEqual(repeat.events) || !delayed.SequenceEqual(repeat.delayed) ||
+                        !enlistments.SequenceEqual(repeat.enlistments) || full!=loaded)
+                        throw new InvalidDataException("Replay divergence at "+tick+" in "+preset+" "+side+" "+Key);
+                    proof.Add(Csv(preset,side,Key,tick/600,repeat.reloads,events.Count,Fingerprint(full),Fingerprint(loaded),"identical"));
+                    output.Add(row);
+                    foreach(var pair in delayed)stalls.Add(pair.Key+","+tick/600+","+Seconds(pair.Value));
+                    string path=Path.Combine(folder,"States",preset+"-"+side+"-"+Key+"-"+tick/600+".json");
                     s.Save(path);
-                    if(Settlement.Load(s.Map,path).Snapshot()!=s.Snapshot())
-                        throw new InvalidDataException("Review slot failed at "+minutes+" minutes");
+                    if(Settlement.Load(s.Map,path).Snapshot()!=full)
+                        throw new InvalidDataException("Disk state mismatch at "+tick);
                 }
-                SaveReview(10);
-                // The 600 second CSVs above are already finalized. A separate
-                // continuation measures when the upgrade can actually finish.
-                string extension=ContinuePlan(false);
-                if(extension!=repeat.ContinuePlan(true) || s.Snapshot()!=repeat.s.Snapshot() ||
-                    !events.SequenceEqual(repeat.events))throw new InvalidDataException("Extended replay "+side+" "+Key);
-                followup.Add(extension);
-                SaveReview(20);
+                trace.AddRange(events);
+                graduates.AddRange(enlistments);
             }
         }
 
@@ -418,44 +435,29 @@ namespace Ascension.Settlers
         public static string TrialOpenings(string destination)
         {
             Directory.CreateDirectory(destination);
-            var rows=new List<string>{"bank,policy,seconds,first_food_s,first_tree_s,first_bush_s,starting_patch_out_s,"+
-                "first_empty_pantry_s,first_unmet_s,visible_gold_s,first_switch_s,first_gold_s,first_order_s,first_paid_arrival_s,"+
-                "scout_eligible_s,first_course_s,first_soldier_s,first_award_str_agi_con_int_dex_wis,keep_start_s,keep_done_s,"+
-                "population,beds,food,food_delivered,eaten,missed,lowest_food,pantry_empty_s,"+
-                "wood,held,spent,wood_delivered,stone,gold,gold_mined,paid_gold,paid_food,escrow_gold,escrow_food,"+
-                "miner_s,gold_per_miner_min,bram_wood_299_9,bram_rate_before,bram_end_wood,scout_s,all_waiting_under_lock_s,"+
-                "miner_switch_blocked_s,switch_blocked_idle_s,scout_course_locked_s,scout_locked_idle_s,waiting_worker_s,civilian_s,downtime_pct,trees,bushes,tiles,sites_found,"+
-                "new_residents,soldiers,trainees,goal_soldiers,structures,completed,next,construction_reason,recruitment_status"};
-            var controls=new List<string>{rows[0]};
-            var events=new List<string>{"bank,policy,seconds,population,beds,food,missed,wood,held_wood,stone,gold,gold_delivered,"+
-                "tiles,food_delivered,buildings,trainees,soldiers,bram_lock_s,camp_tier,event"};
-            var delays=new List<string>{"bank,policy,id,name,job,reason,seconds"};
-            var graduates=new List<string>{"bank,policy,name,id,seconds,civilian_xp,earned,award,total,final_attributes,tuition"};
-            var proof=new List<string>{"bank,policy,reloads,events,original_sha256,replay_sha256,comparison"};
+            var rows=new List<string>{OpeningTrial.Header};
+            var events=new List<string>{"preset,bank,policy,seconds,population,beds,food,missed,wood,held_wood,stone,gold,gold_delivered,"+
+                "tiles,food_delivered,buildings,held_beds,held_food,trainees,soldiers,camp_tier,event"};
+            var delays=new List<string>{"preset,bank,policy,id,name,job,reason,minutes,seconds"};
+            var graduates=new List<string>{"preset,bank,policy,name,id,seconds,civilian_xp,earned,award,total,final_attributes,tuition"};
+            var proof=new List<string>{"preset,bank,policy,minutes,reloads,events,original_sha256,replay_sha256,comparison"};
             var comparison=new List<string>{EnlistmentHeader};
-            var followup=new List<string>{"bank,policy,limit_s,keep_started_s,keep_finished_s,first_soldier_s,arrivals,soldiers,food,unmet,wood,held,gold,structures,replay"};
+            foreach(string preset in new[]{"A","B","C"})
             foreach(bool east in new[]{false,true})
+            foreach(Policy plan in Enum.GetValues(typeof(Policy)))
             {
-                foreach(Policy plan in Enum.GetValues(typeof(Policy)))
-                {
-                    var trial=new OpeningTrial(east,plan);
-                    trial.WriteResult(rows,events,delays,graduates,proof,followup,destination);
-                    if(plan==Policy.Aggressive)CompareArrival(east,trial.FirstPaid(),comparison);
-                }
-                new OpeningTrial(east,Policy.Aggressive,delay:1200).WriteResult(controls,events,delays,graduates,proof);
-                new OpeningTrial(east,Policy.Balanced,keepChopping:true).WriteResult(controls,events,delays,graduates,proof);
+                var trial=new OpeningTrial(east,plan,preset);
+                trial.WriteResult(rows,events,delays,graduates,proof,destination);
             }
             void Export(string name,List<string> data)=>File.WriteAllLines(Path.Combine(destination,name+".csv"),data);
             Export("Openings",rows);
-            Export("Controls",controls);
             Export("Trace",events);
             Export("Downtime",delays);
             Export("Graduates",graduates);
             Export("Replays",proof);
+            foreach(bool east in new[]{false,true})CompareArrival(east,CourseControl(east),comparison);
             Export("Enlistment",comparison);
-            Export("BeyondTenMinutes",followup);
-            return "PASS  6 openings and 4 controls with 10 matching save/load replays, 120000 ticks after founding. "+
-                (comparison.Count-1)+" admission comparisons and "+(followup.Count-1)+" separate continuations through 20 minutes.\n"+string.Join("\n",rows.Skip(1).Select(x=>"MEASURE "+x));
+            return $"PASS 18 matched openings at three checkpoints, {proof.Count-1} exact replays, {graduates.Count-1} graduations, {comparison.Count-1} separate enlistment controls.";
         }
     }
 }
