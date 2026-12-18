@@ -10,13 +10,13 @@ namespace Ascension.Settlers
     {
         public WorkTuning work=new WorkTuning();
         public SettlementTuning growth=new SettlementTuning();
-        public int campCapacity=5, cottageCapacity=3;
-        public int openingFood=8, foodPerMinute=3, welcomePerPerson=12, coverageSeconds=60;
+        public int campCapacity=8, cottageCapacity=5;
+        public int openingFood=40, foodPerMinute=3, welcomePerPerson=12, coverageSeconds=60;
         public int fishFood=144, deerFood=64, escapeEvery=5;
         public int fishSeconds=8, huntSeconds=9;
         public bool noFishingTackle, noHuntingKit;
         public int treeWood=24, bushFood=48, stoneYield=144, goldYield=96;
-        public int granaryWood=60, excavationWood=90, farmWood=120, cottageWood=80;
+        public int granaryWood=60, excavationWood=90, farmWood=120, cottageWood=60;
         public int groundsWood=140, rangeWood=140, traineeWood=40, trainingSeconds=40;
         public int farmFertility=45, plantingSeconds=4, growingSeconds=12, cropFood=16;
         public int cottagesForGrounds=1, cottagesForRange=1, shedsForRange=1;

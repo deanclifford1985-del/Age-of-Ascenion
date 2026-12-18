@@ -27,6 +27,7 @@ namespace Ascension.Tests
         [TestCase("Inheritance")]
         [TestCase("ServiceSaves")]
         [TestCase("Welcome")]
+        [TestCase("Housing")]
         [TestCase("Recruitment")]
         [TestCase("Towers")]
         [TestCase("Upgrades")]

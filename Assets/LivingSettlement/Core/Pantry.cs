@@ -46,7 +46,7 @@ namespace Ascension.Settlers
                 return n;
             }
         }
-        public int Capacity=>rules.campCapacity+rules.cottageCapacity*Built(Facility.Cottage);
+        public int Capacity=>founded ? rules.campCapacity+rules.cottageCapacity*Built(Facility.Cottage) : 0;
         public int Demand=>Population*rules.foodPerMinute;
         public WelcomeOffer WelcomeQuote=>new WelcomeOffer(this);
         public bool FoodBalanced=>food>=0 && foodEaten>=0 && welcomeSpent>=0 && openingSupply>=0 &&

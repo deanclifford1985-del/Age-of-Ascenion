@@ -25,15 +25,15 @@ namespace Ascension.Settlers
                 // Exact coverage boundary, including a partial meal carried across reload.
                 var empty=Settlement.Start(w,east:east,settings:new PlaytestSettings{openingFood=60});
                 var quote=empty.WelcomeQuote;
-                Check(!quote.Allowed && quote.after==8 && quote.demand==24 && quote.Required==60 &&
-                    quote.Remaining==24 && quote.Reason.Contains("beds"),"Pantry alone cannot admit a family");
+                Check(quote.Allowed && quote.after==8 && quote.demand==24 && quote.Required==60 &&
+                    quote.Remaining==24 && quote.capacity==8,"Exactly three free beds and sixty food can admit a family");
                 Run(empty,39);
                 empty=Settlement.Restore(w,empty.DiskSnapshot());
                 Run(empty,561);
                 Check(empty.food==45 && empty.foodEaten==15 && empty.mealRemainder==0 &&
                     empty.FoodBalanced,"Exactly fifteen servings for five residents over a minute");
 
-                var s=Settlement.Start(w,east:east);
+                var s=Settlement.Start(w,east:east,settings:new PlaytestSettings{openingFood=8});
                 Assign(s,1,Job.Lumber);Assign(s,2,Job.Lumber);Assign(s,3,Job.Harvester);
                 Assign(s,4,Job.Builder);Assign(s,5,Job.Scout);
                 var cottage=SiteAt(s,Facility.Cottage,s.Home+4);
@@ -42,14 +42,14 @@ namespace Ascension.Settlers
                 Until(s,()=>s.DecisionAt(group)!=null);
                 int foodOnSight=s.food,treasury=s.gold;
                 int xp=s.Find(5).bio.xp;
-                Check(s.Population==5 && s.Capacity==5 && s.welcomeSpent==0 && s.food<60 && !s.Resolve(group,0) &&
+                Check(s.Population==5 && s.Capacity==8 && s.welcomeSpent==0 && s.food<60 && !s.Resolve(group,0) &&
                     s.DecisionAt(group).deferred && s.food==foodOnSight && s.gold==treasury && s.Find(5).bio.xp==xp,
-                    "A food and housing shortfall preserves the choice, Scout XP and all inventory");
+                    "A food shortfall preserves the choice, Scout XP and all inventory");
                 int id=cottage.id;
                 Assign(s,5,Job.Idle);
                 s=Settlement.Restore(w,s.DiskSnapshot());
                 Until(s,()=>s.jobs[id].complete && s.food>=60,4500);
-                Check(s.Capacity==8 && s.Population==5 && s.WelcomeQuote.Allowed &&
+                Check(s.Capacity==13 && s.Population==5 && s.WelcomeQuote.Allowed &&
                     s.DecisionAt(group).deferred && s.welcomeSpent==0,"Finished Cottage allows intake without auto-enrollment");
                 s=Settlement.Restore(w,s.DiskSnapshot());
                 var other=Settlement.Restore(w,s.DiskSnapshot());
@@ -84,7 +84,7 @@ namespace Ascension.Settlers
                 Assign(s,6,Job.Lumber);Assign(s,7,Job.Harvester);Assign(s,8,Job.Scout);
                 Until(s,()=>s.Find(6).lifetimeWood>0 && s.Find(7).lifetimeFood>0 && s.Find(8).bio.xp>0,3000);
                 Check(changes==3 && s.CancelProject(id) && !s.WelcomeQuote.Allowed && s.Population==8 &&
-                    s.Capacity==5 && s.people.Count==8,"New people work immediately. Lost housing prevents intake without eviction");
+                    s.Capacity==8 && s.people.Count==8,"New people work immediately. Lost housing prevents intake without eviction");
                 s=Settlement.Restore(w,s.DiskSnapshot());
                 Check(s.welcomeSpent==36 && s.Welcomed==3 && s.Population==8 && s.FoodBalanced &&
                     s.Find(6).Role==Job.Lumber && s.Find(7).Role==Job.Harvester && s.Find(8).Role==Job.Scout,

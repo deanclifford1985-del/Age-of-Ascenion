@@ -4,7 +4,38 @@ Implement in the active M1B Unity project. This owner feedback supersedes confli
 
 ## One implementation brief for M1B
 
-Continue on m1b-role-based-settlers. Preserve local work and tested systems, including Scout Reports and the job skill implementation at 4555fe1. Apply the following continuation before accepting the revised ten-minute openings. This section supersedes conflicting gameplay rules in the earlier roadmap, training docs, tests and project notes.
+Continue on m1b-role-based-settlers from the verified e29d766 tracker or newer local work. Preserve the existing Windows build and saves. Phase 15 below is the active playtest directive. It supersedes prior civilian recruitment, reserve and housing values. Keep the earlier completed milestones as regression coverage.
+
+## Phase 15 • Campfire recruitment and Cottage playtest
+
+### Codex continuation prompt
+
+Implement 15.1–15.5 in the normal settlement on both banks. Keep the five founders, professions, five-minute commitments, permanent service, Career Inheritance and refugee rules. Update Task Progress.md with linked dependencies, tests and actual status. Provide a separately named verified Windows x64 ZIP and launch path for Dean to playtest. Report the exact build commit, active settings, checks, known issues and balance findings. Pause here for owner playtesting before combat, new military pricing or further expansion. Keep main untouched.
+
+### 15.1 • Starting economy and housing
+
+- Start a fresh founded settlement with five idle settlers, eight permanent Campfire beds and 40 Food. The founding transaction grants the stock exactly once. Keep the same base beds through an in-place Keep upgrade. Show 5/8 immediately.
+- B17 Cottage costs 60 wood and provides exactly five beds on completion. Verify capacity 8 → 13 → 18. A blueprint or unfinished Cottage provides zero. Each living civilian, trainee and soldier uses one bed. Promotion preserves that person's bed. Death frees it once. Losing a Cottage removes five beds with no evictions or deaths. Block new intake when full or over capacity and resume safely after recovery.
+- Count reserved beds separately and include them in all admission checks. Never allow a refugee group and the queue to claim the same beds. Future Houses, Manors and Barracks remain deferred.
+
+### 15.2 • Food-only production queue (after 15.1)
+
+- From the moment the camp is founded, allow manual recruitment for 25 Food and one free bed, zero gold, 30 simulation seconds. No level, additional building, Builder, mine or discovery prerequisite. Five orders maximum including the active one. Train sequentially, one at a time. No free automatic orders at founding.
+- Manual orders require available food for the price and a bed. Show projected coverage and warn about low food. Do not block manual orders on the old extra minute of rations. Five founders with 40 Food must be able to order immediately, leaving 15 spendable. Production must protect reserved food while residents consume available stock. Keep the existing 3 Food/person/minute upkeep. The separate refugee intake still requires its existing reserve.
+- Atomically reserve the quoted Food and bed per accepted order. Respect other reservations, commit exactly once on arrival and release once on cancellation. Never deduct again at spawn. Retain progress if housing is lost or access is blocked. Honor queue order for remaining viable beds. Complete to one named, selectable, idle resident on an accessible tile with a permanent ID. Normal pause and speed settings apply.
+- The Keep trial costs 22 Food and takes 27 seconds per new order. Preserve existing price and duration quotes through upgrade. Future data only for Castle at 24 seconds and 20 Food, Citadel at 20 seconds and 18 Food. No new tier construction in this phase.
+
+### 15.3 • Campfire controls (after 15.2)
+
+Show live population, reserved beds, food available, income, upkeep, recruitment cost, countdown, progress and queue out of five. Include Recruit +1, Recruit +5, individual cancellation, Upgrade and optional auto-recruitment off by default. Batch orders take only the affordable and housed quantity. Show the number accepted and why any were skipped. Auto-recruit only when a slot and bed exist and payment leaves a configurable minimum food reserve. Default to one minute of projected demand including queued residents. Explain blocked states and point to Cottage construction. Preserve explicit player control.
+
+### 15.4 • Migration and proof (after 15.2 and 15.3)
+
+Persist settings, queue, prices, durations, IDs, reservations, auto state and progress. Keep previous saves playable. Preserve old paid orders at their original terms without duplicate charges, stock grants or lost residents. Recompute housing from existing structures once and preserve identities. Test full queue, partial batch, simultaneous rescue, interruption, cancellation, loss and recovery of housing, military conversion, access, upgrade and reload. With an unobstructed entrance, verify no early spawn and exactly one arrival at 30 seconds from immediate confirmation without mining. Check UI at 720p and 1080p.
+
+### 15.5 • Balance and Windows handoff (after 15.4)
+
+Run A (25 Food, 30 s, shipping default), B (25 Food, 45 s) and C (35 Food, 30 s) as Campfire trials. Keep other settings matched. Compare balanced, aggressive and conservative on both banks of Crownmere 12 without windfalls or refugees. Record at 10, 20 and 30 minutes. Include first order and arrival, first soldier, civilian and military counts, food shortages, housing stalls, queue downtime, Keep timing and worker allocation. Report any Keep upgrades separately. Retain e29d766 evidence as the historical comparison. Mining is optional. Never script a mandatory switch at five minutes. Keep A for owner testing unless directed otherwise. Verify the extracted Windows build by playing through recruitment, a Cottage, save/load and recruitment after upgrade. Separate observed results from goals.
 
 **Standing direction for the coding agent**
 
@@ -119,7 +150,7 @@ Every newly prompted player choice must open a centered modal automatically. The
 
 - Show the reporting Scout, location type, a direct question and the actual available choices. Use a compact navy and gold panel with a dim backdrop, a small framed location view at left and observed facts at right. Show site size, visible group count, and visible guard count and types when known. Distinguish “No guards in sight” from “Visibility limited” or “Unknown.” Never guarantee safety from partial information.
 - Capture the actual site from an elevated camera into a small render texture at discovery, framing its footprint plus nearby approaches, the Scout for scale if visible, and any visible defenders. Respect faction visibility, fog and terrain occlusion. No stock illustration or omniscient camera. Preserve main camera, selection and zoom. For stale sightings label the last observation and time. Never show current hidden units. If imagery is unavailable, show the known map area and a visibility label without blocking the choice.
-- For Ada finding three refugees with 5/5 housing and 12 food, show Welcome disabled with exact missing beds and food, recruitment cost and required reserve from live settings. Offer Decide later and Decline. For a crypt, show observed defenders before offering the applicable risk decision. Revalidate eligibility and site state on confirmation.
+- For Ada finding three refugees in a full-capacity test fixture with 5/5 housing and 12 food, show Welcome disabled with exact missing beds and food, recruitment cost and required reserve from live settings. Offer Decide later and Decline. For a crypt, show observed defenders before offering the applicable risk decision. Revalidate eligibility and site state on confirmation.
 - Suggested single-player default: pause while the decision queue is open, visibly indicate pause, then restore the prior pause and speed exactly. Never force a global multiplayer pause. Capture focus, suppress gameplay click-through and ignore the input that opened the modal. Never let timeout, Escape or backdrop clicks spend resources, accept danger or decline an encounter.
 - Queue simultaneous choices one at a time with a counter. Decide later releases the Scout to resume work, retains a map pin and inbox entry and does not immediately reopen. Reopen on request with updated eligibility. Preserve deferred and pending states across save/load. Avoid duplicate charges or rewards. Test two Scouts discovering different sites together, a deferred camp after housing and food improve, a partially hidden guarded crypt, 4× play and an already paused game. Capture Windows evidence at 720p and 1080p.
 
@@ -140,7 +171,7 @@ Complete storage compatibility and delivery changes under 10.7. Keep the existin
 | B09 Granary | Near berries or farms, accepts food locally. Harvesters choose it where efficient. Camp remains fallback. Compare haul time before and after. |
 | B11 Excavation Site | Use the Mining Camp slot for the initial site serving both stone and gold. Show deposit access at placement. Accept local mineral deliveries. Preserve a later Quarry specialization. |
 | B08 Farm | Implement automatic Harvester farm work, fertile soil, planting, growth, harvest, repeat production and physical food deliveries. No passive free food. |
-| B17 Cottage / House | Increases population capacity only when finished. Show current and maximum population. Losing housing blocks new intake without deleting existing people. |
+| B17 Cottage / House | 60 wood, adds five beds only when finished. Show current and maximum population. Losing housing blocks new intake without deleting existing people. |
 | B38 Watchtower / Sentinel Tree | Founded settlement and Builder. Trial 95 wood and 35 s of base labor. Give passive line of sight under normal fog and terrain rules only while complete. No attacks or automatic claims. Remove its vision on destruction, retaining other observers and explored memory. Count once toward settlement milestones. |
 | B03 Keep / Heartwood Sanctuary | Show the upgrade through the selected camp. See 4A. Never place a duplicate camp. |
 | B19 Training Grounds | Unlock and construct a melee training facility. Connect to existing military career logic. |
@@ -158,22 +189,22 @@ Future discovered military groups use a separate gold Hire transaction. Do not c
 
 ## 4A. Camp upgrades and paid settlers • tasks 10.3, 10.4 and 10.6
 
-Owner direction: let the player recruit settlers at the founded camp for a substantial Gold AND Food cost. Unlock in-place upgrades through settlement progress. An assigned Builder must physically complete each upgrade. Later upgrades reduce both recruitment costs. Implement the camp-to-Keep loop first in normal gameplay. Keep later tiers data-driven. These rules supersede the older food-only outside recruitment forecast. Found families still cost food only. Hiring discovered military units remains a separate gold transaction.
+Use Phase 15 Food-only orders for settlers. Preserve Builder-dependent in-place upgrades. Found families retain their own admission rules. Hiring discovered military units remains a separate future gold transaction.
 
 **Proposed playtest settings.** Separate settlement level from individual career levels and building tier. Begin at settlement level 1. First completed Cottage reaches 2. Reach 3 with the Cottage milestone and two distinct completed non-housing building types, e.g. Lumber Shed and Granary. Count each type once per settlement, not each construction or rebuild. Show exact remaining milestones. Preserve earned milestones. Reconstruct known completed types on legacy saves without awarding duplicates.
 
 | Building tier | Price per new settler | Queue time |
 |---|---|---|
-| B02 Encampment / Sacred Clearing | 40 Gold + 40 Food | 60 s |
-| B03 Keep / Heartwood Sanctuary | 32 Gold + 32 Food | 60 s |
-| B04 Royal Castle / Ancient World Tree | 26 Gold + 26 Food | 60 s |
-| B05 Imperial Citadel / Eternal Tree of Life | 20 Gold + 20 Food | 60 s |
+| B02 Encampment / Sacred Clearing | 25 Food | 30 s |
+| B03 Keep / Heartwood Sanctuary | 22 Food | 27 s |
+| B04 Royal Castle / Ancient World Tree | 20 Food | 24 s |
+| B05 Imperial Citadel / Eternal Tree of Life | 18 Food | 20 s |
 
-- Starting camp can recruit before level 3 if funded and housed. Five founders fill five beds. Show Build a Cottage when full. Keep normal non-military sources of gold available without requiring a sixth worker, expensive upgrade or lucky discovery. Prove a founder can switch to Miner, mine and deposit gold without a recruitment dependency.
+- Five founders occupy five of eight beds. Show Build a Cottage when full. No gold required for civilian recruitment.
 - At level 3 offer Upgrade to Keep for a trial 360 wood and 100 seconds of base Builder labor, consistent with the earlier opening model. Show the price reduction before the player commits. Reserve materials once, allow an autonomous Builder to claim the job, apply Building skill to labor, and pause without losing work when no Builder is working there. No completion by timer alone. Preserve storage, access routes, site identity, deliveries and existing recruitment during construction. Validate any expanded footprint before charging. On completion change the visual and tier once. Later-tier unlocks and construction costs remain open.
-- Selecting camp opens Recruit Settler and Upgrade. Show candidate potential, current and upgraded cost, spendable balances, projected demand, remaining beds and progress. One confirmed recruitment at a time per settlement. No automatic purchases. Reserve Gold, Food and one bed atomically against an admission ID. Use POPULATION.md coverage checks for paid recruitment. Trial reserve = one minute of demand at 3 food per resident per minute. With five residents and free housing, the first recruit needs 40 available Gold and 58 available Food. Only 40 food is charged. The rest is a buffer, not a second fee.
-- At arrival recheck the reserve, housing, shortage and safe access. Show a blocked reason and resume when resolved. Settle once, spawn one named, controllable idle person and update population and roster together. Keep the quoted price for active orders. Discounts apply only to orders placed after upgrade completion. Cancellation releases outstanding reservations exactly once. Save queued candidates, progress, prices, milestones and transaction IDs. No duplicate arrivals or free rerolls.
-- Test full housing, insufficient Gold, inadequate reserve, simultaneous refugee intake, blocked entrance, lost housing, Builder reassignment, cancel/reload, recruitment spanning an upgrade and continued hauling. Repeat ten-minute openings on both banks without windfalls. Record first paid arrival, Keep timing, Gold per miner-minute, food shortages and workforce sacrificed to mining. Do not reuse old population forecasts as expected results.
+- Use the Phase 15 queue and reserve rules. Show candidate potential and upgraded pricing.
+- At arrival recheck reserved goods, housing and safe access. Show a blocked reason and resume when resolved. Settle once, spawn one named, controllable idle person and update population and roster together. Keep the quoted price for active orders. Discounts apply only to orders placed after upgrade completion. Cancellation releases outstanding reservations exactly once. Save queued candidates, progress, prices, milestones and transaction IDs. No duplicate arrivals or free rerolls.
+- Test the Phase 15 matrix. Confirm zero-gold recruitment and preserve historical mining evidence.
 
 ## 5. Training and the selected-unit HUD
 
@@ -230,7 +261,7 @@ Run a controlled 10-minute trial on each bank. Compare low, middle and high skil
 
 Expose the following as experimental settings for the opening playtest. Reuse established live rules where they exist and document conflicts. These are proposals for measurement, not approved permanent balance.
 
-- Camp capacity 5. Cottage +3 for 80 wood. Granary 60 wood. Farm 120 wood. Excavation Site 90 wood. No mineral prerequisite for the first site.
+- Camp capacity 8. Cottage +5 for 60 wood. Granary 60 wood. Farm 120 wood. Excavation Site 90 wood. No mineral prerequisite for the first site.
 - Start with 12 food per welcomed person, or 36 for three, plus one minute of food coverage after admission at a trial 3 food per resident per minute. At eight residents that requires 60 stored food before the offer, leaving 24. Test opening supply and first delivery to avoid unavoidable starvation. Tune separately from ordinary outside recruitment.
 - Try unlocking Training Grounds after one Cottage for 140 wood. Unlock Archery Range after a Cottage and Lumber Shed for 140 wood. Both may be pursued independently. Avoid requiring a Keep or mandatory melee training before archers. Test 40 wood and 40 seconds per trainee as a separate trial setting.
 
@@ -241,10 +272,10 @@ On Crownmere map 12, deploy the wagon first. Start the clock at founding. Use fi
 | Plan | Construction priorities after the shed | Workforce decision |
 |---|---|---|
 | Balanced | Cottage → Farm → Excavation Site → Training Grounds → second Cottage as needed → Watchtower → Keep | Retain Scout. Aim to train two arrivals when affordable. |
-| Aggressive | Cottage → Training Grounds → Excavation Site → Farm → Watchtower → Keep | Find gold and food before converting the Scout to melee. Aim for three more trainees from arrivals. Move Farm forward if food is unsafe. |
+| Aggressive | Cottage → Training Grounds → Excavation Site → Farm → Watchtower → Keep | Secure food before converting the Scout to melee. Aim for three more trainees from arrivals. Move Farm forward if food is unsafe. |
 | Conservative | Watchtower → Farm → Cottage → Excavation Site → Keep → Training Grounds | Keep Scout active. Protect food coverage and aim to train one arrival. |
 
-Use one Builder. Respect the 300-second commitment. Reassign an eligible founder to Miner for gold once a reachable source and compatible delivery route exist. Recruit explicitly when funded, housed and safe. Respect the same admission and settlement rules in every plan. Keep food and wood production viable. Log deviations, bottlenecks and unmet goals at 10:00. These queues express priorities, not guaranteed completions. Compare the six bank/plan runs and their save/reload replays. Record whether the costly recruit is attainable without lucky gold. Test the Archery Range, Granary and refugee choices separately if the openings skip them.
+Use the Phase 15 trials and preserve the 300-second profession commitment. Keep mining optional. Compare bank, opening and recruitment preset under matched conditions.
 
 ## Evidence and handoff
 

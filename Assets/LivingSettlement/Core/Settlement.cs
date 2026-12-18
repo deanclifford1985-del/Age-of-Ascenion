@@ -52,14 +52,24 @@ namespace Ascension.Settlers
 
         // Default saves with no wagon fields remain founded. The optional Crown
         // start reserves the same footprint and door from arrival through B02.
-        public bool wagon;
+        // Earlier saves already include stock, even while packed. Only a new
+        // match carries an unclaimed grant into the founding transaction.
+        public bool wagon, suppliesPending;
+        void EstablishCamp()
+        {
+            founded=true;
+            if(!suppliesPending)return;
+            food=openingSupply=rules.openingFood;
+            suppliesPending=false;
+        }
+
         public int deploymentTicks;
         public const int DeployDuration = 24;
         public bool Found(Nation faction, bool onEastBank)
         {
             if (founded || wagon || people.Count != 0) return false;
             CreateFounders(faction,onEastBank);
-            founded = true;
+            EstablishCamp();
             return true;
         }
 
@@ -74,7 +84,7 @@ namespace Ascension.Settlers
         {
             if (deploymentTicks == 0 || --deploymentTicks > 0) return;
             wagon = false;
-            founded = true;
+            EstablishCamp();
             stores[0].active = true;
             UpdateSight();
             visualRevision++;

@@ -1,14 +1,15 @@
 # Task Progress
 
-**Age of Ascension** · Legacy Defined Games · Updated 17 December 2026 UTC · Unity 6000.6.9f1
+**Age of Ascension** · Legacy Defined Games · Updated 18 December 2026 UTC · Unity 6000.6.9f1
 
 **Crownmere is playable.** Start with five idle founders and one campsite. Assign professions, place buildings and decide discoveries. Scouts can take exploration objectives. Workers choose how to do their jobs.
 
-- **Windows x64** · [Play ea1ad72](Review/Production/ConsolidatedM1B/README.md#windows-playtest) · [Verified archive](Review/Production/ConsolidatedM1B/Evidence/Windows/Package.txt) · [Gameplay screenshots](Review/Production/ConsolidatedM1B/Evidence/Player/README.md#captures) · [Current controls](Docs/M1B/SYSTEMS.md)
-- **Balance** · [Six openings, replays and enlistment cost](Review/Production/ConsolidatedM1B/Evidence/Openings/README.md) · [West at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/West-Aggressive-10.png) · [East at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/East-Balanced-10.png) · [Measured shed comparison](Review/Production/ConsolidatedM1B/Evidence/Hauling/README.md)
+- **Previous Windows x64** · [Play ea1ad72](Review/Production/ConsolidatedM1B/README.md#windows-playtest) · [Verified archive](Review/Production/ConsolidatedM1B/Evidence/Windows/Package.txt) · [Gameplay screenshots](Review/Production/ConsolidatedM1B/Evidence/Player/README.md#captures) · [Current controls](Docs/M1B/SYSTEMS.md)
+- **Previous balance** · [Six openings, replays and enlistment cost](Review/Production/ConsolidatedM1B/Evidence/Openings/README.md) · [West at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/West-Aggressive-10.png) · [East at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/East-Balanced-10.png) · [Measured shed comparison](Review/Production/ConsolidatedM1B/Evidence/Hauling/README.md)
 - **Earlier Windows playtest** · [Launch guide and evidence](Review/Production/PlaytestCorrections/README.md) · [Live settlement](Review/Production/PlaytestCorrections/Gameplay/Settlement.png) · [Opening results](Review/Production/PlaytestCorrections/README.md#opening-results)
 - **Career Inheritance** · [Graduation and migration checks](Review/Production/ConsolidatedM1B/Evidence/Service/README.md) · [Promotion preview](Review/Production/ConsolidatedM1B/Evidence/Service/PaidPreview.png) · [Service guide](Docs/M1B/SERVICE.md)
-- **Current directive** · [Phase revision d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) extends the [2de1d17 cycle](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2de1d177c0f3adb080ba42d49fe9020f870fafc7/Docs/M1B/PLAYTEST_CORRECTIONS.md) after paid recruitment. [Current rules](Docs/M1B/PLAYTEST_CORRECTIONS.md) add [civilian practice](#task-3-7), [context orders](#task-3-8), [permanent service](#task-12-10), [player feedback](#task-11-30) and [migration](#task-7-10). Earlier results use the rules in effect when recorded.
+- **Current directive** · [Phase 15](#phase-15) follows [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md). The next step after delivery is owner playtesting.
+- **Previous directive** · [Phase revision d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) extends the [2de1d17 cycle](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2de1d177c0f3adb080ba42d49fe9020f870fafc7/Docs/M1B/PLAYTEST_CORRECTIONS.md) after paid recruitment. [Current rules](Docs/M1B/PLAYTEST_CORRECTIONS.md) add [civilian practice](#task-3-7), [context orders](#task-3-8), [permanent service](#task-12-10), [player feedback](#task-11-30) and [migration](#task-7-10). Earlier results use the rules in effect when recorded.
 - **Tracker mapping** · The earlier openings proposal already occupied 10.13 locally. Its outside hiring rules are retired. The approved Harvester work uses the next free row after the new Cottage task, [10.15](#task-10-15). All other assigned numbers match the consolidated directive.
 - **Presentation** · [Asset tracker](UNIT_ASSET_STATUS.md) covers 36 roles and 144 rank variants in the [gallery](Review/Production/Gallery/README.md). The consolidated settlement offers Idle, five jobs and two military courses.
 - **Open review** · [1.6](#task-1-6) needs the owner’s M1A environment decision. [9.1](#task-9-1) and [9.5](#task-9-5) need independent players. [8.9](#task-8-9) needs another Windows machine.
@@ -32,13 +33,14 @@
 | [12. Military careers and Field Generals](#phase-12) | 5 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| **156 tasks** | **133** | **1** | **22** |
+| [15. Campfire recruitment and Cottage playtest](#phase-15) | 1 | 1 | 3 |
+| **161 tasks** | **134** | **2** | **25** |
 
-**Of the 22 tasks yet to start, 16 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 25 tasks yet to start, 19 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
-Sections 2–7 follow the six M1B steps in order. Section 8 covers testing. Sections 9–13 track expansion and follow-up work. Section 14 records the playtest corrections, regressions and their verification. The numbers identify tasks in this document. Only M1A and M1B are milestone names.
+Sections 2–7 follow the six M1B steps in order. Section 8 covers testing. Sections 9–13 track expansion and follow-up work. Section 14 records the playtest corrections, regressions and their verification. Section 15 covers the Campfire playtest. The numbers identify tasks in this document. Only M1A and M1B are milestone names.
 
 <a name="phase-1"></a>
 
@@ -191,14 +193,14 @@ The [current delivery tests](Review/Production/ConsolidatedM1B/Evidence/Hauling/
 
 ## 10. Population and settlement expansion
 
-The current settlement supports paid Gold + Food recruitment at camp, family rescues for food, Harvester fishing, housing, mining and Builder-led Keep upgrades. Hiring an outside military group remains future work.
+The settlement supports [Campfire recruitment](#task-15-2), family rescues for food, Harvester fishing, housing, mining and Builder-led Keep upgrades. Hiring an outside military group remains future work.
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 10.1 | <a name="task-10-1"></a>Define [food demand, shortages and growth](Docs/M1B/POPULATION.md). Test recruitment coverage and refugee counting without changing live rates. | Completed | — |
 | 10.2 | <a name="task-10-2"></a>[Migrate five-founder saves](Docs/M1B/POPULATION.md) and allocate persistent IDs for arrivals. Verify duplicate rejection, household counts, death and an expanded save. Live family admission is covered by 10.4. | Completed | — |
 | 10.3 | <a name="task-10-3"></a>Consume delivered food at the [live trial rate](Docs/M1B/POPULATION.md). Preserve fractional demand, missed portions and recovery. | Completed | — |
-| 10.4 | <a name="task-10-4"></a>[Families](#task-14-9) cost food. [Paid residents](Docs/M1B/POPULATION.md) reserve gold, food and a bed. [West](Review/Production/ConsolidatedM1B/Evidence/Recruitment/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Recruitment/East.txt) passed 24 Windows checks each, including [quote](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Quote.png), [reservation](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Reserved.png), refund, reload and [first job](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Greta.png). | Completed | — |
+| 10.4 | <a name="task-10-4"></a>[Families](#task-14-9) cost food. V6 recruitment reserved Gold, Food and a bed. [15.2](#task-15-2) replaces that price. [West](Review/Production/ConsolidatedM1B/Evidence/Recruitment/West.txt) and [east](Review/Production/ConsolidatedM1B/Evidence/Recruitment/East.txt) passed 24 Windows checks each, including [quote](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Quote.png), [reservation](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Reserved.png), refund, reload and [first job](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Greta.png). | Completed | — |
 | 10.5 | <a name="task-10-5"></a>[Deploy the Crown wagon](Review/Production/Founding/README.md) with one workforce, stock and entrance. Preserve the campsite quick start. | Completed | — |
 | 10.6 | <a name="task-10-6"></a>[Level 3](Review/Production/ConsolidatedM1B/Evidence/Keep/Level3.png) unlocks the [Keep](Review/Production/ConsolidatedM1B/Evidence/Keep/Keep.png) or [Heartwood Sanctuary](Review/Production/ConsolidatedM1B/Evidence/Keep/Sanctuary.png). [39 checks](Review/Production/ConsolidatedM1B/Evidence/Keep/Upgrades.txt) verified continuous hauling, saved Builder labor and a [discount](Review/Production/ConsolidatedM1B/Evidence/Keep/Discount.png) only on new orders. [43 Crown](Review/Production/ConsolidatedM1B/Evidence/Keep/West.txt) and [44 Grove fixture](Review/Production/ConsolidatedM1B/Evidence/Keep/East.txt) Windows checks passed. | Completed | — |
 | 10.7 | <a name="task-10-7"></a>Accept compatible loads at camp, Lumber Shed, Granary or Excavation Site. Check storage opening, removal, loaded rerouting and a single credit. | Completed | — |
@@ -208,7 +210,7 @@ The current settlement supports paid Gold + Food recruitment at camp, family res
 | 10.11 | <a name="task-10-11"></a>[Compare and filter residents](Review/Production/PlayReview/Roster/Results.txt) by career, rank, level, Strength, speed, trade skill, potential and eligibility. Open the same role selector from any row. | Completed | — |
 | 10.12 | <a name="task-10-12"></a>[Cross-bank regression](Review/Production/ConsolidatedM1B/Evidence/Regression/README.md) and [754 simulation checks](Review/Production/ConsolidatedM1B/Evidence/Determinism/README.md) include both courses, commitments, storage and 208 HUD views. Fixed a clipped hint, a half-tile sight discrepancy and a late worker retry. The [final Windows regression](Review/Production/ConsolidatedM1B/Evidence/Player/README.md) passed 1,083 assertions. The original [511 checks](Review/Production/ConsolidatedM1B/Evidence/Recruitment/Simulation.txt) remain available. | Completed | — |
 | 10.13 | <a name="task-10-13"></a>Future military hiring is separate from rescued families and paid camp settlers. The earlier [606775b](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/606775b) forecast is historical. Its automatic purchases and outside hiring rules are retired. | Not started | — |
-| 10.14 | <a name="task-10-14"></a>Verify five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
+| 10.14 | <a name="task-10-14"></a>V6 verified five initial beds, three more per finished Cottage and no evictions after losing a house. Housing and food are rechecked for [14.8](#task-14-8). | Completed | — |
 | 10.15 | <a name="task-10-15"></a>Use one [Harvester](Docs/M1B/JOB_SKILLS.md) assignment for berries, crops, deer and fish. Preserve method history, XP, routes, claims and load identity under [migration](#food-migration). | Completed | — |
 
 <a name="phase-11"></a>
@@ -312,11 +314,27 @@ The Scout work depended on the existing roles, job queue and fog. Shared observa
 | 14.13 | <a name="task-14-13"></a>Run [regressions](Review/Production/PlaytestCorrections/README.md#verification) including paired Scouts blocked on one search, the 20-minute audit, scenario slot protection and the separate M1A maps. | Completed | — |
 | 14.14 | <a name="task-14-14"></a>Build the Windows player from [bdc2dfd](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/bdc2dfd97bedc65a039c30851c71b09d9e3772dc). Verify the extracted ZIP, graphics backends, screenshots and [trial settings](Tools/SettlementChecks/Crownmere-trials.example.json). | Completed | — |
 
+<a name="phase-15"></a>
+
+## 15. Campfire recruitment and Cottage playtest
+
+The owner pinned [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md) for 15.1–15.5. This replaces the housing and recruitment terms in [10.14](#task-10-14) and earlier openings. The [previous release](Review/Production/ConsolidatedM1B/README.md) and its measurements remain available. Stop here for owner playtesting before combat, military pricing or further expansion.
+
+[15.1](#task-15-1) → [15.2](#task-15-2) → [15.3](#task-15-3). [15.4](#task-15-4) depends on both [15.2](#task-15-2) and [15.3](#task-15-3). [15.5](#task-15-5) follows [15.4](#task-15-4).
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 15.1 | <a name="task-15-1"></a>Grant 40 Food once at founding. Check five idle residents, eight permanent beds, 60 Wood per Cottage, five completed beds, loss and recovery on both banks. [Two-bank housing checks](Assets/LivingSettlement/Editor/QAHousing.cs) passed 12 assertions. Founding, Keep and military checks also passed. | Completed | — |
+| 15.2 | <a name="task-15-2"></a>Queue up to five orders. Reserve Food and a bed once per order, train sequentially and keep the original quotes through the Keep upgrade. Protect family intake. | In progress | — |
+| 15.3 | <a name="task-15-3"></a>Provide live Campfire controls for +1, +5, individual cancellation, Upgrade and optional automatic orders with a configurable reserve. | Not started | [15.2](#task-15-2) |
+| 15.4 | <a name="task-15-4"></a>Prove save migration, interruption, concurrent intake, military conversion and the exact 30-second first arrival. Exercise 720p and 1080p. | Not started | [15.2](#task-15-2), [15.3](#task-15-3) |
+| 15.5 | <a name="task-15-5"></a>Measure A, B and C for all three plans on each bank at 10, 20 and 30 minutes. Package a separate Windows player and play through the extracted copy. | Not started | [15.4](#task-15-4) |
+
 ## Verification notes
 
-**Current Windows release** · [Player source ea1ad72](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/ea1ad722dd11f78f37d4f06c2b0afdc32b9bd58d) · `Builds/Crownmere-M1B/Windows/Age of Ascension/Age of Ascension.exe` · [ZIP, source and review paths](Review/Production/ConsolidatedM1B/README.md#windows-playtest). Both extractions matched 197 files each. [32 Unity tests](Review/Production/ConsolidatedM1B/Evidence/Windows/UnityTests.txt), [normal launch](Review/Production/ConsolidatedM1B/Evidence/Windows/StandardLaunch.txt) and [both graphics modes](Review/Production/ConsolidatedM1B/README.md#verification) passed. The short-path rebuild resolved a URP editor import failure. The Direct3D 12 diagnostic remains open under [8.9](#task-8-9). The authoritative file still matched [d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) after 8.12.
+**Previous Windows release** · [Player source ea1ad72](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/ea1ad722dd11f78f37d4f06c2b0afdc32b9bd58d) · `Builds/Crownmere-M1B/Windows/Age of Ascension/Age of Ascension.exe` · [ZIP, source and review paths](Review/Production/ConsolidatedM1B/README.md#windows-playtest). Both extractions matched 197 files each. [32 Unity tests](Review/Production/ConsolidatedM1B/Evidence/Windows/UnityTests.txt), [normal launch](Review/Production/ConsolidatedM1B/Evidence/Windows/StandardLaunch.txt) and [both graphics modes](Review/Production/ConsolidatedM1B/README.md#verification) passed. The short-path rebuild resolved a URP editor import failure. The Direct3D 12 diagnostic remains open under [8.9](#task-8-9). The authoritative file still matched [d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) after 8.12.
 
-**Current rules and balance** · [V6 save coverage](Review/Production/ConsolidatedM1B/Evidence/Migration/README.md) · [1,083 Windows assertions and 208 HUD views](Review/Production/ConsolidatedM1B/Evidence/Player/README.md) · [47 original captures](Review/Production/ConsolidatedM1B/Evidence/Windows/ReviewCaptures.csv). A [separate simulation](Review/Production/ConsolidatedM1B/Evidence/Placement/README.md) recovered 144 of the east bank’s 160 missing wood by changing the shed entrance. Both original entrances and the 24-wood price remain in the player.
+**Prior rules and balance** · [V6 save coverage](Review/Production/ConsolidatedM1B/Evidence/Migration/README.md) · [1,083 Windows assertions and 208 HUD views](Review/Production/ConsolidatedM1B/Evidence/Player/README.md) · [47 original captures](Review/Production/ConsolidatedM1B/Evidence/Windows/ReviewCaptures.csv). A [separate simulation](Review/Production/ConsolidatedM1B/Evidence/Placement/README.md) recovered 144 of the east bank’s 160 missing wood by changing the shed entrance. Both original entrances and the 24-wood price remain in the player.
 
 **Simulation checks** · [754 checks and stress test](Review/Production/ConsolidatedM1B/Evidence/Determinism/Extended.txt) · [Visibility, movement and retry timing](Review/Production/ConsolidatedM1B/Evidence/Determinism/README.md) · [M1A sandbox regression](Review/Production/ConsolidatedM1B/Evidence/Survey/README.md)
 

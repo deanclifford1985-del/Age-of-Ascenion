@@ -65,6 +65,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Food") Food();
             if (name == "All" || name == "Facilities") Facilities();
             if (name == "All" || name == "Welcome") Welcome();
+            if (name == "All" || name == "Housing") Housing();
             if (name == "All" || name == "Recruitment") Recruitment();
             if (name == "All" || name == "Towers") Towers();
             if (name == "All" || name == "Upgrades") Upgrades();

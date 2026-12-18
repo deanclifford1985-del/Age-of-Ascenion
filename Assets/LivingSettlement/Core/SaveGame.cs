@@ -110,6 +110,7 @@ namespace Ascension.Settlers
             Require(serviceSchema==1 && careerSchema==1 && foodSchema==1 && rosterVersion == RosterSchema && nextPersonId > Names.Length &&
                 nextPersonId == people.Count + 1 && refugees==0 &&
                 (!wagon || people.Count == Names.Length && refugees == 0), "resident ledger");
+            Require(!suppliesPending || wagon && openingSupply==0 && food==0,"opening supply");
             Require(founded != wagon && (wagon
                 ? nation == Nation.Crown && deploymentTicks >= 0 && deploymentTicks <= DeployDuration &&
                     stores.Count == 1 && !stores[0].active && !jobs.Exists(t => t.type == SiteType.Project || t.owner != 0 || t.complete) && projects.Count == 0 &&

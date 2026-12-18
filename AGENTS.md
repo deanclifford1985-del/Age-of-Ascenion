@@ -4,13 +4,19 @@
 
 The project owner requests game features and reviews the result. The development chat delivers code via GitHub branches. Local Codex integrates and tests changes on the Windows PC using Unity and, when needed, Blender. Local changes may include valuable work from a previous session.
 
+## Phase 15 playtest boundary
+
+The owner pinned [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md) for this delivery. Phase 15 supersedes the earlier Gold and Food civilian pricing and bed counts. A new settlement receives 40 Food once on founding and has eight base beds, including after a Keep upgrade. Each completed Cottage costs 60 Wood and adds five beds. Reserve one bed and 25 Food per new Campfire order. Train sequentially for 30 simulation seconds, with at most five orders. Only automatic orders require a configurable reserve. Automatic recruitment starts off. Preserve the separate family reserve, paid legacy receipts, every career rule and the previous playable build.
+
+After delivering and verifying this phase, **stop for owner playtesting**. Wait for the owner's next instruction before combat, military price changes or further expansion.
+
 ## Standing M1B workflow
 
 The owner approved the full consolidated cycle at [2de1d17](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2de1d177c0f3adb080ba42d49fe9020f870fafc7/Docs/M1B/PLAYTEST_CORRECTIONS.md). The [d2b296f continuation](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) adds profession commitments and permanent military service. Continue on `m1b-role-based-settlers`. Keep main untouched.
 
 1. At the beginning of every development session and after completing each major phase, fetch `design/crownmere-playtest-corrections` from the verified origin. Read the complete `Docs/M1B/PLAYTEST_CORRECTIONS.md` directly from that branch. Honor explicit owner pins. Record each applied phase revision in the tracker and compare it at the next phase boundary. Never merge a whole design branch to copy instructions.
 2. Finish the current task safely. Compare any newer authoritative **document** with the pinned revision and the live implementation. Automatically incorporate its requirements into the appropriate phases, update [Task Progress](Task%20Progress.md) and clickable dependencies, record differences and continue without an approval pause. Preserve history, local work, saves, art, task numbers and verified features unless explicitly superseded. Use the next free number in a phase for collisions and record the mapping.
-3. Other design branches are references unless the owner explicitly designates them authoritative. Leave `design/crownmere-openings` at `606775b` historical. Its outside hiring and forecasts are retired. The consolidated Watchtower, Keep and paid settler queue are approved. Unrelated commits do not change the task.
+3. Other design branches are references unless the owner explicitly designates them authoritative. Leave `design/crownmere-openings` at `606775b` historical. Its outside hiring and forecasts are retired. The consolidated Watchtower and Keep remain approved. Phase 15 defines the settler queue. Unrelated commits do not change the task.
 4. Make routine implementation and trial tuning decisions locally. Only interrupt the owner for an unresolved gameplay conflict, missing authorization, a destructive action or concrete risk of losing work. Continue independent work. Commit verified increments, run the settlement and M1A checks and record observed evidence. No watcher, background sync or deployment.
 
 ## Settlement controls • 17 December 2026

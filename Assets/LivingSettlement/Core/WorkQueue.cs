@@ -102,7 +102,7 @@ namespace Ascension.Settlers
         {
             var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
             s.practice=practice;
-            s.food=s.openingSupply=s.rules.openingFood;
+            s.suppliesPending=true;
             if (wagon)
             {
                 if (faction != Nation.Crown) throw new ArgumentException("The settlement wagon belongs to the Crown");

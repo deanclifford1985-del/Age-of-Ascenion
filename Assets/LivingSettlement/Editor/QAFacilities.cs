@@ -51,7 +51,7 @@ namespace Ascension.Settlers
                 Check(s.Locked(Facility.TrainingGrounds).Contains("Cottage") &&
                     s.Locked(Facility.ArcheryRange).Contains("Lumber Shed") &&
                     !s.Place(s.Home,out _,type:Facility.TrainingGrounds) &&
-                    s.Price(Facility.Cottage)==80 && s.Price(Facility.Excavation)==90 &&
+                    s.Price(Facility.Cottage)==60 && s.Price(Facility.Excavation)==90 &&
                     s.Price(Facility.Farm)==120 && s.Price(Facility.Granary)==60,
                     Bank(east)+" trial prices and two independent facility locks");
                 var granary=Construct(s,Facility.Granary,berry);
@@ -162,7 +162,7 @@ namespace Ascension.Settlers
                     s.heldWood==0 && s.wood==balance,"Military blueprint refunds exactly once across reload");
                 Construct(s,Facility.TrainingGrounds);
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());
-                Check(s.completedProjects==7 && s.spentWood==654 && s.heldWood==0 &&
+                Check(s.completedProjects==7 && s.spentWood==634 && s.heldWood==0 &&
                     s.woodDelivered==s.wood+s.spentWood && s.stores.Count==4,
                     "All seven projects funded by physical deliveries, only three depots");
                 log.Add($"MEASURE {Bank(east)} all seven projects, {s.spentWood} wood spent, {s.foodDelivered} farm food, {s.stone} stone");

@@ -42,7 +42,7 @@ namespace Ascension.Settlers
                 Check(s.SettlementLevel==3 && s.HomeTier==1 && s.DistinctWorks==2 && s.Quote.priceGold==40,
                     "Cottage plus tower plus shed unlocks the upgrade without applying the discount");
                 Check(s.CancelProject(watch.id) && s.CancelProject(other.id) && s.CancelProject(house.id) &&
-                    s.SettlementLevel==3 && s.Capacity==5 && s.DistinctWorks==2,
+                    s.SettlementLevel==3 && s.Capacity==8 && s.DistinctWorks==2,
                     "Demolition removes current benefits but preserves settlement level");
                 s=Settlement.Restore(map,s.DiskSnapshot());
                 Check(s.SettlementLevel==3 && s.DistinctWorks==2 && s.HomeTier==1 &&
@@ -99,7 +99,7 @@ namespace Ascension.Settlers
                 var t=s.UpgradeSite;
                 Check(s.order.Active && s.order.tier==1 && s.order.food==40 && s.order.gold==40 &&
                     s.order.key==candidate && s.Quote.priceGold==32 && s.Quote.priceFood==32 &&
-                    s.Home==home && s.HomeDoor==door && s.KnownWalkable(door) && s.HomeName==s.UpgradeName &&
+                    s.Capacity==13 && s.Home==home && s.HomeDoor==door && s.KnownWalkable(door) && s.HomeName==s.UpgradeName &&
                     s.stores[0]==store && store.active && store.Name==s.UpgradeName && s.stores.Count==buildings &&
                     s.obstacles.SequenceEqual(mask) && s.DistinctWorks==2 && s.heldWood==0 && s.spentWood==stock+360,
                     "Upgrade preserves the in-flight quote, route and depot while future prices change");

@@ -19,12 +19,13 @@ namespace Ascension.Settlers
                 Construct(s,Facility.LumberShed);
                 var range=Construct(s,Facility.ArcheryRange);
                 int rid=range.id;
-                Until(s,()=>s.wood>=80 && s.Find(2).load>0,5000);
+                // Cheaper Cottages can finish the range before the first job commitment ends.
+                Until(s,()=>s.DutyLeft(s.Find(2))==0 && s.wood>=80 && s.Find(2).load>0,5000);
                 int balance=s.wood;
                 int batch=s.Find(2).batch,prior=s.Find(2).bio.xp,load=s.Find(2).load;
                 Check(s.BeginCourse(2,Job.Archer) && s.Find(2).load==load && s.heldWood==40 &&
                     s.wood==balance-40 && !s.BeginCourse(5,Job.Melee) && !s.BeginCourse(2,Job.Archer) &&
-                    s.BeginCourse(3,Job.Archer) && s.heldWood==80,
+                    s.BeginCourse(3,Job.Archer) && s.heldWood==80 && s.Population==5 && s.FreeBeds==8,
                     "Archery opens independently. Two tuition reservations with cargo retained");
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());
                 Until(s,()=>s.Find(2).work==Work.Drilling && s.Find(3).work==Work.Drilling);
@@ -43,7 +44,7 @@ namespace Ascension.Settlers
                 Check(archer.Role==Job.Lumber && archer.drillTicks==399 && s.heldWood==40,
                     "Training progress and fee persist. No early qualification");
                 s.Tick();
-                Check(archer.Role==Job.Archer && archer.work==Work.Ready && s.heldWood==0 &&
+                Check(archer.Role==Job.Archer && archer.work==Work.Ready && s.heldWood==0 && s.Population==5 && s.FreeBeds==8 &&
                     s.graduated==1 && archer.bio.xp==prior+load*2 && archer.bio.stars==0 &&
                     archer.bio.InheritanceApplied && archer.bio.graduation.course==Job.Archer &&
                     archer.bio.graduation.Total>0 && archer.bio.graduation.tuition==40 && archer.bio.militaryXP==0 &&
@@ -67,7 +68,7 @@ namespace Ascension.Settlers
                 Assign(s,1,Job.Idle);
                 s=Settlement.Restore(s.Map,s.DiskSnapshot());
                 Until(s,()=>s.Find(5).Role==Job.Melee);
-                Check(s.graduated==2 && s.heldWood==0 && s.spentWood==464 &&
+                Check(s.graduated==2 && s.heldWood==0 && s.spentWood==444 &&
                     s.Find(5).bio.xp==0 && !s.BeginCourse(1,Job.Archer) && s.BeginCourse(1,Job.Melee),
                     "Both paths qualify. No service rewards or training at a removed range");
                 stock=s.wood;
