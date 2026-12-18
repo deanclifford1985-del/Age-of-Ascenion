@@ -1,10 +1,21 @@
-# Crownmere playtest corrections • 17 December 2026
+# Crownmere playtest corrections • 18 December 2026
+
+## First Blood playtest feedback • follow-up to Phases 16–20
+
+Use the latest m1b-role-based-settlers work, including tracker 1f347d2 and Windows baseline e13f362. Preserve all intervening M1C systems. Phase 15 below is historical. The following playtest corrections supersede earlier conflicting controls. Leave recruitment, resource rates, housing and profession commitments unchanged. No ideas from the brainstorming board are part of this pass.
+
+1. **Camera always owns WASD during gameplay.** In settlement and Crossing, plain WASD pans with no selection, a single unit, a group, a Builder, troops or a building selected. S never stops an order and A never arms attack-move. Keep selection, movement, cargo, queues, follow cancellation on manual pan and current work intact. Preserve Alt+WASD as an optional alias. Give Stop and Attack Move conflict-free shortcuts after auditing bindings, plus labeled command buttons. Preserve H for Hold. Respect focused text inputs and blocking menus. Update hints, PLAY.txt and tests. Verify a player can select a walking soldier, pan down and left, then right-click the destination without reselecting.
+2. **Simplify the Builder pane.** Remove the settlement-wide building history and previous/next building controls from the Builder view. Show current assignment, progress, blocking reason if applicable and the Build action. With no assignment show a short idle state. Keep the construction palette and direct selection of individual structures for inspection, upgrades and cancellation. Test with zero, one and many structures.
+3. **Make enemy combat easy to find and test.** Surface the existing Crownmere Crossing battle prominently at launch or in the main settlement menu. Label its preset armies and faction choice. Also let players test the actual soldiers and issued gear they trained. Suggested minimum is an explicit opt-in skirmish using a disposable copy of the current settlement with a reachable hostile force, using existing combat AI. Provide a clear start, enemy direction, end and return. Explain missing troops. Protect the original settlement, equipment, XP, population and battle save. No surprise attacks or full enemy economy required. Verify actual engagement and safe return.
+4. **Swordsman posture and movement.** Inspect the animation and weapon attachment transforms in motion. While walking, keep the sword beside the thigh, blade angled down and slightly back, with the shield to the opposite side. Add restrained alternating arm swing, shield weight, shoulder rotation and footfall-driven body motion. Blend to a raised guard only when engaged and recover after attack. Keep grips fixed, avoid blade, shield, leg and ground intersections, and check both turns and stops. Validate settlement and Crossing at gameplay zoom and close range. Capture short moving footage or consecutive frames of idle, walk, turn, attack and recovery.
+
+Track these corrections against the existing controls, construction UI and combat tasks. Preserve the original Windows build. Provide a separate tested Windows playtest build with controls, launch instructions and evidence at 720p and 1080p. Keep main untouched.
 
 Implement in the active M1B Unity project. This owner feedback supersedes conflicting earlier design rules. Read AGENTS.md, Task Progress.md, Docs/M1B/POPULATION.md, Docs/M1B/SERVICE.md and Docs/Production/BUILDINGS.md. Inspect local changes and branch divergence first. Preserve ongoing work, scene GUIDs, existing saves, the five-founder opening and separate M1A sandbox. No reset, force push or main changes. Work in the normal playable settlement, not just test flags or an isolated demo.
 
 ## One implementation brief for M1B
 
-Continue on m1b-role-based-settlers from the verified e29d766 tracker or newer local work. Preserve the existing Windows build and saves. Phase 15 below is the active playtest directive. It supersedes prior civilian recruitment, reserve and housing values. Keep the earlier completed milestones as regression coverage.
+Continue on m1b-role-based-settlers from the verified e29d766 tracker or newer local work. Preserve the existing Windows build and saves. Phase 15 below is the completed economic baseline. It supersedes prior civilian recruitment, reserve and housing values. Keep the earlier completed milestones as regression coverage.
 
 ## Phase 15 • Campfire recruitment and Cottage playtest
 
