@@ -335,8 +335,8 @@ namespace Ascension
                 bool course=i==Trades.Length;
                 Job role=course?Job.Idle:Trades[i];
                 string key=course?"Training":"Role/"+(int)role;
-                float offset=i switch{0=>0,1=>72,2=>172,3=>300,4=>0,5=>140,_=>241};
-                float span=i switch{0=>69,1=>97,2=>125,3=>87,4=>137,5=>98,_=>146};
+                float offset=i switch{0=>0,1=>72,2=>172,3=>300,4=>0,5=>124,6=>202,_=>292};
+                float span=i switch{0=>69,1=>97,2=>125,3=>87,4=>121,5=>75,6=>87,_=>95};
                 var r=R(x+578+offset,y+12+(i/4)*step,span,step-4);
                 bool assigned=course?p.Enrolled || p.Military:p.Role==role && !p.Enrolled;
                 string locked=course?"":Village.RoleGate(p,role);

@@ -94,7 +94,11 @@ namespace Ascension.Settlers
                     rules.huntSeconds=defaults.huntSeconds;
                     rules.escapeEvery=defaults.escapeEvery;
                 }
-                if(equipmentSchema==0)rules.forge=new ForgeTuning();
+                if(equipmentSchema==0)
+                {
+                    rules.forge=new ForgeTuning();
+                    if(rules.work!=null)rules.work.artisan=new WorkTuning().artisan;
+                }
                 if(mindSchema==0)rules.decisions=new DecisionTuning();
                 if(growthSchema==0)rules.growth=new SettlementTuning();
                 rules=rules.CheckedCopy(growthSchema==1);

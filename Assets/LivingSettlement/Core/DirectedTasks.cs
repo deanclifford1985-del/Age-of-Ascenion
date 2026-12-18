@@ -7,14 +7,14 @@ namespace Ascension.Settlers
     {
         // Appending never claims a resource or spends a profession change in
         // advance. Revalidate the original ticket as it reaches the front.
-        bool IsRepair(Assignment a)=>a.ticket>0 && jobs[a.ticket-1].type==SiteType.Project && jobs[a.ticket-1].complete;
+        bool IsRepair(Assignment a)=>a.role==Job.Builder && a.ticket>0 && jobs[a.ticket-1].type==SiteType.Project && jobs[a.ticket-1].complete;
 
         public bool OrderWork(int id,int cell,bool append=false)
         {
             var p=Find(id);
             var a=PreviewAssignment(id,cell);
             if(!a.Allowed)return false;
-            var kind=IsRepair(a)?InstructionKind.Repair:InstructionKind.Work;
+            var kind=a.role==Job.Artisan?InstructionKind.Workshop:IsRepair(a)?InstructionKind.Repair:InstructionKind.Work;
             if(p.Current?.kind==kind && p.Current.reference==a.ticket && !append)
             {
                 if(p.instructions.Count>1)p.instructions.RemoveRange(1,p.instructions.Count-1);
@@ -40,12 +40,14 @@ namespace Ascension.Settlers
         {
             p.work=Work.Planning;
             ResumeDuty(p);
-            if(o.kind==InstructionKind.Work || o.kind==InstructionKind.Repair)
+            if(o.kind is InstructionKind.Work or InstructionKind.Repair or InstructionKind.Workshop)
             {
                 var a=PreviewAssignment(p.Id,o.target);
                 if(a.Allowed && a.ticket==o.reference && IsRepair(a)==(o.kind==InstructionKind.Repair))
                 {
-                    if(o.kind==InstructionKind.Work && CommitWork(p,a,true))return;
+                    if(o.kind==InstructionKind.Workshop && a.role==Job.Artisan && (p.Role==Job.Artisan ||
+                        AssignJob(p.Id,CivilianOrder.AssignRole,Job.Artisan,true)))return;
+                    if(o.kind==InstructionKind.Work && a.role!=Job.Artisan && CommitWork(p,a,true))return;
                     if(o.kind==InstructionKind.Repair && (p.Role==Job.Builder ||
                         AssignJob(p.Id,CivilianOrder.AssignRole,Job.Builder,true)))
                     {
@@ -66,6 +68,11 @@ namespace Ascension.Settlers
 
         void CheckPriority(Person p,Instruction o)
         {
+            if(o.kind==InstructionKind.Workshop)
+            {
+                if(jobs[o.reference-1].cancelled)FinishInstruction(p,"Workshop removed");
+                return;
+            }
             if(o.kind==InstructionKind.Work)
             {
                 // Completing a pickup includes its delivery. Changing course

@@ -121,7 +121,7 @@ namespace Ascension.Settlers
                     !legacyCareer && priorMethods[j]!=0)return false;
                 sum+=practiceUnits[(int)Methods[j]];
             }
-            return PracticeMs(Job.Harvester)==Min(sum,Mastery);
+            return PracticeMs(Job.Harvester)==Min(sum,Mastery) && CraftRecord();
         }
     }
 
@@ -132,7 +132,15 @@ namespace Ascension.Settlers
         {
             if(careerSchema==1)return;
             if(careerSchema!=0)throw new InvalidDataException("Unknown practice version");
-            foreach(var p in people)p.bio.ImportPractice();
+            foreach(var p in people)
+            {
+                if(equipmentSchema==0)
+                {
+                    if(p.bio.training?.Length==Career.TradeCount-1)Array.Resize(ref p.bio.training,Career.TradeCount);
+                    p.bio.craftMs=new int[3];
+                }
+                p.bio.ImportPractice();
+            }
             careerSchema=1;
         }
 

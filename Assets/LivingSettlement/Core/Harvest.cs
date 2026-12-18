@@ -47,7 +47,7 @@ namespace Ascension.Settlers
                 if (!field.Found(i) || Taxicab(i, cell) != 1 || field.Cost(i) >= value) continue;
                 bool reserved = false;
                 foreach (var other in people)
-                    if (other.Next == i || other.ticket >= 0 && jobs[other.ticket].access == i) { reserved = true; break; }
+                    if (other.Next == i || other.commission>0 && other.destination==i || other.ticket >= 0 && jobs[other.ticket].access == i) { reserved = true; break; }
                 if (!reserved) { result = i; value = field.Cost(i); }
             }
             return result;

@@ -117,6 +117,11 @@ namespace Ascension.Settlers
         static bool Depot(Facility type)=>type is Facility.LumberShed or Facility.Granary or Facility.Excavation;
         void OpenFacility(Ticket t)
         {
+            if(Workshop(t.facility) || t.facility==Facility.Armory)
+            {
+                WakeArtisans();
+                if(t.facility==Facility.Armory)IssueAvailable();
+            }
             if(t.facility==Facility.Keep)stores[0].promoted=UpgradeName;
             else if(Depot(t.facility))
                 stores.Add(new Store{id=t.id+1,cell=t.cell,door=t.access,facility=t.facility});

@@ -59,12 +59,14 @@ namespace Ascension.Settlers
                 if(t.cancelled || !Inside(map,t.cell,cell))continue;
                 if(t.Open && !t.clearing || t.complete && t.damage>0)return t;
                 if(t.complete && t.facility==Facility.Farm)return Field(t);
+                if(t.complete && Workshop(t.facility))return t;
             }
             return Node(cell);
         }
 
         static Job TargetJob(Ticket t)=>t.type switch
         {
+            SiteType.Project when t.complete && t.damage==0 && Workshop(t.facility)=>Job.Artisan,
             SiteType.Project=>Job.Builder,
             SiteType.Tree=>Job.Lumber,
             SiteType.Stone or SiteType.Gold=>Job.Miner,
@@ -82,7 +84,7 @@ namespace Ascension.Settlers
         {
             foreach(var other in people)
                 if(other!=p && !other.bio.dead && (other.ticket>=0 && jobs[other.ticket].access==stand ||
-                    other.Enrolled && other.destination==stand))return false;
+                    (other.Enrolled || other.commission!=0) && other.destination==stand))return false;
             return true;
         }
 
@@ -127,8 +129,9 @@ namespace Ascension.Settlers
             if(t==null)return default;
             Job role=TargetJob(t);
             Job method=Method(t.type);
-            bool repair=t.type==SiteType.Project && t.complete;
+            bool repair=t.type==SiteType.Project && t.complete && t.damage>0;
             string action=repair?"Repair  ·  "+DisplayName(t.facility):
+                role==Job.Artisan?"Artisan  ·  "+Specialty(t.facility):
                 role==Job.Builder?"Builder  ·  "+DisplayName(t.facility):
                 role==Job.Miner?"Miner  ·  "+t.type:
                 role==Job.Harvester?"Harvester  ·  "+Career.SkillLabel(method):"Lumberjack  ·  fell tree";
@@ -140,6 +143,7 @@ namespace Ascension.Settlers
                 assignmentRoutes??=new KnownPaths(map.n);
                 assignmentRoutes.Search(this,p.cell);
                 if(repair)reason=RepairAccess(p,t,assignmentRoutes,out _);
+                else if(role==Job.Artisan)reason=assignmentRoutes.Found(t.access)?"":"No known path to workshop";
                 else reason=AccessFor(p,t,assignmentRoutes,out _,out _);
             }
             return new Assignment(role,action,reason,t.id+1,method);
@@ -156,7 +160,7 @@ namespace Ascension.Settlers
                 Interrupt(p);
                 ReturnToDuty(p);
             }
-            if(IsRepair(intent))return OrderWork(person,cell);
+            if(IsRepair(intent) || intent.role==Job.Artisan)return OrderWork(person,cell);
             return CommitWork(p,intent,false);
         }
 

@@ -73,6 +73,8 @@ namespace Ascension.Settlers
             s.RestoreControls();
             s.RestoreMinds();
             s.MigrateFood();
+            if(s.equipmentSchema==0 && s.careerSchema==1)
+                foreach(var p in s.people)p.bio.ExtendTrades();
             s.MigratePractice();
             s.Bind(world);
             s.EnrolLegacyHouseholds();
@@ -247,7 +249,8 @@ namespace Ascension.Settlers
             }
             CheckUpgrade();
             AuditRecruits();
-            Require(rocks==stone && rocks==stoneDelivered && goldDelivered==bullion && gold>=0,"minerals");
+            CheckWorkshops(ref held,ref paid);
+            Require(rocks==(long)stone+heldStone+stoneSpent && rocks==stoneDelivered && goldDelivered==bullion && gold>=0,"minerals");
             Require(wood >= 0 && food >= 0 && woodDelivered == timber && foodDelivered == berries && FoodBalanced &&
                 mealRemainder>=0 && mealRemainder<600 && shortfall>=0
                 && wood + held + paid == timber && spentWood == paid && heldWood == held, "inventory");

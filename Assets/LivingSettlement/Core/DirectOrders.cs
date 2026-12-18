@@ -5,7 +5,7 @@ using static System.Math;
 namespace Ascension.Settlers
 {
     public enum Autonomy { Autonomous, Directed, Hold }
-    public enum InstructionKind { Move, Home, Work, Investigate, Explore, Repair }
+    public enum InstructionKind { Move, Home, Work, Investigate, Explore, Repair, Workshop }
 
     // Coordinates, never hidden terrain or discovery data, can be queued into fog.
     [Serializable]
@@ -219,10 +219,10 @@ namespace Ascension.Settlers
             for(int i=0;i<p.instructions.Count;i++)
             {
                 var o=p.instructions[i];
-                Require(o!=null && (uint)o.kind<=(uint)InstructionKind.Repair && (uint)o.target<fog.Length &&
+                Require(o!=null && (uint)o.kind<=(uint)InstructionKind.Workshop && (uint)o.target<fog.Length &&
                     (uint)o.slot<fog.Length && (!o.active || i==0) && o.attempts>=0 &&
                     o.started>=0 && o.started<=ticks && o.reference>=0 &&
-                    (o.kind is not (InstructionKind.Work or InstructionKind.Repair) || (uint)(o.reference-1)<jobs.Count) &&
+                    (o.kind is not (InstructionKind.Work or InstructionKind.Repair or InstructionKind.Workshop) || (uint)(o.reference-1)<jobs.Count) &&
                     (o.kind!=InstructionKind.Explore || o.radius>=6 && o.radius<=48),"queued target");
             }
         }

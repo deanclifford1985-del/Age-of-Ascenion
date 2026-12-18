@@ -15,7 +15,7 @@ namespace Ascension.Settlers
         public int woodBase=3, foodBase=3, stoneBase=3, goldBase=3;
         public int nominalBatch=8, chopping=6, gathering=6, stone=18, gold=24;
         public int shed=12, granary=20, excavation=30, farm=45, cottage=30, grounds=50, range=50;
-        public int[] building={40,35,25}, harvesting={40,35,25}, mining={50,35,15},
+        public int[] artisan={40,40,20}, building={40,35,25}, harvesting={40,35,25}, mining={50,35,15},
             lumber={55,30,15}, scouting={40,35,25}, berries={45,30,25},
             farming={40,35,25}, hunting={40,35,25}, fishing={45,35,20};
 
@@ -35,6 +35,7 @@ namespace Ascension.Settlers
                 return (int[])weights.Clone();
             }
             var result=(WorkTuning)MemberwiseClone();
+            result.artisan=Copy(artisan);
             result.building=Copy(building);result.harvesting=Copy(harvesting);result.mining=Copy(mining);
             result.lumber=Copy(lumber);result.scouting=Copy(scouting);result.berries=Copy(berries);
             result.farming=Copy(farming);result.hunting=Copy(hunting);result.fishing=Copy(fishing);
@@ -67,6 +68,7 @@ namespace Ascension.Settlers
             int intel=baseline?[3]??b.intelligence,dex=baseline?[4]??b.dexterity,wis=baseline?[5]??b.wisdom;
             return j switch
             {
+                Job.Artisan=>new Aptitude(artisan,i,intel,d,dex,s,str),
                 Job.Builder=>new Aptitude(building,i,intel,d,dex,s,str),
                 Job.Lumber=>new Aptitude(lumber,s,str,a,agi,c,con),
                 Job.Miner=>new Aptitude(mining,s,str,c,con,d,dex),

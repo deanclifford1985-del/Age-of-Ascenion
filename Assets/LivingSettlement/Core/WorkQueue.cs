@@ -69,7 +69,7 @@ namespace Ascension.Settlers
         public int Next => cursor < route.Count ? route[cursor] : -1;
         public float Speed => (load > 0 ? 17 : 25) + bio.agility * .12f;
         public int Skill => bio.SkillNow;
-        public bool Busy => work == Work.Harvesting || work == Work.Building || work == Work.Drilling || work==Work.Repairing;
+        public bool Busy => work == Work.Harvesting || work == Work.Building || work == Work.Drilling || work==Work.Repairing || work==Work.Crafting;
     }
 
     public sealed partial class Settlement
@@ -284,6 +284,7 @@ namespace Ascension.Settlers
 
         partial void ReleaseWork(Person p)
         {
+            if(p.commission>0)ReleaseBench(p);
             if (p.ticket >= 0)
             {
                 var job = jobs[p.ticket];
@@ -466,6 +467,7 @@ namespace Ascension.Settlers
         void Arrive(Person p)
         {
             if(p.work==Work.Moving){ArriveOnFoot(p);return;}
+            if(p.work==Work.ToWorkshop){p.work=Work.Crafting;return;}
             if(p.work==Work.ToRepair){p.work=Work.Repairing;return;}
             p.route.Clear();
             p.cursor = 0;
@@ -634,6 +636,7 @@ namespace Ascension.Settlers
                 case Job.Miner: PlanWorker(p); break;
                 case Job.Harvester: PlanFood(p); break;
                 case Job.Builder: PlanBuilder(p); break;
+                case Job.Artisan: PlanArtisan(p); break;
                 case Job.Scout: PlanScout(p); break;
             }
             if (p.work == Work.Planning) Wait(p, "Looking for available work");
@@ -656,6 +659,7 @@ namespace Ascension.Settlers
                 }
                 if(p.confirmService || ProcessOrders(p))continue;
                 if (p.Next >= 0) Move(p);
+                else if (p.work==Work.Crafting)Manufacture(p);
                 else if (p.work==Work.Repairing)Repair(p);
                 else if (p.work == Work.Drilling) Drill(p);
                 else if (p.work == Work.Harvesting) WorkNode(p);
@@ -702,6 +706,8 @@ namespace Ascension.Settlers
             _ when p.Next >= 0 && !string.IsNullOrEmpty(p.blocked) => p.blocked,
             _ when wagon => deploymentTicks == 0 ? "Ready to make camp" : "Unpacking the wagon",
             Work.Moving => (p.Current.kind==InstructionKind.Home?"Returning home":"Moving to "+Tile(p.destination)),
+            Work.ToWorkshop => "Walking to "+DisplayName(jobs[Commission(p.commission).station-1].facility),
+            Work.Crafting => Commission(p.commission).Name+"  ·  "+Commission(p.commission).Percent(Forge)+"%",
             Work.ToRepair => "Walking to repairs",
             Work.Repairing => "Repairing "+DisplayName(jobs[p.Current.reference-1].facility),
             Work.Holding => "Holding position",

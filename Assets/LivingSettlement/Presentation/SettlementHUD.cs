@@ -15,10 +15,11 @@ namespace Ascension
         static readonly int[] Sizes={85,90,100,110};
         static readonly string[] Faces={"Ada","Bram","Cora","Edric","Linn"};
         static readonly string[] Tools={"Camp","Lumber","Food","Builder","Scout"};
-        static readonly Job[] Trades={Job.Idle,Job.Builder,Job.Harvester,Job.Miner,Job.Lumber,Job.Scout};
+        static readonly Job[] Trades={Job.Idle,Job.Builder,Job.Harvester,Job.Miner,Job.Lumber,Job.Scout,Job.Artisan};
         void TradeIcon(Rect r,Job job,int border=Brass)
         {
             if(job==Job.Harvester)hud.Badge(r,"Food",border);
+            else if(job==Job.Artisan)hud.ModelBadge(r,Facility.Blacksmith,border,Village.nation);
             else if(job is Job.Farmer or Job.Miner)hud.WorkBadge(r,job==Job.Farmer,border);
             else hud.Badge(r,(uint)job<Tools.Length?Tools[(int)job]:"Career",border);
         }

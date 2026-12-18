@@ -6,7 +6,7 @@ using static AgeOfAscension.Progression.HeroOffers;
 namespace Ascension.Settlers
 {
     // Values are persisted in saved matches. Keep the numeric values stable across careers and saved matches.
-    public enum Job { Idle, Lumber, Gatherer, Builder, Scout, Farmer, Fisher, Miner, Melee, Archer, Caster, Centaur, Harvester, Hunter }
+    public enum Job { Idle, Lumber, Gatherer, Builder, Scout, Farmer, Fisher, Miner, Melee, Archer, Caster, Centaur, Harvester, Hunter, Artisan }
     public enum Nation { Crown, Grove }
     public enum Hero { None, Mira, Michael, Elara, Orin, Thorn, Ilyon }
     public enum Deed { Discovery, Hold, Interrupt, Escort, ProtectGrove, Save, Objective }

@@ -55,6 +55,7 @@ namespace Ascension
                     job==Job.Lumber?$"{Village.CapacityFor(p,Goods.Wood)} wood":$"{Village.CapacityFor(p,Goods.Food)} food";
                 applied+="   ·   Carries "+capacity;
             }
+            if(job==Job.Artisan)applied=$"Smith {b.CraftSkill(Craft.Blacksmithing)}   ·   Fletcher {b.CraftSkill(Craft.Fletching)}   ·   Armorer {b.CraftSkill(Craft.Armorsmithing)}";
             if(Career.FoodMethod(job))applied=$"Harvesting {rates.Score(b,Job.Harvester)}   ·   Task {rates.TaskScore(b,job)}/100   ·   "+applied;
             string top=TradeLabel(job)+(sorting?"   ↓   Rank everyone":"")+"   ·   "+p.Name+"   "+ScoreLabel(score);
             return top+"\n"+apt.Explanation+"\n"+
@@ -64,7 +65,7 @@ namespace Ascension
 
         void RankingStrip(float x,float y,float width)
         {
-            float step=(width-20)/5;
+            float step=(width-20)/(Trades.Length-1);
             for(int n=1;n<Trades.Length;n++)
             {
                 var role=Trades[n];
@@ -107,18 +108,19 @@ namespace Ascension
             hud.Text(R(x,y,880,31),$"Task score uses {100-blend}% Harvesting and {blend}% specialty. Focus any row for details.",17,Pale);
             string[] headings={"Skill","Natural","Practice","Score","Task","XP","Next","Availability"};
             int[] widths={143,95,101,76,73,96,105,191};
-            for(int i=-1;i<9;i++)
+            int tradeRows=Trades.Length-1;
+            for(int i=-1;i<tradeRows+Career.Methods.Length;i++)
             {
-                float top=y+35+(i+1)*38;
-                Job job=i<0?Job.Idle:i<5?Trades[i+1]:Career.Methods[i-5];
+                float top=y+33+(i+1)*32;
+                Job job=i<0?Job.Idle:i<tradeRows?Trades[i+1]:Career.Methods[i-tradeRows];
                 string key="Skill/"+(int)job;
-                var row=R(x,top,880,36);
+                var row=R(x,top,880,31);
                 bool over=i>=0 && hud.Hot(key,row);
                 bool food=Career.FoodMethod(job);
                 if(i>=0)
                 {
                     hud.Fill(row,over?Quiet:i%2==0?Denim:Night,.92f);
-                    if(job==p.Role)hud.Fill(R(x,top,3,36),Sea);
+                    if(job==p.Role)hud.Fill(R(x,top,3,31),Sea);
                     if(over)hud.tip=SkillHint(p,job);
                 }
                 float left=x;
@@ -136,11 +138,12 @@ namespace Ascension
                         _=>food?Village.MethodStatus(job):p.Role==job?"Assigned":"Available"
                     };
                     int tint=i<0?Amber:j==3||j==4&&food?Sea:j==0?Ivory:Pale;
-                    hud.Text(R(left+5,top,widths[j]-9,36),value,16,tint,j==0||j==3,j==0?Left:Center);
+                    hud.Text(R(left+5,top,widths[j]-9,31),value,16,tint,j==0||j==3,j==0?Left:Center);
                     left+=widths[j];
                 }
                 if(i>=0)hud.Focus(key,row);
             }
+            hud.Text(R(x,y+389,880,34),$"Artisan   ·   Blacksmithing {b.CraftSkill(Craft.Blacksmithing)}   ·   Fletching {b.CraftSkill(Craft.Fletching)}   ·   Armorsmithing {b.CraftSkill(Craft.Armorsmithing)}",17,Amber,true);
         }
     }
 }

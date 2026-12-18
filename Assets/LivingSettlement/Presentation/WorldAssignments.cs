@@ -28,7 +28,7 @@ namespace Ascension
             {
                 if(t.cancelled || Village.fog[t.cell]==0 || t.type==SiteType.Crop)continue;
                 bool building=t.type==SiteType.Project;
-                if(t.complete && (!building || t.facility!=Facility.Farm && t.damage==0))continue;
+                if(t.complete && (!building || t.facility!=Facility.Farm && !Settlement.Workshop(t.facility) && t.damage==0))continue;
                 if(building && Settlement.Inside(w,t.cell,ground))return t.cell;
                 if(Village.Taxicab(t.cell,ground)>12)continue;
                 float size=building?2.9f:t.type==SiteType.Tree?.83f:1.18f;

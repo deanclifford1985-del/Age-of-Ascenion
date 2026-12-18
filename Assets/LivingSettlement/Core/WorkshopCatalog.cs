@@ -9,13 +9,16 @@ namespace Ascension.Settlers
     public sealed partial class ForgeTuning
     {
         public int blacksmithWood=60, fletcherWood=48, armorsmithWood=60, armoryWood=72;
+        public int craftPerThousand=2;
         public int workshopSeconds=24, armorySeconds=30;
 
         internal ForgeTuning CheckedCopy()
         {
             foreach(int n in new[]{blacksmithWood,fletcherWood,armorsmithWood,armoryWood,workshopSeconds,armorySeconds})
                 if(n<1 || n>10000)throw new InvalidDataException("Invalid workshop price or duration");
+            if((uint)craftPerThousand>20)throw new InvalidDataException("Invalid Artisan specialty bonus");
             var result=(ForgeTuning)MemberwiseClone();
+            CloneRecipes(result);
             return result;
         }
     }

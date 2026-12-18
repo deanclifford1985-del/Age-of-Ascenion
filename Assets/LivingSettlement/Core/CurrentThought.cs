@@ -31,6 +31,7 @@ namespace Ascension.Settlers
             if(p.firstTask!=0)return "Check the requested "+WorkPlace(jobs[p.firstTask-1])+".";
             return p.Role switch
             {
+                Job.Artisan=>"Compare open orders, reachable workshops and demand.",
                 Job.Builder=>"Compare accessible blueprints and available materials.",
                 Job.Scout=>"Check known encounters and exploration frontiers.",
                 Job.Lumber=>"Compare timber stands and the return trip to storage.",
@@ -65,6 +66,16 @@ namespace Ascension.Settlers
             if(p.work==Work.Waiting)return new Thought(doing,"Work is paused until the reported condition changes.",ResumePlan(p));
             if(p.work is Work.Repairing or Work.ToRepair)return new Thought(doing,
                 "You requested repairs at the "+WorkPlace(jobs[o.reference-1])+".","Restore the building and release the work position.");
+            if(p.commission>0)
+            {
+                var q=Commission(p.commission);
+                string why=o is {kind:InstructionKind.Workshop}?"You selected this workshop. ":
+                    p.choicesSeen==1?"One available order. ":$"Best of {p.choicesSeen} workshop options. ";
+                why+=$"Materials reserved. Estimated {(p.choiceTime+500)/1000}s including travel.";
+                if(p.choiceBoost>0)why+=" Includes equipment shortage.";
+                return new Thought(doing,why,q.step==RecipeStep.Refine?"Add metal to the settlement stock.":
+                    q.step==RecipeStep.Research?"Unlock this recipe for production.":"Send the finished piece to the Armory.");
+            }
             if(p.ticket>=0)
             {
                 var t=jobs[p.ticket];

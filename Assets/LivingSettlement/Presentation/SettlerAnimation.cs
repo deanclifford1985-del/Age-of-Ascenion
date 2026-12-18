@@ -84,6 +84,7 @@ namespace Ascension
                 Job.Archer=>grove?"Dryad":"Longbowman",
                 Job.Caster=>grove?"Druid":"Archmage",
                 Job.Centaur=>"Centaur",
+                Job.Artisan=>"Builder",
                 Job.Idle when grove=>"Grove Tender",
                 Job.Scout when grove=>"Sprite",
                 _=>(uint)view.equipment<Wardrobe.Length?Wardrobe[(int)view.equipment]:Wardrobe[0]
@@ -133,9 +134,11 @@ namespace Ascension
             u.stroke=-1;
             u.cutting=-1;
             var stance=Vector3.zero;
-            if(p.Busy&&p.ticket>=0)
+            int task=p.work==Work.Crafting?Village.Commission(p.commission).station-1:
+                p.work==Work.Repairing?p.Current.reference-1:p.ticket;
+            if(p.Busy && task>=0)
             {
-                var t=Village.jobs[p.ticket];
+                var t=Village.jobs[task];
                 Vector3 target=w.Pos(t.cell);
                 float depth=t.type==SiteType.Berries?.28f:t.type==SiteType.Crop?1.06f:.072f;
                 if(t.type==SiteType.Project)
@@ -225,6 +228,11 @@ namespace Ascension
                     float duration=Max(.1f,p.workNeeded-.56f);
                     progress=Repeat(done/duration*Max(1,RoundToInt(duration*(act==ActionPose.Chop?1.02f:1.27f))),1);
                 }
+            }
+            else if(p.work is Work.Repairing or Work.Crafting)
+            {
+                act=ActionPose.Build;
+                progress=Repeat((Village.clock+living.SimulationRemainder)*1.5f,1);
             }
             else if(p.work==Work.Building)
             {

@@ -6,7 +6,7 @@ namespace Ascension.Settlers
 {
     public sealed partial class Career
     {
-        internal const int TradeCount=(int)Job.Hunter+1;
+        internal const int TradeCount=(int)Job.Artisan+1;
         public int[] foodRemainder=new int[4];
         public static readonly Job[] Methods={Job.Gatherer,Job.Farmer,Job.Hunter,Job.Fisher};
         public static bool FoodMethod(Job m)=>m is Job.Gatherer or Job.Farmer or Job.Hunter or Job.Fisher;
@@ -14,7 +14,7 @@ namespace Ascension.Settlers
         {
             Job.Harvester=>"Harvesting", Job.Gatherer=>"Gathering", Job.Farmer=>"Farming",
             Job.Hunter=>"Hunting", Job.Fisher=>"Fishing", Job.Lumber=>"Chopping",
-            Job.Builder=>"Building", Job.Miner=>"Mining", Job.Scout=>"Scouting",_=>trade.ToString()
+            Job.Artisan=>"Crafting", Job.Builder=>"Building", Job.Miner=>"Mining", Job.Scout=>"Scouting",_=>trade.ToString()
         };
         public static string Profession(Job role)=>role==Job.Lumber?"Lumberjack":role.ToString();
 

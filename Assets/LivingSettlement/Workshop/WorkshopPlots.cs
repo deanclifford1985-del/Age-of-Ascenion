@@ -48,6 +48,16 @@ namespace Ascension.Workshop
             s.Panel(V(0,1,-.28f),V(.94f,.14f,.153f),Ash);
             s.Panel(V(0,1.063f,-.374f),V(.29f,.29f,.07f),trim,Q(0,0,45));
             s.Panel(V(0,1.063f,-.419f),V(.218f,.218f,.047f),cloth,Q(0,0,45));
+            if(Settlement.Workshop(f))
+            {
+                s.Panel(V(0,.66f,-1.19f),V(.904f,.121f,.387f),grove?Pine:Honey,Q(0,5));
+                foreach(float x in new[]{-.348f,.348f})
+                {
+                    s.Panel(V(x,.33f,-1.2f),V(.133f,.61f,.252f),Oak);
+                    s.Band(V(x,.512f,-1.2f),V(x,.58f,-1.2f),.142f,Gold,6);
+                }
+                s.Panel(V(-.143f,.756f,-1.174f),V(.385f,.072f,.149f),f==Facility.Fletcher?Ash:Steel,Q(0,9));
+            }
             if(f==Facility.Blacksmith)
             {
                 // Bell furnace, glowing firebox and two-tiered anvil.

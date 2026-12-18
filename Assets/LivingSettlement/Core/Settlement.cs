@@ -10,7 +10,7 @@ namespace Ascension.Settlers
     {
         Idle, Planning, Approach, Harvesting, Hauling, Building, Exploring,
         Discovering, Returning, Waiting, Command, Unloading, SteppingAside, Mustering, Drilling, Ready,
-        Moving, Holding, Pausing, ToRepair, Repairing
+        Moving, Holding, Pausing, ToRepair, Repairing, ToWorkshop, Crafting
     }
 
     [Serializable]
@@ -98,6 +98,7 @@ namespace Ascension.Settlers
             east = onEastBank;
             rosterVersion = RosterSchema;
             careerSchema=serviceSchema=equipmentSchema=1;
+            NewWorkshops();
             nextPersonId = Names.Length + 1;
             for (int i = 0; i < Names.Length; i++) people.Add(NewResident(i+1,Names[i]));
         }
@@ -137,7 +138,7 @@ namespace Ascension.Settlers
             return null;
         }
 
-        public static bool Civilian(Job trade) => trade is Job.Idle or Job.Harvester or Job.Lumber or Job.Builder or Job.Scout or Job.Miner;
+        public static bool Civilian(Job trade) => trade is Job.Idle or Job.Harvester or Job.Lumber or Job.Builder or Job.Scout or Job.Miner or Job.Artisan;
 
         // Every interface, including the first-target shortcut, assigns the profession here.
         public bool Issue(int id, CivilianOrder order, Job role = Job.Idle) => AssignJob(id,order,role,false);

@@ -108,12 +108,13 @@ namespace Ascension
                     var p=Village.Find(id);
                     if(!p.Enrolled && Village.RoleGate(p,role)=="")free++;
                 }
-                var r=R(x+433+(i%3)*178,y+47+(i/3)*58,173,52);
+                float width=i<4?133:178;
+                var r=R(x+433+(i<4?i:i-4)*width,y+47+(i/4)*58,width-5,52);
                 string key="Role/"+(int)role;
                 bool hover=hud.Hot(key,r,free>0);
                 hud.Skin(r,free==0?"Disabled":hover?"Hover":"Button");
                 TradeIcon(R(r.x+5,r.y+9,34,34),role);
-                hud.Text(R(r.x+40,r.y,129,52),Career.Profession(role),16,free>0?Ivory:Pale,true,Left,true);
+                hud.Text(R(r.x+39,r.y,r.width-41,52),Career.Profession(role),16,free>0?Ivory:Pale,true,Left,true);
                 if(r.Contains(hud.pointer))hud.tip=free+" eligible   ·   Current commitments are preserved.";
                 hud.Focus(key,r);
             }

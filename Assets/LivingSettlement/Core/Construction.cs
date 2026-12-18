@@ -224,6 +224,7 @@ namespace Ascension.Settlers
             ClearPriorityFor(t);
             if(t.complete && Field(t) is Ticket field)ClearPriorityFor(field);
             t.cancelled = true;
+            if(t.complete)WorkshopRemoved(t);
             if(t.facility==Facility.Keep)
             {
                 WakeBuilders();

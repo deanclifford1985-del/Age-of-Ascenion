@@ -14,7 +14,7 @@ namespace Ascension.Settlers
     {
         public int id,tier,wearer,lostWith,madeAt,order;
         public Kit kind;
-        public GearSlot Slot=>kind==Kit.Armor?GearSlot.Body:kind==Kit.Helmet?GearSlot.Head:GearSlot.Weapon;
+        public GearSlot Slot=>Settlement.SlotFor(kind);
         public bool Stored=>wearer==0 && lostWith==0;
         public bool Fits(Person p)=>p!=null && p.Military && !p.bio.dead &&
             (Slot!=GearSlot.Weapon || kind==Settlement.WeaponFor(p.Role));
@@ -98,6 +98,7 @@ namespace Ascension.Settlers
                 people.Exists(p=>p.weapon!=0 || p.armor!=0 || p.helmet!=0))
                 throw new InvalidDataException("Repeated equipment migration");
             pieces=new List<Piece>();
+            NewWorkshops();
             foreach(var p in people)Outfit(p);
             equipmentSchema=1;
         }

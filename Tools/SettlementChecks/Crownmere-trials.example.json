@@ -3,7 +3,15 @@
   "forge": {
     "blacksmithWood": 60, "fletcherWood": 48,
     "armorsmithWood": 60, "armoryWood": 72,
-    "workshopSeconds": 24, "armorySeconds": 30
+    "craftPerThousand": 2,
+    "workshopSeconds": 24, "armorySeconds": 30,
+    "swordAttack": [0, 3, 6, 10, 15], "bowAttack": [0, 3, 6, 10, 15],
+    "bodyArmor": [0, 2, 4, 7, 10], "headArmor": [0, 1, 2, 3, 5],
+    "studyWood": [0, 8, 12, 18, 24], "studySeconds": [0, 10, 15, 20, 30],
+    "swordWood": [0, 3, 4, 6, 8], "bowWood": [0, 5, 6, 8, 10],
+    "armorWood": [0, 2, 3, 4, 6], "gearMetal": [0, 1, 2, 3, 5],
+    "gearSeconds": [0, 12, 16, 20, 25],
+    "fuelWood": 2, "oreStone": 4, "metalYield": 4, "smeltSeconds": 8
   },
   "decisions": {
     "traits": [4, 5, 3, 4, 5, 4, 5],
@@ -70,6 +78,7 @@
     "cottage": 30,
     "grounds": 50,
     "range": 50,
+    "artisan": [40, 40, 20],
     "building": [40, 35, 25],
     "harvesting": [40, 35, 25],
     "mining": [50, 35, 15],

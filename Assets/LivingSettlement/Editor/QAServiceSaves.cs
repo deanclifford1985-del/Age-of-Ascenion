@@ -37,7 +37,8 @@ namespace Ascension.Settlers
                     var last=a.history.FindLast(Settlement.IsService);
                     bool converted=last!=Job.Idle;
                     if(!b.legacyCareer || b.name!=a.name || !a.Attributes().SequenceEqual(b.Attributes()) ||
-                        !b.civilianBase.SequenceEqual(a.Attributes()) || !a.training.SequenceEqual(b.training) ||
+                        !b.civilianBase.SequenceEqual(a.Attributes()) || !a.training.SequenceEqual(b.training.Take(a.training.Length)) ||
+                        b.training[(int)Job.Artisan]!=0 || b.craftMs.Any(n=>n!=0) ||
                         b.xp!=a.xp || !a.history.SequenceEqual(b.history.Take(a.history.Count)) ||
                         !a.names.SequenceEqual(b.names) || b.title!=a.title || b.stars!=a.stars ||
                         !a.foodRemainder.SequenceEqual(b.foodRemainder) || b.InheritanceApplied ||
