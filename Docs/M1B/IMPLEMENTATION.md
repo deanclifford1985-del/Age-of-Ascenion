@@ -4,7 +4,7 @@
 
 A newly available choice automatically opens a [Scout Report](SYSTEMS.md#scout-reports) with a field view and observed facts. The inbox lets a player reconsider a deferred offer. Never decide an encounter through a sighting, timeout, navigation input or automatic investigation.
 
-The [17 December playtest corrections](PLAYTEST_CORRECTIONS.md) supersede the original control rule. Players assign professions, place buildings and decide encounters. Workers choose their work, supplies and routes. Scouts alone accept a destination, a search around a point or an investigation of an observed encounter. Selected Scouts take precedence. Otherwise a Scout can claim an open request. A selected civilian can right-click a valid world target to change profession and set an initial priority. Right-click in fog offers Scout and a circular survey. Every change to a working profession commits for 300 simulation seconds. Same-job priorities are free. Continue blocking direct movement, waypoints and manual harvesting or building actions. Keep the M1A sandbox, its scene and its controls separate.
+[M1C](../M1C/README.md) supersedes earlier control restrictions. Players can move any controllable unit, queue orders, issue explicit Scout searches and right-click known jobs. Ground movement preserves profession, cargo and commitment. The 300-second profession gate still applies to job changes. Keep automatic work and the separate M1A sandbox.
 
 ## First playable demo
 

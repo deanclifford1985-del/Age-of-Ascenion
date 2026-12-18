@@ -5,12 +5,13 @@
 **Crownmere is playable.** Start with five idle founders and one campsite. Assign professions, place buildings and decide discoveries. Scouts can take exploration objectives. Workers choose how to do their jobs.
 
 - **Phase 15 Windows x64** · [Launch 3c386d2](Review/Production/Phase15/README.md#windows-playtest) · [Gameplay captures](Review/Production/Phase15/README.md#gameplay-captures) · [Balance comparison](Review/Production/Phase15/Evidence/Openings/README.md) · [Controls](Tools/SettlementChecks/PLAY.txt)
-- **Owner playtest** · [15.1–15.5](#phase-15) are complete. Play preset A from `Builds/Crownmere-Phase15/Windows/Age of Ascension/Age of Ascension.exe`. Development stops here for review.
+- **M1C approved** · [Intelligent Kingdoms](Docs/M1C/README.md) continues from the Phase 15 owner build. [A · Intelligent Settlers](#phase-16) covers 16–17, [B · Industrial Economy](#phase-18) covers 18 and [C · First Blood](#phase-19) covers 19–20. Each has a separate Windows build and verification gate.
+- **Source check** · Session start matched [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md). The owner approved [Idea 01 only](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/1b6cc35eacae786e907a72df3a5bec970af9dbca/Docs/IDEA_BOARD.md) at `1b6cc35`. The new movement and Scout controls replace conflicting Phase 15 instructions. Prior evidence records its original rules.
 - **Previous Windows x64** · [Play ea1ad72](Review/Production/ConsolidatedM1B/README.md#windows-playtest) · [Verified archive](Review/Production/ConsolidatedM1B/Evidence/Windows/Package.txt) · [Gameplay screenshots](Review/Production/ConsolidatedM1B/Evidence/Player/README.md#captures) · [Current controls](Docs/M1B/SYSTEMS.md)
 - **Previous balance** · [Six openings, replays and enlistment cost](Review/Production/ConsolidatedM1B/Evidence/Openings/README.md) · [West at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/West-Aggressive-10.png) · [East at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/East-Balanced-10.png) · [Measured shed comparison](Review/Production/ConsolidatedM1B/Evidence/Hauling/README.md)
 - **Earlier Windows playtest** · [Launch guide and evidence](Review/Production/PlaytestCorrections/README.md) · [Live settlement](Review/Production/PlaytestCorrections/Gameplay/Settlement.png) · [Opening results](Review/Production/PlaytestCorrections/README.md#opening-results)
 - **Career Inheritance** · [Graduation and migration checks](Review/Production/ConsolidatedM1B/Evidence/Service/README.md) · [Promotion preview](Review/Production/ConsolidatedM1B/Evidence/Service/PaidPreview.png) · [Service guide](Docs/M1B/SERVICE.md)
-- **Current directive** · [Phase 15](#phase-15) follows [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md). The next step after delivery is owner playtesting.
+- **Previous playtest** · [Phase 15](#phase-15) follows [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md). The owner authorized M1C after delivery.
 - **Previous directive** · [Phase revision d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) extends the [2de1d17 cycle](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2de1d177c0f3adb080ba42d49fe9020f870fafc7/Docs/M1B/PLAYTEST_CORRECTIONS.md) after paid recruitment. [Current rules](Docs/M1B/PLAYTEST_CORRECTIONS.md) add [civilian practice](#task-3-7), [context orders](#task-3-8), [permanent service](#task-12-10), [player feedback](#task-11-30) and [migration](#task-7-10). Earlier results use the rules in effect when recorded.
 - **Tracker mapping** · The earlier openings proposal already occupied 10.13 locally. Its outside hiring rules are retired. The approved Harvester work uses the next free row after the new Cottage task, [10.15](#task-10-15). All other assigned numbers match the consolidated directive.
 - **Presentation** · [Asset tracker](UNIT_ASSET_STATUS.md) covers 36 roles and 144 rank variants in the [gallery](Review/Production/Gallery/README.md). The consolidated settlement offers Idle, five jobs and two military courses.
@@ -36,13 +37,18 @@
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
-| **161 tasks** | **138** | **1** | **22** |
+| [16. Traditional RTS controls](#phase-16) | 0 | 1 | 5 |
+| [17. Individual unit intelligence](#phase-17) | 0 | 0 | 7 |
+| [18. Manufacturing and equipment](#phase-18) | 0 | 0 | 8 |
+| [19. Combat foundation](#phase-19) | 0 | 0 | 4 |
+| [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
+| **189 tasks** | **138** | **2** | **49** |
 
-**Of the 22 tasks yet to start, 16 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 49 tasks yet to start, 43 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
-Sections 2–7 follow the six M1B steps in order. Section 8 covers testing. Sections 9–13 track expansion and follow-up work. Section 14 records the playtest corrections, regressions and their verification. Section 15 covers the Campfire playtest. The numbers identify tasks in this document. Only M1A and M1B are milestone names.
+Sections 2–7 follow the six M1B steps in order. Section 8 covers testing. Sections 9–13 track expansion and follow-up work. Section 14 records the playtest corrections, regressions and their verification. Section 15 covers the Campfire playtest. The numbers identify tasks in this document. Sections 16–20 follow the M1C directive.
 
 <a name="phase-1"></a>
 
@@ -320,7 +326,7 @@ The Scout work depended on the existing roles, job queue and fog. Shared observa
 
 ## 15. Campfire recruitment and Cottage playtest
 
-The owner pinned [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md) for 15.1–15.5. This replaces the housing and recruitment terms in [10.14](#task-10-14) and earlier openings. The [previous release](Review/Production/ConsolidatedM1B/README.md) and its measurements remain available. Stop here for owner playtesting before combat, military pricing or further expansion.
+The owner pinned [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md) for 15.1–15.5. This replaces the housing and recruitment terms in [10.14](#task-10-14) and earlier openings. The [previous release](Review/Production/ConsolidatedM1B/README.md) and its measurements remain available. The owner lifted this historical playtest stop by approving M1C.
 
 [15.1](#task-15-1) → [15.2](#task-15-2) → [15.3](#task-15-3). [15.4](#task-15-4) depends on both [15.2](#task-15-2) and [15.3](#task-15-3). [15.5](#task-15-5) follows [15.4](#task-15-4).
 
@@ -345,6 +351,79 @@ Each checkpoint shows **mean population / spendable Food** over Balanced, Aggres
 **A ships unchanged.** It filled the planned housing in all six starts by 10 minutes. B left one paid order in progress and C left two eastern Balanced beds free. At 20 and 30 minutes Balanced had 18 people including two soldiers, Aggressive 13 including four and Conservative 13 including one. Those ceilings reflect one or two Cottages in the plans. All 18 Keeps completed by 10:03.1. Only C Balanced booked new Keep orders, two on each bank, at 22 Food and 27 seconds.
 
 [See the per-bank results](Review/Production/Phase15/Evidence/Openings/README.md) for first soldier, Keep timing, worker assignments, housing stalls, queue downtime and the separate enlistment controls. The [e29d766 evidence](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/e29d7662db4ea850e5759f274c0bb89d953e0871/Review/Production/ConsolidatedM1B) remains historical.
+
+<a name="phase-16"></a>
+
+## 16. Traditional RTS controls
+
+Checkpoint A · [16.1](#task-16-1) after [15.5](#task-15-5) · [16.2](#task-16-2) after [16.1](#task-16-1) · [16.3](#task-16-3) after [16.1](#task-16-1) and [16.2](#task-16-2) · [16.4](#task-16-4) after [16.2](#task-16-2) and [16.3](#task-16-3) · [16.5](#task-16-5) after [16.3](#task-16-3) and [16.4](#task-16-4) · [16.6](#task-16-6) after [16.4](#task-16-4) and [16.5](#task-16-5)
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 16.1 | <a name="task-16-1"></a>Move any controllable unit on a ground or minimap right-click. Show a brief marker and preserve duty and cargo. | In progress | — |
+| 16.2 | <a name="task-16-2"></a>Select by click, rectangle, Shift, matching type or double-click. Store groups 1–9 and double-tap to center. Show composition. | Not started | [16.1](#task-16-1) |
+| 16.3 | <a name="task-16-3"></a>Resolve known work, investigation, repair and hostile targets. Enforce commitments without assigning Scout in fog. | Not started | [16.1](#task-16-1), [16.2](#task-16-2) |
+| 16.4 | <a name="task-16-4"></a>Queue with Shift, stop, hold and preview routes. Resolve reachable formation slots and collisions. Reserve attack-move for combat. | Not started | [16.2](#task-16-2), [16.3](#task-16-3) |
+| 16.5 | <a name="task-16-5"></a>Offer Scout movement, investigation, explicit area search, auto-exploration, hold and return home. Retain shared knowledge and Scout Reports. | Not started | [16.3](#task-16-3), [16.4](#task-16-4) |
+| 16.6 | <a name="task-16-6"></a>Switch between Autonomous, Directed and Hold. Resume nearby work after a configurable delay. | Not started | [16.4](#task-16-4), [16.5](#task-16-5) |
+
+<a name="phase-17"></a>
+
+## 17. Individual unit intelligence
+
+Checkpoint A · [17.1](#task-17-1) after [16.6](#task-16-6) · [17.2](#task-17-2) after [17.1](#task-17-1) · [17.3](#task-17-3) after [17.1](#task-17-1) and [12.10](#task-12-10) · [17.4](#task-17-4) after [17.2](#task-17-2) and [17.3](#task-17-3) · [17.5](#task-17-5) after [17.4](#task-17-4) · [17.6](#task-17-6) after [17.3](#task-17-3) and [17.4](#task-17-4) · [17.7](#task-17-7) after [17.5](#task-17-5) and [17.6](#task-17-6)
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 17.1 | <a name="task-17-1"></a>Extend deterministic local planning to compare available actions for each unit. | Not started | [16.6](#task-16-6) |
+| 17.2 | <a name="task-17-2"></a>Prioritize orders, safety, cargo and work. Compare travel, availability, shortages, obstacles and reservations with cooldowns and switching thresholds. | Not started | [17.1](#task-17-1) |
+| 17.3 | <a name="task-17-3"></a>Use fixed attributes for judgment, physical capabilities and coordination. Preserve Career Inheritance and player control. | Not started | [17.1](#task-17-1) |
+| 17.4 | <a name="task-17-4"></a>Evaluate delivered output, construction, mineral priorities, food sources, Scout coverage and workshop demand by profession. | Not started | [17.2](#task-17-2), [17.3](#task-17-3) |
+| 17.5 | <a name="task-17-5"></a>Explain the selected action, reason and next step using actual decision data in Current Thought. | Not started | [17.4](#task-17-4) |
+| 17.6 | <a name="task-17-6"></a>Add configurable, measurable personality modifiers with conservative defaults. | Not started | [17.3](#task-17-3), [17.4](#task-17-4) |
+| 17.7 | <a name="task-17-7"></a>Stagger evaluation and measure 50, 100, 250 and 500 units. Record frames, simulation, pathfinding, decisions, memory, stalls, saves and replays. Deliver Intelligent Settlers. | Not started | [17.5](#task-17-5), [17.6](#task-17-6) |
+
+<a name="phase-18"></a>
+
+## 18. Manufacturing and equipment
+
+Checkpoint B · [18.1](#task-18-1) after [17.7](#task-17-7) and [12.10](#task-12-10) · [18.2](#task-18-2) after [18.1](#task-18-1) · [18.3](#task-18-3) after [18.2](#task-18-2) and [17.4](#task-17-4) · [18.4](#task-18-4) after [18.1](#task-18-1) and [18.2](#task-18-2) · [18.5](#task-18-5) after [18.3](#task-18-3) and [18.4](#task-18-4) · [18.6](#task-18-6) after [18.1](#task-18-1) and [18.5](#task-18-5) · [18.7](#task-18-7) after [18.5](#task-18-5) and [18.6](#task-18-6) · [18.8](#task-18-8) after [18.7](#task-18-7)
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 18.1 | <a name="task-18-1"></a>Give each eligible recruit basic gear, personal weapon, armor and optional head slots. Track individual improved pieces. | Not started | [17.7](#task-17-7) |
+| 18.2 | <a name="task-18-2"></a>Integrate B15, Fletcher, Armorsmith and B24 with faction pairs. Keep B23 available for future siege production. | Not started | [18.1](#task-18-1) |
+| 18.3 | <a name="task-18-3"></a>Add Artisan and three specialties to travel, labor, commitments, utility, career, sorting and migration. | Not started | [18.2](#task-18-2), [17.4](#task-17-4) |
+| 18.4 | <a name="task-18-4"></a>Configure five melee, ranged and armor tiers. Research unlocks recipes without granting army bonuses. | Not started | [18.1](#task-18-1), [18.2](#task-18-2) |
+| 18.5 | <a name="task-18-5"></a>Use obtainable materials for queued workshop orders with timed labor, reservations, refunds, interruption, storage and reload. | Not started | [18.3](#task-18-3), [18.4](#task-18-4) |
+| 18.6 | <a name="task-18-6"></a>Issue by elite, strength, frontline, army or balanced priority. Support manual assignment, returns and casualty loss. | Not started | [18.1](#task-18-1), [18.5](#task-18-5) |
+| 18.7 | <a name="task-18-7"></a>Show Armory stock, tiers, wearers, demand, production rates, estimated time, queue, policies and personal equipment. | Not started | [18.5](#task-18-5), [18.6](#task-18-6) |
+| 18.8 | <a name="task-18-8"></a>Verify 3 of 100, compare five pieces among 20, reconcile losses, replacement, cancellation, site destruction and reload. Deliver Industrial Economy. | Not started | [18.7](#task-18-7) |
+
+<a name="phase-19"></a>
+
+## 19. Combat foundation
+
+Checkpoint C · [19.1](#task-19-1) after [18.8](#task-18-8) · [19.2](#task-19-2) after [19.1](#task-19-1) and [16.4](#task-16-4) · [19.3](#task-19-3) after [19.2](#task-19-2) · [19.4](#task-19-4) after [19.2](#task-19-2) and [19.3](#task-19-3)
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 19.1 | <a name="task-19-1"></a>Calculate individual health, attack, defenses, speed, range, accuracy, evasion and morale from attributes and actual gear. | Not started | [18.8](#task-18-8) |
+| 19.2 | <a name="task-19-2"></a>Resolve attack orders, attack-move, melee, projectiles, collision, damage, retreat, death and released housing. | Not started | [19.1](#task-19-1), [16.4](#task-16-4) |
+| 19.3 | <a name="task-19-3"></a>Record verified combat and objective contributions once for separate military XP and deeds under [12.3](#task-12-3). | Not started | [19.2](#task-19-2) |
+| 19.4 | <a name="task-19-4"></a>Field Crown Swordsmen, Archers and Archmages against Grove Centaurs, Dryads and Treewalkers with approved silhouettes and motion. | Not started | [19.2](#task-19-2), [19.3](#task-19-3) |
+
+<a name="phase-20"></a>
+
+## 20. Command and first battle
+
+Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-4) · [20.2](#task-20-2) after [20.1](#task-20-1) · [20.3](#task-20-3) after [20.2](#task-20-2)
+
+| ID | Task | Status | Waiting on |
+| --- | --- | --- | --- |
+| 20.1 | <a name="task-20-1"></a>Expose Sergeant through Field General using the existing leadership, experience and objective gates in [12.4](#task-12-4). | Not started | [19.3](#task-19-3), [19.4](#task-19-4) |
+| 20.2 | <a name="task-20-2"></a>Delegate defend, patrol, capture, raid, assault, escort, retreat and regroup. Preserve intervention, force choice and recall under [12.5](#task-12-5) and [12.6](#task-12-6). | Not started | [20.1](#task-20-1) |
+| 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). | Not started | [20.2](#task-20-2) |
 
 ## Verification notes
 

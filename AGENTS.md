@@ -4,11 +4,15 @@
 
 The project owner requests game features and reviews the result. The development chat delivers code via GitHub branches. Local Codex integrates and tests changes on the Windows PC using Unity and, when needed, Blender. Local changes may include valuable work from a previous session.
 
-## Phase 15 playtest boundary
+## Active approval • M1C Intelligent Kingdoms
+
+The owner approved Phases 16–20 on `m1b-role-based-settlers` after the Phase 15 playtest. Follow [the M1C guide](Docs/M1C/README.md) and [Task Progress](Task%20Progress.md#phase-16). Only [Idea 01](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/1b6cc35eacae786e907a72df3a5bec970af9dbca/Docs/IDEA_BOARD.md) is incorporated from the idea board. Deliver, verify and preserve **A Intelligent Settlers**, **B Industrial Economy**, then **C First Blood** separately. Notify the owner at each playable checkpoint and continue. Keep main, previous builds, M1A, personal saves and approved artwork intact. Continue the design file checks below. The M1C directive supersedes conflicting older controls.
+
+## Phase 15 baseline
 
 The owner pinned [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md) for this delivery. Phase 15 supersedes the earlier Gold and Food civilian pricing and bed counts. A new settlement receives 40 Food once on founding and has eight base beds, including after a Keep upgrade. Each completed Cottage costs 60 Wood and adds five beds. Reserve one bed and 25 Food per new Campfire order. Train sequentially for 30 simulation seconds, with at most five orders. Only automatic orders require a configurable reserve. Automatic recruitment starts off. Preserve the separate family reserve, paid legacy receipts, every career rule and the previous playable build.
 
-After delivering and verifying this phase, **stop for owner playtesting**. Wait for the owner's next instruction before combat, military price changes or further expansion.
+The previous owner review stop was satisfied by the M1C approval.
 
 ## Standing M1B workflow
 
@@ -19,15 +23,15 @@ The owner approved the full consolidated cycle at [2de1d17](https://github.com/d
 3. Other design branches are references unless the owner explicitly designates them authoritative. Leave `design/crownmere-openings` at `606775b` historical. Its outside hiring and forecasts are retired. The consolidated Watchtower and Keep remain approved. Phase 15 defines the settler queue. Unrelated commits do not change the task.
 4. Make routine implementation and trial tuning decisions locally. Only interrupt the owner for an unresolved gameplay conflict, missing authorization, a destructive action or concrete risk of losing work. Continue independent work. Commit verified increments, run the settlement and M1A checks and record observed evidence. No watcher, background sync or deployment.
 
-## Settlement controls • 17 December 2026
+## Player controls • M1C
 
-Read [the playtest corrections](Docs/M1B/PLAYTEST_CORRECTIONS.md) first. They supersede older M1B decisions wherever they conflict. Players choose **who does what**. The roster, inspector and contextual assignments share one command. A right-click on a valid world target can choose a profession and its first priority. Workers then select routes, tools, work positions, storage and subsequent tasks. Show the proposed role or lock reason and preserve cargo. Never issue direct civilian movement or waypoints. Players place buildings and designate clearing at settlement level.
+Any controlled unit may move immediately by right-clicking ground or the minimap, including in fog. Shift queues orders. Resolve a known contextual target first, preserve sealed loads, hold when instructed and resume useful work after directed movement. Never change jobs on empty ground. The roster and inspector share the contextual profession gate. Keep player instructions ahead of autonomous preferences. Use local deterministic decisions and explain only observations and scores available to that player.
 
 Each new working profession commits the civilian for 300 simulation seconds. Enforce the lock in the simulation, including Idle and enrollment. Same-job priorities are free. Preserve it on interruption and reload. Keep civilian attributes fixed and earned practice separate from character XP. Successful graduation converts the same person to permanent military service, applies Career Inheritance once and starts separate military XP. Preserve the civilian record. A reserve soldier remains military. Cancellation and site loss before graduation grant no award. The training forecast must use the simulation calculator. Require fresh confirmation if the last delivery changes the inheritance. Preserve earlier save slots. Verify both pre-graduation and veteran saves before accepting a migration.
 
 Keep the Scout-to-Spy direction in [the service guide](Docs/M1B/SERVICE.md#future-scout-to-spy-path). Stealth, infiltration, observed siege targets and defensive detection depend on later stealth and siege systems. Do not add them to M1B.
 
-**Exploration objectives require a Scout.** Unexplored terrain can assign a selected eligible civilian to Scout and survey the area. Offer a visit, an investigation of a known encounter or a circular search via Shift + right-click on terrain or right-click on the minimap. Right-click on an eligible world target uses the shared profession gate and only sets the first task. Prefer a selected eligible Scout. Otherwise queue the marker for a free Scout. Ordinary left-click on the minimap still pans. Preserve fog, reservations, progress and deferred choices. Never reveal hidden content through a menu or silently spend a key, accept a family or choose a reward. Keep safe automatic scouting available after cancellation or completion.
+Scout area exploration is explicit. Retain circular searches, investigation, automatic exploration, shared knowledge and fog-safe decisions. Ordinary movement never opens a visit prompt. Left-click minimap pans. A right-click on a known encounter can direct an investigation but must never buy, decline or choose a reward.
 
 A new player decision opens one automatic Scout Report per site, with a fog-safe observation, a single-player pause and a safe way to defer. Sightings alone never interrupt. Recheck the live terms before confirming. Deferred encounters remain in the Scout log and on the map through saves. Keep the camera, selection and prior speed intact.
 
