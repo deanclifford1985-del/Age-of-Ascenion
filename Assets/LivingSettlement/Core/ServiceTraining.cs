@@ -199,6 +199,7 @@ namespace Ascension.Settlers
             ReleaseWork(p);
             p.bio.job=trained;
             p.bio.history.Add(trained);
+            Outfit(p);
             p.work=Work.Ready;
             ResumeDuty(p);
             Log(p,trained==Job.Centaur?"Bonded with a grove spirit":"Completed "+trained+" training");

@@ -78,6 +78,7 @@ namespace Ascension.Settlers
             s.EnrolLegacyHouseholds();
             s.MigrateService();
             s.MigrateRecruitment();
+            s.RestoreEquipment();
             s.Validate();
             return s;
         }
@@ -104,6 +105,7 @@ namespace Ascension.Settlers
 
         internal void Validate()
         {
+            CheckEquipment();
             Require(mindSchema==1,"decision schema");
             Require(commandSchema==1 && groups!=null && groups.Count<=9,"control groups");
             var numbers=new HashSet<int>();

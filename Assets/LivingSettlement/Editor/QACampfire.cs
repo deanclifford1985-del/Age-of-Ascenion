@@ -156,7 +156,7 @@ namespace Ascension.Settlers
                 s=Settlement.Restore(w,s.DiskSnapshot());
                 Run(s,held.duration-held.progress-1);
                 Check(s.order.key==held.key && s.order.progress==599 && s.paidArrivals==serial-1,
-                    "No early completion after migrating into the V8 slot");
+                    "No early completion after migrating into the V9 slot");
                 s.Tick();
                 Check(s.Find(5+serial).Name==held.name && s.Find(5+serial).admissionKey==held.key &&
                     s.HeldFood==25 && s.order.progress==0 && s.recruitmentGold==40*serial &&
