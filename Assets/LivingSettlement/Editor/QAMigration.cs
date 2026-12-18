@@ -103,7 +103,7 @@ namespace Ascension.Settlers
             {
                 var versions=new[]{slot,new CampaignSlot(root,true,false),new CampaignSlot(root,false,true),new CampaignSlot(root,true,true),
                     new CampaignSlot(root,false,false,false),new CampaignSlot(root,false,false,true)};
-                Check(versions.SelectMany(v=>new[]{v.current,v.settlers,v.campfire,v.service,v.commitments,v.unified,v.expanded,v.compact,v.previous}).Distinct().Count()==54 &&
+                Check(versions.SelectMany(v=>new[]{v.current,v.industry,v.settlers,v.campfire,v.service,v.commitments,v.unified,v.expanded,v.compact,v.previous}).Distinct().Count()==60 &&
                     versions.All(v=>v.ReadPath==v.current),"Six independent scenario slots in each generation");
                 Check(versions[4].previous==Path.Combine(root,"Crownmere-Review-West.json") &&
                     versions[5].previous==Path.Combine(root,"Crownmere-Review-East.json"),
@@ -125,7 +125,7 @@ namespace Ascension.Settlers
                     Settlement.Load(game.Map,slot.current+".bak").ticks==2 &&
                     File.ReadAllText(slot.service)==prior && File.ReadAllText(slot.service+".bak")=="older backup" &&
                     File.ReadAllText(slot.previous)==source && File.ReadAllText(slot.previous+".bak")=="preserve",
-                    "Three V9 saves preserve the original, V6 slot, both earlier backups and the latest V9 backup");
+                    "Three V10 saves preserve the original, V6 slot, both earlier backups and the latest V10 backup");
                 File.WriteAllText(slot.current,"");
                 Check(slot.ReadPath==slot.current,"Damage cannot silently roll a current campaign back to the earlier slot");
             }

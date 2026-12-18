@@ -12,6 +12,7 @@ namespace Ascension.Settlers
         public SettlementTuning growth=new SettlementTuning();
         public ForgeTuning forge=new ForgeTuning();
         public DecisionTuning decisions=new DecisionTuning();
+        public CombatTuning combat=new CombatTuning();
         public int resumeDelayTicks=20;
         public int campCapacity=8, cottageCapacity=5;
         public int openingFood=40, foodPerMinute=3, welcomePerPerson=12, coverageSeconds=60;
@@ -42,6 +43,8 @@ namespace Ascension.Settlers
             result.forge=forge.CheckedCopy();
             if(decisions==null)throw new InvalidDataException("Missing decision settings");
             result.decisions=decisions.CheckedCopy();
+            if(combat==null)throw new InvalidDataException("Missing combat settings");
+            result.combat=combat.CheckedCopy();
             if(growth==null)throw new InvalidDataException("Missing settlement settings");
             result.growth=growth.CheckedCopy(legacyRecruitment);
             return result;
@@ -99,6 +102,7 @@ namespace Ascension.Settlers
                     rules.forge=new ForgeTuning();
                     if(rules.work!=null)rules.work.artisan=new WorkTuning().artisan;
                 }
+                rules.combat??=new CombatTuning();
                 if(mindSchema==0)rules.decisions=new DecisionTuning();
                 if(growthSchema==0)rules.growth=new SettlementTuning();
                 rules=rules.CheckedCopy(growthSchema==1);

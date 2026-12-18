@@ -42,11 +42,11 @@
 | [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
 | [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
 | [18. Manufacturing and equipment](#phase-18) | 8 | 0 | 0 |
-| [19. Combat foundation](#phase-19) | 0 | 1 | 3 |
+| [19. Combat foundation](#phase-19) | 1 | 1 | 2 |
 | [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **159** | **2** | **28** |
+| **189 tasks** | **160** | **2** | **27** |
 
-**Of the 28 tasks yet to start, 22 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 27 tasks yet to start, 21 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -410,8 +410,8 @@ Checkpoint C · [19.1](#task-19-1) after [18.8](#task-18-8) · [19.2](#task-19-2
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 19.1 | <a name="task-19-1"></a>Calculate individual health, attack, defenses, speed, range, accuracy, evasion and morale from attributes and actual gear. | In progress | — |
-| 19.2 | <a name="task-19-2"></a>Resolve attack orders, attack-move, melee, projectiles, collision, damage, retreat, death and released housing. | Not started | [19.1](#task-19-1) |
+| 19.1 | <a name="task-19-1"></a>Calculate individual health, attack, defenses, speed, range, accuracy, evasion and morale from attributes and actual gear. [Combat attributes](Docs/M1C/FIRST_BLOOD.md#personal-combat-statistics) checked with graduated careers, a B save and a transferred Bronze Sword. | Completed | — |
+| 19.2 | <a name="task-19-2"></a>Resolve attack orders, attack-move, melee, projectiles, collision, damage, retreat, death and released housing. | In progress | — |
 | 19.3 | <a name="task-19-3"></a>Record verified combat and objective contributions once for separate military XP and deeds under [12.3](#task-12-3). | Not started | [19.2](#task-19-2) |
 | 19.4 | <a name="task-19-4"></a>Field Crown Swordsmen, Archers and Archmages against Grove Centaurs, Dryads and Treewalkers with approved silhouettes and motion. | Not started | [19.2](#task-19-2), [19.3](#task-19-3) |
 

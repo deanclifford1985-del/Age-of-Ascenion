@@ -116,7 +116,7 @@ namespace Ascension.Settlers
             loaded.equipmentSchema=0;
             loaded.pieces.Clear();
             foreach(var p in loaded.people)p.weapon=p.armor=0;
-            var migrated=Settlement.Restore(world,loaded.DiskSnapshot().Replace("\"version\":9,","\"version\":8,"));
+            var migrated=Settlement.Restore(world,loaded.DiskSnapshot().Replace("\"version\":10,","\"version\":8,"));
             Check(migrated.pieces.Count==6 && migrated.people.All(p=>!p.Military ||
                 migrated.Item(p.weapon).wearer==p.Id && migrated.Item(p.armor).wearer==p.Id) &&
                 Write(migrated.Find(1).bio)==Write(loaded.Find(1).bio),

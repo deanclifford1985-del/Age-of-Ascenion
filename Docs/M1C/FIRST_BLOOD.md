@@ -1,0 +1,26 @@
+# First Blood · Combat and command
+
+[Task Progress](../../Task%20Progress.md#phase-19) · [Individual orders](INTELLIGENCE.md) · [Production](INDUSTRY.md) · [Permanent service](../M1B/SERVICE.md)
+
+## Personal combat statistics
+
+A unit has a fighting style, its own attributes and its issued gear. A title or a rank does not change the style. A graduate keeps the values on the graduation record, including its one-time inheritance. The equipment ledger supplies the currently worn weapon and armor bonuses. An item in the Armory, on another soldier or lost in the field has no effect. Civilians have health but no damaging attack.
+
+The [trial configuration](../../Tools/SettlementChecks/Crownmere-trials.example.json) contains the `combat` section. Each saved V10 settlement takes its own copy. Older saves keep their careers, issued items, duties and prior files. These trial values can change with playtesting.
+
+| Statistic | Default calculation |
+| --- | --- |
+| Maximum health | Style + 110% of Constitution |
+| Physical attack | Physical style + 12% of Strength + issued weapon |
+| Magic attack | Magic style + 16% of Intelligence |
+| Armor | Style + 4% of Constitution + issued armor and helmet |
+| Resistance | Style + 7% of Wisdom |
+| Attack period | Style less 5% of Agility in tenths of a second, always longer than the windup |
+| Range | Style in tenths of a map cell |
+| Movement | Style + 70% of Agility in hundredths of a cell per second on standard ground |
+| Accuracy and evasion | Style + 16% of Dexterity or 9% of Agility respectively |
+| Morale | Style + 26% of Will + one point per ten Loyalty |
+
+Attribute contributions round to the nearest integer. A zero attack channel stays zero. Accuracy minus target evasion gives a hit chance bounded by 15% and 98%. Each nonzero channel loses 90% of the matching defense, rounded, with a minimum of one point on a hit.
+
+[Combat checks](../../Assets/LivingSettlement/Editor/QACombatStats.cs) graduate three professions, load a played Checkpoint B settlement, make a Bronze Sword and follow the bonus between two people.
