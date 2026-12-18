@@ -63,6 +63,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Workshops") WorkshopChecks();
             if (name == "All" || name == "Artisan") ArtisanChecks();
             if (name == "All" || name == "Manufacturing") CheckForge();
+            if (name == "All" || name == "Distribution") CheckDistribution();
             if (name == "Scale") PopulationChecks();
             if (name == "All" || name == "Encounters") Encounters();
             if (name == "All" || name == "Reports") Reports();

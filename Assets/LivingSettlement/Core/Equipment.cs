@@ -74,10 +74,12 @@ namespace Ascension.Settlers
             }
             Basic(WeaponFor(p.Role),p.weapon);
             Basic(Kit.Armor,p.armor);
+            IssueAvailable();
         }
 
-        void LoseKit(Person p)
+        internal void LoseKit(Person p)
         {
+            if(!p.bio.dead)return;
             void Lost(GearSlot slot)
             {
                 var item=Item(p.Worn(slot));
@@ -106,6 +108,8 @@ namespace Ascension.Settlers
         void CheckEquipment()
         {
             Require(equipmentSchema==1 && pieces!=null,"equipment ledger");
+            Require((uint)policy<=(uint)IssuePolicy.Army && (policy==IssuePolicy.Army?
+                preferredArmy>=1 && preferredArmy<=9:preferredArmy==0),"distribution policy");
             int serial=0;
             var receipts=new HashSet<int>();
             var losses=new HashSet<(int,GearSlot)>();
