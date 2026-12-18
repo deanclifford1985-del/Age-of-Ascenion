@@ -1,0 +1,2 @@
+Settlement-20261218-020529448  1843 frames    wall p95 ms 34.708  33.859  34.824  34.101    over 1/60 s [527, 401, 248, 664]
+Verified 1 trials and 1,843 frame records.

@@ -1,0 +1,19 @@
+Age of Ascension • Crownmere Phase 15 • Windows x64
+Unity 6000.6.9f1 on m1b-role-based-settlers
+Source           3c386d260b9ff01a4aebaa63c57754a3d6650142
+Approved design  2522ae59725ae02247d380f789ec19be22e77843
+Release folder   Builds/Crownmere-Phase15
+Launcher         Windows/Age of Ascension/Age of Ascension.exe
+ZIP              Age-of-Ascension-Phase15-Windows-x64.zip
+Bytes            263321708
+SHA-256          a9f9bd4d571e16979141b544bb678b99c264f390bc59cbf3b18e41df7accdf0c
+
+The packer verified the contents of 188 runtime files against the Unity build.
+Seven launchers, PLAY.txt and Crownmere-trials.example.json bring the ZIP to 197 files.
+The user extraction and the separate QA extraction matched size and SHA-256 for each file.
+ArchiveSHA256.csv records the exact file list. No active trial override ships in either copy.
+The standard launch, Campfire inputs, menu replay, speed and graphics tests used the QA copy only.
+
+Previous archive  Builds/Crownmere-M1B/Age-of-Ascension-Crownmere-Windows-x64.zip
+SHA-256           a4512e540653e3c7d7205163de143d8b06e96b296096740ccd83e5705b967369
+All 197 previous files matched the original archive.

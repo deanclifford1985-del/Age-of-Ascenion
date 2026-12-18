@@ -1,0 +1,7 @@
+Extra checks on a disposable copy of the player with HudResolution.Apply.
+The standard ZIP on this laptop clamped additional resolution requests to 1920 x 1080.
+The test hook only resizes its own window. It is absent from the distributed player.
+PHASE 15 PASS  64 checks  2560x1440  east False
+TRIAL PASS
+PHASE 15 PASS  64 checks  3440x1440  east True
+TRIAL PASS

@@ -1,0 +1,12 @@
+Verified slot 1 seed 1
+Verified slot 2 seed 2
+Verified slot 3 seed 3
+Verified slot 4 seed 4
+Verified slot 5 seed 5
+Verified slot 6 seed 120006
+Verified slot 7 seed 7
+Verified slot 8 seed 8
+Verified slot 9 seed 9
+Verified slot 10 seed 10
+Verified slot 11 seed 11
+Verified slot 12 seed 12

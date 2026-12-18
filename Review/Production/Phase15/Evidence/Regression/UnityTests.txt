@@ -1,0 +1,37 @@
+Unity 6000.6.9f1  |  EditMode  |  Ascension.SettlementTests
+Passed 34 of 34, failed 0, skipped 0.  Duration 13.5744647 seconds.
+
+Passed   ApprovedIllustrations("Skin",6,36)   0.150765 s
+Passed   ApprovedIllustrations("Sprites",24,0)   0.120853 s
+Passed   BothPortraitSetsFollowFounderIds   0.006428 s
+Passed   ReadableActivityInEarlierSaves("0s Ada  Wood at 16, 80 via 15, 80, INT 70, cost 32","tree")   0.003712 s
+Passed   ReadableActivityInEarlierSaves("5s Bram  Building at 14, 81, 24 wood reserved","Lumber Shed")   0.000293 s
+Passed   ReadableActivityInEarlierSaves("12s Linn  Frontier 34, 73, cost 98, 15 routes","Scouting")   0.000253 s
+Passed   ReadableActivityInEarlierSaves("15s Cora  Delivered 8 Food to Campsite after 2 steps","Delivered 8 Food")   0.000217 s
+Passed   Crownmere("Careers")   0.121581 s
+Passed   Crownmere("Jobs")   0.028078 s
+Passed   Crownmere("Skills")   0.121134 s
+Passed   Crownmere("Practice")   0.390455 s
+Passed   Crownmere("Commitments")   5.149628 s
+Passed   Crownmere("Ranking")   0.039928 s
+Passed   Crownmere("Harvest")   0.101118 s
+Passed   Crownmere("Construction")   0.047553 s
+Passed   Crownmere("Exploration")   0.418269 s
+Passed   Crownmere("Integration")   1.280059 s
+Passed   Crownmere("Orders")   0.595885 s
+Passed   Crownmere("Encounters")   0.450848 s
+Passed   Crownmere("Reports")   0.049883 s
+Passed   Crownmere("Knowledge")   0.114143 s
+Passed   Crownmere("Clearing")   0.060295 s
+Passed   Crownmere("Courses")   0.239547 s
+Passed   Crownmere("Inheritance")   0.376990 s
+Passed   Crownmere("ServiceSaves")   0.376312 s
+Passed   Crownmere("Welcome")   0.288519 s
+Passed   Crownmere("Housing")   0.067592 s
+Passed   Crownmere("Recruitment")   1.084538 s
+Passed   Crownmere("Campfire")   0.433758 s
+Passed   Crownmere("Towers")   0.190822 s
+Passed   Crownmere("Upgrades")   0.320833 s
+Passed   Crownmere("Facilities")   0.305925 s
+Passed   Crownmere("Production")   0.078559 s
+Passed   Crownmere("Food")   0.481230 s

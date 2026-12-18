@@ -4,6 +4,8 @@
 
 **Crownmere is playable.** Start with five idle founders and one campsite. Assign professions, place buildings and decide discoveries. Scouts can take exploration objectives. Workers choose how to do their jobs.
 
+- **Phase 15 Windows x64** · [Launch 3c386d2](Review/Production/Phase15/README.md#windows-playtest) · [Gameplay captures](Review/Production/Phase15/README.md#gameplay-captures) · [Balance comparison](Review/Production/Phase15/Evidence/Openings/README.md) · [Controls](Tools/SettlementChecks/PLAY.txt)
+- **Owner playtest** · [15.1–15.5](#phase-15) are complete. Play preset A from `Builds/Crownmere-Phase15/Windows/Age of Ascension/Age of Ascension.exe`. Development stops here for review.
 - **Previous Windows x64** · [Play ea1ad72](Review/Production/ConsolidatedM1B/README.md#windows-playtest) · [Verified archive](Review/Production/ConsolidatedM1B/Evidence/Windows/Package.txt) · [Gameplay screenshots](Review/Production/ConsolidatedM1B/Evidence/Player/README.md#captures) · [Current controls](Docs/M1B/SYSTEMS.md)
 - **Previous balance** · [Six openings, replays and enlistment cost](Review/Production/ConsolidatedM1B/Evidence/Openings/README.md) · [West at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/West-Aggressive-10.png) · [East at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/East-Balanced-10.png) · [Measured shed comparison](Review/Production/ConsolidatedM1B/Evidence/Hauling/README.md)
 - **Earlier Windows playtest** · [Launch guide and evidence](Review/Production/PlaytestCorrections/README.md) · [Live settlement](Review/Production/PlaytestCorrections/Gameplay/Settlement.png) · [Opening results](Review/Production/PlaytestCorrections/README.md#opening-results)
@@ -33,8 +35,8 @@
 | [12. Military careers and Field Generals](#phase-12) | 5 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| [15. Campfire recruitment and Cottage playtest](#phase-15) | 4 | 1 | 0 |
-| **161 tasks** | **137** | **2** | **22** |
+| [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
+| **161 tasks** | **138** | **1** | **22** |
 
 **Of the 22 tasks yet to start, 16 are waiting on earlier work and 6 have no open prerequisite.**
 
@@ -325,12 +327,28 @@ The owner pinned [2522ae5](https://github.com/deanclifford1985-del/Age-of-Asceni
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 15.1 | <a name="task-15-1"></a>Grant 40 Food once at founding. Check five idle residents, eight permanent beds, 60 Wood per Cottage, five completed beds, loss and recovery on both banks. [Two-bank housing checks](Assets/LivingSettlement/Editor/QAHousing.cs) passed 12 assertions. Founding, Keep and military checks also passed. | Completed | — |
-| 15.2 | <a name="task-15-2"></a>Queue up to five orders. Reserve Food and a bed once per order, train sequentially and keep the original quotes through the Keep upgrade. Protect family intake. [Recruitment](Assets/LivingSettlement/Editor/QARecruitment.cs) and [Campfire](Assets/LivingSettlement/Editor/QACampfire.cs) passed 158 checks, including old receipts. | Completed | — |
+| 15.2 | <a name="task-15-2"></a>Queue up to five orders. Reserve Food and a bed once per order, train sequentially and keep the original quotes through the Keep upgrade. Protect family intake. [Queue and refund checks](Assets/LivingSettlement/Editor/QARecruitment.cs) cover five sequential arrivals, blocked access and refunds. [Automatic orders](Assets/LivingSettlement/Editor/QACampfire.cs) respect the projected reserve. | Completed | — |
 | 15.3 | <a name="task-15-3"></a>Provide live Campfire controls for +1, +5, individual cancellation, Upgrade and optional automatic orders with a configurable reserve. [Campfire panel](Assets/LivingSettlement/Presentation/CampPanel.cs) passed input and layout checks on both banks at 85%, 90%, 100% and 110%. | Completed | — |
 | 15.4 | <a name="task-15-4"></a>Prove save migration, interruption, concurrent intake, military conversion and the exact 30-second first arrival. Exercise 720p and 1080p. [Player checks](Assets/LivingSettlement/Presentation/CampfireTrial.cs) passed 64 per bank. [Recruitment](Assets/LivingSettlement/Editor/QARecruitment.cs) and [Campfire](Assets/LivingSettlement/Editor/QACampfire.cs) passed 171 checks, including rescue races, housing loss, old orders and titled veterans. | Completed | — |
-| 15.5 | <a name="task-15-5"></a>Measure A, B and C for all three plans on each bank at 10, 20 and 30 minutes. Package a separate Windows player and play through the extracted copy. | In progress | — |
+| 15.5 | <a name="task-15-5"></a>Measure A, B and C for all three plans on each bank at 10, 20 and 30 minutes. Package a separate Windows player and play through the extracted copy. [All 54 observations](Review/Production/Phase15/Evidence/Openings/Openings.csv), [archive checks](Review/Production/Phase15/Evidence/Windows/Package.txt) and [Windows replays](Review/Production/Phase15/Evidence/Windows/PlayerRuns.txt) passed. | Completed | — |
+
+### Phase 15 results
+
+Each checkpoint shows **mean population / spendable Food** over Balanced, Aggressive and Conservative on both banks. The first order was placed at founding. The first arrivals took 30, 45 and 30 seconds respectively. Every new order cost zero Gold. The last column totals missed meals through minute 30.
+
+| Trial | Food / duration | 10 minutes | 20 minutes | 30 minutes | Missed meals |
+|---|---:|---:|---:|---:|---:|
+| A | 25 / 30s | 14.7 / 236.0 | 14.7 / 366.5 | 14.7 / 334.5 | 0 |
+| B | 25 / 45s | 14.5 / 220.5 | 14.7 / 397.7 | 14.7 / 389.0 | 0 |
+| C | 35 / 30s | 14.3 / 145.7 | 14.7 / 274.0 | 14.7 / 268.7 | 0 |
+
+**A ships unchanged.** It filled the planned housing in all six starts by 10 minutes. B left one paid order in progress and C left two eastern Balanced beds free. At 20 and 30 minutes Balanced had 18 people including two soldiers, Aggressive 13 including four and Conservative 13 including one. Those ceilings reflect one or two Cottages in the plans. All 18 Keeps completed by 10:03.1. Only C Balanced booked new Keep orders, two on each bank, at 22 Food and 27 seconds.
+
+[See the per-bank results](Review/Production/Phase15/Evidence/Openings/README.md) for first soldier, Keep timing, worker assignments, housing stalls, queue downtime and the separate enlistment controls. The [e29d766 evidence](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/e29d7662db4ea850e5759f274c0bb89d953e0871/Review/Production/ConsolidatedM1B) remains historical.
 
 ## Verification notes
+
+**Phase 15** · Player source [3c386d2](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/3c386d260b9ff01a4aebaa63c57754a3d6650142) · [34 Unity tests](Review/Production/Phase15/Evidence/Regression/UnityTests.txt) · [888 settlement checks and endurance](Review/Production/Phase15/Evidence/Regression/Settlement.txt) · [54 matching replays](Review/Production/Phase15/Evidence/Openings/CrossCheck.txt) · [M1A checks](Review/Production/Phase15/Evidence/Survey/Exploration.txt). The extracted Windows build passed 64 Campfire checks per bank, then loaded and continued 27 checkpoints per bank. The [handoff](Review/Production/Phase15/README.md#verification) records the 1× and 4× checks, save coverage and outstanding hardware review. The [design checks](Review/Production/Phase15/Evidence/RevisionChecks.csv) matched `2522ae5` at session start and all five task boundaries.
 
 **Previous Windows release** · [Player source ea1ad72](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/ea1ad722dd11f78f37d4f06c2b0afdc32b9bd58d) · `Builds/Crownmere-M1B/Windows/Age of Ascension/Age of Ascension.exe` · [ZIP, source and review paths](Review/Production/ConsolidatedM1B/README.md#windows-playtest). Both extractions matched 197 files each. [32 Unity tests](Review/Production/ConsolidatedM1B/Evidence/Windows/UnityTests.txt), [normal launch](Review/Production/ConsolidatedM1B/Evidence/Windows/StandardLaunch.txt) and [both graphics modes](Review/Production/ConsolidatedM1B/README.md#verification) passed. The short-path rebuild resolved a URP editor import failure. The Direct3D 12 diagnostic remains open under [8.9](#task-8-9). The authoritative file still matched [d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) after 8.12.
 

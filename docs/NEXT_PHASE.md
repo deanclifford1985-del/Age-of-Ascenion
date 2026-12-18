@@ -1,6 +1,12 @@
 # Crownmere · Next review
 
-Use [Task Progress](../Task%20Progress.md) for prerequisites. Launch the [current Windows build](../Review/Production/ConsolidatedM1B/README.md#windows-playtest) from `Builds/Crownmere-M1B`. Use the standard settlement for professions, construction, recruitment and permanent service. The two optional First Play modes record review observations locally. Continue to keep [M1A](../Tools/AscensionWorld/README.md) separate.
+**Pause for the owner's Phase 15 playtest.** Use the [verified Phase 15 Windows player](../Review/Production/Phase15/README.md#windows-playtest) from `Builds/Crownmere-Phase15`. The [tracker](../Task%20Progress.md#phase-15) links the results to each task. Do not proceed into combat, new military pricing or expansion during this review.
+
+For a fresh start, pause with **P**, open **Campfire** and try **Recruit +1**. The panel should show 15 available Food and one reserved bed. Resume and watch for the new idle resident at 30 seconds. Try a Cottage, a partial batch and the optional automatic reserve when you have enough food. The [measured openings](../Review/Production/Phase15/Evidence/Openings/README.md) are available for comparison. Save writes the new V7 slot. An earlier version stays in its original slot.
+
+## Earlier review backlog
+
+These items remain open outside Phase 15. The original worksheet and its historical measurements below belong to the earlier release. Use `Builds/Crownmere-Phase15/Playtest.html` with this release's First Play launchers for comparable independent observations. The earlier M1A sandbox remains separate.
 
 1. **1.6 · Owner environment review.** Compare the [Crownmere views](../Review/Production/PlayReview/M1A) with the earlier sandbox in the offline worksheet. Record a decision on the keep, bridge approaches, clearing and Scout scale before applying changes to other maps.
 2. **9.1 and 9.5 · Independent player sessions.** Use `Builds/Crownmere-M1B/Playtest.html` with the two First Play launchers. Keep the optional settlement and service questions for after both attempts. Keep the answers private until they finish each start. Alternate which bank goes first across players. Record the display resolution and preferred interface scale. Let players try finding a blocked worker, opening the career record and placing a shed without hints. Save their account of the route they intended before comparing with the Scout’s actual crossing. F8 is optional. Record misunderstandings about blocked work, reserved wood, cargo, storage and visibility. The [focused Windows checks](../Review/Production/PlayReview/README.md#windows-timing) supply timing evidence for 8.10. They cannot establish comprehension.

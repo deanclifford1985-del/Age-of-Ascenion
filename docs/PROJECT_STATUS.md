@@ -1,5 +1,17 @@
 # Age of Ascension · Crownmere M1B
 
+**Phase 15 is ready for owner playtesting.** 18 December 2026 UTC · [m1b-role-based-settlers](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/m1b-role-based-settlers) · Windows source [3c386d2](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/3c386d260b9ff01a4aebaa63c57754a3d6650142) · Unity 6000.6.9f1
+
+Launch `Builds/Crownmere-Phase15/Windows/Age of Ascension/Age of Ascension.exe` from the project root. Use the [Phase 15 release guide](../Review/Production/Phase15/README.md) for the ZIP, screenshots, graphics fallback and test evidence. Keep the prior build for comparisons.
+
+- **Starting economy.** Five idle founders have eight beds and 40 Food. Recruit +1 reserves 25 Food and one bed for 30 seconds. Recruit +5 accepts a partial batch. No Gold is required. A 60-Wood Cottage adds five beds on completion. The Keep changes only new orders to 22 Food for 27 seconds.
+- **Automatic orders.** Off by default. With Auto on, the default reserve keeps a minute of demand after the next order, counting everyone already booked. Cancelling a row refunds it and turns Auto off. Family offers still use their own rules. See [population and food](../Docs/M1B/POPULATION.md).
+- **Saves and careers.** V7 reads earlier slots and keeps the originals. Older paid orders keep their original terms. Commitments, proficiency, permanent service and one-time Career Inheritance remain active. See [controls and saves](../Docs/M1B/SYSTEMS.md).
+- **Observed results.** The [three configurations](../Review/Production/Phase15/Evidence/Openings/README.md) covered both banks, three openings and three checkpoints. All 18 starts had zero missed meals. All reached their planned housing limits by minute 20. Preset A remains the default.
+- **Review gate.** [Task Progress](../Task%20Progress.md#phase-15) records 15.1 through 15.5 as complete. [Owner review](NEXT_PHASE.md) comes before any combat work, new military pricing or expansion. The separate M1A review remains open.
+
+## Previous release · V6 rules and evidence
+
 **17 December 2026 UTC** · [m1b-role-based-settlers](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/m1b-role-based-settlers) · [Windows source ea1ad72](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/ea1ad722dd11f78f37d4f06c2b0afdc32b9bd58d) · Unity 6000.6.9f1
 
 Run `Builds/Crownmere-M1B/Windows/Age of Ascension/Age of Ascension.exe` under `C:\Users\DeanC\Documents\ChatGPT\Age of Ascension`. The [Windows guide](../Review/Production/ConsolidatedM1B/README.md) covers the verified ZIP, separate launchers, screenshots and logs. In Unity choose **Ascension → Open living settlement**. Earlier Windows builds and the separate M1A project remain available.

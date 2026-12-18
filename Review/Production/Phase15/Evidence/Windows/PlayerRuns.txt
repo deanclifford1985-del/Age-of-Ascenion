@@ -1,0 +1,65 @@
+ZipWest
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Settlement 1359 sampled colors
+TRIAL FRAME Campfire 650 sampled colors
+TRIAL FRAME Partial 663 sampled colors
+TRIAL FRAME Restored 866 sampled colors
+TRIAL FRAME NewResident 1650 sampled colors
+TRIAL FRAME Cottage 1934 sampled colors
+TRIAL FRAME FullQueue 1219 sampled colors
+TRIAL FRAME Automatic 1262 sampled colors
+TRIAL FRAME Keep 1189 sampled colors
+TRIAL FRAME KeepSettlement 1927 sampled colors
+PHASE 15 PASS  64 checks  1280x720  east False
+TRIAL PASS
+
+ZipEast
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Settlement 2440 sampled colors
+TRIAL FRAME Campfire 1121 sampled colors
+TRIAL FRAME Partial 1130 sampled colors
+TRIAL FRAME Restored 1509 sampled colors
+TRIAL FRAME NewResident 2993 sampled colors
+TRIAL FRAME Cottage 3405 sampled colors
+TRIAL FRAME FullQueue 2137 sampled colors
+TRIAL FRAME Automatic 2080 sampled colors
+TRIAL FRAME Keep 2089 sampled colors
+TRIAL FRAME KeepSettlement 3343 sampled colors
+PHASE 15 PASS  64 checks  1920x1080  east True
+TRIAL PASS
+
+ZipReplayWest
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME A-West-Balanced-10 3863 sampled colors
+TRIAL FRAME A-West-Aggressive-10 3863 sampled colors
+TRIAL FRAME A-West-Conservative-10 3792 sampled colors
+TRIAL FRAME A-West-Balanced-30 3713 sampled colors
+TRIAL FRAME A-West-Aggressive-30 3798 sampled colors
+TRIAL FRAME A-West-Conservative-30 3768 sampled colors
+PHASE 15 REPLAY PASS  81 checks  West
+TRIAL PASS
+
+ZipReplayEast
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME A-East-Balanced-10 3742 sampled colors
+TRIAL FRAME A-East-Aggressive-10 3503 sampled colors
+TRIAL FRAME A-East-Conservative-10 3533 sampled colors
+TRIAL FRAME A-East-Balanced-30 3584 sampled colors
+TRIAL FRAME A-East-Aggressive-30 3555 sampled colors
+TRIAL FRAME A-East-Conservative-30 3495 sampled colors
+PHASE 15 REPLAY PASS  81 checks  East
+TRIAL PASS

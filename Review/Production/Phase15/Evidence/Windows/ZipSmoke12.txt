@@ -1,0 +1,6 @@
+d3d12: failed to query info queue interface (0x80004002).
+M1B START  Unity 6000.6.9f1, 1920 x 1080, NVIDIA GeForce RTX 3070 Laptop GPU, five idle founders
+M1B FOREST  91/361 canopy samples near 13,76
+M1B GAMEPLAY PASS  100.0s at 4x, 152 wood delivered, 128 free, 79 food, 1 shed, 7308 new tiles, 3 decisions, snapshot restored
+M1B PLAYER LOOP  9835 samples after 5 simulation seconds, median 1.87 ms, p95 5.29 ms
+M1B RENDER PASS  Player-20261218-015001.png

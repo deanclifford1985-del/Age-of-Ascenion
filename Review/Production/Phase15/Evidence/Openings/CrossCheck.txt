@@ -1,0 +1,8 @@
+PASS Openings-20261218-014740794  54 observations and identical snapshot replays, population, queue, housing and inventory ledgers
+PASS TrialFinal  54 observations and identical snapshot replays, population, queue, housing and inventory ledgers
+PASS Openings  54 matching rows
+PASS Trace  1085 matching rows
+PASS Downtime  1873 matching rows
+PASS Graduates  42 matching rows
+PASS Enlistment  6 matching rows
+PASS Replays  54 matching rows
