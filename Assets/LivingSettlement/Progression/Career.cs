@@ -9,7 +9,7 @@ namespace Ascension.Settlers
     public enum Job { Idle, Lumber, Gatherer, Builder, Scout, Farmer, Fisher, Miner, Melee, Archer, Caster, Centaur, Harvester, Hunter, Artisan }
     public enum Nation { Crown, Grove }
     public enum Hero { None, Mira, Michael, Elara, Orin, Thorn, Ilyon }
-    public enum Deed { Discovery, Hold, Interrupt, Escort, ProtectGrove, Save, Objective }
+    public enum Deed { Discovery, Hold, Interrupt, Escort, ProtectGrove, Save, Objective, Strike, Kill }
 
     [Serializable]
     public sealed class OfferCheck
@@ -47,6 +47,14 @@ namespace Ascension.Settlers
         public int Capacity => commanding ? Seats[stars] : 0;
         static readonly int[] Seats = { 0, 8, 16, 24, 36 };
         static readonly int[] Targets = { 0, 0, 2, 5, 9 };
+
+        internal bool Claim(Deed kind,string identifier)
+        {
+            string key=kind+"/"+identifier;
+            if(string.IsNullOrEmpty(identifier) || deeds.Contains(key))return false;
+            deeds.Add(key);
+            return true;
+        }
 
         public int Count(Deed kind)
         {
@@ -269,12 +277,10 @@ namespace Ascension.Settlers
         }
 
         // The caller supplies a verified, distinct encounter identifier. Combat
-        // validation belongs to the future objective system, outside the civilian loop.
+        // outcomes and objective timers are checked in the field simulation.
         public bool Record(Career p, Deed kind, string identifier, float matchTime)
         {
-            string key = kind + "/" + identifier;
-            if (p.dead || string.IsNullOrEmpty(identifier) || p.deeds.Contains(key)) return false;
-            p.deeds.Add(key);
+            if (p.dead || !p.Claim(kind,identifier)) return false;
             if (!ranked || !p.nominated || p.offer != Hero.None || matchTime - lastMeter < 30) return true;
             var h = p.preference;
             var qualifying = h switch

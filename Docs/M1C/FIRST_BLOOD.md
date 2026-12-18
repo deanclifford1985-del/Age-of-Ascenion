@@ -32,3 +32,11 @@ Each fixed step is 100 ms. A unit reserves the far end of its step before moving
 A melee strike needs the target to remain in reach through windup. An arrow or spell launches before its impact and can miss a moving target. Death during flight does not erase an arrow already loosed. Damage is capped at the health left. All attacks due on a tick leave their sources before impacts resolve. Morale responds to injury, nearby casualties, the loss of an officer and recovery time. A shaken soldier with no direct instruction can withdraw. Move, Hold and direct retreat have priority.
 
 A fallen person leaves the active roster, vacates their bed and releases work, enrollment and group claims. The identity and its career remain available to the match. Unpaid cargo yields no stock. The equipment ledger records loss with the wearer's ID.
+
+## Service awards
+
+Military XP uses the existing 100 points per level. An effective hit grants its actual damage in service XP. The killing blow grants another 35. Stopping a caster during its windup grants another 20. Misses, excess damage, aiming, movement, promotion and changing orders grant nothing. Each person records their own strike numbers and unique enemy IDs. A missile already launched can complete a fallen archer's record, with no new hero offer.
+
+The circle has a six-cell radius. A soldier holding the contested circle continuously for 30 seconds earns 100 XP once. After both sides have challenged the circle, the residents who personally occupy it for ten cumulative seconds of uncontested control earn one distinct objective and 80 XP. A second capture of this same island is still one objective. The victory clock runs separately.
+
+[Service verification](../../Assets/LivingSettlement/Editor/QAFieldService.cs) repeats a save during an arrow's flight, a simultaneous lethal exchange and a challenged objective. The loader checks distinct receipts, total inflicted and received damage, casualties, equipment ownership, pending missiles, movement and experience. The disk save has a checksum and a previous copy.

@@ -14,8 +14,8 @@ namespace Ascension.Settlers
         public CombatTuning tuning;
         [NonSerialized] internal Basin map;
         [NonSerialized] bool[] connected;
-        [NonSerialized] readonly HashSet<int> occupied=new HashSet<int>();
-        [NonSerialized] readonly HashSet<int> avoided=new HashSet<int>();
+        [NonSerialized] HashSet<int> occupied;
+        [NonSerialized] HashSet<int> avoided;
         public int Center=>map.ID(80,80);
         public FieldCompany Side(Nation n)=>n==Nation.Crown?crown:grove;
         public FieldCompany Rival(FieldCompany side)=>side==crown?grove:crown;
@@ -45,6 +45,8 @@ namespace Ascension.Settlers
         {
             if(world==null || world.seed!=12 || world.n!=161)throw new ArgumentException("Crownmere Crossing requires the Crownmere basin");
             map=world;
+            occupied=new HashSet<int>();
+            avoided=new HashSet<int>();
             crown.Bind(map,tuning,ticks,start);
             grove.Bind(map,tuning,ticks,start);
             var r=crown.Roster;

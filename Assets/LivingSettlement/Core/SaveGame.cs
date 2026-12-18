@@ -12,7 +12,7 @@ namespace Ascension.Settlers
 {
     public sealed partial class Settlement
     {
-        static string WriteJson<T>(T value)
+        internal static string WriteJson<T>(T value)
         {
 #if UNITY_5_3_OR_NEWER
             return JsonUtility.ToJson(value);
@@ -48,7 +48,7 @@ namespace Ascension.Settlers
         };
 #endif
 
-        static T ReadJson<T>(string json)
+        internal static T ReadJson<T>(string json)
         {
 #if UNITY_5_3_OR_NEWER
             return JsonUtility.FromJson<T>(json);
@@ -90,10 +90,15 @@ namespace Ascension.Settlers
         public void Save(string file)
         {
             Validate();
+            StoreFile(file,DiskSnapshot());
+        }
+
+        internal static void StoreFile(string file,string snapshot)
+        {
             string path = Path.GetFullPath(file);
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string temp = path + ".writing";
-            File.WriteAllText(temp, DiskSnapshot());
+            File.WriteAllText(temp, snapshot);
             if (File.Exists(path)) File.Replace(temp, path, path + ".bak");
             else File.Move(temp, path);
         }

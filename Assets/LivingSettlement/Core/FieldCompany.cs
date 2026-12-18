@@ -58,7 +58,8 @@ namespace Ascension.Settlers
         public List<int> path=new List<int>();
         public string reason="";
         [NonSerialized] internal FieldCompany army;
-        [NonSerialized] public BattleStats stats;
+        [NonSerialized] internal BattleStats stats;
+        public BattleStats Stats=>stats;
         public FieldCompany Army=>army;
         public Person Person=>army.Roster.Find(id);
         public int Key=>id+(army.nation==Nation.Grove?Crossing.Size:0);
