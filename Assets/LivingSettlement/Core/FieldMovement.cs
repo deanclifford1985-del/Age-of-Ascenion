@@ -51,7 +51,7 @@ namespace Ascension.Settlers
             grove.Bind(map,tuning,ticks,start);
             var r=crown.Roster;
             connected=new bool[map.cost.Length];
-            r.paths.Search(r,Center);
+            r.paths.Search(r,crown.Home);
             foreach(int cell in r.paths.reached)connected[cell]=true;
             Populate();
         }
@@ -146,7 +146,7 @@ namespace Ascension.Settlers
             var line=Force(a,ids);
             if(append)line.RemoveAll(f=>f.orders.Count>=Settlement.QueueLimit);
             var taken=new HashSet<int>();
-            int center=Nearby(cell);
+            int center=target==0 && Distance2(cell,Center)<=4?map.ID(80-4*a.Sign,80):Nearby(cell);
             for(int i=0;i<line.Count;i++)
             {
                 var f=line[i];

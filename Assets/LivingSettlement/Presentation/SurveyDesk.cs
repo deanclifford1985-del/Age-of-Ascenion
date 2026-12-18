@@ -26,6 +26,7 @@ namespace Ascension
             var uv=(point-hudMap.position)/hudMap.width;
             if(hudMap.Contains(point))return w.ID(Mathf.RoundToInt(uv.x*160),Mathf.RoundToInt((1-uv.y)*160));
             var pixel=point*hud.U;
+            if(Field!=null)return Pick(new Vector2(pixel.x,Screen.height-pixel.y));
             var ray=cam.ScreenPointToRay(new Vector2(pixel.x,Screen.height-pixel.y));
             // At a fog boundary, tracing the zero-height ground first can land in
             // an unknown cell below a clearly visible model. Pick only observed

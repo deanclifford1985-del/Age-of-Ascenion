@@ -179,6 +179,9 @@ namespace Ascension.Settlers
             roster.visible.Clear();
             for(int z=Crossing.LowZ;z<=Crossing.HighZ;z++)
             for(int x=Crossing.LowX;x<=Crossing.HighX;x++)roster.fog[map.ID(x,z)]=139;
+            // Existing keep at the island landmark has solid towers and stairs.
+            for(int z=78;z<=82;z++)
+            for(int x=78;x<=82;x++)roster.obstacles[map.ID(x,z)]=true;
             moved=true;
             Sight();
         }

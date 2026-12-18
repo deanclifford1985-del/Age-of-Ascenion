@@ -45,7 +45,7 @@ namespace Ascension
             living.Begin(w);
         }
 
-        internal void DisposeHud() { ClearReportViews();hud?.Dispose();hud=null; }
+        internal void DisposeHud() { DisposePortraits();ClearReportViews();hud?.Dispose();hud=null; }
 
         void RoleLabel(int id, Job role)
         {
@@ -55,6 +55,7 @@ namespace Ascension
         void ResetView()
         {
             ClearYards();
+            if(SwitchFieldView())return;
             foreach(int id in new List<int>(residents.Keys))
             {
                 if (Village.Find(id) is { bio: { dead: false } }) continue;
@@ -72,6 +73,7 @@ namespace Ascension
             all = follow = soil = false;
             cam.orthographicSize = 9f;
             FocusHome();
+            RestoreTownCamera();
             appliedFog = appliedTerrain = -1;
             ResetPanels();
             RenderSettlement();
@@ -165,6 +167,7 @@ namespace Ascension
 
         void RenderSettlement()
         {
+            if(Field!=null){RenderCompanies();return;}
             bool changed = appliedTerrain != Village.visualRevision;
             if (changed) RefreshVillage();
             RenderBuildings();
@@ -202,6 +205,7 @@ namespace Ascension
         void FocusHome()
         {
             follow = false;
+            if(Field!=null){focus=w.Pos(Field.Own.Home);return;}
             focus = w.Pos(Village.Home) + V(-1.55f,0,-1.5f);
         }
 
@@ -217,8 +221,7 @@ namespace Ascension
 #if UNITY_EDITOR || CROWNMERE_ACCEPTANCE
             if(recording)return;
 #endif
-            SyncReports();
-            SyncPromotion();
+            if(Field==null){SyncReports();SyncPromotion();}
             bool reading=ReportActive || sheet==Sheet.Promotion;
             var k = Keyboard.current;
             var mouse = Mouse.current;
@@ -226,12 +229,19 @@ namespace Ascension
             living.Review?.Frame(Application.isFocused,living.Rate,dt);
             bool activating = hud!=null && hud.focus!="";
             living.PruneSelection();
+            var current=Field;
             bool handled = HudInput(k, mouse);
-            bool captured=reading || ReportActive || sheet==Sheet.Promotion || reportFrame==Time.frameCount;
+            if(current!=Field)
+            {
+                RenderSettlement();
+                DrawSettlement();
+                return;
+            }
+            bool captured=reading || Field!=null && Modal || ReportActive || sheet==Sheet.Promotion || reportFrame==Time.frameCount;
             if (!captured && k != null)
             {
                 if (k.f8Key.wasPressedThisFrame) living.ExportReview();
-                if (!Modal && k.fKey.wasPressedThisFrame) soil = !soil;
+                if (Field==null && !Modal && k.fKey.wasPressedThisFrame) soil = !soil;
                 if (k.lKey.wasPressedThisFrame)
                 {
                     hideTags = !hideTags;

@@ -21,6 +21,8 @@ namespace Ascension.Workshop
             float stride=Cos(beat)*beatWeight;
             float look=Sin(t*1.3f);
             bool run=Action==ActionPose.Run;
+            float draw=Action==ActionPose.Engage?DrawWeight(m.fraction):0;
+            float hit=Action==ActionPose.Engage?ImpactWeight(m.fraction):0;
             grip=offGrip=Quaternion.identity;
             if(Centaur||Mounted)
             {
@@ -51,7 +53,7 @@ namespace Ascension.Workshop
                 var left=FootGoal(17,run?.17f:.5f,soles.y,out float frontL);
                 var backRight=FootGoal(21,run?.55f:.68f,soles.z,out float rearR);
                 var backLeft=FootGoal(25,run?.71f:.18f,soles.w,out float rearL);
-                StartJoint(1,Q(run?11:3,4*stride));
+                StartJoint(1,Q((run?11:3)+16*hit-9*draw,4*stride+10*draw-14*hit));
                 StartJoint(2,Q(-breath*1.8f,-4*stride,1.4f*look));
                 StartJoint(3,Q(-1,look*5));
                 StartJoint(4,Q(breath*2,look*14));
@@ -87,9 +89,9 @@ namespace Ascension.Workshop
                     grip=outfit.role=="Mounted Knight"?Q(36+walk*4,0,-4):Q(29+4*breath,0,-5);
                     return;
                 }
-                Reach(5,1,V(.204f,.55f+.026f*walk,.51f),1,.1f);
+                Reach(5,1,V(.204f-.049f*hit,.55f+.026f*walk+.04f*draw,.51f-.115f*draw+.159f*hit),1,.1f);
                 Reach(13,-1,V(-.125f,.526f,.348f),.58f,.73f);
-                grip=Q(63-8*breath-(run?-12:0),9,-8);
+                grip=Q(63-8*breath-(run?-12:0)+28*hit-9*draw,9-13*hit,-8);
                 return;
             }
             if(Sprite)
@@ -115,7 +117,7 @@ namespace Ascension.Workshop
             // as each foot takes the load, while the beard follows the neck.
             pos[0]=bind[0]+V(walk*.019f,breath*.004f-.013f+beatWeight*(Abs(walk)*.027f-.033f),0);
             rot[0]=Q(0,4*stride,walk*3);
-            StartJoint(1,Q(1.5f+breath*1.3f,-stride*7));
+            StartJoint(1,Q(1.5f+breath*1.3f+16*hit-7*draw,-stride*7+19*draw-27*hit));
             StartJoint(2,Q(breath*1.2f,-stride*6,-walk*6));
             StartJoint(3,Q(-2*breath,look*4));
             StartJoint(4,Q(breath*1.7f,look*5));
@@ -123,7 +125,8 @@ namespace Ascension.Workshop
             for(int i=5;i<=13;i+=8)
             {
                 int d=i==5?1:-1;
-                StartJoint(i,Q(-d*stride*22,breath*d*3,-d*(3+2*breath)));
+                float lift=d>0?draw*97+hit*52:draw*41-hit*19;
+                StartJoint(i,Q(-d*stride*22-lift,breath*d*3,-d*(3+2*breath+draw*15)));
                 StartJoint(i+1,Q(-3-3*look,2*look*d,-4*d));
                 StartJoint(i+2,Q(6*look,0,d*breath*3));
                 StartJoint(i+3,Q(-11+5*look,0,-7*d));

@@ -42,11 +42,11 @@
 | [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
 | [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
 | [18. Manufacturing and equipment](#phase-18) | 8 | 0 | 0 |
-| [19. Combat foundation](#phase-19) | 3 | 1 | 0 |
-| [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **163** | **2** | **24** |
+| [19. Combat foundation](#phase-19) | 4 | 0 | 0 |
+| [20. Command and first battle](#phase-20) | 0 | 1 | 2 |
+| **189 tasks** | **164** | **2** | **23** |
 
-**Of the 24 tasks yet to start, 17 are waiting on earlier work and 7 have no open prerequisite.**
+**Of the 23 tasks yet to start, 16 are waiting on earlier work and 7 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -413,7 +413,7 @@ Checkpoint C · [19.1](#task-19-1) after [18.8](#task-18-8) · [19.2](#task-19-2
 | 19.1 | <a name="task-19-1"></a>Calculate individual health, attack, defenses, speed, range, accuracy, evasion and morale from attributes and actual gear. [Combat attributes](Docs/M1C/FIRST_BLOOD.md#personal-combat-statistics) checked with graduated careers, a B save and a transferred Bronze Sword. | Completed | — |
 | 19.2 | <a name="task-19-2"></a>Resolve attack orders, attack-move, melee, projectiles, collision, damage, retreat, death and released housing. [Field tests](Assets/LivingSettlement/Editor/QACombat.cs) cover three-lane travel, fog, hits, simultaneous deaths, withdrawals, lost kit, released beds and interrupted labor. | Completed | — |
 | 19.3 | <a name="task-19-3"></a>Record verified combat and objective contributions once for separate military XP and deeds under [12.3](#task-12-3). [Service checks](Assets/LivingSettlement/Editor/QAFieldService.cs) cover effective XP, simultaneous deaths, loaded missiles, holds and recaptures. | Completed | — |
-| 19.4 | <a name="task-19-4"></a>Field Crown Swordsmen, Archers and Archmages against Grove Centaurs, Dryads and Treewalkers with approved silhouettes and motion. | In progress | — |
+| 19.4 | <a name="task-19-4"></a>Field Crown Swordsmen, Archers and Archmages against Grove Centaurs, Dryads and Treewalkers with approved silhouettes and motion. [Field rigs](Docs/M1C/FIRST_BLOOD.md#companies-and-silhouettes) use the approved stage II–IV silhouettes, visible bow and spell travel, service records and faction colors. | Completed | — |
 
 <a name="phase-20"></a>
 
@@ -423,11 +423,15 @@ Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 20.1 | <a name="task-20-1"></a>Expose Sergeant through Field General using the existing leadership, experience and objective gates in [12.4](#task-12-4). | Not started | [19.4](#task-19-4) |
+| 20.1 | <a name="task-20-1"></a>Expose Sergeant through Field General using the existing leadership, experience and objective gates in [12.4](#task-12-4). | In progress | — |
 | 20.2 | <a name="task-20-2"></a>Delegate defend, patrol, capture, raid, assault, escort, retreat and regroup. Preserve intervention, force choice and recall under [12.5](#task-12-5) and [12.6](#task-12-6). | Not started | [20.1](#task-20-1) |
 | 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). | Not started | [20.2](#task-20-2) |
 
 ## Verification notes
+
+### Phase 19 · Combat foundation
+
+The design document matched `2522ae5` after Phase 19. The fixed simulation passed 1,121 assertions before the keep check was added. The revised combat and service groups then passed 23 and 13 checks. Two pre-release Windows script runs passed 40 checks per bank, including the deployed portraits and an exact 90-tick replay after loading a missile. The geometry now blocks movement and fire through the central keep. The initial layout pass exposed two truncated help lines at 85%. Both were shortened and retested.
 
 ### Checkpoint B · Industrial Economy
 

@@ -14,9 +14,9 @@ namespace Ascension
             residents.TryGetValue(p.Id,out var view);
             // Each later cohort uses the second portrait set first. Changing the
             // preference switches both cohorts without depending on profession.
-            bool alternate=originalFaces^(((p.Id-1)/Faces.Length)%2!=0);
+            bool alternate=Field!=null || (originalFaces^(((p.Id-1)/Faces.Length)%2!=0));
             hud.Badge(rect,FaceKey(p.Id),border,view?.portrait,alternate);
-            if(p.Military && !p.bio.dead && Village.Item(p.weapon) is Piece gear)
+            if(!p.treewalker && p.Military && !p.bio.dead && Village.Item(p.weapon) is Piece gear)
             {
                 float size=Mathf.Clamp(rect.width*.38f,21,34);
                 hud.GearBadge(R(rect.xMax-size,rect.yMax-size,size,size),gear.kind,gear.tier,gear.tier==0?Ice:Sea);
@@ -81,7 +81,11 @@ namespace Ascension
             Stock(3,"Gold","Gold",Village.gold,Amber);
             Stock(4,"Stone","Stone",Village.stone,Ivory);
             Stock(5,"Keys","Key",Village.keys,Ivory);
-            float a=right;
+            TimeButtons(right,y);
+        }
+
+        void TimeButtons(float a,float y)
+        {
             hud.Fill(R(a,y+15,1,44),Ice);
             int time=(int)Village.clock;
             hud.Text(R(a+5,y+6,90,34),$"{time/60:00}:{time%60:00}",21,Ivory,true,Center);
@@ -411,6 +415,20 @@ namespace Ascension
             void Marker(Vector2 at,float size,int color)
             {
                 hud.Fill(R(at.x-size*.5f,at.y-size*.5f,size,size),color,1,45);
+            }
+            if(Field!=null)
+            {
+                Marker(Point(w.Pos(Field.Center)),12,Night);
+                Marker(Point(w.Pos(Field.Center)),8,Amber);
+                foreach(var f in Field.Own.units)if(f.Alive)
+                    Marker(Point(w.Pos(f.Cell)),living.Includes(f.id)?6:4,living.Includes(f.id)?Sea:Ivory);
+                foreach(var f in Field.Opponent.units)if(f.Alive && Field.Own.Sees(f.Cell))
+                    Marker(Point(w.Pos(f.Cell)),6,Hostile);
+                DrawInstructions(true);
+                hud.Button("Home",R(x+10,y+195,83,31),"Bank",false,true,16);
+                hud.Button("Center",R(x+97,y+195,93,31),"Keep",false,true,16);
+                if(hudMap.Contains(hud.pointer))hud.tip="Click to look. Right-click to move. A + click to advance.";
+                return;
             }
             foreach(var store in Village.stores)if(store.active)Marker(Point(w.Pos(store.cell)),7,Amber);
             foreach(var v in residents.Values)Marker(Point(v.body.position),3,0xffffff);

@@ -53,6 +53,7 @@ namespace Ascension
 
         void RememberPositions()
         {
+            if(Field!=null)return;
             foreach(var p in Village.people)
                 if(residents.TryGetValue(p.Id,out var view))
                 {

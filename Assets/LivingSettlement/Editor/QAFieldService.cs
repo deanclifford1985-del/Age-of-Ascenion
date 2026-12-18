@@ -14,8 +14,8 @@ namespace Ascension.Settlers
                 "An idle battle reloads into its own scenario");
             var a=b.crown.Find(1);
             var d=b.grove.Find(1);
-            Stage(b,a,79,80);
-            Stage(b,d,80,80);
+            Stage(b,a,79,76);
+            Stage(b,d,80,76);
             int[] career=a.Person.bio.training.ToArray();
             AdvanceField(b,25);
             var restored=Crossing.Restore(m,b.Snapshot());
@@ -37,8 +37,8 @@ namespace Ascension.Settlers
             b=Exercise(m);
             a=b.crown.Find(6);
             d=b.grove.Find(1);
-            Stage(b,a,73,80);
-            Stage(b,d,81,80);
+            Stage(b,a,73,76);
+            Stage(b,d,81,76);
             AdvanceField(b,a.stats.windup+1);
             Check(b.flying.Count==1 && a.FieldXP==0 && d.FieldXP==0,"Launching and taking aim award no XP");
             var dir=Path.Combine(Path.GetTempPath(),"Crownmere-crossing-"+Guid.NewGuid().ToString("N"));

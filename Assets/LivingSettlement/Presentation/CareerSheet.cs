@@ -21,7 +21,7 @@ namespace Ascension
             {
                 hud.Button("Gear",R(x+478,y+59,272,39),
                     "Gear  +"+Village.WeaponBonus(p)+" ATK  +"+Village.ArmorBonus(p)+" DEF");
-                hud.Text(R(x+755,y+62,123,30),$"Rank {b.stars}/4",16,Pale,false,Right);
+                hud.Button("CareerTab/5",R(x+758,y+59,122,39),"Combat",careerTab==5);
             }
             else hud.Text(R(x+460,y+62,418,30),$"Command rank   {b.stars} / 4 stars",16,Pale,false,Right);
             hud.Button("CareerTab/0",R(x,y+106,138,44),"Overview",careerTab==0);
@@ -33,6 +33,7 @@ namespace Ascension
             else if(careerTab==1)HistoryUI(p,x,y+167);
             else if(careerTab==3)TradeSheet(p,x,y+167);
             else if(careerTab==4)ThoughtUI(p,x,y+167);
+            else if(careerTab==5 && p.Military)CombatSheet(p,x,y+167);
             else HeroUI(p,x,y+167);
         }
 

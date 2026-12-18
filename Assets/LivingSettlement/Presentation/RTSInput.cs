@@ -7,7 +7,7 @@ namespace Ascension
 {
     public partial class Survey
     {
-        enum Aim { None, Move, Explore, Investigate }
+        enum Aim { None, Move, Explore, Investigate, Attack, Strategy }
         Aim aiming;
         bool selecting;
         Vector2 anchor, clickPoint;
@@ -48,7 +48,7 @@ namespace Ascension
             var ids=new List<int>{id};
             if(all || twice)
                 foreach(var q in Village.people)
-                    if(!q.bio.dead && q!=p && q.Role==p.Role && q.bio.title==p.bio.title &&
+                    if(!q.bio.dead && q!=p && q.Role==p.Role && q.bio.title==p.bio.title && q.standardBearer==p.standardBearer &&
                         (all || VisibleMember(q,out _)))ids.Add(q.Id);
             living.SelectSet(ids,add);
             living.Review?.Inspect(Village,id,via);
@@ -122,6 +122,7 @@ namespace Ascension
         bool CommandButton(string key)
         {
             if(!HasPerson || !Village.founded)return false;
+            if(Field!=null){FieldCommand(key);return true;}
             Aim wanted=key switch
             {
                 "Walk"=>Aim.Move,"SearchArea"=>Aim.Explore,"Examine"=>Aim.Investigate,_=>Aim.None
@@ -205,6 +206,7 @@ namespace Ascension
             if(cell<0 || !Village.founded)return;
             var mode=aiming;
             aiming=Aim.None;
+            if(Field!=null){FieldClick(point,cell,mode,append);return;}
             if(mode==Aim.Explore){DirectSurvey(SurveyGoal.Sweep,cell,append);return;}
             if(mode==Aim.Investigate || mode==Aim.None && !hudMap.Contains(point) && Village.KnownEncounter(cell)>=0)
             {DirectSurvey(SurveyGoal.Investigate,cell,append);return;}

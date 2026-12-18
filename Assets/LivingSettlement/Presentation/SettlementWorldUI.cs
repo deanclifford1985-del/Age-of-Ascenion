@@ -15,6 +15,12 @@ namespace Ascension
         {
             var pointer=point/Scale;
             if(OnPanel(pointer))return;
+            if(Field!=null)
+            {
+                var unit=PickField(point/hud.U,true);
+                if(unit==null)ClearSelection();else PickResident(unit.id,"world");
+                return;
+            }
             if(living.Placing)
             {
                 int cell=Pick(new Vector2(point.x,Screen.height-point.y));

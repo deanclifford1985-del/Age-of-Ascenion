@@ -7,7 +7,7 @@ namespace Ascension.Settlers
 {
     // Scene opt-in. The exploration sandbox has only a Survey component.
     [DisallowMultipleComponent, RequireComponent(typeof(Survey))]
-    public sealed class LivingSettlement : MonoBehaviour
+    public sealed partial class LivingSettlement : MonoBehaviour
     {
         internal readonly ProfessionPins Pins=new();
         public Settlement Game { get; private set; }
@@ -37,7 +37,7 @@ namespace Ascension.Settlers
         internal bool ReportOpen { get; set; }
         internal bool PromotionOpen { get; set; }
         internal bool SharedClock { get; set; }
-        public int Rate => (ReportOpen || PromotionOpen) && !SharedClock ? 0 : requestedRate;
+        public int Rate => FieldPause || Battle?.Finished==true || (ReportOpen || PromotionOpen) && !SharedClock ? 0 : requestedRate;
         public bool Placing { get; private set; }
         public Facility Planned { get; private set; }
         public bool ClearTrees { get; private set; }
@@ -48,7 +48,8 @@ namespace Ascension.Settlers
         internal static bool Option(string name) => Array.IndexOf(Arguments,name)>=0;
         public bool TrainingScenario => trainingYard || Option("-training");
         public bool WagonScenario => startWithWagon || Option("-wagon");
-        internal FirstPlay Review { get; private set; }
+        FirstPlay review;
+        internal FirstPlay Review=>Battle==null?review:null;
         public bool IndustryScenario=>!TrainingScenario && !WagonScenario && Option("-industry") && !Option("-firstPlay");
         CampaignSlot Campaign => new(IndustryScenario?Path.Combine(Application.persistentDataPath,"ArmoryPractice"):
             Application.persistentDataPath,WagonScenario,TrainingScenario,Review?.east);
@@ -130,7 +131,7 @@ namespace Ascension.Settlers
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (!TrainingScenario && !WagonScenario && Option("-firstPlay"))
-                Review ??= new FirstPlay(Option("-east"));
+                review ??= new FirstPlay(Option("-east"));
 #endif
             if(IndustryScenario)
             {
@@ -155,6 +156,7 @@ namespace Ascension.Settlers
             if(invalid)Notice("Invalid Crownmere-trials.json. Using default playtest values.");
             if(IndustryScenario)Notice("Practice file unavailable. Starting from five founders.");
             Review?.Begin(Game,reset ? "Settlement reset" : "Founded camp");
+            if(!reset && Option("-battle"))EnterField(Option("-grove")?Nation.Grove:Nation.Crown);
         }
 
         internal void ExportReview()
@@ -176,6 +178,7 @@ namespace Ascension.Settlers
 
         public void ResetSettlement()
         {
+            if(Battle!=null){EnterField(Battle.player);return;}
             Begin(Game.Map);
             if(IndustryScenario)return;
             Notice(Game.wagon ? "New wagon at the clearing. Your disk save is unchanged." : "New settlement founded. Your disk save is unchanged.");
@@ -245,9 +248,16 @@ namespace Ascension.Settlers
             while (pendingTicks >= 1)
             {
                 BeforeStep?.Invoke();
-                Game.Tick();
+                if(Battle!=null)Battle.Tick();
+                else Game.Tick();
                 Review?.Observe(Game);
                 pendingTicks -= 1;
+                if(Battle!=null)
+                {
+                    PruneSelection();
+                    if(Battle.Finished){pendingTicks=0;break;}
+                    continue;
+                }
                 if(!SharedClock && (Game.NextReport!=null || Game.PendingApproval!=null))
                 {
                     // Stop at the producing tick even during a 4x catch-up
@@ -262,6 +272,12 @@ namespace Ascension.Settlers
         {
             try
             {
+                if(Battle!=null)
+                {
+                    Battle.Save(FieldSlot);
+                    Notice("Battle saved separately.");
+                    return true;
+                }
                 Game.Save(SavePath);
                 Review?.Note(Game,"Saved");
                 Notice("Settlement saved locally.");
@@ -272,6 +288,7 @@ namespace Ascension.Settlers
 
         public bool LoadGame()
         {
+            if(Battle!=null)return LoadField();
             string path=testSlot ?? Campaign.ReadPath;
             if (!File.Exists(path)) { Notice("No local save yet."); return false; }
             try

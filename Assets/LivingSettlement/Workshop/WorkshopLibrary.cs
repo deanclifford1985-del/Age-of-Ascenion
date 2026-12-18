@@ -6,7 +6,7 @@ using static Ascension.Workshop.Sculpt;
 
 namespace Ascension.Workshop
 {
-    public enum ActionPose { Idle, Walk, Run, Carry, Chop, Gather, Pickup, Deposit, Build, Scout, Turn, Wait }
+    public enum ActionPose { Idle, Walk, Run, Carry, Chop, Gather, Pickup, Deposit, Build, Scout, Turn, Wait, Engage }
 
     public readonly struct Costume
     {

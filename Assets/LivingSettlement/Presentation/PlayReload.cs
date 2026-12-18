@@ -15,7 +15,7 @@ namespace Ascension
         Mesh[] savedModels, savedTerrain, savedMeshes;
         bool[] savedUses;
         int pendingIndex, leavingIndex;
-        string savedGame, savedTestSlot;
+        string savedGame, savedTestSlot, savedField;
 
         [InitializeOnLoadMethod]
         static void WatchPlayReload()
@@ -43,12 +43,14 @@ namespace Ascension
             if (!living) return;
 
             DisposeHud();
-            savedGame = Village.Snapshot();
+            savedGame = living.UnderlyingSnapshot();
+            savedField = living.Battle?.Snapshot();
             savedTestSlot = living.testSlot;
             // The playable rigs and their cloth, props and shadows depend on managed
             // controllers. Release only these runtime objects. Retain the terrain,
             // owner-authored scene objects, camera and the existing fog textures.
             ClearYards();
+            RemoveFieldActors(opposing);
             foreach (var view in residents.Values)
             {
                 view.body.gameObject.SetActive(false);
@@ -76,6 +78,7 @@ namespace Ascension
                 if (living)
                 {
                     living.ResumeAfterReload(w, savedGame, savedTestSlot);
+                    if(!string.IsNullOrEmpty(savedField))living.ResumeField(w,savedField);
                     Sunlight.SetTerrain(w, fog);
                     living.BeforeStep += RememberPositions;
                     living.Replaced += ResetView;
@@ -104,7 +107,7 @@ namespace Ascension
                 }
                 savedModels = savedTerrain = savedMeshes = null;
                 savedUses = null;
-                savedGame = savedTestSlot = null;
+                savedGame = savedTestSlot = savedField = null;
             }
             catch
             {

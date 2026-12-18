@@ -291,6 +291,15 @@ namespace Ascension.Workshop
             float stride=walk*Motion.CycleLength(running,m.load!=Goods.None)*Motion.Plant(running)*.5f;
             float lean=(running?13:walk*5)+(m.load!=Goods.None?8:0)+take*31+put*22+(gather?21+drive*13:0)+pull*22+(making?11:0);
             float twist=(chop||making?Lerp(24,-16,pull):0)-wave*8+explore*21+m.turn*14;
+            if(Action==ActionPose.Engage)
+            {
+                bool bow=outfit.role is "Dryad" or "Longbowman";
+                float draw=DrawWeight(m.fraction),impact=ImpactWeight(m.fraction);
+                lean+=bow?3*draw:15*impact-4*draw;
+                twist+=bow?-27*draw:24*draw-43*impact;
+                squat+=.022f*draw;
+                effort=Max(effort,impact);
+            }
             float ease=Action==ActionPose.Wait?1:0;
             float sway=Sin(t*1.7f+outfit.person*.87f);
             float flight=.5f-.5f*Cos(4*PI*(phase-Motion.Plant(true)*.5f));
@@ -367,6 +376,7 @@ namespace Ascension.Workshop
             ArmPose(ref a,ref b,wave,t);
             if(outfit.resource && cargo==Goods.None)HoldTools(ref a,ref b,wave,t);
             if(m.drill)Practice(ref a,ref b,t);
+            if(Action==ActionPose.Engage)FieldArms(ref a,ref b,m.fraction);
             if(cargo!=Goods.None)CarryTargets(m,cargo==Goods.Wood,out a,out b);
             else if(pick&&outfit.role is "Lumberjack" or "Gatherer")
             {

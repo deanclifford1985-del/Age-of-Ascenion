@@ -22,7 +22,21 @@ namespace Ascension.Settlers
         public string ending="";
         public bool Finished=>victor!=0;
         public bool Won=>victor==1+(int)player;
-        public bool InReach(Fighter f,Fighter other)=>Distance2(f.Cell,other.Cell)*100<=f.stats.range*f.stats.range;
+        public bool InReach(Fighter f,Fighter other)
+        {
+            if(Distance2(f.Cell,other.Cell)*100>f.stats.range*f.stats.range)return false;
+            // A bow or spell cannot shoot through the existing Crown keep.
+            int x=f.Cell%map.n,z=f.Cell/map.n;
+            int dx=other.Cell%map.n-x,dz=other.Cell/map.n-z;
+            int steps=Max(Abs(dx),Abs(dz));
+            for(int k=1;k<steps;k++)
+            {
+                int xx=x+(int)Round((double)k*dx/steps);
+                int zz=z+(int)Round((double)k*dz/steps);
+                if(f.Army.Roster.obstacles[map.ID(xx,zz)])return false;
+            }
+            return true;
+        }
 
         // Fixed simulation steps. First complete reserved travel, then select
         // with the resulting shared sight. Every attack due this tick leaves

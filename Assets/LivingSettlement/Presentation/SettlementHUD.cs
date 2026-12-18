@@ -23,7 +23,7 @@ namespace Ascension
             else if(job is Job.Farmer or Job.Miner)hud.WorkBadge(r,job==Job.Farmer,border);
             else hud.Badge(r,(uint)job<Tools.Length?Tools[(int)job]:"Career",border);
         }
-        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, ScoutLog, Camp, Promotion, Armory }
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, ScoutLog, Camp, Promotion, Armory, FieldList, FieldDetails, FieldOrders, FieldResults }
         Sheet sheet;
         CrownCanvas hud;
         int projectIndex, confirmProject=-1, scalePercent, listStart, visibleRows, careerTab, historyPage;
@@ -83,6 +83,7 @@ namespace Ascension
         {
             if(sheet==Sheet.Promotion && value!=Sheet.Promotion)ClearPromotion();
             sheet=value;
+            living.FieldPause=Field!=null && Modal;
             selecting=false;
             aiming=Aim.None;
             picker=-1;
@@ -171,13 +172,14 @@ namespace Ascension
             if(k!=null)
             {
                 if(k.escapeKey.wasPressedThisFrame){CancelPanel();return true;}
-                if(k.iKey.wasPressedThisFrame && Village.founded && (!Modal || sheet==Sheet.Armory))
+                if(Field!=null && !Modal && FieldKeys(k))return true;
+                if(Field==null && k.iKey.wasPressedThisFrame && Village.founded && (!Modal || sheet==Sheet.Armory))
                 {
                     if(Modal)OpenSheet(Sheet.Closed);else OpenArmory();
                     return true;
                 }
                 if(!Modal && !living.Placing && SelectionKeys(k))return true;
-                if(!ReportActive && sheet!=Sheet.Promotion && k.f3Key.wasPressedThisFrame)
+                if(Field==null && !ReportActive && sheet!=Sheet.Promotion && k.f3Key.wasPressedThisFrame)
                 {
                     OpenSheet(sheet==Sheet.Details ? Sheet.Closed : Sheet.Details);
                     return true;
@@ -264,6 +266,7 @@ namespace Ascension
 
         void HudCommand(string key)
         {
+            if(Field!=null){FieldCommand(key);return;}
             if(sheet==Sheet.Promotion)
             {
                 if(promotionFrame!=Time.frameCount)
@@ -281,6 +284,9 @@ namespace Ascension
             if(!Modal && CommandButton(key))return;
             switch(key)
             {
+                case "CrownCrossing":living.EnterField(Nation.Crown);break;
+                case "GroveCrossing":living.EnterField(Nation.Grove);break;
+                case "LoadBattle":living.LoadField();break;
                 case "Armory":OpenArmory();break;
                 case "Gear":OpenArmory(HasPerson?living.Selected.Id:0);break;
                 case "Menu":OpenSheet(Sheet.Menu);break;
@@ -352,6 +358,7 @@ namespace Ascension
 
         void DrawSettlement()
         {
+            if(Field!=null){FieldCanvas();return;}
             SyncReports();
             SyncPromotion();
             CollectReportViews();

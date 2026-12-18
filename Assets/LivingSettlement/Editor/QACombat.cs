@@ -54,15 +54,15 @@ namespace Ascension.Settlers
                 b.Direct(a,Whole,FieldAction.Move,m.ID(10,10))==0 && t.Person.bio.nation==Nation.Grove,
                 "Refuse a hidden attack target and orders outside the survey");
             var preview=new List<int>();
-            b.Preview(a,c.Cell,b.Center,preview);
-            Check(preview.Last()==b.Center && preview.All(b.CanStand) && preview.Count(k=>m.tiles[k]==5)>=11,
+            b.Preview(a,c.Cell,m.ID(76,80),preview);
+            Check(!b.CanStand(b.Center) && preview.Last()==m.ID(76,80) && preview.All(b.CanStand) && preview.Count(k=>m.tiles[k]==5)>=11,
                 "Weighted paths use the existing bridge and never path through water");
             Check(b.Direct(a,Whole,FieldAction.Move,b.Center)==12 &&
                 a.units.Select(f=>f.Goal.cell).Distinct().Count()==12 &&
                 a.units.Take(5).Average(f=>f.Goal.cell%m.n)>a.units.Skip(5).Take(5).Average(f=>f.Goal.cell%m.n),
                 "Formation assigns twelve separate destinations and puts shields ahead of bows");
-            AdvanceField(b,600,()=>a.units.All(f=>f.Goal==null));
-            Check(a.units.All(f=>f.Goal==null && b.Distance2(f.Cell,b.Center)<=50),
+            AdvanceField(b,900,()=>a.units.All(f=>f.Goal==null));
+            Check(a.units.All(f=>f.Goal==null && b.Distance2(f.Cell,b.Center)<=72),
                 "Move a whole company across three lanes without overlapping or stalling. "+Positions(b,a));
             log.Add("MEASURE west transit "+b.ticks+" ticks");
             b.Direct(a,Whole,FieldAction.Move,a.Home);
@@ -80,8 +80,8 @@ namespace Ascension.Settlers
             e=b.grove;
             c=a.Find(1);
             t=e.Find(1);
-            Stage(b,c,79,80);
-            Stage(b,t,80,80);
+            Stage(b,c,79,76);
+            Stage(b,t,80,76);
             b.Direct(a,new[]{1},FieldAction.Attack,t.Cell,t.Key);
             AdvanceField(b,c.stats.windup);
             Check(c.release>b.ticks && c.strikes==0 && t.hp==t.stats.health,"Melee damage waits for windup");
@@ -108,9 +108,12 @@ namespace Ascension.Settlers
             var archer=b.crown.Find(6);
             var mage=b.crown.Find(11);
             t=b.grove.Find(1);
-            Stage(b,archer,74,80);
-            Stage(b,mage,74,81);
-            Stage(b,t,81,80);
+            Stage(b,archer,76,80);
+            Stage(b,t,84,80);
+            Check(!b.InReach(archer,t),"The surveyed keep blocks fire between the two bridgeheads");
+            Stage(b,archer,74,76);
+            Stage(b,mage,74,77);
+            Stage(b,t,81,76);
             AdvanceField(b,archer.stats.windup+1);
             Check(b.flying.Count==1 && b.flying[0].source==archer.Key && t.received==0 &&
                 b.flying[0].land>b.ticks,"Arrow exists in flight before the target loses health");
@@ -126,13 +129,13 @@ namespace Ascension.Settlers
             b=Exercise(m);
             c=b.crown.Find(1);
             t=b.grove.Find(1);
-            Stage(b,c,79,80);
-            Stage(b,t,80,80);
+            Stage(b,c,79,76);
+            Stage(b,t,80,76);
             b.Direct(b.crown,new[]{1},FieldAction.Attack,t.Cell,t.Key);
             b.Tick();
             Stage(b,t,105,80);
             b.Tick();
-            Check(c.strikes==0 && c.Goal?.action==FieldAction.AttackMove && c.Goal.cell==m.ID(80,80) &&
+            Check(c.strikes==0 && c.Goal?.action==FieldAction.AttackMove && c.Goal.cell==m.ID(80,76) &&
                 c.enemy==0 && !b.crown.Sees(t.Cell),"Fog cancels aim and ends tracking at last sight");
             b.Stop(b.crown,new[]{1},false);
             c.injured=b.ticks;
@@ -141,7 +144,7 @@ namespace Ascension.Settlers
             Check(c.withdrawals==1 && c.retreatUntil>b.ticks && c.Cell%m.n<79,
                 "A shaken soldier autonomously falls back along walkable ground");
             b.Direct(b.crown,new[]{1},FieldAction.Move,b.Center);
-            Check(c.retreatUntil==0 && c.Goal.cell==b.Center,"Direct intervention overrides panic immediately");
+            Check(c.retreatUntil==0 && b.CanStand(c.Goal.cell) && b.Distance2(c.Goal.cell,b.Center)<=36,"Direct intervention overrides panic immediately");
 
             var g=Settlement.Start(m);
             g.RememberGroup(1,new[]{1,2});

@@ -260,7 +260,7 @@ namespace Ascension
                 yield return ProfileKingdoms(audit.folder,Capture);
                 yield break;
             }
-            if(LivingSettlement.Option("-trialA") || LivingSettlement.Option("-trialB"))
+            if(LivingSettlement.Option("-trialA") || LivingSettlement.Option("-trialB") || LivingSettlement.Option("-trialC"))
             {
                 var probe=new KingdomProbe
                 {
@@ -269,6 +269,12 @@ namespace Ascension
                     layout=NonOverlapping,shot=Capture,save=SaveAndLoad,role=Role,build=Build,
                     advance=(done,limit)=>AdvanceTo(done,limit),plot=PlotNear
                 };
+                if(LivingSettlement.Option("-trialC"))
+                {
+                    yield return CrossingTrial(probe);
+                    Debug.Log($"M1C C PASS  {checks} checks  {Screen.width}x{Screen.height}  east {Village.east}");
+                    yield break;
+                }
                 if(LivingSettlement.Option("-trialB"))
                 {
                     yield return IndustrialTrial(probe);

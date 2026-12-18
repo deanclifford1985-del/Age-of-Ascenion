@@ -40,3 +40,22 @@ Military XP uses the existing 100 points per level. An effective hit grants its 
 The circle has a six-cell radius. A soldier holding the contested circle continuously for 30 seconds earns 100 XP once. After both sides have challenged the circle, the residents who personally occupy it for ten cumulative seconds of uncontested control earn one distinct objective and 80 XP. A second capture of this same island is still one objective. The victory clock runs separately.
 
 [Service verification](../../Assets/LivingSettlement/Editor/QAFieldService.cs) repeats a save during an arrow's flight, a simultaneous lethal exchange and a challenged objective. The loader checks distinct receipts, total inflicted and received damage, casualties, equipment ownership, pending missiles, movement and experience. The disk save has a checksum and a previous copy.
+
+## Companies and silhouettes
+
+The scenario reuses the workshop rigs, cloth, tools, skinning and contact shadows. The references below describe the visual stages chosen for the field. They have no bearing on earned command rank or weapon bonuses. The Crown Archer wears the Longbowman kit.
+
+| Faction | Rig | Stage | Approved row |
+| --- | --- | --- | --- |
+| Crown | Swordsman | II | [Crown-Foundations · 3/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Foundations.png) |
+| Crown | Longbowman | II | [Crown-Cavalry · 1/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Cavalry.png) |
+| Crown | Archmage | III | [Crown-Command · 1/III](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Command.png) |
+| Crown | Field General | IV | [Crown-Command · 3/IV](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Crown-Command.png) |
+| Grove | Centaur | II | [Grove-Cavalry · 2/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Grove-Cavalry.png) |
+| Grove | Dryad | II | [Grove-Cavalry · 1/II](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Grove-Cavalry.png) |
+| Grove | Treewalker | III | [Grove-Siege · 1/III](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Grove-Siege.png) |
+| Grove | Grove Warden | IV | [Grove-Command · 3/IV](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/53c08e0c395db94609f249ab4a414f0f25a85113/Docs/UnitConcepts/Grove-Command.png) |
+
+The simulation drives the attack phase of the existing hand and foot solvers. Bow hands draw and release, infantry follows through behind the shield, the Archmage raises a staff, the Centaur leans from planted hooves and the Treewalker swings its branches. The field camera shows projectile arcs and health bars. A unit out of sight is absent from the view, minimap and hit tests. The central keep on the original island occupies five by five cells. Missiles and walking routes respect its footprint.
+
+Each side has a cached in-engine portrait per deployed outfit. People with the same outfit share its portrait. Selection, names and military careers always use IDs. The settlement's original portrait preferences are unaffected.

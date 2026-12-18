@@ -103,7 +103,7 @@ namespace Ascension
             {
                 case Sheet.Camp:CampUI(Dialog("Crownmere  ·  "+Village.HomeName,1128,688));break;
                 case Sheet.Armory:ArmoryUI(Dialog(Village.DisplayName(Facility.Armory)+"   ·   "+Village.HomeName,1128,704));break;
-                case Sheet.Menu:MenuUI(Dialog("Settlement menu",724,544));break;
+                case Sheet.Menu:MenuUI(Dialog("Settlement menu",724,650));break;
                 case Sheet.OrdersLog:LogUI(Dialog(diagnosticLog?"Planning log":"Settlement activity",804,633));break;
                 case Sheet.Career:CareerUI(Dialog("Career record",932,706));break;
                 case Sheet.Details:DiagnosticsUI(Dialog("Developer details",792,492));break;
@@ -137,11 +137,16 @@ namespace Ascension
             hud.Text(R(x,y+248,190,41),"Portraits",19,Amber,true);
             hud.Button("Portraits",R(x+202,y+246,469,43),originalFaces?"Original founders  ·  Use illustrated":"Illustrated founders  ·  Use original");
             hud.Fill(R(x,y+310,r.width,1),Ice);
-            hud.Text(R(x,y+322,r.width,29),"Alt + WASD to pan   ·   Q / E to turn   ·   Wheel to zoom   ·   Home for camp",17,Ivory);
-            hud.Text(R(x,y+354,r.width,29),"Space to follow   ·   L labels   ·   F soil   ·   F2 interface   ·   Ctrl + 1–9 groups",17,Pale);
+            hud.Text(R(x,y+322,r.width,29),"Alt + WASD pan   ·   Q / E turn   ·   Wheel zoom   ·   Home for camp",17,Ivory);
+            hud.Text(R(x,y+354,r.width,29),"Space follow   ·   L labels   ·   F soil   ·   F2 HUD   ·   Ctrl + 1–9 groups",17,Pale);
             hud.Text(R(x,y+386,r.width,29),"Tab to focus    ·    Enter to choose    ·    Esc to dismiss    ·    F3 for details",17,Pale);
             hud.Text(R(x,y+418,r.width,25),living.Review!=null?"F8 saves a local report in Review Reports beside the game.":
                 "Right-click to move or work   ·   Shift queues   ·   S stop   ·   H hold",16,Sea);
+            hud.Fill(R(x,y+454,r.width,1),Brass);
+            hud.Text(R(x,y+464,r.width,31),"Crownmere Crossing   ·   Your settlement pauses during battle",18,Amber,true);
+            hud.Button("CrownCrossing",R(x,y+512,209,45),"Play Crown");
+            hud.Button("GroveCrossing",R(x+230,y+512,209,45),"Play Grove");
+            hud.Button("LoadBattle",R(x+460,y+512,210,45),"Load battle",false,System.IO.File.Exists(living.FieldSlot));
         }
 
         // Keep the full planning trace in the save and F3. Translate old
