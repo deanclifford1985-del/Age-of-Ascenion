@@ -200,6 +200,7 @@ namespace Ascension.Settlers
             if(t.type==SiteType.Project && !Fund(t))return false;
             p.firstTask=0;
             if(!Reserve(p,t,at))return false;
+            p.lastChoice=0;
             p.reason="First priority";
             if(store!=null)
             {

@@ -88,7 +88,7 @@ namespace Ascension
         enum WorkerState { Idle,Working,Waiting,Blocked }
         WorkerState StatusOf(Person p)
         {
-            if(Village.wagon || p.work==Work.Discovering || p.work==Work.Ready || p.work is Work.Holding or Work.Pausing)return WorkerState.Waiting;
+            if(Village.wagon || p.work==Work.Discovering || p.work==Work.Ready || p.work is Work.Holding or Work.Pausing or Work.Unloading)return WorkerState.Waiting;
             if(p.work==Work.Idle && p.load==0)return WorkerState.Idle;
             if(IsBlocked(p))
             {
@@ -108,6 +108,7 @@ namespace Ascension
             if(p.work==Work.Building)return $"Building  ·  {Village.jobs[p.ticket].progress*100/Settlement.BuildUnits}%";
             if(p.work==Work.Hauling && Receiver(p)==null)return "Finding storage";
             if(p.work==Work.Discovering)return "Waiting for choice";
+            if(p.work==Work.Unloading)return "Waiting to unload";
             if(p.work==Work.Idle && p.load==0 && !Village.wagon)return "Awaiting a role";
             if(p.work==Work.Exploring)return "Scouting "+Village.Direction(p.destination).Replace("ern","");
             if(p.work==Work.Planning)return p.load>0?"Finding storage":p.Enrolled?"Joining training":"Planning work";

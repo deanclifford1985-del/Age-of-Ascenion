@@ -36,7 +36,7 @@ namespace Ascension.Settlers
             p.firstTask=0;
             p.priority=priority;
             // A preference can change the next pickup. Never unseal an existing load.
-            if(p.load==0 && (p.ticket<0 || !Matches(jobs[p.ticket].type,priority)))
+            if(p.control==Autonomy.Autonomous && p.load==0 && (p.ticket<0 || !Matches(jobs[p.ticket].type,priority)))
             {
                 ReleaseWork(p);
                 p.work=Work.Planning;

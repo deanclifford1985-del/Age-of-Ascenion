@@ -251,6 +251,11 @@ namespace Ascension
                 .OrderBy(i=>Village.Taxicab(i-w.n*2,around)).ThenBy(i=>Village.east?-i:i).First();
 
             yield return DrawFrame(6);
+            if(LivingSettlement.Option("-profileKingdoms"))
+            {
+                yield return ProfileKingdoms(audit.folder,Capture);
+                yield break;
+            }
             if(LivingSettlement.Option("-trialA"))
             {
                 var probe=new KingdomProbe

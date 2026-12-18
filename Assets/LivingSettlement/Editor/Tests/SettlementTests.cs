@@ -20,6 +20,7 @@ namespace Ascension.Tests
         [TestCase("Integration")]
         [TestCase("Orders")]
         [TestCase("Control")]
+        [TestCase("Utility")]
         [TestCase("Encounters")]
         [TestCase("Reports")]
         [TestCase("Knowledge")]

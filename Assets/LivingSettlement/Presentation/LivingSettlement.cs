@@ -64,7 +64,7 @@ namespace Ascension.Settlers
         internal event Action Replaced;
         internal event Action<int, Job> Changed;
 
-        void Adopt(Settlement settlement)
+        internal void Adopt(Settlement settlement)
         {
             if (Game != null) Game.RoleChanged -= Forward;
             Game = settlement;

@@ -91,6 +91,8 @@ namespace Ascension.Settlers
         public void Search(Settlement game, int start, bool reverse = false, int budget = int.MaxValue, int avoid = -1, int excludePlot = -1,
             int toward=-1, HashSet<int> closed=null)
         {
+            var sample=game.pathSample;
+            long startTime=sample==null?0:System.Diagnostics.Stopwatch.GetTimestamp();
             goal=toward;
             reached.Clear();
             count = 0;
@@ -112,6 +114,12 @@ namespace Ascension.Settlers
                         excludePlot>=0 && Settlement.Inside(game.Map,excludePlot,next)) return;
                     Offer(next, i, cost[i] + game.MoveCost(reverse ? i : next));
                 }
+            }
+            if(sample!=null)
+            {
+                sample.count++;
+                sample.cells+=reached.Count;
+                sample.elapsed+=System.Diagnostics.Stopwatch.GetTimestamp()-startTime;
             }
         }
     }

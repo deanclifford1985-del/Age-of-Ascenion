@@ -117,6 +117,18 @@ requirements. The yellow ring tracks progress to the next level. Hover or
 focus any of the six attributes for its meaning. Activity log shows work,
 deliveries and travel.
 
+CURRENT THOUGHT
+
+Open Career, then Current Thought for the live activity, reason and next
+action. The job comparison uses reachable positions and observed resources.
+A shortage makes quick food deliveries more useful. Completed work improves
+proficiency. The natural attributes of civilian workers stay fixed.
+
+The ordinary post-move delay is two seconds. In the trial settings,
+resumeDelayTicks uses tenths of a second. The seven traits in decisions
+are Courageous, Cautious, Ambitious, Industrious, Protective, Curious and
+Resourceful. Each value sets the strength of one preference from 0 to 10.
+
 CONTROLS
 
 Alt + WASD pan    Q / E turn    Wheel zoom    Space follow    Home center
@@ -130,6 +142,8 @@ Click or drag on the minimap to pan. Click a distant profession shield to
 inspect the person. Hover for their name, role and linked roster entry.
 Use Hide and Show to fold the roster. Larger rosters scroll with the wheel,
 the scroll bar or Page Up and Page Down. Compare sorts and filters people.
+In large settlements, distant shields group workers of the same profession.
+Select a numbered shield to inspect its local group.
 Role means the current profession. Skill can show a previous profession.
 Stars indicate command rank. Eligibility shows the requirements for a title.
 

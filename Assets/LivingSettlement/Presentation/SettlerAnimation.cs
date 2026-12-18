@@ -40,6 +40,9 @@ namespace Ascension
             public int cutting=-1;
             public Vector3 contact;
             public bool visible=true;
+            public float lastPose;
+            public Goods shownLoad;
+            public Work shownWork;
         }
 
         Vector3 LogicalPosition(Person p)
@@ -195,6 +198,12 @@ namespace Ascension
                 u.actor.root.gameObject.SetActive(visible);
                 u.poseDue=-1;
             }
+            // In a wide view, stagger distant poses while updating positions,
+            // cargo and transitions immediately. A low frame rate never adds
+            // another delay to an already late pose.
+            if(visible && lod==2 && Village.people.Count>64 && !fresh && p.Id!=living.SelectedId &&
+               u.actor.Detail==lod && u.shownLoad==p.cargo && u.shownWork==p.work &&
+               Time.unscaledTime-u.lastPose<.084f && (Time.frameCount+p.Id)%3!=0)return;
             if(!visible||now<u.poseDue&&u.actor.Detail==lod&&p.load==0&&now-u.receiving>.34f)return;
 
             var load=p.load>0?p.cargo:Goods.None;
@@ -248,6 +257,9 @@ namespace Ascension
             };
             if((act==ActionPose.Chop||act==ActionPose.Build)&&Abs(heading)<16)u.stroke=progress;
             u.actor.Play(motion,lod);
+            u.lastPose=Time.unscaledTime;
+            u.shownLoad=p.cargo;
+            u.shownWork=p.work;
             u.poseDue=now+(lod==2?.094f:0);
         }
     }

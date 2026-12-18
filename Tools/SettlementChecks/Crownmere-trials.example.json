@@ -1,4 +1,15 @@
 {
+  "resumeDelayTicks": 20,
+  "decisions": {
+    "traits": [4, 5, 3, 4, 5, 4, 5],
+    "improvement": 7,
+    "cooldownTicks": 4,
+    "localTicks": 100,
+    "unitsPerPlanner": 32,
+    "knownDangerRadius": 7,
+    "shortageSeconds": 60,
+    "mineralBuffer": 48
+  },
   "campCapacity": 8,
   "cottageCapacity": 5,
   "openingFood": 40,

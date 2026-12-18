@@ -18,18 +18,42 @@ namespace Ascension
             hud.Text(R(x+474,y+5,404,30),$"{b.LevelXp} / {Career.XpPerLevel} XP to level {b.Level+1}",17,Pale,false,Right);
             hud.Meter(R(x+476,y+45,402,10),(float)b.LevelXp/Career.XpPerLevel,Amber);
             hud.Text(R(x+460,y+62,418,30),$"Command rank   {b.stars} / 4 stars",16,Pale,false,Right);
-            hud.Button("CareerTab/0",R(x,y+106,212,44),"Overview",careerTab==0);
-            hud.Button("CareerTab/3",R(x+222,y+106,212,44),"Job skills",careerTab==3);
-            hud.Button("CareerTab/1",R(x+444,y+106,212,44),"Career history",careerTab==1);
-            hud.Button("CareerTab/2",R(x+666,y+106,214,44),"Hero eligibility",careerTab==2);
+            hud.Button("CareerTab/0",R(x,y+106,138,44),"Overview",careerTab==0);
+            hud.Button("CareerTab/4",R(x+145,y+106,199,44),"Current Thought",careerTab==4);
+            hud.Button("CareerTab/3",R(x+351,y+106,145,44),"Job skills",careerTab==3);
+            hud.Button("CareerTab/1",R(x+503,y+106,179,44),"Career history",careerTab==1);
+            hud.Button("CareerTab/2",R(x+689,y+106,191,44),"Hero eligibility",careerTab==2);
             if(careerTab==0)OverviewUI(p,x,y+167);
             else if(careerTab==1)HistoryUI(p,x,y+167);
             else if(careerTab==3)TradeSheet(p,x,y+167);
+            else if(careerTab==4)ThoughtUI(p,x,y+167);
             else HeroUI(p,x,y+167);
+        }
+
+        void ThoughtUI(Person p,float x,float y)
+        {
+            var thought=Village.CurrentThought(p);
+            hud.Fill(R(x,y+3,880,54),Quiet,.96f);
+            hud.Badge(R(x+12,y+10,39,39),"Intelligence",Sea);
+            hud.Text(R(x+65,y+5,373,50),p.trait.ToString(),23,Amber,true,Left,true);
+            hud.Text(R(x+440,y+5,420,50),p.control+"   ·   "+Village.DutyClock(p)+" commitment",17,Sea,true,Right);
+            void Row(int row,string label,string body,int ink)
+            {
+                float yy=y+74+row*114;
+                hud.Fill(R(x,yy+3,3,93),ink,.85f);
+                hud.Text(R(x+20,yy+4,197,87),label,20,ink,true,Left,true);
+                hud.Text(R(x+218,yy,645,98),body,18,Ivory,false,Left,false,true);
+                if(row<2)hud.Fill(R(x+18,yy+104,847,1),Rule);
+            }
+            Row(0,"Current action",thought.action,Sea);
+            Row(1,"Reason",thought.reason,Amber);
+            Row(2,"Next action",thought.next,Pale);
         }
 
         string DestinationFor(Person p)
         {
+            if(p.work==Work.Moving)return Village.Tile(p.destination);
+            if(p.control==Autonomy.Hold)return "Holding position";
             var store=Receiver(p);
             if(p.load>0)return store!=null?store.Name:"Looking for storage";
             if(p.Enrolled)return "Training yard";

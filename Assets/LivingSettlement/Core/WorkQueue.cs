@@ -54,7 +54,7 @@ namespace Ascension.Settlers
 
     public sealed partial class Person
     {
-        public int ticket = -1, store = -1, destination = -1, cursor, plans, nextDetour;
+        public int ticket = -1, store = -1, destination = -1, cursor, plans, nextDetour, unloadSince;
         public float fraction, due, workDone, workNeeded;
         public Goods cargo;
         public Job cargoTrade;
@@ -101,7 +101,7 @@ namespace Ascension.Settlers
         public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false,
             PlaytestSettings settings=null,bool practice=false)
         {
-            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=2, commandSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
+            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=2, commandSchema=1, mindSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
             s.practice=practice;
             s.suppliesPending=true;
             if (wagon)
@@ -291,7 +291,7 @@ namespace Ascension.Settlers
             }
             p.route.Clear();
             p.cursor = 0;
-            p.nextDetour = 0;
+            p.nextDetour = p.unloadSince = 0;
             p.fraction = p.workDone = p.workNeeded = 0;
             p.destination = p.store = -1;
             p.reason = "";
@@ -317,7 +317,7 @@ namespace Ascension.Settlers
             ReleaseWork(p);
             p.work = Work.Waiting;
             p.blocked = reason;
-            p.due = (float)((ticks*(100L/TicksPerSecond)+Round((double)seconds*100)+9L*p.Id)/100.0);
+            p.due = (float)((ticks*(100L/TicksPerSecond)+Round((double)seconds*100)+9L*(1+(p.Id-1)%8))/100.0);
         }
 
         // Finished builders and exhausted workers leave the unloading lane free.
@@ -375,7 +375,7 @@ namespace Ascension.Settlers
                     float congestion = Max(0, (s.nextUnloadTick-ticks)*Step - cost/speed);
                     foreach (var p in people)
                         if (p != carrier && p.load > 0 && p.store == s.id) congestion += UnloadTicks * Step;
-                    duration = rough*(1-known) + (cost + congestion*speed)*known;
+                    duration = rough*(1-known) + (cost + TeamCost(carrier,congestion)*speed)*known;
                 }
                 if (duration < estimate) { best = s; distance = cost; estimate = duration; }
             }
@@ -415,6 +415,7 @@ namespace Ascension.Settlers
             if (drop == null || !KnownWalkable(p.cell) || drop.nextUnloadTick > ticks) return false;
             drop.nextUnloadTick = ticks + UnloadTicks;
             if(!drop.Camp)DamageBuilding(drop.id-1,1);
+            p.unloadSince=0;
             p.lastPaid = p.batch;
             if (p.cargo == Goods.Wood)
             {
@@ -484,11 +485,12 @@ namespace Ascension.Settlers
             if (p.work == Work.Hauling || p.work == Work.Unloading)
             {
                 var drop = stores.Find(s => s.id == p.store && s.door == p.cell && s.Accepts(p.cargo));
-                if (drop != null && drop.nextUnloadTick > ticks)
+                if(p.work!=Work.Unloading)p.unloadSince=ticks;
+                if(drop!=null && (drop.nextUnloadTick>ticks || EarlierDelivery(p)))
                 {
                     p.work = Work.Unloading;
                     p.blocked = "Storage entrance in use";
-                    p.due = drop.nextUnloadTick/(float)TicksPerSecond;
+                    p.due = Max(ticks+1,drop.nextUnloadTick)/(float)TicksPerSecond;
                     return;
                 }
                 if (!Deposit(p)) Wait(p, "Storage changed", .1f);
@@ -505,6 +507,18 @@ namespace Ascension.Settlers
             ResolveArrival(p);
         }
 
+        // Serve an entrance in arrival order even if later arrivals have lower IDs.
+        bool EarlierDelivery(Person p)
+        {
+            foreach(var q in people)
+                if(q!=p && q.work==Work.Unloading && !q.bio.dead && q.store==p.store &&
+                    (q.unloadSince<p.unloadSince || q.unloadSince==p.unloadSince && q.Id<p.Id))return true;
+            return false;
+        }
+
+        [NonSerialized] HashSet<int> laneBlockers;
+        [NonSerialized] List<int> bypass;
+
         // Do not walk through a stationary worker. Try one short local bypass.
         // If the lane is narrow, wait until the work cell becomes available.
         bool YieldToWorker(Person p, int target)
@@ -515,14 +529,27 @@ namespace Ascension.Settlers
                 p.blocked = "Waiting for " + other.bio.name + " to clear";
                 if (p.destination == target || plannedThisTick || p.nextDetour > ticks) return true;
                 plannedThisTick = true;
-                p.nextDetour = ticks + 10;
-                paths.Search(this,p.cell,budget:240,avoid:target);
-                if (paths.Found(p.destination))
+                p.nextDetour=ticks+5;
+                // Rejoin the next clear section, even if the final depot is
+                // much further away than this bounded local search can reach.
+                (laneBlockers??=new HashSet<int>()).Clear();
+                foreach(var q in people)
+                    if(q!=p && !q.bio.dead && (q.Busy || q.InTransit))laneBlockers.Add(q.cell);
+                int join=Min(p.cursor+6,p.route.Count-1);
+                while(join>p.cursor && laneBlockers.Contains(p.route[join]))join--;
+                if(join==p.cursor)return true;
+                int at=p.route[join];
+                paths.Search(this,p.cell,budget:260,toward:at,closed:laneBlockers);
+                if(paths.Found(at))
                 {
-                    p.fraction = 0;
-                    p.cursor = 0;
-                    paths.CopyRoute(p.destination,p.route);
-                    p.blocked = "";
+                    bypass??=new List<int>();
+                    paths.CopyRoute(at,bypass);
+                    for(int i=join+1;i<p.route.Count;i++)bypass.Add(p.route[i]);
+                    p.route.Clear();
+                    p.route.AddRange(bypass);
+                    p.fraction=0;
+                    p.cursor=0;
+                    p.blocked="";
                 }
                 return true;
             }
@@ -611,8 +638,7 @@ namespace Ascension.Settlers
             if (p.work == Work.Planning) Wait(p, "Looking for available work");
         }
 
-        // One planning decision per 100 ms tick with round-robin priority. Travelling
-        // workers carry a cached route. No per-frame global searches.
+        // Decisions are staggered. Movement and work run on every fixed tick.
         public void Tick()
         {
             ticks++;
@@ -640,16 +666,7 @@ namespace Ascension.Settlers
             AdvanceCrops();
             ServeMeals();
             AdvanceRecruit();
-            if (plannedThisTick) return;
-            for (int i = 0; i < people.Count; i++)
-            {
-                int k = (i + nextPlanner) % people.Count;
-                var p = people[k];
-                if (p.bio.dead || p.confirmService || (p.work != Work.Waiting && p.work != Work.Planning) || !DueAt(p.due,ticks)) continue;
-                nextPlanner = (k + 1) % people.Count;
-                Decide(p);
-                break;
-            }
+            PlanTurn();
         }
 
         // A planning result may be older than the current stock, clearing or crop.

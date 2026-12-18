@@ -241,21 +241,39 @@ namespace Ascension.Settlers
         partial void PlanBuilder(Person p)
         {
             string reason = "Waiting for a blueprint";
-            bool searched = false;
-            foreach (int id in projects)
+            bool searched=false;
+            Ticket choice=null;
+            Bid best=default;
+            p.evaluated=0;
+            foreach(int id in projects)
             {
-                var t = jobs[id];
-                if (!t.Open || t.owner != 0 || HeldForAnother(t,p)) continue;
+                var t=jobs[id];
+                if(!t.Open || t.owner!=0 || HeldForAnother(t,p))continue;
                 if(t.clearing){reason=ClearingStatus(t);continue;}
-                if (!searched) { paths.Search(this, p.cell); searched = true; }
-                if (!paths.Found(t.access)) { reason = "Blueprint entrance blocked"; continue; }
-                if (!Fund(t)) { reason = $"Need {Price(t.facility)-wood} more wood"; continue; }
-                if (!Reserve(p, t, t.access)) { reason = "Entrance in use"; continue; }
-                Log(p, $"Started work on the {DisplayName(t.facility)}   ·   {t.paid} wood reserved");
-                Travel(p, Work.Approach, t.access, paths);
+                if(!searched){paths.Search(this,p.cell);searched=true;}
+                if(!paths.Found(t.access)){reason="Blueprint entrance blocked";continue;}
+                if(t.paid==0 && wood<ProjectCost(t)){reason=$"Need {ProjectCost(t)-wood} more wood";continue;}
+                if(!StandFree(p,t.access)){reason="Entrance in use";continue;}
+                float work=Rates.Seconds(p.bio,Job.Builder,BaseBuildSeconds(t.facility)*(BuildUnits-t.progress)/(float)BuildUnits);
+                float walk=paths.Cost(t.access)/p.Speed;
+                float guess=Taxicab(p.cell,t.access)*11/p.Speed;
+                float weight=.25f+p.bio.intelligence*.0075f;
+                var bid=Evaluate(p,t,t.access,1,work+walk*weight+guess*(1-weight),work+walk,0);
+                p.evaluated++;
+                if(bid.score<=best.score)continue;
+                best=bid;
+                choice=t;
+            }
+            // Compare without spending. Only the winning project gets a claim.
+            if(choice!=null && Fund(choice) && Reserve(p,choice,choice.access))
+            {
+                RecordChoice(p,choice,best);
+                p.reason=DisplayName(choice.facility)+"  ·  "+choice.paid+" wood reserved";
+                Log(p,"Started work on the "+p.reason);
+                Travel(p,Work.Approach,choice.access,paths);
                 return;
             }
-            if (!ClearEntrance(p)) Wait(p, reason);
+            if(!ClearEntrance(p))Wait(p,reason);
         }
 
         public int BaseBuildSeconds(Facility type)=>type switch

@@ -38,13 +38,13 @@
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
 | [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
-| [17. Individual unit intelligence](#phase-17) | 0 | 1 | 6 |
+| [17. Individual unit intelligence](#phase-17) | 6 | 1 | 0 |
 | [18. Manufacturing and equipment](#phase-18) | 0 | 0 | 8 |
 | [19. Combat foundation](#phase-19) | 0 | 0 | 4 |
 | [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **144** | **2** | **43** |
+| **189 tasks** | **150** | **2** | **37** |
 
-**Of the 43 tasks yet to start, 37 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 37 tasks yet to start, 31 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -375,13 +375,13 @@ Checkpoint A · [17.1](#task-17-1) after [16.6](#task-16-6) · [17.2](#task-17-2
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 17.1 | <a name="task-17-1"></a>Extend deterministic local planning to compare available actions for each unit. | In progress | — |
-| 17.2 | <a name="task-17-2"></a>Prioritize orders, safety, cargo and work. Compare travel, availability, shortages, obstacles and reservations with cooldowns and switching thresholds. | Not started | [17.1](#task-17-1) |
-| 17.3 | <a name="task-17-3"></a>Use fixed attributes for judgment, physical capabilities and coordination. Preserve Career Inheritance and player control. | Not started | [17.1](#task-17-1) |
-| 17.4 | <a name="task-17-4"></a>Evaluate delivered output, construction, mineral priorities, food sources, Scout coverage and workshop demand by profession. | Not started | [17.2](#task-17-2), [17.3](#task-17-3) |
-| 17.5 | <a name="task-17-5"></a>Explain the selected action, reason and next step using actual decision data in Current Thought. | Not started | [17.4](#task-17-4) |
-| 17.6 | <a name="task-17-6"></a>Add configurable, measurable personality modifiers with conservative defaults. | Not started | [17.3](#task-17-3), [17.4](#task-17-4) |
-| 17.7 | <a name="task-17-7"></a>Stagger evaluation and measure 50, 100, 250 and 500 units. Record frames, simulation, pathfinding, decisions, memory, stalls, saves and replays. Deliver Intelligent Settlers. | Not started | [17.5](#task-17-5), [17.6](#task-17-6) |
+| 17.1 | <a name="task-17-1"></a>Extend deterministic local planning to compare available actions for each unit. See [worker decisions](Docs/M1C/INTELLIGENCE.md). | Completed | — |
+| 17.2 | <a name="task-17-2"></a>Prioritize orders, safety, cargo and work. Compare travel, availability, shortages, obstacles and reservations with cooldowns and switching thresholds. Live threats use the same override at [19.2](#task-19-2). | Completed | — |
+| 17.3 | <a name="task-17-3"></a>Use fixed attributes for judgment, physical capabilities and coordination. Preserve Career Inheritance and player control. | Completed | — |
+| 17.4 | <a name="task-17-4"></a>Evaluate delivered output, construction, mineral priorities, food sources, Scout coverage and workshop demand by profession. Artisan bids follow with their workshop orders in [18.3](#task-18-3). | Completed | — |
+| 17.5 | <a name="task-17-5"></a>Explain the selected action, reason and next step using actual decision data in Current Thought. Open Career → Thought. | Completed | — |
+| 17.6 | <a name="task-17-6"></a>Add configurable, measurable personality modifiers with conservative defaults. [Seven trait strengths](Docs/M1C/INTELLIGENCE.md#trial-settings) are saved per game. | Completed | — |
+| 17.7 | <a name="task-17-7"></a>Stagger evaluation and measure 50, 100, 250 and 500 units. Record frames, simulation, pathfinding, decisions, memory, stalls, saves and replays. Deliver Intelligent Settlers. | In progress | — |
 
 <a name="phase-18"></a>
 
@@ -393,7 +393,7 @@ Checkpoint B · [18.1](#task-18-1) after [17.7](#task-17-7) and [12.10](#task-12
 | --- | --- | --- | --- |
 | 18.1 | <a name="task-18-1"></a>Give each eligible recruit basic gear, personal weapon, armor and optional head slots. Track individual improved pieces. | Not started | [17.7](#task-17-7) |
 | 18.2 | <a name="task-18-2"></a>Integrate B15, Fletcher, Armorsmith and B24 with faction pairs. Keep B23 available for future siege production. | Not started | [18.1](#task-18-1) |
-| 18.3 | <a name="task-18-3"></a>Add Artisan and three specialties to travel, labor, commitments, utility, career, sorting and migration. | Not started | [18.2](#task-18-2), [17.4](#task-17-4) |
+| 18.3 | <a name="task-18-3"></a>Add Artisan and three specialties to travel, labor, commitments, utility, career, sorting and migration. | Not started | [18.2](#task-18-2) |
 | 18.4 | <a name="task-18-4"></a>Configure five melee, ranged and armor tiers. Research unlocks recipes without granting army bonuses. | Not started | [18.1](#task-18-1), [18.2](#task-18-2) |
 | 18.5 | <a name="task-18-5"></a>Use obtainable materials for queued workshop orders with timed labor, reservations, refunds, interruption, storage and reload. | Not started | [18.3](#task-18-3), [18.4](#task-18-4) |
 | 18.6 | <a name="task-18-6"></a>Issue by elite, strength, frontline, army or balanced priority. Support manual assignment, returns and casualty loss. | Not started | [18.1](#task-18-1), [18.5](#task-18-5) |

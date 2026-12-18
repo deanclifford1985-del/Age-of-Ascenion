@@ -49,6 +49,7 @@ namespace Ascension
             seenIntake=Village.arrivalNote;
             homeTag=Rect.zero;
             ResetCommandInput();
+            ClearStacks();
             logPage=0;
             projectIndex=Village.projects.Count-1;
             roster.Clear();

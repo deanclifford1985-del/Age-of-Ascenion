@@ -102,7 +102,7 @@ namespace Ascension.Settlers
         {
             foreach(var p in people)
                 if(p.work==Work.Waiting && (p.load>0 || p.Role is Job.Lumber or Job.Harvester or Job.Miner))
-                    p.due=clock;
+                    {p.due=clock;p.reconsiderAt=0;}
         }
 
         void QueueApproaches(int cell)

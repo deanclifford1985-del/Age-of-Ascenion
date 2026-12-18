@@ -71,7 +71,8 @@ namespace Ascension.Settlers
             Ticket best=null;
             Store destination=null;
             int bestCell=-1;
-            float high=0,bestWork=0;
+            Bid selected=default;
+            float bestWork=0;
             p.evaluated=0;
             float accuracy=.22f+.78f*p.bio.intelligence/100;
             foreach(var t in jobs)
@@ -118,17 +119,15 @@ namespace Ascension.Settlers
                 float future=planting?(rules.growingSeconds+FoodWork(p,t,amount,false))*
                     amount/rules.cropFood:0;
                 float risk=0;
-                foreach(int index in guarded)
-                    if(!discoveries.Contains(index) && Taxicab(stand,map.Site(map.sites[index]))<6)risk+=6;
                 if(method==Job.Hunter && rules.escapeEvery>0)risk+=work/Max(1,rules.escapeEvery-1);
                 float travel=outward/p.Speed+haul/(17+p.bio.agility*.12f);
                 float rough=(Taxicab(p.cell,stand)+Taxicab(stand,store.door))*11/p.Speed;
                 float time=work+future+crowd+risk+.3f;
-                float score=amount/(time+rough*(1-accuracy)+travel*accuracy);
-                if(method==p.lastFoodMethod)score*=1.08f;
+                float estimated=time-crowd+TeamCost(p,crowd)+rough*(1-accuracy)+travel*accuracy;
+                var offer=Evaluate(p,t,stand,amount,estimated,time+travel,crowd);
                 p.evaluated++;
-                if(score<=high)continue;
-                high=score;
+                if(offer.score<=selected.score)continue;
+                selected=offer;
                 best=t;
                 bestCell=stand;
                 bestWork=work;
@@ -145,6 +144,7 @@ namespace Ascension.Settlers
                     growing?FieldWait():equipment!=""?equipment:"No accessible food source");
                 return;
             }
+            RecordChoice(p,best,selected);
             p.store=destination.id;
             p.workNeeded=bestWork;
             p.reason=Career.SkillLabel(Method(best.type))+"  ·  "+destination.Name;

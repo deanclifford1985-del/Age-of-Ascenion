@@ -83,6 +83,7 @@ namespace Ascension.Settlers
         void ReturnToDuty(Person p)
         {
             ForgetInstructions(p);
+            p.reconsiderAt=0;
             p.work=p.bio.commanding?Work.Command:p.Enrolled?Work.Planning:p.Military?Work.Ready:
                 p.Role==Job.Idle?Work.Idle:Work.Planning;
             ResumeDuty(p);
@@ -197,6 +198,8 @@ namespace Ascension.Settlers
                 p.resumeTick=ticks+1;
                 return;
             }
+            p.nearbyUntil=ticks+rules.resumeDelayTicks+Thinking.localTicks;
+            p.lastChoice=0;
             FinishInstruction(p,p.cell==o.slot?"Destination reached":"Nearest accessible ground");
         }
 

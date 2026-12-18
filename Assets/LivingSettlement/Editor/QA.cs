@@ -58,6 +58,8 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Integration") { Integration(); Rations(); Founding(); }
             if (name == "All" || name == "Orders") Orders();
             if (name == "All" || name == "Control") ControlChecks();
+            if (name == "All" || name == "Utility") UtilityChecks();
+            if (name == "Scale") PopulationChecks();
             if (name == "All" || name == "Encounters") Encounters();
             if (name == "All" || name == "Reports") Reports();
             if (name == "All" || name == "Knowledge") Knowledge();

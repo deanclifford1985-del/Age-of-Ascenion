@@ -5,7 +5,7 @@ from math import ceil, isfinite
 from pathlib import Path
 
 DEFAULT = Path(__file__).resolve().parents[2] / "Review/Production/Performance"
-KEYS = ["P", "H", "Space", "Home", "F", "F", "F2", "Zoom in", "Zoom out", "E", "Escape", "P"]
+KEYS = ["P", "L", "Space", "Home", "F", "F", "F2", "Zoom in", "Zoom out", "E", "Escape", "P"]
 
 
 def require(value, reason):

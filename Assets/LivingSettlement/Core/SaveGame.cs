@@ -71,6 +71,7 @@ namespace Ascension.Settlers
             s.RestoreSettings();
             s.MigrateRoster();
             s.RestoreControls();
+            s.RestoreMinds();
             s.MigrateFood();
             s.MigratePractice();
             s.Bind(world);
@@ -103,6 +104,7 @@ namespace Ascension.Settlers
 
         internal void Validate()
         {
+            Require(mindSchema==1,"decision schema");
             Require(commandSchema==1 && groups!=null && groups.Count<=9,"control groups");
             var numbers=new HashSet<int>();
             foreach(var g in groups)
@@ -140,6 +142,8 @@ namespace Ascension.Settlers
             {
                 Require(p?.bio != null, "missing career");
                 CheckInstructions(p);
+                Require((uint)p.trait<=6 && p.lastChoice>=0 && p.lastChoice<=jobs.Count &&
+                    p.reconsiderAt>=0 && p.choiceTick>=0 && p.choiceTick<=ticks,"decision memory");
                 var b = p.bio;
                 Require(p.Id <= Names.Length ? p.admissionKey == 0 && !p.fromHousehold :
                     p.admissionKey > 0 && admissions.Add(p.admissionKey), "admission key");

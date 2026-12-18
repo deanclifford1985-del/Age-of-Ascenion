@@ -104,12 +104,12 @@ namespace Ascension.Settlers
                 int d = SquaredDistance(cell,other.destination);
                 int limit=SightLimit(Max(ScoutRadius(p),ScoutRadius(other)));
                 if(d<=limit)return 0;
-                if(d<=4*limit)factor*=.5f;
+                if(d<=4*limit)factor*=.6f-p.bio.leadership*.002f;
             }
             return factor;
         }
 
-        float LandmarkFactor(int cell, float judgement)
+        float LandmarkFactor(Person p,int cell, float judgement)
         {
             float value = 1;
             foreach (int index in knownSites)
@@ -119,9 +119,9 @@ namespace Ascension.Settlers
                 int d = SquaredDistance(map.Site(site),cell);
                 if (site.k == "Crypt" && !CryptAvailable)
                 {
-                    if (d <= 36) value *= 1 - .75f * judgement;
+                    if (d <= 36) value *= Max(.1f,1 - .55f * judgement - KnownRisk(p,cell)*.01f);
                 }
-                else if (d <= 4) value += .55f;
+                else if (d <= 4) value += .55f+Influence(p,Disposition.Curious)*.02f;
             }
             return value;
         }
@@ -153,7 +153,8 @@ namespace Ascension.Settlers
                 float avoidance = 1;
                 for (int j = p.trail.Count - 1; j >= Max(0,p.trail.Count - 1 - skill/10); j--)
                     if (SquaredDistance(i,p.trail[j]) < 13*13) { avoidance = 1 - skill * .002f; break; }
-                float score = gain * split * avoidance * LandmarkFactor(i, judgement)
+                float curiosity=1+Min(1,gain/200f)*Influence(p,Disposition.Curious)*.01f;
+                float score = gain * split * avoidance * curiosity * LandmarkFactor(p,i, judgement)
                     / (cost + 8 + 64*(1-judgement));
                 if (score > highest)
                 {
@@ -190,6 +191,9 @@ namespace Ascension.Settlers
                     return;
                 }
             }
+            p.choiceTick=ticks;
+            p.choiceRisk=KnownRisk(p,target);
+            p.choicesSeen=p.evaluated;
             p.frontierPlans++;
             p.trail.Add(p.cell);
             if (p.trail.Count > 12) p.trail.RemoveAt(0);

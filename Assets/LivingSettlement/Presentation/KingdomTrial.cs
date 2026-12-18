@@ -157,6 +157,24 @@ namespace Ascension
                 "Original cargo settles once after resuming");
             yield return t.draw(4);
             t.shot("Productive");
+            t.advance(()=>worker.work==Work.Approach && worker.choiceScore>0,700);
+            yield return t.draw(2);
+            yield return t.tap("Career");
+            yield return t.tap("CareerTab/4");
+            var prior=Village.Snapshot();
+            foreach(int percent in Sizes)
+            {
+                scalePercent=percent;
+                yield return t.draw(3);
+                t.layout();
+                if(hud.Clipped>0)t.shot("CheckThought-"+percent);
+                t.check(hud.Minimum>=14 && hud.Clipped==0 && careerTab==4 && prior==Village.Snapshot(),
+                    "Current Thought is read-only and fits at "+percent+"%");
+            }
+            scalePercent=90;
+            yield return t.draw(3);
+            t.shot("CurrentThought");
+            yield return t.tap("Close");
             Village.Validate();
             File.WriteAllText(Path.Combine(t.folder,"Replay.json"),Village.DiskSnapshot());
         }

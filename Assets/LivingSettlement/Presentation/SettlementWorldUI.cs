@@ -28,6 +28,7 @@ namespace Ascension
                 else rejectedSite=cell;
                 return;
             }
+            if(!hideTags && !living.Placing && SelectStack(pointer))return;
             if(Village.founded && !hideTags && homeTag.Contains(pointer)){InspectCamp();return;}
             float distance=Mathf.Clamp(410f/cam.orthographicSize,15,66);
             int target=0;
@@ -201,6 +202,8 @@ namespace Ascension
             int pick=!world?-1:living.Placing?Pick(new Vector2(pointer.x*Scale,Screen.height-pointer.y*Scale)):
                 SurveyPoint(hud.pointer);
             bool near=cam.orthographicSize<=18;
+            bool dense=!near && Village.people.Count>32;
+            ClearStacks();
             occupied.Clear();
             captions.Clear();
             hoveredWorker=0;
@@ -231,7 +234,7 @@ namespace Ascension
                     Tag(ToUI(w.Pos(t.cell)+Vector3.up*(t.complete?t.facility==Facility.Watchtower?5.52f:2.72f:2.16f)),caption,t.complete ? CrownCanvas.Amber : Jade);
                 }
             }
-            if (!near && !hideTags)
+            if (!near && !hideTags && !dense)
             {
                 // Keep every body visible even when four workers share a depot.
                 foreach (var worker in residents.Values)
@@ -247,7 +250,12 @@ namespace Ascension
                 Vector3 pos = unit.body.position;
                 float size = unit.body.localScale.x;
                 Vector2 center = ToUI(pos+Vector3.up*size);
-                if (hideTags) unit.label = Rect.zero;
+                if (hideTags || !unit.visible) unit.label = Rect.zero;
+                else if(dense)
+                {
+                    unit.label=Rect.zero;
+                    CountAt(p,unit.dressed,center,active);
+                }
                 else if (near)
                 {
                     string personName=p.bio.name.Length>17?p.bio.name.Substring(0,16)+"…":p.bio.name;
@@ -266,6 +274,7 @@ namespace Ascension
                 }
             }
 
+            if(dense && !hideTags)DrawStacks(pointer);
             if (!near && hoveredWorker != 0)
                 PinCard(Village.Find(hoveredWorker),residents[hoveredWorker].label);
             if (world && !living.Placing && pick >= 0 && Village.fog[pick] != 0)

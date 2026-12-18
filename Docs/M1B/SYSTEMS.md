@@ -11,6 +11,10 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 - Run `Age of Ascension.exe` for the standard settlement, including both building-based training courses. Use `-showcase` for the [interactive gallery](../../Review/Production/Gallery/README.md), `-wagon` for a founding party or `-training` for separate free drills. The Windows ZIP includes these launchers and a Direct3D 11 fallback.
 - Select **Ascension → Open exploration sandbox** in Edit mode to replay M1A.
 
+## Individual decisions
+
+Open **Career → Current Thought**. It shows the resident's action, reason and next step. The estimate describes the chosen trip at decision time. A new obstruction, detour or storage queue can change the actual time. At strategic zoom, settlements above 32 residents use local shields by profession. Select a numbered shield to inspect that group. [Decision settings and verification](../M1C/INTELLIGENCE.md) cover planning, traits, delays and measurement.
+
 ## First run
 
 1. Click **Pause** for setup. Choose a roster row or click a visible person or their role label. Both open the same bottom-center profession selector. Click empty terrain or the close button to clear selection. Assign Ada and Bram to **Lumberjack**, Cora to **Harvester**, Edric to **Builder** and Linn to **Scout**.

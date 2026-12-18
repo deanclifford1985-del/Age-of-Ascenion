@@ -92,7 +92,8 @@ namespace Ascension.Settlers
 
             Ticket best = null;
             Store preferred = null;
-            float high = 0, accuracy = .12f + .88f * p.bio.intelligence / 100;
+            Bid selected=default;
+            float accuracy = .12f + .88f * p.bio.intelligence / 100;
             int access = -1;
             foreach (var t in candidates)
             {
@@ -113,17 +114,18 @@ namespace Ascension.Settlers
                     if (other.ticket >= 0 && Taxicab(jobs[other.ticket].access, approach) < 3) crowd += .85f;
                     if (drop.id == other.store && other.load > 0) crowd += .24f;
                 }
-                float time = LaborSeconds(p,t.type,amount) + rough * (1 - accuracy)
-                    + (travel + carry + crowd) * accuracy + .3f;
-                float rate = amount / time;
-                if (rate <= high) continue;
-                best = t;
-                high = rate;
+                float labor=LaborSeconds(p,t.type,amount);
+                float estimated=labor+rough*(1-accuracy)+(travel+carry+TeamCost(p,crowd))*accuracy+.3f;
+                float actual=labor+travel+carry+crowd+.3f;
+                var offer=Evaluate(p,t,approach,amount,estimated,actual,crowd);
+                if (offer.score<=selected.score)continue;
+                best=t;
+                selected=offer;
                 access = approach;
                 preferred = drop;
                 p.predictedOut = outward;
                 p.predictedHaul = haul;
-                p.expectedRate = amount / (LaborSeconds(p,t.type,amount) + travel + carry + crowd + .3f);
+                p.expectedRate=amount/actual;
             }
             if(best==null && mining && p.suggestedMineral)
             {
@@ -145,6 +147,7 @@ namespace Ascension.Settlers
                     candidates.Count==0?"No accessible "+resource:"No reachable storage");
                 return;
             }
+            RecordChoice(p,best,selected);
             p.store = preferred.id;
             p.workNeeded = LaborSeconds(p,best.type,Batch(p,best));
             p.reason = $"{p.evaluated} options, {preferred.Name}, {p.expectedRate:0.00}/s";

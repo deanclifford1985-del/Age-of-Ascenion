@@ -125,11 +125,13 @@ namespace Ascension.Settlers
             bio.civilianBase=bio.Attributes();
             bio.names.Add(bio.name);
             bio.history.Add(Job.Idle);
-            return new Person { bio = bio };
+            return new Person { bio = bio, trait=Temperament(id) };
         }
 
         public Person Find(int id)
         {
+            if(id<=0)return null;
+            if(id<=people.Count && people[id-1]?.Id==id)return people[id-1];
             for (int i = 0; i < people.Count; i++)
                 if (people[i].Id == id) return people[i];
             return null;
@@ -154,6 +156,7 @@ namespace Ascension.Settlers
             p.firstTask=0;
             if(p.suggestedMineral){p.suggestedMineral=false;p.priority=Mining.Auto;}
             p.dutyUntil=role==Job.Idle?0:ticks+DutyTicks;
+            p.lastChoice=p.reconsiderAt=0;
             p.bio.job = role;
             p.bio.history.Add(role);
             p.blocked = "";
