@@ -158,7 +158,7 @@ namespace Ascension
             float x=r.x,y=r.y;
             hud.Text(R(x+10,y,352,34),"Person and company",18,Pale,true);
             hud.Text(R(x+365,y,260,34),"Health   ·   Morale",18,Pale,true);
-            hud.Text(R(x+620,y,310,34),"Military record",18,Pale,true);
+            hud.Text(R(x+620,y,310,34),"Service and rank",18,Pale,true);
             foreach(var f in Field.Own.units)
             {
                 var p=f.Person;
@@ -169,8 +169,8 @@ namespace Ascension
                 hud.Text(R(x+221,at,140,43),f.Title,17,Ivory,true);
                 hud.Meter(R(x+370,at+14,117,14),f.hp/(float)f.stats.health,Sea);
                 hud.Text(R(x+500,at,119,43),f.Alive?f.hp+"   ·   "+f.nerve:"Fallen",17,f.Alive?Ivory:Hostile);
-                hud.Text(R(x+620,at,260,43),"Level "+p.bio.MilitaryLevel+"   ·   "+f.kills+" kills",17,Pale);
-                hud.Button("Inspect/"+f.id,R(x+898,at+2,166,39),"Inspect",false,f.Alive);
+                hud.Text(R(x+620,at,265,43),"Lv "+p.bio.MilitaryLevel+"   ·   "+p.bio.RankName,17,p.bio.commanding?Amber:Pale);
+                hud.Button("Inspect/"+f.id,R(x+898,at+2,166,39),p.bio.CanPromote?"Promotion":p.bio.commanding?"Command":"Inspect",p.bio.CanPromote && !Field.Finished,f.Alive);
             }
         }
 
@@ -183,6 +183,7 @@ namespace Ascension
             hud.Text(R(x+107,y+44,461,35),f.reason,18,Sea);
             hud.Button("FieldList",R(x+690,y+13,194,46),"View roster");
             CombatSheet(f.Person,x,y+101);
+            RankButtons(f.Person,x,y+512);
         }
 
         void CombatSheet(Person p,float x,float y)

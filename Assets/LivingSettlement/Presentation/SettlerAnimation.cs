@@ -25,7 +25,8 @@ namespace Ascension
 
         sealed class PersonView
         {
-            public Transform body;
+            public Transform body,standard;
+            public int standardRank;
             public Texture2D portrait;
             public string role;
             public Rect label;

@@ -132,6 +132,7 @@ namespace Ascension
                 if(show!=v.body.gameObject.activeSelf)v.body.gameObject.SetActive(show);
                 v.visible=show;
                 if(!show){v.positioned=false;continue;}
+                OfficerFlag(f,v);
                 bool moving=f.next>=0;
                 Vector3 point=w.Pos(f.Cell);
                 if(moving)

@@ -35,7 +35,7 @@
 | [9. Crownmere balance and player review](#phase-9) | 6 | 0 | 4 |
 | [10. Population and settlement expansion](#phase-10) | 14 | 0 | 1 |
 | [11. Art and presentation](#phase-11) | 30 | 0 | 0 |
-| [12. Military careers and Field Generals](#phase-12) | 6 | 0 | 4 |
+| [12. Military careers and Field Generals](#phase-12) | 7 | 0 | 3 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
@@ -43,10 +43,10 @@
 | [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
 | [18. Manufacturing and equipment](#phase-18) | 8 | 0 | 0 |
 | [19. Combat foundation](#phase-19) | 4 | 0 | 0 |
-| [20. Command and first battle](#phase-20) | 0 | 1 | 2 |
-| **189 tasks** | **164** | **2** | **23** |
+| [20. Command and first battle](#phase-20) | 1 | 1 | 1 |
+| **189 tasks** | **166** | **2** | **21** |
 
-**Of the 23 tasks yet to start, 16 are waiting on earlier work and 7 have no open prerequisite.**
+**Of the 21 tasks yet to start, 14 are waiting on earlier work and 7 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -273,8 +273,8 @@ The career model supports rank changes. Playable command and advanced combat rem
 | 12.1 | <a name="task-12-1"></a>Implement separate command rank, leadership thresholds, capacity, recall and stand-down rules in the career model. | Completed | — |
 | 12.2 | <a name="task-12-2"></a>[Train melee and ranged careers](Docs/M1B/SERVICE.md) in their own buildings on the standard map. Retain separate caster practice, civilian identity, trade skill and history. | Completed | — |
 | 12.3 | <a name="task-12-3"></a>Validate effective contributions and award each contested objective or combat deed once. [19.3](#task-19-3) verifies the receipts. | Completed | — |
-| 12.4 | <a name="task-12-4"></a>Expose one-to-four-star promotions in the roster. Verify that taking command suspends routine labor. | Not started | — |
-| 12.5 | <a name="task-12-5"></a>Add strategic objectives, force selection, route, rally time and retreat thresholds. Let Generals choose timing and composition. | Not started | [12.4](#task-12-4) |
+| 12.4 | <a name="task-12-4"></a>Expose one-to-four-star promotions in the roster. Verify that taking command suspends routine labor. Verified in [20.1](#task-20-1). | Completed | — |
+| 12.5 | <a name="task-12-5"></a>Add strategic objectives, force selection, route, rally time and retreat thresholds. Let Generals choose timing and composition. | Not started | — |
 | 12.6 | <a name="task-12-6"></a>Add leadership meetings, loyalty warnings, recall, retreat and regrouping after a commander is lost. | Not started | [12.5](#task-12-5) |
 | 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker. | Not started | [12.6](#task-12-6) |
 | 12.8 | <a name="task-12-8"></a>[B19 melee courses](Review/Production/ConsolidatedM1B/Evidence/Service/Inheritance.txt) require a Cottage. Test walking, cancellation, destroyed yards, cargo, one fee, inheritance and [paid residents](Review/Production/ConsolidatedM1B/Evidence/Service/PaidIntake.txt) on both banks. | Completed | — |
@@ -423,8 +423,8 @@ Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 20.1 | <a name="task-20-1"></a>Expose Sergeant through Field General using the existing leadership, experience and objective gates in [12.4](#task-12-4). | In progress | — |
-| 20.2 | <a name="task-20-2"></a>Delegate defend, patrol, capture, raid, assault, escort, retreat and regroup. Preserve intervention, force choice and recall under [12.5](#task-12-5) and [12.6](#task-12-6). | Not started | [20.1](#task-20-1) |
+| 20.1 | <a name="task-20-1"></a>Expose Sergeant through Field General using the existing leadership, experience and objective gates in [12.4](#task-12-4). [Officers](Docs/M1C/FIRST_BLOOD.md#officer-appointments) passed 44 rank checks. The field roster exposes promotion, recall and stand-down. | Completed | — |
+| 20.2 | <a name="task-20-2"></a>Delegate defend, patrol, capture, raid, assault, escort, retreat and regroup. Preserve intervention, force choice and recall under [12.5](#task-12-5) and [12.6](#task-12-6). | In progress | — |
 | 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). | Not started | [20.2](#task-20-2) |
 
 ## Verification notes

@@ -59,3 +59,18 @@ The scenario reuses the workshop rigs, cloth, tools, skinning and contact shadow
 The simulation drives the attack phase of the existing hand and foot solvers. Bow hands draw and release, infantry follows through behind the shield, the Archmage raises a staff, the Centaur leans from planted hooves and the Treewalker swings its branches. The field camera shows projectile arcs and health bars. A unit out of sight is absent from the view, minimap and hit tests. The central keep on the original island occupies five by five cells. Missiles and walking routes respect its footprint.
 
 Each side has a cached in-engine portrait per deployed outfit. People with the same outfit share its portrait. Selection, names and military careers always use IDs. The settlement's original portrait preferences are unaffected.
+
+## Officer appointments
+
+Open **Roster** with **R** and inspect a living member. **Promotion** marks a qualified candidate. Choose **Promote** in the record. Stand down a serving officer or recall an officer in reserve from that same record. Rank and service XP are preserved. The company uses military levels. The original portrait stays with the officer. A command standard and one through four white pips mark active appointments.
+
+| Appointment | Service level | Leadership | Distinct objectives | Subordinates |
+| --- | ---: | ---: | ---: | ---: |
+| Sergeant | 5 | 35 | 0 | 8 |
+| Lieutenant | 10 | 50 | 2 | 16 |
+| Captain | 15 | 65 | 5 | 24 |
+| Field General | 20 | 80 | 9 | 36 |
+
+Each scenario company includes one active Field General and veterans with established service histories. The first two melee troops and second and fourth bow troops can demonstrate the four successive promotions immediately. Military service earned before deployment and the objectives in those records are separate from the XP and deeds reported for this engagement. One crossing can supply only one new distinct objective per person. There is no XP or attribute grant for an appointment. The exercise does not write back to a settlement.
+
+[Promotion checks](../../Assets/LivingSettlement/Editor/QAOfficers.cs) exercise each prerequisite, active and reserve states, permanent service, save continuity and protection against a repeated award.

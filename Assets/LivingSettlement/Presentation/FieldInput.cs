@@ -94,6 +94,7 @@ namespace Ascension
                     aiming=Aim.None;
                     follow=false;
                     break;
+                case "Appoint":case "StandDown":case "Recall":ChangeOfficer(action);break;
                 case "Hold":case "Stop":
                     aiming=Aim.None;
                     Field.Stop(Field.Own,living.Selection,action=="Hold");

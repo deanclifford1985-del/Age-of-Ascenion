@@ -61,6 +61,29 @@ namespace Ascension
             yield return FieldFrames(t,"Service");
             yield return t.tap("FieldList");
             yield return FieldFrames(t,"Roster");
+            var primary=Field.Own;
+            t.check(primary.people.Count(p=>p.bio.commanding)==1 && primary.Find(12).Person.bio.Capacity==36,
+                "One appointed Field General leads the initial muster");
+            foreach(int id in new[]{1,2,7,9})
+            {
+                var f=primary.Find(id);
+                var p=f.Person;
+                int stars=p.bio.stars;
+                var old=residents[id].portrait;
+                int prior=p.bio.militaryXP;
+                yield return t.tap("Inspect/"+id);
+                if(id==9)yield return FieldFrames(t,"Promotion");
+                yield return t.tap("Appoint");
+                t.check(p.bio.stars==stars+1 && p.bio.commanding && p.work==Work.Command &&
+                    residents[id].standard && old==residents[id].portrait && prior==p.bio.militaryXP &&
+                    hud.Find("Appoint").key==null,"Promote "+p.Name+" to "+p.bio.RankName+" once");
+                yield return t.tap("StandDown");
+                yield return t.tap("Recall");
+                t.check(p.bio.commanding && p.bio.stars==stars+1 && !p.bio.dead && p.bio.militaryXP==prior,
+                    "Recall keeps the same rank and military record");
+                yield return t.tap("StandDown");
+                yield return t.tap("FieldList");
+            }
             yield return t.tap("Person/1");
             t.check(living.SelectedId==1 && !Modal,"Roster selects a named field member");
             yield return t.tap("Line/0");

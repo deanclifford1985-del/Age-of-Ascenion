@@ -68,6 +68,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "CombatStats") CombatStatsChecks();
             if (name == "All" || name == "Combat") CombatChecks();
             if (name == "All" || name == "FieldService") VerifyService();
+            if (name == "All" || name == "Officers") CheckRank();
             if (name == "Scale") PopulationChecks();
             if (name == "All" || name == "Encounters") Encounters();
             if (name == "All" || name == "Reports") Reports();
