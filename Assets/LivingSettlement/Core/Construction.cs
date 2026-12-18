@@ -282,6 +282,8 @@ namespace Ascension.Settlers
             Facility.Excavation=>Rates.excavation,Facility.Granary=>Rates.granary,
             Facility.TrainingGrounds=>Rates.grounds,Facility.ArcheryRange=>Rates.range,
             Facility.Watchtower=>rules.growth.towerSeconds,Facility.Keep=>rules.growth.keepSeconds,
+            Facility.Blacksmith or Facility.Armorsmith or Facility.Fletcher=>rules.forge.workshopSeconds,
+            Facility.Armory=>rules.forge.armorySeconds,
             _=>throw new ArgumentOutOfRangeException(nameof(type))
         };
 

@@ -83,6 +83,15 @@ Match function through silhouettes. An open yard and practice targets identify t
 | B40 | Mage Tower Defense | Spirit Spire | Magical defense, visually distinct from caster training |
 | B41 | Fortress | Elderwood Bastion | Defensive stronghold |
 
+## Additional workshops · M1C
+
+The first 41 pairs retain their IDs. The two newly approved trades use the next two free IDs. The Grove names for these two additions are working names. B15 handles ore and swords, B24 houses improved gear and B23 has a preview in the construction menu for a later siege phase.
+
+| ID | Crown | Grove | Work |
+| --- | --- | --- | --- |
+| B42 | Fletcher | Bowyer’s Bower | Bows and ranged weapons |
+| B43 | Armorsmith | Barkweaver | Armor and helmets |
+
 ## Proposed trade building upgrades
 
 The five settlement stages above are separate from the four visual stages proposed for most production buildings. For timber, B06 and B07 are milestones on this example line. Do not charge twice or create duplicate build options from the table alone.

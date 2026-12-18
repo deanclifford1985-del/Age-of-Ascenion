@@ -60,6 +60,7 @@ namespace Ascension.Settlers
             if (name == "All" || name == "Control") ControlChecks();
             if (name == "All" || name == "Utility") UtilityChecks();
             if (name == "All" || name == "Equipment") EquipmentChecks();
+            if (name == "All" || name == "Workshops") WorkshopChecks();
             if (name == "Scale") PopulationChecks();
             if (name == "All" || name == "Encounters") Encounters();
             if (name == "All" || name == "Reports") Reports();

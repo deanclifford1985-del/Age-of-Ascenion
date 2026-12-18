@@ -123,6 +123,21 @@ namespace Ascension.Workshop
             else Box(V(0,-.137f,0),V(2.73f,.466f,2.64f),farm?Loam:use==Facility.Excavation?Slate:0x906241);
             switch(use)
             {
+                case Facility.Blacksmith:
+                case Facility.Armorsmith:
+                case Facility.Fletcher:
+                case Facility.Armory:
+                case Facility.SiegeWorkshop:
+                    if(nation==Nation.Crown)
+                    {
+                        bool vault=use==Facility.Armory;
+                        float eaves=vault?1.594f:1.194f;
+                        Wall(.927f,.134f,eaves-.134f,.476f,1.382f);
+                        Gable(1.115f,eaves,.598f,.447f,1.67f,Blue);
+                        Flag(V(0,eaves+.684f,.851f),.617f);
+                    }
+                    TradeFront(s,use,nation==Nation.Grove);
+                    break;
                 case Facility.Keep:
                     if(nation==Nation.Grove)Sanctuary(s);
                     else

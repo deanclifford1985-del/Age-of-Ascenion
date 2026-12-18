@@ -12,6 +12,9 @@ namespace Ascension.Settlers
             Facility.Cottage=>rules.cottageWood, Facility.TrainingGrounds=>rules.groundsWood,
             Facility.ArcheryRange=>rules.rangeWood,Facility.Watchtower=>rules.growth.towerWood,
             Facility.Keep=>rules.growth.keepWood,
+            Facility.Blacksmith=>rules.forge.blacksmithWood, Facility.Fletcher=>rules.forge.fletcherWood,
+            Facility.Armorsmith=>rules.forge.armorsmithWood, Facility.Armory=>rules.forge.armoryWood,
+            Facility.SiegeWorkshop=>0,
             _=>throw new ArgumentOutOfRangeException(nameof(type))
         };
 
@@ -28,7 +31,7 @@ namespace Ascension.Settlers
 
         public bool HasBuilder=>people.Exists(p=>!p.bio.dead && !p.bio.commanding && p.Role==Job.Builder && !p.Enrolled);
         public string DisplayName(Facility type)=>nation==Nation.Grove && type==Facility.Watchtower?"Sentinel Tree":
-            type==Facility.Keep?UpgradeName:BuildingName(type);
+            type==Facility.Keep?UpgradeName:TradeHall(type,nation);
 
         // Completed receipts survive demolition and reload. Multiple copies
         // (including a rebuild) are one milestone per type, never one per site.
@@ -43,7 +46,8 @@ namespace Ascension.Settlers
         {
             if(!founded)return "Found the campsite first";
             if(type==Facility.Keep)return "Upgrade at the camp";
-            if((uint)type>(uint)Facility.Watchtower)return "Unknown building";
+            if(type==Facility.SiegeWorkshop)return "Siege production is planned";
+            if((uint)type>(uint)Facility.Armory)return "Unknown building";
             if(type==Facility.Watchtower && !HasBuilder)return "Assign a Builder first";
             if(type!=Facility.TrainingGrounds && type!=Facility.ArcheryRange)return "";
             int cottages=(type==Facility.TrainingGrounds?rules.cottagesForGrounds:rules.cottagesForRange)-Built(Facility.Cottage);
@@ -62,6 +66,11 @@ namespace Ascension.Settlers
             Facility.Cottage=>"Room for "+rules.cottageCapacity+" residents",
             Facility.TrainingGrounds=>"Trains melee soldiers",
             Facility.ArcheryRange=>"Trains archers",
+            Facility.Blacksmith=>"Refines metal and forges swords",
+            Facility.Fletcher=>"Makes bows for ranged soldiers",
+            Facility.Armorsmith=>"Makes armor and helmets",
+            Facility.Armory=>"Stores and issues improved equipment",
+            Facility.SiegeWorkshop=>"Reserved for future siege production",
             Facility.Keep=>"Settlement hub  ·  All deliveries welcome",
             Facility.Watchtower=>"Watches up to "+rules.growth.towerSight+" tiles  ·  Terrain blocks sight",
             _=>""

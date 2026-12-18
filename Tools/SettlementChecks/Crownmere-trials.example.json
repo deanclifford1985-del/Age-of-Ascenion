@@ -1,5 +1,10 @@
 {
   "resumeDelayTicks": 20,
+  "forge": {
+    "blacksmithWood": 60, "fletcherWood": 48,
+    "armorsmithWood": 60, "armoryWood": 72,
+    "workshopSeconds": 24, "armorySeconds": 30
+  },
   "decisions": {
     "traits": [4, 5, 3, 4, 5, 4, 5],
     "improvement": 7,

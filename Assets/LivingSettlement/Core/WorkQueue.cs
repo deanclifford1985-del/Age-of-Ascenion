@@ -7,7 +7,8 @@ namespace Ascension.Settlers
     public enum Goods { None, Wood, Food, Stone, Gold }
     public enum SiteType { Tree, Berries, Project, Stone, Gold, Deer, Fish, Crop }
     public enum Mining { Auto, Stone, Gold }
-    public enum Facility { LumberShed, Granary, Excavation, Farm, Cottage, TrainingGrounds, ArcheryRange, Watchtower, Keep }
+    public enum Facility { LumberShed, Granary, Excavation, Farm, Cottage, TrainingGrounds, ArcheryRange, Watchtower, Keep,
+        Blacksmith, Fletcher, Armorsmith, Armory, SiegeWorkshop }
 
     [Serializable]
     public sealed class Ticket

@@ -229,7 +229,7 @@ namespace Ascension.Settlers
                 }
                 Require(t.damage>=0 && t.damage<=100 && (t.complete || t.damage==0),"condition");
                 Require(!t.clearing || !t.complete && t.progress==0 && t.paid==0 && t.owner==0, "clearing");
-                Require((uint)t.facility<=(uint)Facility.Keep && unique.Contains(i) &&
+                Require((uint)t.facility<=(uint)Facility.Armory && unique.Contains(i) &&
                     (t.facility==Facility.Keep || t.access==Door(t.cell)) && (!t.complete && t.paid==0 || t.paid==ProjectCost(t))
                     && (!t.legacyCottage || t.facility==Facility.Cottage && previousCottageWood>0 &&
                         (t.cancelled || t.paid==previousCottageWood))

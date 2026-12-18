@@ -40,12 +40,12 @@
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
 | [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
 | [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
-| [18. Manufacturing and equipment](#phase-18) | 1 | 1 | 6 |
+| [18. Manufacturing and equipment](#phase-18) | 2 | 1 | 5 |
 | [19. Combat foundation](#phase-19) | 0 | 0 | 4 |
 | [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **152** | **2** | **35** |
+| **189 tasks** | **153** | **2** | **34** |
 
-**Of the 35 tasks yet to start, 29 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 34 tasks yet to start, 27 are waiting on earlier work and 7 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -393,9 +393,9 @@ Checkpoint B · [18.1](#task-18-1) after [17.7](#task-17-7) and [12.10](#task-12
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 18.1 | <a name="task-18-1"></a>Give each eligible recruit basic gear, personal weapon, armor and optional head slots. Track individual improved pieces. [Equipment checks](Assets/LivingSettlement/Editor/QAEquipment.cs) passed graduation, kit reuse, V8 migration and invalid ownership rejection. | Completed | — |
-| 18.2 | <a name="task-18-2"></a>Integrate B15, Fletcher, Armorsmith and B24 with faction pairs. Keep B23 available for future siege production. | In progress | — |
-| 18.3 | <a name="task-18-3"></a>Add Artisan and three specialties to travel, labor, commitments, utility, career, sorting and migration. | Not started | [18.2](#task-18-2) |
-| 18.4 | <a name="task-18-4"></a>Configure five melee, ranged and armor tiers. Research unlocks recipes without granting army bonuses. | Not started | [18.2](#task-18-2) |
+| 18.2 | <a name="task-18-2"></a>Integrate B15, Fletcher, Armorsmith and B24 with faction pairs. Keep B23 available for future siege production. [Paired catalog](Docs/Production/BUILDINGS.md#additional-workshops--m1c) reuses B15/B23/B24 and adds B42/B43. Both banks passed construction, reload and removal. B23 is a locked siege preview. | Completed | — |
+| 18.3 | <a name="task-18-3"></a>Add Artisan and three specialties to travel, labor, commitments, utility, career, sorting and migration. | In progress | — |
+| 18.4 | <a name="task-18-4"></a>Configure five melee, ranged and armor tiers. Research unlocks recipes without granting army bonuses. | Not started | — |
 | 18.5 | <a name="task-18-5"></a>Use obtainable materials for queued workshop orders with timed labor, reservations, refunds, interruption, storage and reload. | Not started | [18.3](#task-18-3), [18.4](#task-18-4) |
 | 18.6 | <a name="task-18-6"></a>Issue by elite, strength, frontline, army or balanced priority. Support manual assignment, returns and casualty loss. | Not started | [18.5](#task-18-5) |
 | 18.7 | <a name="task-18-7"></a>Show Armory stock, tiers, wearers, demand, production rates, estimated time, queue, policies and personal equipment. | Not started | [18.5](#task-18-5), [18.6](#task-18-6) |

@@ -11,6 +11,7 @@ namespace Ascension.Settlers
             Facility.Excavation=>"Excavation Site",
             Facility.TrainingGrounds=>"Training Grounds",
             Facility.ArcheryRange=>"Archery Range",
+            Facility.SiegeWorkshop=>"Siege Workshop",
             _=>type.ToString()
         };
 

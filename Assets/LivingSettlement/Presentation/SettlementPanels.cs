@@ -98,6 +98,8 @@ namespace Ascension
         bool confirmRemoval,showSites,clearFirst;
         Facility blueprint;
         const float DrawWidth=548;
+        static readonly Facility[] IndustryPlans={Facility.Blacksmith,Facility.Fletcher,Facility.Armorsmith,Facility.Armory,Facility.SiegeWorkshop};
+        bool IndustryTab=>blueprint>=Facility.Blacksmith;
         static readonly Facility[] Plans={Facility.LumberShed,Facility.Granary,Facility.Farm,Facility.Excavation,
             Facility.Cottage,Facility.TrainingGrounds,Facility.ArcheryRange,Facility.Watchtower};
         void ProjectUI()
@@ -150,13 +152,16 @@ namespace Ascension
                 return;
             }
 
-            hud.Button("Catalog",R(x,y,managing?177:209,40),"Build",!managing);
-            hud.Button("Sites",R(x+(managing?183:215),y,managing?208:240,40),"Sites  ·  "+active,managing,active>0);
+            float tab=managing?126:148;
+            hud.Button("Catalog",R(x,y,tab-6,40),"Settlement",!managing && !IndustryTab);
+            hud.Button("Industries",R(x+tab,y,tab-6,40),"Workshops",!managing && IndustryTab);
+            hud.Button("Sites",R(x+tab*2,y,wide-98-tab*2,40),"Sites  ·  "+active,managing,active>0);
             if(!managing)
             {
-                for(int i=0;i<Plans.Length;i++)
+                var catalog=IndustryTab?IndustryPlans:Plans;
+                for(int i=0;i<catalog.Length;i++)
                 {
-                    var type=Plans[i];
+                    var type=catalog[i];
                     int cost=Village.Price(type);
                     var card=R(x+(i%2)*260,y+52+(i/2)*67,254,63);
                     string key="Blueprint/"+(int)type;
@@ -166,7 +171,7 @@ namespace Ascension
                     hud.Skin(card,selected?"Selected":hovered?"Hover":gate!=""?"Disabled":"Button");
                     hud.ModelBadge(R(card.x+7,card.y+6,51,51),type,selected?Night:Brass,Village.nation);
                     hud.Text(R(card.x+64,card.y+4,184,28),Village.DisplayName(type),17,selected?Night:Ivory,true);
-                    hud.Text(R(card.x+64,card.y+31,184,25),cost+" wood"+(gate!=""?" · Locked":""),
+                    hud.Text(R(card.x+64,card.y+31,184,25),type==Facility.SiegeWorkshop?"Future plans":cost+" wood"+(gate!=""?" · Locked":""),
                         16,selected?Night:gate!=""?Warning:cost>Village.wood?Amber:Sea);
                     if(hovered)hud.tip=Village.Purpose(type)+(gate!=""?"  ·  "+gate:"");
                     hud.Focus(key,card);
@@ -230,7 +235,8 @@ namespace Ascension
                     if(living.Placing)living.TogglePlacement();
                     else buildOpen=!buildOpen;
                     break;
-                case "Catalog":showSites=false;break;
+                case "Catalog":showSites=false;if(IndustryTab)blueprint=Facility.LumberShed;break;
+                case "Industries":showSites=false;if(!IndustryTab)blueprint=Facility.Blacksmith;break;
                 case "Sites":showSites=true;break;
                 case "Blueprint":blueprint=(Facility)value;break;
                 case "ClearFirst":clearFirst=!clearFirst;break;

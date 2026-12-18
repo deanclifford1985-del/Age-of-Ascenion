@@ -215,7 +215,11 @@ namespace Ascension
                 follow=false;focus=w.Pos(site);
                 yield return DrawFrame();
                 yield return Tap("Build");
-                if(showSites && ActiveProject(0)!=null)yield return Tap("Catalog");
+                if(type>=Facility.Blacksmith)
+                {
+                    if(!IndustryTab || showSites && ActiveProject(0)!=null)yield return Tap("Industries");
+                }
+                else if(IndustryTab || showSites && ActiveProject(0)!=null)yield return Tap("Catalog");
                 yield return Tap("Blueprint/"+(int)type);
                 if(clear!=clearFirst)yield return Tap("ClearFirst");
                 Check(blueprint==type && clearFirst==clear,"Set plan "+type);

@@ -10,6 +10,7 @@ namespace Ascension.Settlers
     {
         public WorkTuning work=new WorkTuning();
         public SettlementTuning growth=new SettlementTuning();
+        public ForgeTuning forge=new ForgeTuning();
         public DecisionTuning decisions=new DecisionTuning();
         public int resumeDelayTicks=20;
         public int campCapacity=8, cottageCapacity=5;
@@ -37,6 +38,8 @@ namespace Ascension.Settlers
             if(work==null)throw new InvalidDataException("Missing job settings");
             var result=(PlaytestSettings)MemberwiseClone();
             result.work=work.CheckedCopy();
+            if(forge==null)throw new InvalidDataException("Missing workshop settings");
+            result.forge=forge.CheckedCopy();
             if(decisions==null)throw new InvalidDataException("Missing decision settings");
             result.decisions=decisions.CheckedCopy();
             if(growth==null)throw new InvalidDataException("Missing settlement settings");
@@ -91,6 +94,7 @@ namespace Ascension.Settlers
                     rules.huntSeconds=defaults.huntSeconds;
                     rules.escapeEvery=defaults.escapeEvery;
                 }
+                if(equipmentSchema==0)rules.forge=new ForgeTuning();
                 if(mindSchema==0)rules.decisions=new DecisionTuning();
                 if(growthSchema==0)rules.growth=new SettlementTuning();
                 rules=rules.CheckedCopy(growthSchema==1);
