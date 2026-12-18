@@ -4,6 +4,7 @@
 
 **Crownmere is playable.** Start with five idle founders and one campsite. Assign professions, place buildings and decide discoveries. Scouts can take exploration objectives. Workers choose how to do their jobs.
 
+- **M1C A · Intelligent Settlers** · [Windows x64 cea7627](Review/Production/M1C/A/README.md#windows-playtest) · [720p and 1080p](Review/Production/M1C/A/README.md#try-the-controls) · [50–500 units](Review/Production/M1C/A/README.md#population-measurement)
 - **Phase 15 Windows x64** · [Launch 3c386d2](Review/Production/Phase15/README.md#windows-playtest) · [Gameplay captures](Review/Production/Phase15/README.md#gameplay-captures) · [Balance comparison](Review/Production/Phase15/Evidence/Openings/README.md) · [Controls](Tools/SettlementChecks/PLAY.txt)
 - **M1C approved** · [Intelligent Kingdoms](Docs/M1C/README.md) continues from the Phase 15 owner build. [A · Intelligent Settlers](#phase-16) covers 16–17, [B · Industrial Economy](#phase-18) covers 18 and [C · First Blood](#phase-19) covers 19–20. Each has a separate Windows build and verification gate.
 - **Source check** · Session start matched [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md). The owner approved [Idea 01 only](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/1b6cc35eacae786e907a72df3a5bec970af9dbca/Docs/IDEA_BOARD.md) at `1b6cc35`. The new movement and Scout controls replace conflicting Phase 15 instructions. Prior evidence records its original rules.
@@ -38,13 +39,13 @@
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
 | [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
-| [17. Individual unit intelligence](#phase-17) | 6 | 1 | 0 |
-| [18. Manufacturing and equipment](#phase-18) | 0 | 0 | 8 |
+| [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
+| [18. Manufacturing and equipment](#phase-18) | 0 | 1 | 7 |
 | [19. Combat foundation](#phase-19) | 0 | 0 | 4 |
 | [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **150** | **2** | **37** |
+| **189 tasks** | **151** | **2** | **36** |
 
-**Of the 37 tasks yet to start, 31 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 36 tasks yet to start, 30 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -379,9 +380,9 @@ Checkpoint A · [17.1](#task-17-1) after [16.6](#task-16-6) · [17.2](#task-17-2
 | 17.2 | <a name="task-17-2"></a>Prioritize orders, safety, cargo and work. Compare travel, availability, shortages, obstacles and reservations with cooldowns and switching thresholds. Live threats use the same override at [19.2](#task-19-2). | Completed | — |
 | 17.3 | <a name="task-17-3"></a>Use fixed attributes for judgment, physical capabilities and coordination. Preserve Career Inheritance and player control. | Completed | — |
 | 17.4 | <a name="task-17-4"></a>Evaluate delivered output, construction, mineral priorities, food sources, Scout coverage and workshop demand by profession. Artisan bids follow with their workshop orders in [18.3](#task-18-3). | Completed | — |
-| 17.5 | <a name="task-17-5"></a>Explain the selected action, reason and next step using actual decision data in Current Thought. Open Career → Thought. | Completed | — |
+| 17.5 | <a name="task-17-5"></a>Explain the selected action, reason and next step using actual decision data in Current Thought. Open Career → [Current Thought](Review/Production/M1C/A/Gameplay/East1080-CurrentThought.png). | Completed | — |
 | 17.6 | <a name="task-17-6"></a>Add configurable, measurable personality modifiers with conservative defaults. [Seven trait strengths](Docs/M1C/INTELLIGENCE.md#trial-settings) are saved per game. | Completed | — |
-| 17.7 | <a name="task-17-7"></a>Stagger evaluation and measure 50, 100, 250 and 500 units. Record frames, simulation, pathfinding, decisions, memory, stalls, saves and replays. Deliver Intelligent Settlers. | In progress | — |
+| 17.7 | <a name="task-17-7"></a>Stagger evaluation and measure 50, 100, 250 and 500 units. Record frames, simulation, pathfinding, decisions, memory, stalls, saves and replays. Deliver Intelligent Settlers. [Checkpoint A](Review/Production/M1C/A/README.md#population-measurement) passed. At 500 residents the mean tick cost 3.97 ms and 20 waited for storage. | Completed | — |
 
 <a name="phase-18"></a>
 
@@ -391,7 +392,7 @@ Checkpoint B · [18.1](#task-18-1) after [17.7](#task-17-7) and [12.10](#task-12
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 18.1 | <a name="task-18-1"></a>Give each eligible recruit basic gear, personal weapon, armor and optional head slots. Track individual improved pieces. | Not started | [17.7](#task-17-7) |
+| 18.1 | <a name="task-18-1"></a>Give each eligible recruit basic gear, personal weapon, armor and optional head slots. Track individual improved pieces. | In progress | — |
 | 18.2 | <a name="task-18-2"></a>Integrate B15, Fletcher, Armorsmith and B24 with faction pairs. Keep B23 available for future siege production. | Not started | [18.1](#task-18-1) |
 | 18.3 | <a name="task-18-3"></a>Add Artisan and three specialties to travel, labor, commitments, utility, career, sorting and migration. | Not started | [18.2](#task-18-2) |
 | 18.4 | <a name="task-18-4"></a>Configure five melee, ranged and armor tiers. Research unlocks recipes without granting army bonuses. | Not started | [18.1](#task-18-1), [18.2](#task-18-2) |
@@ -426,6 +427,10 @@ Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-
 | 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). | Not started | [20.2](#task-20-2) |
 
 ## Verification notes
+
+### 17 · Intelligent Settlers
+
+The authoritative playtest document matched `2522ae5` after Phase 17. [Source cea7627](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/cea76276b3eadb072b5a10f0de12c5b51e8f6234) passed 36 EditMode tests, 970 simulation assertions, the M1A survey and both 40-check Windows input runs. The [verified release](Review/Production/M1C/A/README.md) also passed the 64-check Campfire regression and continued 54 V7 campaigns with identical replays in the new engine. The heaviest single-door case recorded 20 long waits to unload and no stalled routes.
 
 ### 16 · Traditional RTS controls
 

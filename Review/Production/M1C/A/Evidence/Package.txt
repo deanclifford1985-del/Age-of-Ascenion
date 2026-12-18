@@ -1,0 +1,17 @@
+Builds/Crownmere-M1C-A/Age-of-Ascension-M1C-A-Intelligent-Settlers.zip
+Source cea76276b3eadb072b5a10f0de12c5b51e8f6234
+SHA256 b6512fbfdf7518e33596153e3fd9830953a95de24ad6ddfe70810ae0ef31c1f4
+Prior ZIP verified. New ZIP 263347482 bytes b6512fbfdf7518e33596153e3fd9830953a95de24ad6ddfe70810ae0ef31c1f4
+All 197 files match bytes and SHA-256 in Builds\Crownmere-M1C-A\Windows
+All 197 files match bytes and SHA-256 in Builds\P15QA\ExtractA
+standard launch PID 39596
+Responsive Unity window at 12 seconds, closed normally, exit 0
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+UnloadTime: 1.038900 ms
+Input System module state changed to: ShutdownInProgress.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

@@ -1,0 +1,5 @@
+residents,ticks,sim_seconds,total_sim_ms,mean_tick_ms,worst_tick_ms,path_ms,path_searches,expanded_cells,decisions,decisions_per_sim_second,managed_mib,managed_delta_mib,stalled_5s,waiting,working,receipts,command_5_ms,replay_ticks,frames,mean_frame_ms,p95_frame_ms,max_frame_ms,unity_alloc_mib,visible_at_end
+50,200,20.0,95.98,0.480,4.660,30.75,31,140540,64,3.20,17.77,2.59,0,0,50,13,6.678,30,200,7.20,12.62,22.58,227.83,50
+100,200,20.0,111.27,0.556,5.987,29.19,58,179340,117,5.85,19.13,-4.74,0,0,100,16,3.199,30,200,6.86,13.08,16.10,304.66,100
+250,200,20.0,310.92,1.555,10.662,34.99,129,205082,263,13.15,21.54,-4.40,2,0,248,21,2.314,30,200,12.91,20.50,28.95,318.38,250
+500,200,20.0,794.03,3.970,21.208,60.99,213,372090,476,23.80,24.84,1.61,20,0,480,22,4.306,30,200,21.28,32.65,43.80,345.49,499

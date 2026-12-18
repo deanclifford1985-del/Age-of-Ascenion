@@ -1,0 +1,40 @@
+Unity EditMode  36 tests passed in 14.2083087 s
+Passed  ApprovedIllustrations("Skin",6,36)  0.149932 s
+Passed  ApprovedIllustrations("Sprites",24,0)  0.138720 s
+Passed  BothPortraitSetsFollowFounderIds  0.015099 s
+Passed  ReadableActivityInEarlierSaves("0s Ada  Wood at 16, 80 via 15, 80, INT 70, cost 32","tree")  0.002867 s
+Passed  ReadableActivityInEarlierSaves("5s Bram  Building at 14, 81, 24 wood reserved","Lumber Shed")  0.000298 s
+Passed  ReadableActivityInEarlierSaves("12s Linn  Frontier 34, 73, cost 98, 15 routes","Scouting")  0.000166 s
+Passed  ReadableActivityInEarlierSaves("15s Cora  Delivered 8 Food to Campsite after 2 steps","Delivered 8 Food")  0.000144 s
+Passed  Crownmere("Careers")  0.120797 s
+Passed  Crownmere("Jobs")  0.029146 s
+Passed  Crownmere("Skills")  0.114593 s
+Passed  Crownmere("Practice")  0.475263 s
+Passed  Crownmere("Commitments")  5.079985 s
+Passed  Crownmere("Ranking")  0.048806 s
+Passed  Crownmere("Harvest")  0.099040 s
+Passed  Crownmere("Construction")  0.049654 s
+Passed  Crownmere("Exploration")  0.506335 s
+Passed  Crownmere("Integration")  1.308640 s
+Passed  Crownmere("Orders")  0.481242 s
+Passed  Crownmere("Control")  0.274427 s
+Passed  Crownmere("Utility")  0.079623 s
+Passed  Crownmere("Encounters")  0.392200 s
+Passed  Crownmere("Reports")  0.061983 s
+Passed  Crownmere("Knowledge")  0.079538 s
+Passed  Crownmere("Clearing")  0.081686 s
+Passed  Crownmere("Courses")  0.230306 s
+Passed  Crownmere("Inheritance")  0.307965 s
+Passed  Crownmere("ServiceSaves")  0.353596 s
+Passed  Crownmere("Welcome")  0.282005 s
+Passed  Crownmere("Housing")  0.106834 s
+Passed  Crownmere("Recruitment")  1.295511 s
+Passed  Crownmere("Campfire")  0.457468 s
+Passed  Crownmere("Towers")  0.303643 s
+Passed  Crownmere("Upgrades")  0.376386 s
+Passed  Crownmere("Facilities")  0.355175 s
+Passed  Crownmere("Production")  0.055591 s
+Passed  Crownmere("Food")  0.439006 s
+
+M1A
+M1A PASSES  12 maps  62 passed, 0 failed. Play mode controller calls at 0.05s steps for site walks.  12 passed, 0 failed. Prescribed legs from start via outer lanes or center, then opposite start. Fog routes target up to eight known cells ahead.  7 summaries
