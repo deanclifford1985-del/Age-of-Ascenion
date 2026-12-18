@@ -50,7 +50,7 @@ namespace Ascension.Settlers
         public int Demand=>Population*rules.foodPerMinute;
         public WelcomeOffer WelcomeQuote=>new WelcomeOffer(this);
         public bool FoodBalanced=>food>=0 && foodEaten>=0 && welcomeSpent>=0 && openingSupply>=0 &&
-            (long)openingSupply+foodDelivered==(long)food+foodEaten+welcomeSpent+recruitmentFood+order.food;
+            (long)openingSupply+foodDelivered==(long)food+foodEaten+welcomeSpent+recruitmentFood+HeldFood;
 
         // One deterministic debit after deliveries. No time-scale drift, debt,
         // evictions or death penalty for a missed serving in this playtest.

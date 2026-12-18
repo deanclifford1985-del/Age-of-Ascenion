@@ -64,7 +64,7 @@ namespace Ascension.Settlers
         {
             if (string.IsNullOrWhiteSpace(json)) throw new InvalidDataException("Empty settlement file");
             var s = ReadJson<Settlement>(json);
-            if (s?.version == DiskVersion || s?.version==5 || s?.version==4 || s?.version==3 || s?.version==2) s = Expand(world, ReadJson<DiskSave>(json));
+            if (s!=null && s.version>=2 && s.version<=DiskVersion) s = Expand(world, ReadJson<DiskSave>(json));
             if (s == null || s.version != Version || s.founded == s.wagon || s.seed != world.seed
                 || s.stores == null || s.stores.Count == 0 || s.stores[0].cell != world.StartCell(s.east))
                 throw new InvalidDataException("This save is not a matching Crownmere settlement");
@@ -75,11 +75,7 @@ namespace Ascension.Settlers
             s.Bind(world);
             s.EnrolLegacyHouseholds();
             s.MigrateService();
-            if(s.growthSchema==0)
-            {
-                s.otherGold=s.gold-s.goldDelivered;
-                s.growthSchema=1;
-            }
+            s.MigrateRecruitment();
             s.Validate();
             return s;
         }
@@ -215,7 +211,9 @@ namespace Ascension.Settlers
                 }
                 Require(!t.clearing || !t.complete && t.progress==0 && t.paid==0 && t.owner==0, "clearing");
                 Require((uint)t.facility<=(uint)Facility.Keep && unique.Contains(i) &&
-                    (t.facility==Facility.Keep || t.access==Door(t.cell)) && (!t.complete && t.paid==0 || t.paid==Price(t.facility))
+                    (t.facility==Facility.Keep || t.access==Door(t.cell)) && (!t.complete && t.paid==0 || t.paid==ProjectCost(t))
+                    && (!t.legacyCottage || t.facility==Facility.Cottage && previousCottageWood>0 &&
+                        (t.cancelled || t.paid==previousCottageWood))
                     && t.laborRemainder>=0 && t.laborRemainder<BaseBuildSeconds(t.facility)*10000
                     && (!t.complete || t.laborRemainder==0) && t.progress >= 0 && t.progress <= BuildUnits && (t.progress == BuildUnits) == t.complete, "construction");
                 if (t.complete)

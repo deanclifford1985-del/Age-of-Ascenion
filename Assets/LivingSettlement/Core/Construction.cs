@@ -169,7 +169,7 @@ namespace Ascension.Settlers
 
         bool Fund(Ticket t)
         {
-            int cost=Price(t.facility);
+            int cost=ProjectCost(t);
             if (t.paid == cost) return true;
             if (wood < cost || !t.Open) return false;
             wood -= cost;
@@ -282,7 +282,7 @@ namespace Ascension.Settlers
         partial void BuildProject(Person p)
         {
             var t = jobs[p.ticket];
-            if (!t.Open || t.owner != p.Id || t.paid != Price(t.facility) || t.access != p.cell || !KnownWalkable(p.cell))
+            if (!t.Open || t.owner != p.Id || t.paid != ProjectCost(t) || t.access != p.cell || !KnownWalkable(p.cell))
             { Wait(p, "Blueprint entrance blocked"); return; }
             int units=Min(BuildUnits-t.progress,BuildStep(p,t));
             if(units==0)return;

@@ -10,7 +10,12 @@ namespace Ascension.Settlers
             var w=Crownmere();
             var family=w.sites.First(site=>site.k=="Refugees");
             family.x=18;family.z=80;
-            var s=Settlement.Start(w,settings:new PlaytestSettings{openingFood=12});
+            var normal=Settlement.Start(w,settings:new PlaytestSettings{openingFood=12});
+            Assign(normal,1,Job.Scout);
+            normal.Tick();
+            Check(normal.NextReport.kind=="Refugees" && normal.WelcomeQuote.capacity==8 &&
+                normal.WelcomeQuote.Reason=="Needs 48 more food","A family fits the new camp but still needs its reserve");
+            var s=Settlement.Start(w,settings:new PlaytestSettings{openingFood=12,campCapacity=5});
             Check(s.NextReport==null,"Sight alone never opens a Scout Report");
             Assign(s,1,Job.Scout);
             s.Tick();

@@ -18,6 +18,7 @@ namespace Ascension.Settlers
         public int attempts, availableTick;
         public int farm, ripeTick; // Crop links to project ID + 1, zero means no planting.
         public int id, cell, access = -1, owner, remaining, paid;
+        public bool legacyCottage;
         public bool cancelled, complete, clearing;
         public string restriction="";
         public int progress, laborRemainder;
@@ -100,7 +101,7 @@ namespace Ascension.Settlers
         public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false,
             PlaytestSettings settings=null,bool practice=false)
         {
-            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
+            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=2, rules=(settings??new PlaytestSettings()).CheckedCopy() };
             s.practice=practice;
             s.suppliesPending=true;
             if (wagon)

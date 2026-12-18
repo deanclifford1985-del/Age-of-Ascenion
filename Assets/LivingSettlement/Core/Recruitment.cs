@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using static System.Math;
 
@@ -6,115 +7,174 @@ namespace Ascension.Settlers
 {
     public sealed partial class Person
     {
-        public int recruitedAt, paidGold, paidFood;
+        public int recruitedAt, paidGold, paidFood, applicant;
     }
 
     [Serializable]
     public struct RecruitOrder
     {
-        public int key,tier,progress,duration,gold,food,potential;
+        public int key,tier,progress,duration,gold,food,potential,applicant;
         public string name;
         public bool Active=>key!=0;
+        public int SecondsLeft=>(duration-progress+Settlement.TicksPerSecond-1)/Settlement.TicksPerSecond;
     }
 
     public readonly struct RecruitQuote
     {
-        public readonly string name,reason;
-        public readonly int tier,priceGold,priceFood,availableGold,availableFood,beds,demand,reserve,required,potential,duration;
+        public readonly string name,reason,automaticReason;
+        public readonly int tier,priceGold,priceFood,availableGold,availableFood,beds,demand,reserve,required,potential,duration,applicant;
         public bool Allowed=>reason=="";
+        public bool Automatic=>automaticReason=="";
+        public int Remainder=>availableFood-priceFood;
+        public bool LowFood=>demand>0 && Remainder<demand;
 
         internal RecruitQuote(Settlement s)
         {
             var costs=s.rules.growth;
             tier=s.HomeTier;
-            priceGold=costs.gold[tier-1];
+            priceGold=0;
             priceFood=costs.food[tier-1];
-            duration=costs.seconds[tier-1]*10;
-            potential=s.ApplicantPotential;
-            name=s.ApplicantName;
+            duration=costs.seconds[tier-1]*Settlement.TicksPerSecond;
+            applicant=s.NextApplicant;
+            potential=Settlement.ApplicantPotential(applicant);
+            name=Settlement.ApplicantName(applicant);
             availableGold=s.gold;
             availableFood=s.food;
-            beds=s.Capacity-s.Population-s.HeldBeds;
-            demand=(s.Population+1)*s.rules.foodPerMinute;
-            reserve=s.Coverage(demand);
-            required=checked(priceFood+reserve);
-            reason=!s.founded || s.wagon || !s.stores[0].active?"Found the campsite first":
-                s.order.Active?"One recruit already on the way":
+            beds=s.FreeBeds;
+            demand=checked((s.Population+s.HeldBeds+1)*s.rules.foodPerMinute);
+            reserve=Settlement.RationsFor(demand,costs.autoReserveSeconds);
+            required=priceFood;
+            reason=!s.founded || s.wagon || !s.stores[0].active?"Found the Campfire first":
+                s.HeldBeds>=Settlement.RecruitLimit?"Queue full":
                 beds<1?"Build a Cottage":
-                s.gold<priceGold && s.food<required?$"Need {priceGold-s.gold} more gold and {required-s.food} more food":
-                s.gold<priceGold?$"Need {priceGold-s.gold} more gold":
-                s.food<required?$"Need {required-s.food} more food for cost and coverage":"";
+                !s.CanIssueTicket?"No more resident IDs":
+                s.food<priceFood?$"Need {priceFood-s.food} more Food":"";
+            automaticReason=reason!=""?reason:
+                s.food-priceFood<reserve?$"Keep {reserve} Food in reserve":"";
         }
     }
 
     public sealed partial class Settlement
     {
         const int RecruitmentKey=3000000;
+        public const int RecruitLimit=5;
         public int growthSchema, admissionSerial, paidArrivals, recruitmentFood, recruitmentGold, otherGold;
+        // Preserve the V6 head. Only that order can progress. All waiting
+        // applicants have a locked cost, duration, identity and bed.
         public RecruitOrder order;
+        public List<RecruitOrder> waiting=new List<RecruitOrder>();
+        public List<int> returnedApplicants=new List<int>();
+        public bool autoRecruit;
         public string arrivalIssue="",arrivalNote="";
         static readonly string[] Applicants={"Greta","Perrin","Iris","Alaric","Anwen","Keir","Rhea","Niall","Celia","Ronan"};
-        // The next candidate advances only on admission. Cancelling, saving,
-        // recruiting a family or changing banks cannot roll a new candidate.
-        internal int ApplicantPotential=>Potential[paidArrivals%Potential.Length];
-        internal string ApplicantName=>Applicants[paidArrivals%Applicants.Length]+
-            (paidArrivals<Applicants.Length?"":" "+(1+paidArrivals/Applicants.Length));
-        public int HeldBeds=>order.Active?1:0;
+        internal int NextApplicant=>returnedApplicants.Count==0?paidArrivals+HeldBeds+1:returnedApplicants[0];
+        internal static int ApplicantPotential(int n)=>Potential[(n-1)%Potential.Length];
+        internal static string ApplicantName(int n)=>Applicants[(n-1)%Applicants.Length]+
+            (n<=Applicants.Length?"":" "+(1+(n-1)/Applicants.Length));
+        internal bool CanIssueTicket=>admissionSerial<int.MaxValue-RecruitmentKey && nextPersonId<int.MaxValue-HeldBeds;
+        public int HeldBeds=>order.Active?1+waiting.Count:0;
         public int FreeBeds=>Capacity-Population-HeldBeds;
-        public int Coverage(int demand)=>checked((int)(((long)demand*rules.coverageSeconds+59)/60));
-        public int ArrivalDemand=>checked((Population+1)*rules.foodPerMinute);
+        public int HeldFood
+        {
+            get { int n=order.food; foreach(var item in waiting)n+=item.food; return n; }
+        }
+        // Only a pre-Phase 15 head can hold Gold.
+        public int HeldGold=>order.gold;
+        public RecruitOrder RecruitAt(int index)=>index==0?order:waiting[index-1];
+        public static int RationsFor(int demand,int seconds)=>checked((int)(((long)demand*seconds+59)/60));
+        public int Coverage(int demand)=>RationsFor(demand,rules.coverageSeconds);
         public RecruitQuote Quote=>new RecruitQuote(this);
 
-        public bool Recruit()
+        public bool Recruit()=>Reserve(Quote);
+        bool Reserve(RecruitQuote q)
         {
-            var q=Quote;
-            if(!q.Allowed || admissionSerial>=int.MaxValue-RecruitmentKey || nextPersonId==int.MaxValue)return false;
-            int key=RecruitmentKey+admissionSerial+1;
-            if(people.Exists(p=>p.admissionKey==key))return false;
-            order=new RecruitOrder
+            if(!q.Allowed)return false;
+            var ticket=new RecruitOrder
             {
-                key=key,tier=q.tier,name=q.name,potential=q.potential,
-                gold=q.priceGold,food=q.priceFood,duration=q.duration
+                key=RecruitmentKey+admissionSerial+1,tier=q.tier,name=q.name,potential=q.potential,
+                applicant=q.applicant,food=q.priceFood,duration=q.duration
             };
+            if(returnedApplicants.Count!=0)returnedApplicants.RemoveAt(0);
             admissionSerial++;
-            gold-=order.gold;
-            food-=order.food;
-            arrivalIssue=arrivalNote="";
+            food-=ticket.food;
+            if(order.Active)waiting.Add(ticket);
+            else {order=ticket;arrivalIssue="";}
             return true;
         }
 
-        // Require the admission key on cancellation so a stale button
-        // cannot refund a replacement order after load or arrival.
+        // Requote each unit so both price and capacity limit even a partial batch.
+        public int RecruitBatch(int requested)
+        {
+            if(requested<1 || requested>RecruitLimit)throw new ArgumentOutOfRangeException(nameof(requested));
+            int accepted=0;
+            while(accepted<requested && Recruit())accepted++;
+            arrivalNote=$"{accepted} of {requested} queued"+(accepted<requested?"  ·  "+Quote.reason:"");
+            return accepted;
+        }
+
+        void RemoveHead()
+        {
+            arrivalIssue="";
+            if(waiting.Count==0){order=default;return;}
+            order=waiting[0];
+            waiting.RemoveAt(0);
+        }
+
         public bool CancelRecruit(int key)
         {
-            if(!order.Active || order.key!=key)return false;
-            gold+=order.gold;
-            food+=order.food;
-            order=default;
-            arrivalIssue="";
-            arrivalNote="Recruitment cancelled  ·  Gold, food and bed returned";
+            if(key<=RecruitmentKey || !order.Active)return false;
+            RecruitOrder ticket;
+            if(order.key==key){ticket=order;RemoveHead();}
+            else
+            {
+                int i=waiting.FindIndex(r=>r.key==key);
+                if(i<0)return false;
+                ticket=waiting[i];
+                waiting.RemoveAt(i);
+            }
+            returnedApplicants.Add(ticket.applicant);
+            returnedApplicants.Sort();
+            gold+=ticket.gold;
+            food+=ticket.food;
+            // Never spend an explicit refund again on the next simulation tick.
+            arrivalNote=$"{ticket.name} cancelled  ·  +{ticket.food} Food"+
+                (ticket.gold>0?$"  +{ticket.gold} Gold":"")+(autoRecruit?"  ·  Auto off":"");
+            autoRecruit=false;
             return true;
+        }
+
+        public void SetAutoRecruit(bool enabled)
+        {
+            autoRecruit=enabled && founded && !wagon;
+            arrivalNote=autoRecruit?"Auto on  ·  Cancel an order to turn off":"Auto off  ·  Existing orders kept";
         }
 
         void AdvanceRecruit()
         {
-            if(!order.Active)return;
+            if(order.Active)AdvanceHead();
+            // A new automatic order starts on the *next* tick. Enqueue one
+            // at a time to keep the simulation cost bounded at high speed.
+            if(!autoRecruit || HeldBeds>=RecruitLimit || FreeBeds<=0)return;
+            var q=Quote;
+            if(q.Automatic)Reserve(q);
+        }
+
+        void AdvanceHead()
+        {
+            // First in line has first claim on any surviving bed. A deficit
+            // caused by later orders must not block an earlier viable one.
+            if(Population>=Capacity){arrivalIssue="Build a Cottage";return;}
+            if(!stores[0].active || !KnownWalkable(HomeDoor)){arrivalIssue="Camp entrance blocked";return;}
+            arrivalIssue="";
             if(order.progress<order.duration)order.progress++;
             if(order.progress<order.duration)return;
-            int reserve=Coverage(ArrivalDemand);
-            if(!stores[0].active || !KnownWalkable(HomeDoor)){arrivalIssue="Camp entrance blocked";return;}
-            if(FreeBeds<0){arrivalIssue="Build a Cottage";return;}
-            if(food<reserve || food==0 && ArrivalDemand>0)
-            {
-                arrivalIssue=$"Need {Max(1,reserve)-food} more food for coverage";
-                return;
-            }
             int arrival=ArrivalCell(radius:6);
             if(arrival<0){arrivalIssue="Clear an arrival space near camp";return;}
             var p=NewResident(nextPersonId,order.name);
             p.bio.potential=order.potential;
             p.cell=arrival;
             p.admissionKey=order.key;
+            p.applicant=order.applicant;
             p.recruitedAt=order.tier;
             p.paidGold=order.gold;
             p.paidFood=order.food;
@@ -123,8 +183,7 @@ namespace Ascension.Settlers
             paidArrivals++;
             recruitmentFood+=order.food;
             recruitmentGold+=order.gold;
-            order=default;
-            arrivalIssue="";
+            RemoveHead();
             arrivalNote=p.Name+" joined  ·  Ready for a role";
             Log(p,"Joined the settlement");
             sightDirty=true;
@@ -132,7 +191,7 @@ namespace Ascension.Settlers
         }
 
         public bool GoldBalanced=>otherGold>=0 && gold>=0 && recruitmentGold>=0 &&
-            (long)gold+recruitmentGold+order.gold==(long)goldDelivered+otherGold;
+            (long)gold+recruitmentGold+HeldGold==(long)goldDelivered+otherGold;
 
         void AuditRecruits()
         {
@@ -140,38 +199,63 @@ namespace Ascension.Settlers
             {
                 if(!condition)throw new InvalidDataException("Inconsistent recruitment ledger");
             }
-            Require(growthSchema==1 && admissionSerial>=paidArrivals && paidArrivals>=0 &&
-                admissionSerial<=int.MaxValue-RecruitmentKey && recruitmentFood>=0 && GoldBalanced);
-            var costs=rules.growth;
+            Require(growthSchema==2 && admissionSerial>=paidArrivals && paidArrivals>=0 &&
+                admissionSerial<=int.MaxValue-RecruitmentKey && recruitmentFood>=0 && GoldBalanced &&
+                waiting!=null && waiting.Count<RecruitLimit && (order.Active || waiting.Count==0) &&
+                returnedApplicants!=null && returnedApplicants.Count<=RecruitLimit &&
+                (founded || !autoRecruit && admissionSerial==0));
+            Require(legacySerial>=0 && legacySerial<=admissionSerial && priorTerms!=null &&
+                priorTerms.Length==(legacySerial==0?0:6) && previousCottageWood>=0 && previousCottageWood<=10000);
+            foreach(int value in priorTerms)Require(value>0 && value<=10000);
             int count=0,latestKey=RecruitmentKey;
             long paidG=0,paidF=0;
+            var applicants=new HashSet<int>();
+            int total=paidArrivals+HeldBeds+returnedApplicants.Count;
+            Require(total<=admissionSerial);
+            int duration(int key,int tier,int goldAmount,int foodAmount,int index)
+            {
+                Require(tier>=1 && tier<=HomeTier && key>latestKey && key<=RecruitmentKey+admissionSerial &&
+                    index>0 && index<=total && applicants.Add(index));
+                latestKey=key;
+                int i=tier-1;
+                if(key<=RecruitmentKey+legacySerial)
+                {
+                    Require(goldAmount==priorTerms[3*i] && foodAmount==priorTerms[3*i+1]);
+                    return priorTerms[3*i+2]*TicksPerSecond;
+                }
+                Require(goldAmount==0 && foodAmount==rules.growth.food[i]);
+                return rules.growth.seconds[i]*TicksPerSecond;
+            }
             foreach(var member in people)
             {
                 if(member.recruitedAt==0)
                 {
-                    Require(member.paidGold==0 && member.paidFood==0 && member.admissionKey<=RecruitmentKey);
+                    Require(member.paidGold==0 && member.paidFood==0 && member.applicant==0 &&
+                        member.admissionKey<=RecruitmentKey);
                     continue;
                 }
-                int i=member.recruitedAt-1;
-                Require(i>=0 && i<HomeTier && !member.fromHousehold && member.admissionKey>latestKey &&
-                    member.admissionKey<=RecruitmentKey+admissionSerial && member.paidGold==costs.gold[i] &&
-                    member.paidFood==costs.food[i]);
-                latestKey=member.admissionKey;
+                duration(member.admissionKey,member.recruitedAt,member.paidGold,member.paidFood,member.applicant);
+                Require(!member.fromHousehold && member.Name==ApplicantName(member.applicant));
                 count++;
                 paidG+=member.paidGold;
                 paidF+=member.paidFood;
             }
             Require(count==paidArrivals && paidF==recruitmentFood && paidG==recruitmentGold);
-            if(order.Active)
+            for(int n=0;n<HeldBeds;n++)
             {
-                int i=order.tier-1;
-                Require(founded && order.key==RecruitmentKey+admissionSerial && order.key>latestKey &&
-                    i>=0 && i<HomeTier && order.gold==costs.gold[i] && order.food==costs.food[i] &&
-                    order.duration==costs.seconds[i]*10 && order.progress>=0 && order.progress<=order.duration &&
-                    order.name==ApplicantName && order.potential==ApplicantPotential);
+                var r=RecruitAt(n);
+                Require(founded && r.duration==duration(r.key,r.tier,r.gold,r.food,r.applicant) &&
+                    r.progress>=0 && r.progress<=r.duration && (n==0 || r.progress==0) &&
+                    r.name==ApplicantName(r.applicant) && r.potential==ApplicantPotential(r.applicant));
             }
-            else Require(order.tier==0 && order.gold==0 && order.food==0 && order.duration==0 &&
-                order.progress==0 && order.potential==0 && string.IsNullOrEmpty(order.name));
+            if(!order.Active)Require(order.tier==0 && order.gold==0 && order.food==0 && order.duration==0 &&
+                order.progress==0 && order.applicant==0 && order.potential==0 && string.IsNullOrEmpty(order.name));
+            int last=0;
+            foreach(int n in returnedApplicants)
+            {
+                Require(n>last && n<=total && applicants.Add(n));
+                last=n;
+            }
         }
     }
 }

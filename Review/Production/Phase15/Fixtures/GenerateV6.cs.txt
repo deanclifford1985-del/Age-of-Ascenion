@@ -1,0 +1,39 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+namespace Ascension.Settlers
+{
+    public static partial class QualityChecks
+    {
+        public static void Main()
+        {
+            log=new List<string>();
+            var w=Crownmere();
+            Directory.CreateDirectory("Builds/P15QA/Fixtures");
+            void Emit(Settlement s,string file)
+            {
+                s.Validate();
+                File.WriteAllText("Builds/P15QA/Fixtures/"+file+".json",s.DiskSnapshot());
+                Console.WriteLine($"{file} tick {s.ticks}, food {s.food}, gold {s.gold}, people {s.Population}, beds {s.Capacity}, progress {s.order.progress}");
+            }
+            Emit(Settlement.Start(w,wagon:true),"Wagon");
+            Emit(Settlement.Start(w),"Founded");
+            foreach(bool east in new[]{false,true})
+            {
+                var s=Settlement.Start(w,east?Nation.Grove:Nation.Crown,east,settings:new PlaytestSettings{openingFood=300});
+                s.otherGold=s.gold=100;
+                Assign(s,1,Job.Lumber);
+                Assign(s,2,Job.Lumber);
+                Assign(s,4,Job.Builder);
+                Construct(s,Facility.Cottage,s.Home+(east?5:-5));
+                if(!s.Recruit())throw new Exception(s.Quote.reason);
+                Run(s,300);
+                Emit(s,east?"East":"West");
+                Run(s,300);
+                if(!s.Recruit())throw new Exception(s.Quote.reason);
+                Run(s,201);
+                Emit(s,east?"EastSecond":"WestSecond");
+            }
+        }
+    }
+}

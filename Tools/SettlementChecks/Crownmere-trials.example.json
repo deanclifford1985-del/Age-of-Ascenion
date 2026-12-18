@@ -65,24 +65,10 @@
     "fishing": [45, 35, 20]
   },
   "growth": {
-    "gold": [
-      40,
-      32,
-      26,
-      20
-    ],
-    "food": [
-      40,
-      32,
-      26,
-      20
-    ],
-    "seconds": [
-      60,
-      60,
-      60,
-      60
-    ],
+    "gold": [0, 0, 0, 0],
+    "food": [25, 22, 20, 18],
+    "seconds": [30, 27, 24, 20],
+    "autoReserveSeconds": 60,
     "towerWood": 95,
     "towerSeconds": 35,
     "towerSight": 16,

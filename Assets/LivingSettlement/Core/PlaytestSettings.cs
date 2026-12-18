@@ -21,7 +21,7 @@ namespace Ascension.Settlers
         public int farmFertility=45, plantingSeconds=4, growingSeconds=12, cropFood=16;
         public int cottagesForGrounds=1, cottagesForRange=1, shedsForRange=1;
 
-        public PlaytestSettings CheckedCopy()
+        public PlaytestSettings CheckedCopy(bool legacyRecruitment=false)
         {
             foreach(int value in new[]{campCapacity,cottageCapacity,treeWood,bushFood,stoneYield,goldYield,
                 granaryWood,excavationWood,farmWood,cottageWood,groundsWood,rangeWood,
@@ -35,7 +35,7 @@ namespace Ascension.Settlers
             var result=(PlaytestSettings)MemberwiseClone();
             result.work=work.CheckedCopy();
             if(growth==null)throw new InvalidDataException("Missing settlement settings");
-            result.growth=growth.CheckedCopy();
+            result.growth=growth.CheckedCopy(legacyRecruitment);
             return result;
         }
     }
@@ -87,7 +87,7 @@ namespace Ascension.Settlers
                     rules.escapeEvery=defaults.escapeEvery;
                 }
                 if(growthSchema==0)rules.growth=new SettlementTuning();
-                rules=rules.CheckedCopy();
+                rules=rules.CheckedCopy(growthSchema==1);
             }
         }
     }

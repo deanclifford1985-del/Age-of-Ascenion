@@ -39,7 +39,7 @@ namespace Ascension.Settlers
                 Check(s.SettlementLevel==2 && s.DistinctWorks==1 && !s.StartUpgrade(),
                     "First Cottage plus repeated sheds is level 2");
                 var watch=Construct(s,Facility.Watchtower,s.Home+7*d);
-                Check(s.SettlementLevel==3 && s.HomeTier==1 && s.DistinctWorks==2 && s.Quote.priceGold==40,
+                Check(s.SettlementLevel==3 && s.HomeTier==1 && s.DistinctWorks==2 && s.Quote.priceGold==0 && s.Quote.priceFood==25,
                     "Cottage plus tower plus shed unlocks the upgrade without applying the discount");
                 Check(s.CancelProject(watch.id) && s.CancelProject(other.id) && s.CancelProject(house.id) &&
                     s.SettlementLevel==3 && s.Capacity==8 && s.DistinctWorks==2,
@@ -97,8 +97,8 @@ namespace Ascension.Settlers
                 earnings=s.woodDelivered;
                 Until(s,()=>s.HomeTier==2);
                 var t=s.UpgradeSite;
-                Check(s.order.Active && s.order.tier==1 && s.order.food==40 && s.order.gold==40 &&
-                    s.order.key==candidate && s.Quote.priceGold==32 && s.Quote.priceFood==32 &&
+                Check(s.order.Active && s.order.tier==1 && s.order.food==25 && s.order.gold==0 && s.order.duration==300 &&
+                    s.order.key==candidate && s.Quote.priceGold==0 && s.Quote.priceFood==22 && s.Quote.duration==270 &&
                     s.Capacity==13 && s.Home==home && s.HomeDoor==door && s.KnownWalkable(door) && s.HomeName==s.UpgradeName &&
                     s.stores[0]==store && store.active && store.Name==s.UpgradeName && s.stores.Count==buildings &&
                     s.obstacles.SequenceEqual(mask) && s.DistinctWorks==2 && s.heldWood==0 && s.spentWood==stock+360,
@@ -110,16 +110,16 @@ namespace Ascension.Settlers
                 s=Settlement.Restore(map,after);
                 Until(s,()=>s.Population==6);
                 var six=s.Find(6);
-                Check(six.admissionKey==candidate && six.recruitedAt==1 && six.paidGold==40 &&
-                    s.recruitmentFood==40 && s.woodDelivered>earnings && s.foodDelivered>food &&
-                    s.Quote.required==53 && s.stores[0].Name==s.UpgradeName,
+                Check(six.admissionKey==candidate && six.recruitedAt==1 && six.paidGold==0 &&
+                    s.recruitmentFood==25 && s.woodDelivered>earnings && s.foodDelivered>food &&
+                    s.Quote.required==22 && s.stores[0].Name==s.UpgradeName,
                     $"{bank} original terms {six.admissionKey==candidate} tier {six.recruitedAt}, {six.paidGold} and {s.recruitmentFood}, deliveries +{s.woodDelivered-earnings} wood and +{s.foodDelivered-food} food, quote {s.Quote.required}, store {s.stores[0].Name}, food worker {s.Action(s.Find(3))}");
-                Check(s.Recruit() && s.order.gold==32 && s.order.food==32 && s.gold==8,
+                Check(s.Recruit() && s.order.gold==0 && s.order.food==22 && s.order.duration==270 && s.gold==80,
                     "Next confirmation pays the lower price");
                 s=Settlement.Restore(map,s.DiskSnapshot());
                 Run(s,600);
-                Check(s.Population==7 && s.Find(7).recruitedAt==2 && s.Find(7).paidGold==32 &&
-                    s.recruitmentGold==72 && s.recruitmentFood==72 && s.FoodBalanced && s.GoldBalanced &&
+                Check(s.Population==7 && s.Find(7).recruitedAt==2 && s.Find(7).paidGold==0 &&
+                    s.recruitmentGold==0 && s.recruitmentFood==47 && s.FoodBalanced && s.GoldBalanced &&
                     s.UpgradeSite.contributions.Sum(c=>c.units)==Settlement.BuildUnits && s.stores.Count==buildings,
                     "Both receipts balance with distinct quoted tiers, one completed upgrade");
                 s.Validate();
@@ -128,7 +128,7 @@ namespace Ascension.Settlers
                 bool rejected=false;
                 try { Settlement.Restore(map,corrupt.DiskSnapshot()); }catch(InvalidDataException){rejected=true;}
                 Check(rejected,"Reject a saved upgrade occupying the hauling door");
-                log.Add($"MEASURE {bank} {s.HomeName}, settlement level {s.SettlementLevel}, tier {s.HomeTier}, 360 wood, receipts {six.paidGold} and {s.Find(7).paidGold}, {s.Population} residents");
+                log.Add($"MEASURE {bank} {s.HomeName}, settlement level {s.SettlementLevel}, tier {s.HomeTier}, 360 wood, food receipts {six.paidFood} and {s.Find(7).paidFood}, {s.Population} residents");
             }
         }
     }

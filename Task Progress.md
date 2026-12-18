@@ -33,10 +33,10 @@
 | [12. Military careers and Field Generals](#phase-12) | 5 | 0 | 5 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
-| [15. Campfire recruitment and Cottage playtest](#phase-15) | 1 | 1 | 3 |
-| **161 tasks** | **134** | **2** | **25** |
+| [15. Campfire recruitment and Cottage playtest](#phase-15) | 2 | 1 | 2 |
+| **161 tasks** | **135** | **2** | **24** |
 
-**Of the 25 tasks yet to start, 19 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 24 tasks yet to start, 18 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -325,9 +325,9 @@ The owner pinned [2522ae5](https://github.com/deanclifford1985-del/Age-of-Asceni
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 15.1 | <a name="task-15-1"></a>Grant 40 Food once at founding. Check five idle residents, eight permanent beds, 60 Wood per Cottage, five completed beds, loss and recovery on both banks. [Two-bank housing checks](Assets/LivingSettlement/Editor/QAHousing.cs) passed 12 assertions. Founding, Keep and military checks also passed. | Completed | — |
-| 15.2 | <a name="task-15-2"></a>Queue up to five orders. Reserve Food and a bed once per order, train sequentially and keep the original quotes through the Keep upgrade. Protect family intake. | In progress | — |
-| 15.3 | <a name="task-15-3"></a>Provide live Campfire controls for +1, +5, individual cancellation, Upgrade and optional automatic orders with a configurable reserve. | Not started | [15.2](#task-15-2) |
-| 15.4 | <a name="task-15-4"></a>Prove save migration, interruption, concurrent intake, military conversion and the exact 30-second first arrival. Exercise 720p and 1080p. | Not started | [15.2](#task-15-2), [15.3](#task-15-3) |
+| 15.2 | <a name="task-15-2"></a>Queue up to five orders. Reserve Food and a bed once per order, train sequentially and keep the original quotes through the Keep upgrade. Protect family intake. [Recruitment](Assets/LivingSettlement/Editor/QARecruitment.cs) and [Campfire](Assets/LivingSettlement/Editor/QACampfire.cs) passed 158 checks, including old receipts. | Completed | — |
+| 15.3 | <a name="task-15-3"></a>Provide live Campfire controls for +1, +5, individual cancellation, Upgrade and optional automatic orders with a configurable reserve. | In progress | — |
+| 15.4 | <a name="task-15-4"></a>Prove save migration, interruption, concurrent intake, military conversion and the exact 30-second first arrival. Exercise 720p and 1080p. | Not started | [15.3](#task-15-3) |
 | 15.5 | <a name="task-15-5"></a>Measure A, B and C for all three plans on each bank at 10, 20 and 30 minutes. Package a separate Windows player and play through the extracted copy. | Not started | [15.4](#task-15-4) |
 
 ## Verification notes
