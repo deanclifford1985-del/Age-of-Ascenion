@@ -18,3 +18,9 @@ Players weigh training more troops against equipping the troops already in servi
 ### First experiment
 
 Give a commander 20 swordsmen and five bronze swords. Compare concentrating the five weapons in a bridge assault squad with spreading them across patrols. Check whether players can tell who has the bonus and whether another smith is worth more than another soldier.
+
+## 02 · Workplaces attract new settlers — discussion only, 18 December 2026
+
+Could buildings gradually supply workers of their own profession? An Excavation Site might attract Miners at a set interval. A growing workforce could supply more candidates for permanent military service. Compare replacing central recruitment with supplementing it. Keep current Campfire and Keep rules unchanged until explicitly approved.
+
+Explore slower gathering and longer-lived resource deposits alongside workforce growth. Track output per minute, time to exhaustion, food and bed pressure, surplus workers, enlistment timing and army size. Consider a limited local staffing target or pausing arrivals when housing is full. Test whether extra workers create meaningful choices or force military conversion to relieve population pressure. No implementation or tracker tasks yet.
