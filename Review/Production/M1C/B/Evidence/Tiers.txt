@@ -1,0 +1,15 @@
+14 passed, 0 failed
+PASS Losing one of two smithies preserves work and inputs
+PASS Alternate Blacksmith continues the same order
+PASS Finish the transferred order once
+PASS Order 33 refused without reservation
+PASS Reload a full queue then refund all 32 reservations exactly once
+PASS Tier 1 research leaves every existing bonus unchanged
+PASS Tier 1 four individual upgrades reconcile after reload
+PASS Tier 2 research leaves every existing bonus unchanged
+PASS Tier 2 four individual upgrades reconcile after reload
+PASS Tier 3 research leaves every existing bonus unchanged
+PASS Tier 3 four individual upgrades reconcile after reload
+PASS Tier 4 research leaves every existing bonus unchanged
+PASS Tier 4 four individual upgrades reconcile after reload
+PASS All four improved tiers consume 55 of 56 refined Metal and retain all 20 pieces

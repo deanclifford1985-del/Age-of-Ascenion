@@ -1,0 +1,9 @@
+8 passed, 0 failed
+PASS Artisan has the same five-minute commitment
+PASS Artisan aptitude uses Intelligence, Dexterity and Strength
+PASS Practice improves general and specialty rates with one XP payment
+PASS Artisan practice does not change natural attributes or grant unapproved inheritance
+PASS Artisan skill sorts the live roster
+PASS Workshop practice and commitment persist
+PASS Artisan can retrain when commitment expires
+PASS Permanent service preserves Artisan records without an extra bonus

@@ -4,6 +4,7 @@
 
 **Crownmere is playable.** Start with five idle founders and one campsite. Assign professions, place buildings and decide discoveries. Scouts can take exploration objectives. Workers choose how to do their jobs.
 
+- **M1C B · Industrial Economy** · [Windows x64 edd6701](Review/Production/M1C/B/README.md#windows-playtest) · [Swords, bows and armor](Review/Production/M1C/B/README.md#from-five-founders-to-the-first-sword) · [Practice](Docs/M1C/INDUSTRY.md)
 - **M1C A · Intelligent Settlers** · [Windows x64 cea7627](Review/Production/M1C/A/README.md#windows-playtest) · [720p and 1080p](Review/Production/M1C/A/README.md#try-the-controls) · [50–500 units](Review/Production/M1C/A/README.md#population-measurement)
 - **Phase 15 Windows x64** · [Launch 3c386d2](Review/Production/Phase15/README.md#windows-playtest) · [Gameplay captures](Review/Production/Phase15/README.md#gameplay-captures) · [Balance comparison](Review/Production/Phase15/Evidence/Openings/README.md) · [Controls](Tools/SettlementChecks/PLAY.txt)
 - **M1C approved** · [Intelligent Kingdoms](Docs/M1C/README.md) continues from the Phase 15 owner build. [A · Intelligent Settlers](#phase-16) covers 16–17, [B · Industrial Economy](#phase-18) covers 18 and [C · First Blood](#phase-19) covers 19–20. Each has a separate Windows build and verification gate.
@@ -15,7 +16,7 @@
 - **Previous playtest** · [Phase 15](#phase-15) follows [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md). The owner authorized M1C after delivery.
 - **Previous directive** · [Phase revision d2b296f](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/d2b296f728b947c68d26885399a02489c6696bd8/Docs/M1B/PLAYTEST_CORRECTIONS.md) extends the [2de1d17 cycle](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2de1d177c0f3adb080ba42d49fe9020f870fafc7/Docs/M1B/PLAYTEST_CORRECTIONS.md) after paid recruitment. [Current rules](Docs/M1B/PLAYTEST_CORRECTIONS.md) add [civilian practice](#task-3-7), [context orders](#task-3-8), [permanent service](#task-12-10), [player feedback](#task-11-30) and [migration](#task-7-10). Earlier results use the rules in effect when recorded.
 - **Tracker mapping** · The earlier openings proposal already occupied 10.13 locally. Its outside hiring rules are retired. The approved Harvester work uses the next free row after the new Cottage task, [10.15](#task-10-15). All other assigned numbers match the consolidated directive.
-- **Presentation** · [Asset tracker](UNIT_ASSET_STATUS.md) covers 36 roles and 144 rank variants in the [gallery](Review/Production/Gallery/README.md). The consolidated settlement offers Idle, five jobs and two military courses.
+- **Presentation** · [Asset tracker](UNIT_ASSET_STATUS.md) covers 36 roles and 144 rank variants in the [gallery](Review/Production/Gallery/README.md). The industrial settlement offers Idle, six civilian jobs including Artisan and two standard military courses.
 - **Open review** · [1.6](#task-1-6) needs the owner’s M1A environment decision. [9.1](#task-9-1) and [9.5](#task-9-5) need independent players. [8.9](#task-8-9) needs another Windows machine.
 - **Deferred design** · Scout to Spy requires stealth and siege. Target marking, observation expiry, defensive detection and siege bonuses remain outside M1B.
 
@@ -40,12 +41,12 @@
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
 | [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
 | [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
-| [18. Manufacturing and equipment](#phase-18) | 7 | 1 | 0 |
-| [19. Combat foundation](#phase-19) | 0 | 0 | 4 |
+| [18. Manufacturing and equipment](#phase-18) | 8 | 0 | 0 |
+| [19. Combat foundation](#phase-19) | 0 | 1 | 3 |
 | [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **158** | **2** | **29** |
+| **189 tasks** | **159** | **2** | **28** |
 
-**Of the 29 tasks yet to start, 23 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 28 tasks yet to start, 22 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -399,7 +400,7 @@ Checkpoint B · [18.1](#task-18-1) after [17.7](#task-17-7) and [12.10](#task-12
 | 18.5 | <a name="task-18-5"></a>Use obtainable materials for queued workshop orders with timed labor, reservations, refunds, interruption, storage and reload. [Manufacturing tests](Assets/LivingSettlement/Editor/QAForge.cs) cover a real ore delivery, a paused bench, demolition, reload, refunds and corrupt receipts. | Completed | — |
 | 18.6 | <a name="task-18-6"></a>Issue by elite, strength, frontline, army or balanced priority. Support manual assignment, returns and casualty loss. [Distribution tests](Assets/LivingSettlement/Editor/QADistribution.cs) reached three of 100 and split five of 20 as 2/1/1/1 or 0/0/5/0. | Completed | — |
 | 18.7 | <a name="task-18-7"></a>Show Armory stock, tiers, wearers, demand, production rates, estimated time, queue, policies and personal equipment. [Armory controls and first commission](Docs/M1C/INDUSTRY.md) exercised from five founders in the [Windows input test](Assets/LivingSettlement/Presentation/IndustrialTrial.cs). | Completed | — |
-| 18.8 | <a name="task-18-8"></a>Verify 3 of 100, compare five pieces among 20, reconcile losses, replacement, cancellation, site destruction and reload. Deliver Industrial Economy. [Four recipe tiers and queue accounting](Assets/LivingSettlement/Editor/QATiers.cs) consumed 55 Metal, with 1 in stock. Release verification underway. | In progress | — |
+| 18.8 | <a name="task-18-8"></a>Verify 3 of 100, compare five pieces among 20, reconcile losses, replacement, cancellation, site destruction and reload. Deliver Industrial Economy. [Industrial Economy](Review/Production/M1C/B/README.md) verified both scarcity experiments, full-tier manufacturing, surviving workshop recovery, manual transfer, saves and the shipped practice town. | Completed | — |
 
 <a name="phase-19"></a>
 
@@ -409,7 +410,7 @@ Checkpoint C · [19.1](#task-19-1) after [18.8](#task-18-8) · [19.2](#task-19-2
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 19.1 | <a name="task-19-1"></a>Calculate individual health, attack, defenses, speed, range, accuracy, evasion and morale from attributes and actual gear. | Not started | [18.8](#task-18-8) |
+| 19.1 | <a name="task-19-1"></a>Calculate individual health, attack, defenses, speed, range, accuracy, evasion and morale from attributes and actual gear. | In progress | — |
 | 19.2 | <a name="task-19-2"></a>Resolve attack orders, attack-move, melee, projectiles, collision, damage, retreat, death and released housing. | Not started | [19.1](#task-19-1) |
 | 19.3 | <a name="task-19-3"></a>Record verified combat and objective contributions once for separate military XP and deeds under [12.3](#task-12-3). | Not started | [19.2](#task-19-2) |
 | 19.4 | <a name="task-19-4"></a>Field Crown Swordsmen, Archers and Archmages against Grove Centaurs, Dryads and Treewalkers with approved silhouettes and motion. | Not started | [19.2](#task-19-2), [19.3](#task-19-3) |
@@ -427,6 +428,10 @@ Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-
 | 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). | Not started | [20.2](#task-20-2) |
 
 ## Verification notes
+
+### Checkpoint B · Industrial Economy
+
+The authoritative document matched `2522ae5` after Phase 18. [Source edd6701](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/edd670175235d2416bf28ab30f61725454350748) passed 42 EditMode tests, 1,076 simulation assertions and the M1A checks. The [Windows evidence](Review/Production/M1C/B/README.md) includes 89 checks on each bank, 54 older Campfire states and both A replays. Fixes include separate Scout and workshop cancellation commands, compact labels and a provisioned practice opening.
 
 ### 17 · Intelligent Settlers
 

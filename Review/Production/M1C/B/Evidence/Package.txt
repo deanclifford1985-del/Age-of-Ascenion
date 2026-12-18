@@ -1,0 +1,17 @@
+Builds/Crownmere-M1C-B/Age-of-Ascension-M1C-B-Industrial-Economy.zip
+Source edd670175235d2416bf28ab30f61725454350748
+SHA256 18252693b20578f439b20cbf6e630d917a911c4fefdbb5435c7f66a9f421aa4a
+Prior ZIP verified. New ZIP 263420023 bytes 18252693b20578f439b20cbf6e630d917a911c4fefdbb5435c7f66a9f421aa4a
+All 199 files match bytes and SHA-256 in Builds\Crownmere-M1C-B\Windows
+All 199 files match bytes and SHA-256 in Builds\P15QA\ExtractB
+standard launch PID 10728
+Responsive Unity window 12 seconds after scene initialization, closed normally, exit 0
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+UnloadTime: 1.566200 ms
+Input System module state changed to: ShutdownInProgress.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

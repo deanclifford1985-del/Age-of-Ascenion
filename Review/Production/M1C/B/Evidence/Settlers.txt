@@ -1,0 +1,40 @@
+PASS   Five idle founders, eight beds
+PASS   Shift adds a single roster member
+PASS   Escape clears selection and hides the order strip
+PASS   Group recall retains member order
+PASS   Double-tap recenters on the group
+PASS   Ctrl click selects five matching types
+PASS   Double-click selects visible matches
+PASS   Visible drag target 1
+PASS   Visible drag target 2
+PASS   Visible drag target 3
+PASS   Visible drag target 4
+PASS   Visible drag target 5
+PASS   Box begins on ground
+PASS   Drag rectangle selects all five bodies
+PASS   Ground moves the full formation immediately with no Visit dialog
+PASS   Shift on minimap adds visible waypoints
+PASS   S stops the group and clears its queue
+PASS   H holds position through the resume delay
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Groups and Hold load intact
+PASS   Group assignment through normal role controls
+PASS   Selected, assigned and dressed 3 Harvester
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Minimap moves a Scout directly
+PASS   Explicit circular exploration replaces a direct move
+PASS   Scout controls at 85%, clipped 0
+PASS   Scout controls at 90%, clipped 0
+PASS   Scout controls at 100%, clipped 0
+PASS   Scout controls at 110%, clipped 0
+PASS   Scout returns on command
+PASS   Loaded worker redirected and held without early credit
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Original cargo settles once after resuming
+PASS   Current Thought is read-only and fits at 85%
+PASS   Current Thought is read-only and fits at 90%
+PASS   Current Thought is read-only and fits at 100%
+PASS   Current Thought is read-only and fits at 110%

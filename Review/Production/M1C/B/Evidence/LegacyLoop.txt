@@ -1,0 +1,5 @@
+M1B START  Unity 6000.6.9f1, 1280 x 720, NVIDIA GeForce RTX 3070 Laptop GPU, five idle founders
+M1B FOREST  88/361 canopy samples near 13,76
+M1B GAMEPLAY PASS  100.0s at 4x, 152 wood delivered, 128 free, 79 food, 1 shed, 7621 new tiles, 3 decisions, snapshot restored
+M1B PLAYER LOOP  2879 samples after 5 simulation seconds, median 6.35 ms, p95 19.35 ms
+M1B RENDER PASS  Player-20261218-200328.png

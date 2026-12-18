@@ -1,0 +1,46 @@
+Unity EditMode  42 tests passed in 45.317702 s
+Passed  ApprovedIllustrations("Skin",6,36)  0.544918 s
+Passed  ApprovedIllustrations("Sprites",24,0)  0.302552 s
+Passed  BothPortraitSetsFollowFounderIds  0.030267 s
+Passed  ReadableActivityInEarlierSaves("0s Ada  Wood at 16, 80 via 15, 80, INT 70, cost 32","tree")  0.013907 s
+Passed  ReadableActivityInEarlierSaves("5s Bram  Building at 14, 81, 24 wood reserved","Lumber Shed")  0.003917 s
+Passed  ReadableActivityInEarlierSaves("12s Linn  Frontier 34, 73, cost 98, 15 routes","Scouting")  0.001703 s
+Passed  ReadableActivityInEarlierSaves("15s Cora  Delivered 8 Food to Campsite after 2 steps","Delivered 8 Food")  0.000676 s
+Passed  Crownmere("Careers")  0.344218 s
+Passed  Crownmere("Jobs")  0.311618 s
+Passed  Crownmere("Skills")  0.303972 s
+Passed  Crownmere("Practice")  1.216686 s
+Passed  Crownmere("Commitments")  10.784023 s
+Passed  Crownmere("Ranking")  0.281579 s
+Passed  Crownmere("Harvest")  0.205095 s
+Passed  Crownmere("Construction")  0.335127 s
+Passed  Crownmere("Exploration")  1.402128 s
+Passed  Crownmere("Integration")  3.776440 s
+Passed  Crownmere("Orders")  1.540445 s
+Passed  Crownmere("Control")  1.208306 s
+Passed  Crownmere("Utility")  0.218530 s
+Passed  Crownmere("Equipment")  0.361347 s
+Passed  Crownmere("Tiers")  1.661518 s
+Passed  Crownmere("Distribution")  1.017894 s
+Passed  Crownmere("Manufacturing")  0.633672 s
+Passed  Crownmere("Workshops")  0.640757 s
+Passed  Crownmere("Artisan")  0.054353 s
+Passed  Crownmere("Encounters")  1.665463 s
+Passed  Crownmere("Reports")  0.395174 s
+Passed  Crownmere("Knowledge")  0.267387 s
+Passed  Crownmere("Clearing")  0.381110 s
+Passed  Crownmere("Courses")  0.728867 s
+Passed  Crownmere("Inheritance")  1.186254 s
+Passed  Crownmere("ServiceSaves")  1.522188 s
+Passed  Crownmere("Welcome")  0.947991 s
+Passed  Crownmere("Housing")  0.293366 s
+Passed  Crownmere("Recruitment")  3.930646 s
+Passed  Crownmere("Campfire")  1.460061 s
+Passed  Crownmere("Towers")  0.725939 s
+Passed  Crownmere("Upgrades")  1.269731 s
+Passed  Crownmere("Facilities")  1.207234 s
+Passed  Crownmere("Production")  0.250616 s
+Passed  Crownmere("Food")  1.657532 s
+
+M1A
+M1A PASSES  12 maps  62 passed, 0 failed. Play mode controller calls at 0.05s steps for site walks.  12 passed, 0 failed. Prescribed legs from start via outer lanes or center, then opposite start. Fog routes target up to eight known cells ahead.  7 summaries

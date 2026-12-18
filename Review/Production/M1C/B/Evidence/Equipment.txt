@@ -1,0 +1,14 @@
+13 passed, 0 failed
+PASS Start four equipment trials
+PASS No free gear before graduation or after cancellation
+PASS Each graduate has one suitable weapon and one suit of armor
+PASS Exact serials and wearers on reload
+PASS Kit issue is idempotent
+PASS Test conversion to ranged service
+PASS The old sword returns to stores when its wearer changes class
+PASS Re-use returned equipment on later graduation
+PASS Older graduates migrate once without changing inheritance or history
+PASS Reject invalid equipment ownership or missing records
+PASS Reject invalid equipment ownership or missing records
+PASS Reject invalid equipment ownership or missing records
+PASS Reject invalid equipment ownership or missing records

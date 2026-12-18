@@ -1,0 +1,64 @@
+PASS   Five idle founders and 40 Food, eight beds, no free order
+PASS   Panel and controls in bounds at 85% for Campfire
+PASS   Panel and controls in bounds at 100% for Campfire
+PASS   Panel and controls in bounds at 110% for Campfire
+PASS   Panel and controls in bounds at 90% for Campfire
+PASS   Partial batch explains both accepted quantity and shortfall
+PASS   Panel and controls in bounds at 85% for Partial
+PASS   Panel and controls in bounds at 100% for Partial
+PASS   Panel and controls in bounds at 110% for Partial
+PASS   Panel and controls in bounds at 90% for Partial
+PASS   One full refund
+PASS   Paid on the founding tick with no Gold or mine
+PASS   Selected, assigned and dressed 1 Lumber
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Harvester
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Pause holds production across real input frames
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Loaded midpoint, same ticket and 285 seconds of commitment left
+PASS   No spawn at tick 299
+PASS   Exactly one arrival on tick 300, named Greta at 23, 79
+PASS   Selected, assigned and dressed 6 Harvester
+PASS   Set plan LumberShed
+PASS   Placement mode activated for LumberShed
+PASS   World placement LumberShed at 16, 83 Lumber Shed  ·  Waiting for Builder  ·  0%
+PASS   Set plan Cottage
+PASS   Placement mode activated for Cottage
+PASS   World placement Cottage at 28, 83 Cottage  ·  Needs 36 more wood
+PASS   Cottage plan adds no beds
+PASS   Cottage opens five beds for 60 wood, newcomer delivers Food
+PASS   Set plan Watchtower
+PASS   Placement mode activated for Watchtower
+PASS   World placement Watchtower at 22, 89 Watchtower  ·  Needs 51 more wood
+PASS   Five queued, 125 Food protected, full queue prevents overbooking
+PASS   Panel and controls in bounds at 85% for FullQueue
+PASS   Panel and controls in bounds at 100% for FullQueue
+PASS   Panel and controls in bounds at 110% for FullQueue
+PASS   Panel and controls in bounds at 90% for FullQueue
+PASS   Cancel the third row without resetting the head
+PASS   Auto on with player-selected reserve
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Auto, custom reserve and edited queue persist
+PASS   Auto refills one place above the 90-second reserve
+PASS   Panel and controls in bounds at 85% for Automatic
+PASS   Panel and controls in bounds at 100% for Automatic
+PASS   Panel and controls in bounds at 110% for Automatic
+PASS   Panel and controls in bounds at 90% for Automatic
+PASS   All five refunds once, no automatic replacement
+PASS   Keep upgrade through normal controls
+PASS   Upgrade preserves entrance, beds and pending Campfire quote
+PASS   New Keep quote reserves 22 Food for 27 seconds
+PASS   Panel and controls in bounds at 85% for Keep
+PASS   Panel and controls in bounds at 100% for Keep
+PASS   Panel and controls in bounds at 110% for Keep
+PASS   Panel and controls in bounds at 90% for Keep
+PASS   Second queued arrival exactly 27 seconds later, three charges total 72 Food
+PASS   Selected, assigned and dressed 8 Lumber
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Post-upgrade worker, receipts and 13 beds saved
+PASS   Reset keeps the saved Keep and starts a clean Campfire

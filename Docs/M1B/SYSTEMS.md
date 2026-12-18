@@ -2,7 +2,7 @@
 
 This slice starts on Crownmere, the west bank of seed 12. The opening has a founded campsite, Ada, Bram, Cora, Edric and Linn. Everyone starts idle. There is no survey pawn. The historical M1A sandbox remains a separate scene with its original controls.
 
-[M1C delivery](../M1C/README.md) · [Phase 15 Windows](../../Review/Production/Phase15/README.md) · [Earlier M1B verification](../../Review/Production/ConsolidatedM1B/README.md) · [Earlier Windows trial and screenshots](../../Review/Production/PlaytestCorrections/README.md) · [Launch guide](../../Tools/SettlementChecks/PLAY.txt) · [Earlier interface](../../Review/Production/CrownmereUI/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md)
+[M1C delivery](../M1C/README.md) · [Armory and Artisan guide](../M1C/INDUSTRY.md) · [Phase 15 Windows](../../Review/Production/Phase15/README.md) · [Earlier M1B verification](../../Review/Production/ConsolidatedM1B/README.md) · [Earlier Windows trial and screenshots](../../Review/Production/PlaytestCorrections/README.md) · [Launch guide](../../Tools/SettlementChecks/PLAY.txt) · [Earlier interface](../../Review/Production/CrownmereUI/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md)
 
 ## Open the match
 
@@ -101,7 +101,7 @@ Scouts compare the unexplored portion of circular sight at reachable known cells
 
 ## Save policy and career hooks
 
-Campaign, wagon, training and First Play saves now use `Application.persistentDataPath/Crownmere-v8`. The campaign uses `Crownmere-M1B.json`. Separate scenarios use `Crownmere-Wagon.json`, `Crownmere-Training.json` or `Crownmere-Wagon-Training.json`. When a V8 slot is absent, Load checks the matching V7, V6, V5, V4, V3, V2 and original paths in order. Repeated saves leave the old files intact. The previous contents of the V7 slot become a `.json.bak`. A corrupt current slot reports a failure and cannot silently roll you back.
+Campaign, wagon, training and First Play saves now use `Application.persistentDataPath/Crownmere-v9`. The campaign uses `Crownmere-M1B.json`. Separate scenarios use `Crownmere-Wagon.json`, `Crownmere-Training.json` or `Crownmere-Wagon-Training.json`. Armory practice uses its own ArmoryPractice root. When a V9 slot is absent, Load checks the matching V8, V7, V6, V5, V4, V3, V2 and original paths in order. Repeated saves leave the old files intact. The previous contents of the V9 slot become a `.json.bak`. A corrupt current slot reports a failure and cannot silently roll you back.
 
 A pre-commitment worker keeps their current job with no retroactive timer. Older job XP and attributes are retained at their original values. The former method and trade scores become floors for performance and are excluded from inherited practice. V5 commitments and base-effort records continue without conversion. A former graduate who returned to civilian life enters reserve in the last recorded military class. Outstanding cargo still reaches stock once. The military record is closed to civilian XP. Ambiguous records stay in their recorded job and the Activity log flags them for review. Earlier service cannot grant another attribute award. The V6 file retains the graduation record, separate military XP, current offers, outstanding commitments and pending confirmation.
 

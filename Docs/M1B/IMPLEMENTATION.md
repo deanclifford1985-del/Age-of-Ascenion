@@ -2,6 +2,8 @@
 
 ## Owner decision
 
+[Checkpoint B](../M1C/INDUSTRY.md) adds Artisan, specialty practice, research and individual equipment. The first military outfit is basic. Only a compatible piece actually worn by its owner changes that person's bonus. Keep workshop commands separate from Scout cancellation.
+
 A newly available choice automatically opens a [Scout Report](SYSTEMS.md#scout-reports) with a field view and observed facts. The inbox lets a player reconsider a deferred offer. Never decide an encounter through a sighting, timeout, navigation input or automatic investigation.
 
 [M1C](../M1C/README.md) supersedes earlier control restrictions. Players can move any controllable unit, queue orders, issue explicit Scout searches and right-click known jobs. Ground movement preserves profession, cargo and commitment. The 300-second profession gate still applies to job changes. Keep automatic work and the separate M1A sandbox.

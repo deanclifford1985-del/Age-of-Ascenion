@@ -1,0 +1,5 @@
+PASS   A-West original checkpoint
+PASS   A-West older file opened from Menu
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   A-West exact continuation, prior file intact

@@ -1,0 +1,14 @@
+4 passed, 0 failed
+MEASURE residents,ticks,sim_seconds,total_sim_ms,mean_tick_ms,worst_tick_ms,path_ms,path_searches,expanded_cells,decisions,decisions_per_sim_second,managed_mib,managed_delta_mib,stalled_5s,waiting,working,receipts,command_5_ms,replay_ticks
+MEASURE lag 50
+MEASURE 50,200,20.0,305.12,1.526,35.641,90.92,31,140540,64,3.20,5.43,0.79,0,0,50,13,5.952,30
+PASS 50 evaluated residents with deterministic replay
+MEASURE lag 100
+MEASURE 100,200,20.0,350.94,1.755,16.200,117.61,58,179340,117,5.85,21.83,0.96,0,0,100,16,4.595,30
+PASS 100 evaluated residents with deterministic replay
+MEASURE lag 250 Unloading x2 Storage entrance in use
+MEASURE 250,200,20.0,221.49,1.107,10.987,51.06,129,205082,263,13.15,14.13,1.13,2,0,248,21,5.836,30
+PASS 250 evaluated residents with deterministic replay
+MEASURE lag 500 Unloading x20 Storage entrance in use
+MEASURE 500,200,20.0,439.23,2.196,10.940,83.37,213,372090,476,23.80,18.68,1.77,20,0,480,22,16.881,30
+PASS 500 evaluated residents with deterministic replay
