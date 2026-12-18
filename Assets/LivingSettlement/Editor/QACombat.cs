@@ -21,6 +21,7 @@ namespace Ascension.Settlers
         static Crossing Exercise(Basin m)
         {
             var b=Crossing.Begin(m);
+            b.computer=false;
             b.Stop(b.crown,Whole,true);
             b.Stop(b.grove,Whole,true);
             return b;

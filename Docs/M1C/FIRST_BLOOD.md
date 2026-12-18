@@ -74,3 +74,26 @@ Open **Roster** with **R** and inspect a living member. **Promotion** marks a qu
 Each scenario company includes one active Field General and veterans with established service histories. The first two melee troops and second and fourth bow troops can demonstrate the four successive promotions immediately. Military service earned before deployment and the objectives in those records are separate from the XP and deeds reported for this engagement. One crossing can supply only one new distinct objective per person. There is no XP or attribute grant for an appointment. The exercise does not write back to a settlement.
 
 [Promotion checks](../../Assets/LivingSettlement/Editor/QAOfficers.cs) exercise each prerequisite, active and reserve states, permanent service, save continuity and protection against a repeated award.
+
+## Council of war
+
+Press **O** or choose **Orders** in battle. The council pauses play while open. It uses your selected officer, the commander of the selected soldier, or the highest-capacity officer available. Use **Next officer** to cycle. With no active officers, the roster opens so you can recall or promote a veteran.
+
+| Order | Action |
+| --- | --- |
+| Defend | Take a guard position near your marker. Hold the line and answer threats in reach. |
+| Patrol | Move between the present rally point and a second marker. Turn back after each sweep. |
+| Capture | Enter the marked area and hold it. Only the circle around the keep scores control. |
+| Raid | Strike near the marker, prefer vulnerable bows and withdraw after the attack. |
+| Assault | Advance on the marker. Engage local resistance and press toward visible enemies. |
+| Escort | Keep close to the chosen ally. Cover the ally when it moves and engage threats nearby. |
+| Retreat | Break contact immediately, move to the marker and hold at the fallback position. |
+| Regroup | Bring the living company together at the marker and restore the formation. |
+
+1. Choose a mission. Select a point on the map, a preset landmark or **Pick on field**. The last option returns you to play until you click the ground or minimap. **Escort** instead offers a living ally to protect. Their own orders remain independent.
+2. Use **Recommend** for a proposed mix of troops or toggle people by name. The count excludes the officer. Fallen soldiers, officers, the protected ally and troops already serving another commander are unavailable. Low Loyalty reduces morale and recommendation priority. Adding a soldier below 30 Loyalty needs explicit consent, except for an emergency retreat. Changing a proposal clears that consent.
+3. Choose a maximum wait of 0, 3, 5, 10 or 30 seconds. Leadership, Intelligence and the size of the force determine the actual muster time within this limit. Retreat and Regroup leave immediately. A route shows the commander's plan and the estimate assumes clear lanes. Intelligence improves assessment of slow troops and alternative paths. Wisdom sets the safety margin around observed enemies and affects target assessment. Traffic, contact and moving targets can change the march.
+4. Choose a withdrawal threshold. This compares the remaining health of the whole force with the starting maximum, including the fallen. The default is 30%. **Off** disables this automatic withdrawal. The commander can help restore nearby morale. Losing an escort target sends its guard back to the bank.
+5. Select **Issue order**. Once underway, **Replace order** revises the mission. Direct orders to a soldier detach only that person. A direct order to the officer or **Recall** ends the mission. Troops hold for new instructions. A fallen commander triggers a single visible rally, then the player can take over or appoint a replacement.
+
+[Command checks](../../Assets/LivingSettlement/Editor/QATactics.cs) cover all eight orders, force limits, route changes around visible threats, delayed departures, loyalty, overrides, lost officers and escorts, withdrawals and replay. The opponent uses the same planning, paths, sight and command limits. It can recall reserve officers, make a fresh approach around the keep when neither side is advancing and return after withdrawal.

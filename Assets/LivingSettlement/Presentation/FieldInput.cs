@@ -35,6 +35,7 @@ namespace Ascension
         bool FieldKeys(Keyboard key)
         {
             if(key.altKey.isPressed)return false;
+            if(key.oKey.wasPressedThisFrame && !Field.Finished){FieldCommand("Orders");return true;}
             if(key.aKey.wasPressedThisFrame && HasPerson){FieldCommand("AttackMove");return true;}
             if(key.rKey.wasPressedThisFrame){FieldCommand("FieldList");return true;}
             if(key.cKey.wasPressedThisFrame){FieldCommand("Center");return true;}
@@ -44,6 +45,7 @@ namespace Ascension
         void FieldClick(Vector2 pointer,int cell,Aim mode,bool append)
         {
             if(Field.Finished)return;
+            if(mode==Aim.Strategy){ChooseGround(cell);return;}
             if(!HasPerson){living.Notice("Select a soldier or a company first.");return;}
             Fighter foe=mode==Aim.Move || hudMap.Contains(pointer)?null:PickField(pointer,false);
             if(foe!=null)cell=foe.Cell;
@@ -60,9 +62,15 @@ namespace Ascension
             int split=key.IndexOf('/');
             int n=split<0?0:int.Parse(key.Substring(split+1),System.Globalization.CultureInfo.InvariantCulture);
             string action=split<0?key:key.Substring(0,split);
-            if(action is not ("Reset" or "Load" or "ReturnTown" or "SwitchSide"))ClearConfirmation();
+            if(action is not ("Reset" or "Load" or "ReturnTown" or "SwitchSide" or "Dispatch"))ClearConfirmation();
             switch(action)
             {
+                case "Orders":MeetCommand();break;
+                case "Officer":case "Mission":case "Detail":case "Advisers":case "ClearDetail":
+                case "Rally":case "Safety":case "Ward":case "Point":case "MarkHere":
+                case "Terrain":case "Dismiss":case "Dispatch":
+                    if(sheet==Sheet.FieldOrders && !Field.Finished)CouncilCommand(action,n);
+                    break;
                 case "Pause":if(!Field.Finished)PauseGame();break;
                 case "Speed":if(!Field.Finished){living.SetRate(n);returnSpeed=n;}break;
                 case "CloseRecord":case "Close":OpenSheet(Sheet.Closed);break;
@@ -137,7 +145,7 @@ namespace Ascension
                 hud.Button("Scale/"+Sizes[i],R(x+184+i*124,y+268,114,43),Sizes[i]+"%",scalePercent==Sizes[i]);
             hud.Text(R(x,y+327,665,127),
                 "Right-click to move or engage a visible enemy. Shift queues orders. A + click advances under arms. S stops and H holds.\n"+
-                "R opens your company. C looks at the keep. Home returns to the bank. Alt + WASD pans. Q and E turn. Space follows. P pauses.",17,Pale,false,Left,false,true);
+                "O opens orders. R opens the roster. C looks at the keep. Home returns to the bank. Alt + WASD pans. Q and E turn. P pauses.",17,Pale,false,Left,false,true);
             hud.Text(R(x,y+461,670,61),"Eliminate every enemy or control the marked circle for 180 seconds. The clock pauses while the island is empty or contested.",18,Amber,true,Left,false,true);
         }
     }

@@ -169,7 +169,7 @@ namespace Ascension.Settlers
                 f.reason=f.hold?"Holding ground":ticks<f.rest?"Stopped":"Watching for enemies";
                 return;
             }
-            if(f.Cell==order.cell || f.blocked>=5 && Distance2(f.Cell,order.cell)<=4)
+            if(f.Cell==order.cell || f.blocked>=4 && Distance2(f.Cell,order.cell)<=4)
             {
                 f.orders.RemoveAt(0);
                 f.ClearPath();

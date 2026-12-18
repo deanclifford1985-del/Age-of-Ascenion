@@ -43,6 +43,9 @@ namespace Ascension
             viewingField=Field!=null;
             if(!viewingField)return false;
             fieldOutcome=0;
+            briefing=null;
+            detail.Clear();
+            marshal=guarded=0;
             hidePanels=hideTags=all=follow=soil=false;
             yaw=0;
             cam.orthographicSize=9;

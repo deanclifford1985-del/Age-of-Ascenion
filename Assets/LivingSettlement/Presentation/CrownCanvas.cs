@@ -241,7 +241,12 @@ namespace Ascension
             Fill(new Rect(r.x+1,r.y+4,r.width,r.height),0x020712,.32f);
             Skin(r,"Panel");
         }
-        internal void Map(Rect r,Texture tex) => Draw(maps,r,0xffffff).texture=tex;
+        internal void Map(Rect r,Texture tex,Rect? crop=null)
+        {
+            var image=Draw(maps,r,0xffffff);
+            image.texture=tex;
+            image.uvRect=crop??new Rect(0,0,1,1);
+        }
         internal void Disk(Rect r,int color)
             => Draw(badges,r,color).Set(null,new Rect(0,0,1,1));
         // Opaque illustrated portraits and icons have fine ink lines. Sampling

@@ -39,7 +39,7 @@ namespace Ascension.Settlers
             Adopt(field.Own.Roster);
             SelectSet(field.Own.units.ConvertAll(f=>f.id));
             SetRate(0);
-            Notice(field.Finished?field.ending:"Select a company, then A + click to advance. P starts the battle.");
+            Notice(field.Finished?field.ending:"O gives orders. A + click advances in formation. P starts the battle.");
         }
 
         internal void BackToTown()

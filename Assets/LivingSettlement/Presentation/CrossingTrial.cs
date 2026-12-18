@@ -92,9 +92,65 @@ namespace Ascension
             yield return t.Press(Key.Digit1);
             t.check(living.Selection.Count==12,"Recall all twelve field members through a control group");
             Vector2 Spot(int id)=>hud.U*(hudMap.position+new Vector2(id%w.n,160-id/w.n)*(hudMap.width/160));
+            yield return t.Press(Key.O);
+            t.check(sheet==Sheet.FieldOrders && briefing?.force.Count==11 && living.FieldPause &&
+                briefing.leader==12 && briefing.route.Count>0,"Open the council, preview the route and propose eleven soldiers");
+            yield return FieldFrames(t,"Council");
+            yield return t.tap("Dispatch");
+            t.check(confirmation=="Loyalty" && primary.orders.Count==0,"Low loyalty asks before placing any soldier under command");
+            yield return FieldFrames(t,"Loyalty",false);
+            yield return t.tap("Detail/10");
+            t.check(confirmation=="" && detail.Count==10,"Changing the force cancels pending consent");
+            yield return t.tap("ClearDetail");
+            yield return t.tap("Detail/2");
+            yield return t.tap("Detail/6");
+            yield return t.tap("Mission/1");
+            yield return t.tap("Rally/5");
+            yield return t.tap("Safety/45");
+            yield return t.AtPoint((operationsMap.center+Vector2.right*96)*hud.U);
+            t.check(briefing.marker%w.n>90 && briefing.force.SequenceEqual(new[]{2,6}) &&
+                briefing.rally==5 && briefing.retreat==45,"Choose named troops, custom target, rally limit and health policy");
+            yield return t.tap("Terrain");
+            yield return t.AtPoint(Spot(primary.Home));
+            t.check(sheet==Sheet.FieldOrders && Field.Distance2(briefing.marker,primary.Home)<=2,
+                "Field pick can place the objective via the minimap");
+            yield return t.tap("Point/1");
+            yield return t.tap("Dispatch");
+            t.check(!Modal && !living.FieldPause && primary.Leading(12)?.task==Mission.Patrol &&
+                living.Selection.Count==3,"Confirm a custom company and resume direct play");
+            yield return t.tap("Line/2");
+            yield return t.Press(Key.H);
+            t.check(primary.Serving(6)==null && primary.Serving(2)?.leader==12,
+                "Hold on the bows releases the assigned archer without disbanding the patrol");
+            yield return t.tap("Orders");
+            yield return t.tap("Dismiss");
+            t.check(!Modal && primary.orders.Count==0 && primary.Find(12).hold,"Recall detaches the rest of the patrol");
+            for(int i=0;i<8;i++)
+            {
+                yield return t.tap("Orders");
+                yield return t.tap("Mission/"+i);
+                if((Mission)i==Mission.Escort)
+                {
+                    yield return t.tap("Ward");
+                    yield return t.tap("Advisers");
+                    yield return FieldFrames(t,"Escort");
+                }
+                yield return t.tap("Dispatch");
+                if(confirmation=="Loyalty")yield return t.tap("Dispatch");
+                var order=primary.Leading(12);
+                t.check(!Modal && order?.task==(Mission)i && order.force.Count==((Mission)i==Mission.Escort?10:11),
+                    "Council dispatch through the UI   ·   "+(Mission)i);
+                yield return t.Press(Key.O);
+                yield return t.tap("Dismiss");
+            }
+            yield return t.tap("Line/0");
             yield return t.AtPoint(Spot(Field.Center),true);
             t.check(Field.Own.units.All(f=>f.Goal?.action==FieldAction.Move) &&
                 Field.Own.units.Select(f=>f.Goal.cell).Distinct().Count()==12,"Right-click minimap assigns twelve formation slots");
+            yield return t.KeyDown(Key.LeftShift);
+            yield return t.AtPoint(Spot(Field.Opponent.Home),true);
+            yield return t.KeyDown();
+            t.check(primary.units.All(f=>f.orders.Count==2),"Shift right-click appends one waypoint per member");
             yield return t.Press(Key.H);
             t.check(Field.Own.units.All(f=>f.hold && f.Goal==null),"Hold cancels the march for all twelve");
             yield return t.Press(Key.A);
@@ -138,7 +194,7 @@ namespace Ascension
             yield return t.tap("ReturnTown");
             t.check(Field==null && town==Village && town.Snapshot()==snapshot &&
                 (focus-original).sqrMagnitude<.01f,"Return to the same untouched settlement and camera");
-            t.check(layoutErrors=="","All field layouts pass "+layoutErrors);
+            t.check(layoutErrors=="",("All field layouts pass "+layoutErrors).TrimEnd());
         }
     }
 }

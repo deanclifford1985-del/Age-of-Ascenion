@@ -43,6 +43,7 @@ namespace Ascension
                     case Sheet.Menu:BattleMenu(Dialog("Crownmere Crossing",724,640));break;
                     case Sheet.FieldList:CompanyList(Dialog(SideName+"   ·   Field roster",1128,714));break;
                     case Sheet.FieldDetails:ServiceDetails(Dialog("Service record",944,710));break;
+                    case Sheet.FieldOrders:CouncilOfWar(Dialog("Council of war   ·   "+SideName,1168,734));break;
                     case Sheet.FieldResults:
                         string title=Field.Finished?Field.victor==3?"Draw":Field.Won?"Victory":"Defeat":"Battle record";
                         BattleResults(Dialog(title+"   ·   Crownmere Crossing",1006,675));
@@ -75,9 +76,16 @@ namespace Ascension
             hud.Button("Center",R(center-93,y+16,186,42),Field.Finished?"Crossing":Field.Banner,false,true,17);
             TimeButtons(right,y);
             if(Modal)return;
-            string text=Field.Finished?Field.ending:aiming==Aim.Attack?"Choose a destination to attack-move   ·   Esc cancels":
+            string text=Field.Finished?Field.ending:aiming==Aim.Strategy?"Choose the "+taskForce+" marker on the field or map   ·   Esc cancels":
+                aiming==Aim.Attack?"Choose a destination to attack-move   ·   Esc cancels":
                 aiming==Aim.Move?"Choose a destination   ·   Esc cancels":living.Feedback;
+            if(aiming==Aim.None && Field.Own.alertUntil>Field.ticks)text=Field.Own.alert;
             if(text.Length==0 && Field.ticks==0)text="Take the keep for 180 s or eliminate the enemy. P starts play.";
+            if(text.Length==0 && Field.Own.orders.Count>0)
+            {
+                var o=(HasPerson?Field.Own.Serving(Principal.id):null)??Field.Own.orders[0];
+                text=Field.Own.Find(o.leader).Person.Name+"   ·   "+o.task+"   ·   "+o.decision;
+            }
             if(text.Length>0)
             {
                 float w=Mathf.Min(HudW-490,hud.LabelWidth(text,17)+38);
@@ -90,7 +98,7 @@ namespace Ascension
         void FieldSelection()
         {
             float x=Margin,y=104;
-            hud.Panel("Companies",R(x,y,201,336));
+            hud.Panel("Companies",R(x,y,201,388));
             hud.Button("FieldList",R(x+10,y+10,181,43),"Roster   ·   R");
             for(int i=0;i<5;i++)
             {
@@ -107,7 +115,8 @@ namespace Ascension
                 bool whole=alive==living.Selection.Count && line.All(f=>!Includes(f) || living.Includes(f.id));
                 hud.Button("Line/"+i,R(x+10,y+61+i*44,181,39),role,whole,alive>0);
             }
-            hud.Button("Results",R(x+10,y+285,181,41),Field.Finished?"Results":"Record",Field.Finished);
+            hud.Button("Orders",R(x+10,y+285,181,43),"Orders   ·   O",Field.Own.orders.Count>0,!Field.Finished);
+            hud.Button("Results",R(x+10,y+337,181,41),Field.Finished?"Results":"Record",Field.Finished);
         }
 
         void FieldDock()
@@ -122,7 +131,8 @@ namespace Ascension
             hud.Experience(R(x+12,y+12,84,84),p.bio.militaryXP%100/100f);
             string name=n==1?p.Name+"   ·   "+f.Title:n+" selected";
             hud.Text(R(x+111,y+9,364,35),name,22,Ivory,true,Left,true);
-            string activity=f.reason;
+            var order=Field.Own.Serving(f.id);
+            string activity=order==null?f.reason:order.task+"   ·   "+f.reason;
             if(n>1)
             {
                 int front=0,bows=0;

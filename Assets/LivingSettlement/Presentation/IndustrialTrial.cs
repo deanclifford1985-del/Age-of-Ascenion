@@ -25,7 +25,7 @@ namespace Ascension
                     t.layout();
                     string cuts=string.Join(" / ",GetComponentsInChildren<UnityEngine.UI.Text>().Where(z=>z.text.EndsWith("…")).Select(z=>z.text));
                     if(hud.Clipped>0 || size==90)t.shot(name+(size==90?"":"-"+size));
-                    string report=name+" at "+size+"%, min "+hud.Minimum+"px "+cuts;
+                    string report=(name+" at "+size+"%, min "+hud.Minimum+"px "+cuts).TrimEnd();
                     if(hud.Minimum>=14 && hud.Clipped==0)t.check(true,report);
                     else issues.Add(report);
                 }
@@ -207,6 +207,10 @@ namespace Ascension
             yield return t.draw(5);
             yield return t.tap("Career");
             yield return See("Veteran");
+            yield return t.tap("CareerTab/5");
+            yield return See("Combat");
+            t.check(careerTab==5 && living.SelectedId==8 && Village.WeaponBonus(living.Selected)==3 &&
+                Village.Stats(living.Selected).Armed,"Combat panel shows the equipped military career in the settlement");
             yield return t.tap("Gear");
             t.check(sheet==Sheet.Armory && guardId==8 && armoryTab==3,"Career opens the selected soldier's equipment");
             yield return t.tap("Close");
