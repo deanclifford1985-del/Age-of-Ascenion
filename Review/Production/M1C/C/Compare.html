@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>First Blood · Crownmere Crossing · Age of Ascension</title>
+<style>
+:root{color-scheme:dark;--mist:#b7cada;--mint:#88ebd7;--gold:#edcd89;--paper:#fff6df;--line:#375472;--deep:#081525;--brass:#a48450}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 42% -15%,#193957 0,transparent 68%),#06111f;min-height:100vh;font:15px/1.45 "Segoe UI",sans-serif}
+main{width:min(97%,1860px);margin:auto;padding:16px 5px 24px}
+header,.mark,.choices,nav,.info,footer,.row{display:flex;gap:12px;align-items:center}
+header,nav,footer{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--brass);padding-bottom:13px}
+h1,h2{font:normal 27px/1.18 Georgia,serif;margin:3px 0 0;color:var(--paper)}
+h2{font-size:21px;color:var(--gold)}
+.mark svg{width:44px;color:var(--gold)}
+small{color:var(--gold);font-size:11px;font-weight:650;letter-spacing:.17em;text-transform:uppercase}
+.choices{gap:0;background:#041224;border:1px solid #486480;padding:3px;border-radius:7px}
+button,select{font:600 14px/1.2 "Segoe UI",sans-serif;color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 16px;background:#152b43;cursor:pointer}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}
+button[aria-pressed=true]{color:#071321;background:linear-gradient(#fee5a3,#d4a662);box-shadow:inset 0 0 0 1px #f6dfab}
+button:disabled{cursor:default;color:#87939f}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.choices button{border-color:transparent;background-color:transparent}
+nav{padding:12px 0;gap:6px}
+.row{gap:6px}
+select{max-width:57vw;min-width:230px}
+#count{padding-left:8px;font-variant-numeric:tabular-nums;color:var(--mist)}
+#step{padding-inline:4px}
+.muted,footer,.info p{color:var(--mist)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:center;max-width:min(100%,max(800px,calc((100vh - 328px) * 1.7778)));margin:0 auto}
+.stage.pair{max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0}
+figure a{display:block;position:relative;box-shadow:0 0 0 1px var(--brass),0 7px 20px #0007;background:#040e19;cursor:zoom-in}
+img{display:block;width:100%;aspect-ratio:16 / 9;object-fit:contain}
+figcaption{color:var(--mist);font-size:13px;padding:7px 0 0;text-align:center;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.info{flex-wrap:wrap;justify-content:center;gap:5px 16px;text-align:center;padding:7px 0 13px}
+.info p{margin:4px 0 0}
+#rail{display:flex;overflow-x:auto;gap:9px;padding:4px 3px 10px;scrollbar-width:thin;scrollbar-color:#557593 #081728}
+#rail button{position:relative;min-width:146px;width:146px;padding:0;overflow:hidden;border-radius:4px;font-size:12px;background:#10243b}
+#rail img{object-fit:cover}
+#rail span{display:block;white-space:nowrap;padding:6px 0 7px}
+#rail [aria-current=true]{border-color:var(--mint);color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+footer{margin-top:10px;font-size:13px;gap:8px}
+footer a{color:var(--mint);text-underline-offset:.23em}
+@media(max-height:800px) and (min-width:960px){.stage:not(.pair){max-width:min(100%,calc((100vh - 275px) * 1.7778))}#rail button{min-width:122px;width:122px;font-size:11px}header{padding-bottom:8px}main{padding-top:10px}nav{padding:8px 0}.info{padding:4px 0 9px}}
+@media(max-width:900px){.stage.pair{grid-template-columns:1fr}.muted{display:none}.row{flex-wrap:wrap}.choices{width:100%}.choices button{flex:1;padding:9px 6px}select{min-width:0}h1{font-size:24px}#count{font-size:12px}.info p{font-size:14px}.info{display:block}.mark svg{width:34px}#rail{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="mark">
+<svg viewBox="0 0 48 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+<path fill="#12355a" d="M24 3 44 9v21Q44 45 24 55 4 45 4 30V9Z"/><path d="M24 7 40 12V31Q39 42 24 51 9 42 8 31V12Z"/>
+<path fill="currentColor" d="M14 34V19l6 6 4-11 4 11 6-6v15Z"/><path d="M15 38h18M24 41v4"/><path fill="#12355a" stroke="none" d="m24 25 3 4-3 3-3-3Z"/>
+</svg>
+<div><small>Age of Ascension &nbsp; · &nbsp; M1C &nbsp; / &nbsp; First Blood</small><h1>Crownmere Crossing</h1></div>
+</div>
+<div class="choices" role="group" aria-label="View bank">
+<button id="west">Crown · 720p</button>
+<button id="both" aria-pressed="true">Compare</button>
+<button id="east">Grove · 1080p</button>
+</div>
+</header>
+<nav aria-label="Screenshots"><div class="row">
+<button id="prev" aria-label="Previous capture" title="Previous capture (left arrow)">‹</button>
+<select id="view" aria-label="Scene"></select>
+<button id="next" aria-label="Next capture" title="Next capture (right arrow)">›</button>
+<span id="count"></span></div>
+<span class="muted">Use ← → to browse. Select an image for full resolution.</span></nav>
+<div id="photos" class="stage pair"></div>
+<div class="info" aria-live="polite"><h2 id="heading"></h2><p id="caption"></p></div>
+<div id="rail" aria-label="Choose a capture"></div>
+<footer>
+<span>Legacy Defined Games &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; e13f362 &nbsp; · &nbsp; 32 original captures</span>
+<div class="row"><a href="Evidence/Matches.csv">Battle results</a> &nbsp; · &nbsp; <a href="Evidence/Captures.csv">Image checksums</a> &nbsp; · &nbsp; <a href="../../../../Tools/SettlementChecks/PLAY.txt">Controls</a></div>
+</footer>
+<noscript>Enable local JavaScript or open the PNG files inside Gameplay.</noscript>
+</main>
+<script>
+"use strict";
+const scenes=[
+ [
+  "Contact",
+  "First contact",
+  "Shared sight reveals the approaching enemy. The keep blocks shots and movement."
+ ],
+ [
+  "Clash",
+  "Fighting at the keep",
+  "The colored bars show current health. Thin yellow bars show attacks in progress."
+ ],
+ [
+  "Field",
+  "Starting banks",
+  "Twelve troops start on each bank. The other company is hidden by fog."
+ ],
+ [
+  "Service",
+  "Service record",
+  "Inspect a specialist’s health, damage, range, morale and service experience."
+ ],
+ [
+  "Promotion",
+  "Officer promotion",
+  "The roster shows the next rank and its service, leadership and objective requirements."
+ ],
+ [
+  "Council",
+  "Council of War",
+  "Choose a commander, force, route, rally limit and retreat threshold. The council pauses play."
+ ],
+ [
+  "Escort",
+  "Escort an ally",
+  "The protected ally keeps independent orders. The guard follows and covers their movement."
+ ],
+ [
+  "Delegation",
+  "Delegated capture",
+  "Each commander takes the company toward the keep. Select any soldier to intervene."
+ ],
+ [
+  "Regroup",
+  "The standard falls",
+  "Survivors rally and return to player control. The roster can recall a qualified officer."
+ ],
+ [
+  "Defeat",
+  "Loss by control",
+  "An uncontested army can hold the circle for 180 seconds without causing a single casualty."
+ ],
+ [
+  "Victory",
+  "Victory by elimination",
+  "A second attack-move brings the survivors back to the keep. Both armies’ results are now visible."
+ ],
+ [
+  "Menu",
+  "Settlement menu",
+  "The regular game offers both sides and a separate battle save.",
+  "West720"
+ ],
+ [
+  "Roster",
+  "Company roster",
+  "Select a soldier by name or inspect the current service record.",
+  "West720"
+ ],
+ [
+  "Loyalty",
+  "Loyalty warning",
+  "A second confirmation is needed for a voluntary reinforcement with low Loyalty.",
+  "West720"
+ ],
+ [
+  "March",
+  "Crossing the bridge",
+  "Group orders give each soldier a separate position. Narrow lanes limit the rate of advance.",
+  "West720"
+ ],
+ [
+  "BattleMenu",
+  "Battle menu",
+  "Save, switch sides, start again or return to the suspended settlement.",
+  "West720"
+ ],
+ [
+  "Skirmish",
+  "Skirmish after reload",
+  "The restored match continued for 90 ticks from a shot in flight. The complete state matched.",
+  "East1080"
+ ],
+ [
+  "District",
+  "Workshop district",
+  "A settlement grown from five founders, with physical workshops, two Artisans and three military graduates.",
+  "Industry"
+ ],
+ [
+  "Issue",
+  "Issue a sword",
+  "Transfer one manufactured sword between soldiers and follow its wearer.",
+  "Industry"
+ ],
+ [
+  "Combat",
+  "Veteran’s equipment",
+  "The Combat tab applies only this soldier’s issued weapon and armor.",
+  "Industry"
+ ],
+ [
+  "KeepSettlement",
+  "Campfire and Keep",
+  "The earlier recruitment and housing rules still operate in the settlement.",
+  "Campfire"
+ ]
+];
+const get=id=>document.getElementById(id);
+const banks={west:"West720",east:"East1080"};
+const labels={West720:"Crown · West bank · 1280 × 720",East1080:"Grove · East bank · 1920 × 1080",Industry:"Settlement · 1280 × 720",Campfire:"Settlement · 1280 × 720"};
+const modes=["west","both","east"];
+const fromHash=location.hash.slice(1).split("/");
+let current=Math.max(0,scenes.findIndex(row=>row[0]===fromHash[0]));
+let mode=modes.includes(fromHash[1])?fromHash[1]:"both";
+const options=get("view"),rail=get("rail");
+const number=i=>String(i+1).padStart(2,"0");
+const path=(row,side)=>"Gameplay/"+side+"-"+row[0]+".png";
+function element(tag,parent,copy){
+ const child=document.createElement(tag);
+ if(copy)child.textContent=copy;
+ parent.append(child);
+ return child;
+}
+scenes.forEach((row,i)=>{
+ options.add(new Option(number(i)+"   "+row[1],i));
+ const item=element("button",rail);
+ item.title=row[1];
+ const image=element("img",item);
+ image.alt="";
+ image.src=path(row,row[3]||banks.west);
+ element("span",item,row[1]);
+ item.onclick=()=>display(i);
+});
+function display(index){
+ current=(index+scenes.length)%scenes.length;
+ const row=scenes[current],side=row[3];
+ const show=side?[side]:mode==="both"?Object.values(banks):[banks[mode]];
+ options.selectedIndex=current;
+ get("heading").textContent=row[1];
+ get("count").textContent=number(current)+" / "+scenes.length;
+ get("caption").textContent=row[2];
+ modes.forEach(key=>{
+   get(key).disabled=!!side;
+   get(key).setAttribute("aria-pressed",String(!side && mode===key));
+ });
+ const images=get("photos");
+ images.replaceChildren();
+ images.classList.toggle("pair",show.length>1);
+ show.forEach(id=>{
+   const frame=element("figure",images),link=element("a",frame);
+   link.target="_blank";
+   link.rel="noopener";
+   link.href=path(row,id);
+   link.title="Open full resolution";
+   const img=element("img",link);
+   img.alt=labels[id]+" · "+row[1];
+   img.src=link.href;
+   element("figcaption",frame,labels[id]);
+ });
+ Array.from(rail.children).forEach((item,i)=>{
+   item.setAttribute("aria-current",String(i===current));
+   item.firstChild.src=path(scenes[i],scenes[i][3]||banks[mode]||banks.west);
+ });
+ const active=rail.children[current];
+ rail.scrollLeft=active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.clientWidth)/2;
+ location.replace("#"+row[0]+"/"+mode);
+}
+for(const key of modes)get(key).onclick=()=>{mode=key;display(current)};
+get("prev").onclick=()=>display(current-1);
+get("next").onclick=()=>display(current+1);
+options.onchange=()=>display(options.selectedIndex);
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===options)return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+   e.preventDefault();
+   display(current+(e.key==="ArrowLeft"?-1:1));
+ }
+});
+display(current);
+</script>
+</body>
+</html>

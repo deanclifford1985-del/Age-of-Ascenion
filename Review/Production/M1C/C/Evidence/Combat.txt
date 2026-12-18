@@ -1,0 +1,26 @@
+23 passed, 0 failed
+PASS Two equipped companies deploy on opposite banks
+PASS Refuse a hidden attack target and orders outside the survey
+PASS Weighted paths use the existing bridge and never path through water
+PASS Formation assigns twelve separate destinations and puts shields ahead of bows
+PASS Move a whole company across three lanes without overlapping or stalling. 1:78, 76 Watching for enemies 0 2:78, 77 Watching for enemies 0 3:77, 80 Watching for enemies 0 4:77, 82 Watching for enemies 0 5:76, 76 Watching for enemies 0 6:76, 78 In position 0 7:76, 79 Watching for enemies 0 8:76, 84 Watching for enemies 0 9:73, 80 Watching for enemies 0 10:74, 81 Watching for enemies 0 11:76, 80 Watching for enemies 0 12:78, 84 Watching for enemies 0
+MEASURE west transit 340 ticks
+PASS Queued attack-move retains the march. Immediate Hold cancels only the selected orders
+PASS Melee damage waits for windup
+PASS One physical hit after armor mitigation
+PASS Cannot repeat a hit during recovery
+PASS Attack period includes the next windup
+MEASURE duel crown 11 hp 0/175 dealt 164 rec 175 kills 1 | grove 11 hp 0/164 dealt 175 rec 164 kills 1
+PASS Two lethal blows released together both land with exactly the available health
+PASS Release a bed and lose each item once
+PASS The surveyed keep blocks fire between the two bridgeheads
+PASS Arrow exists in flight before the target loses health
+PASS Spell and arrow use separate timing
+PASS Each projectile resolves at most once
+PASS One ranged casualty, one kill and no excess damage across two attackers
+PASS Fog cancels aim and ends tracking at last sight
+PASS A shaken soldier autonomously falls back along walkable ground
+PASS Direct intervention overrides panic immediately
+PASS A fallen civilian leaves the workforce and releases a real job and group
+PASS No cargo payout or revived worker after civilian casualties and save/load
+PASS A casualty cancels a training reservation once

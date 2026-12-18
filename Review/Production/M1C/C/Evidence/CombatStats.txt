@@ -1,0 +1,11 @@
+10 passed, 0 failed
+PASS A match holds private combat tuning
+PASS Workers have health and no service attack
+PASS Real graduations for the combat attributes
+PASS Inherited attributes feed combat exactly once
+PASS Melee, projectile and spell profiles use distinct defenses and ranges
+PASS Physical and magical mitigation, accuracy and evasion
+PASS Per-person derived combat stats survive reload
+PASS Reject attacks faster than their own windup
+PASS Moving a forged Bronze Sword from stock gives its wearer alone three Attack
+PASS Transfer removes the prior bonus and applies it at the recipient

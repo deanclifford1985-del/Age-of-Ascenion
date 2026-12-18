@@ -1,0 +1,94 @@
+PASS   Ordinary five-founder opening
+PASS   Selected, assigned and dressed 1 Lumber
+PASS   Selected, assigned and dressed 2 Lumber
+PASS   Selected, assigned and dressed 3 Harvester
+PASS   Selected, assigned and dressed 4 Builder
+PASS   Selected, assigned and dressed 5 Scout
+PASS   Selected, assigned and dressed 6 Miner
+PASS   Set plan LumberShed
+PASS   Placement mode activated for LumberShed
+PASS   World placement LumberShed at 16, 83 Lumber Shed  ·  Waiting for Builder  ·  0%
+PASS   Set plan Cottage
+PASS   Placement mode activated for Cottage
+PASS   World placement Cottage at 28, 83 Cottage  ·  Needs 36 more wood
+PASS   Set plan Farm
+PASS   Placement mode activated for Farm
+PASS   World placement Farm at 20, 75 Farm  ·  Needs 76 more wood
+PASS   Set plan Granary
+PASS   Placement mode activated for Granary
+PASS   World placement Granary at 15, 76 Granary  ·  Waiting for Builder  ·  0%
+PASS   Selected, assigned and dressed 2 Harvester
+PASS   Set plan Blacksmith
+PASS   Placement mode activated for Blacksmith
+PASS   World placement Blacksmith at 27, 78 Blacksmith  ·  Waiting for Builder  ·  0%
+PASS   Set plan Armory
+PASS   Placement mode activated for Armory
+PASS   World placement Armory at 30, 79 Armory  ·  Waiting for Builder  ·  0%
+PASS   Context on the Blacksmith assigns the new Artisan on the map
+PASS   Roster ranks by Artisan skill
+PASS   Study at 85%, min 14px
+PASS   Study at 100%, min 14px
+PASS   Study at 110%, min 14px
+PASS   Study at 90%, min 14px
+PASS   Production reserves inputs before work
+PASS   One refund from Orders without changing Scout directives
+PASS   Orders at 85%, min 14px
+PASS   Orders at 100%, min 14px
+PASS   Orders at 110%, min 14px
+PASS   Orders at 90%, min 14px
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   No gear before manufacture
+PASS   Techniques at 85%, min 14px
+PASS   Techniques at 100%, min 14px
+PASS   Techniques at 110%, min 14px
+PASS   Techniques at 90%, min 14px
+PASS   Set plan TrainingGrounds
+PASS   Placement mode activated for TrainingGrounds
+PASS   World placement TrainingGrounds at 17, 89 Training Grounds  ·  Needs 26 more wood
+PASS   Set plan ArcheryRange
+PASS   Placement mode activated for ArcheryRange
+PASS   World placement ArcheryRange at 17, 79 Archery Range  ·  Needs 110 more wood
+PASS   Set plan Fletcher
+PASS   Placement mode activated for Fletcher
+PASS   World placement Fletcher at 26, 88 Fletcher  ·  Needs 22 more wood
+PASS   Set plan Armorsmith
+PASS   Placement mode activated for Armorsmith
+PASS   World placement Armorsmith at 29, 88 Armorsmith  ·  Needs 50 more wood
+PASS   Confirmed enrollment without early equipment
+PASS   Graduated Melee with basic gear
+PASS   Confirmed enrollment without early equipment
+PASS   Graduated Archer with basic gear
+PASS   Confirmed enrollment without early equipment
+PASS   Graduated Melee with basic gear
+PASS   Selected, assigned and dressed 11 Artisan
+PASS   Second Artisan assigned from the roster and three permanent graduates. Food 272, missed 0
+PASS   Priority at 85%, min 14px
+PASS   Priority at 100%, min 14px
+PASS   Priority at 110%, min 14px
+PASS   Priority at 90%, min 14px
+PASS   Two Artisans take distinct orders
+PASS   Only the priority group receives the first sword
+PASS   Supply at 85%, min 14px
+PASS   Supply at 100%, min 14px
+PASS   Supply at 110%, min 14px
+PASS   Supply at 90%, min 14px
+PASS   Manual sword transfer, armor to the group and bow to the archer
+PASS   Issue at 85%, min 14px
+PASS   Issue at 100%, min 14px
+PASS   Issue at 110%, min 14px
+PASS   Issue at 90%, min 14px
+PASS   Veteran at 85%, min 14px
+PASS   Veteran at 100%, min 14px
+PASS   Veteran at 110%, min 14px
+PASS   Veteran at 90%, min 14px
+PASS   Combat at 85%, min 14px
+PASS   Combat at 100%, min 14px
+PASS   Combat at 110%, min 14px
+PASS   Combat at 90%, min 14px
+PASS   Combat panel shows the equipped military career in the settlement
+PASS   Career opens the selected soldier's equipment
+PASS   Saved UI slot matches live state
+PASS   Loaded snapshot identical at replacement
+PASS   Manual assignment survives the normal menu
+PASS   All Armory screens and practice provisions passed

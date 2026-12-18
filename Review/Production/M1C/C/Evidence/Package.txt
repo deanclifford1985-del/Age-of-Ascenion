@@ -1,0 +1,17 @@
+Builds/Crownmere-M1C-C/Age-of-Ascension-M1C-C-First-Blood.zip
+Source e13f36284d77346c37508c759702aa5b5d04bfeb
+SHA256 a7e70ba787a7fd98fdd11ae0eaa1dea51c02c1e71f1107206a77e53686d7c9d0
+Prior ZIP verified. New ZIP 263465806 bytes a7e70ba787a7fd98fdd11ae0eaa1dea51c02c1e71f1107206a77e53686d7c9d0
+All 201 files match bytes and SHA-256 in Builds\Crownmere-M1C-C\Windows
+All 201 files match bytes and SHA-256 in Builds\P15QA\ExtractC
+standard launch PID 85380
+Responsive Unity window 12 seconds after scene initialization, closed normally, exit 0
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+UnloadTime: 2.411900 ms
+Input System module state changed to: ShutdownInProgress.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

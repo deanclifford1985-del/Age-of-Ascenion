@@ -1,0 +1,24 @@
+23 passed, 0 failed
+PASS Five private levels of weapon and armor bonuses
+PASS Negative recipe rejected
+PASS Refining reserves delivered stock without creating bars
+PASS No skipped or unsupported tiers
+PASS Contextual workshop order checks existing commitments
+PASS Walk to the requested workshop and explain the reservation
+PASS Only work at the doorway, no early credit
+PASS Hold preserves progress and releases the bench
+PASS Cancel a suspended order once and return the reservation
+PASS Resume after Hold
+PASS Mid-cycle replay produces one batch and one practice receipt
+PASS No concurrent repeat research
+PASS Research unlocks the recipe without creating an item
+PASS Destroying the last smithy refunds unfinished work once
+PASS Remove the active Armory
+PASS Missing Armory suspends the commission without losing metal
+PASS Resumed order finishes one stored sword without a civilian bonus
+PASS Reject altered manufacturing receipt 0
+PASS Reject altered manufacturing receipt 1
+PASS Reject altered manufacturing receipt 2
+PASS Reject altered manufacturing receipt 3
+PASS Reject altered manufacturing receipt 4
+PASS Reject altered manufacturing receipt 5

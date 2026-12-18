@@ -1,0 +1,81 @@
+PASS   A-East-Balanced-10 campaign
+PASS   A-East-Balanced-10 exact UI load and resident views
+PASS   A-East-Balanced-10 150-tick continuation
+PASS   A-East-Aggressive-10 campaign
+PASS   A-East-Aggressive-10 exact UI load and resident views
+PASS   A-East-Aggressive-10 150-tick continuation
+PASS   A-East-Conservative-10 campaign
+PASS   A-East-Conservative-10 exact UI load and resident views
+PASS   A-East-Conservative-10 150-tick continuation
+PASS   A-East-Balanced-20 campaign
+PASS   A-East-Balanced-20 exact UI load and resident views
+PASS   A-East-Balanced-20 150-tick continuation
+PASS   A-East-Aggressive-20 campaign
+PASS   A-East-Aggressive-20 exact UI load and resident views
+PASS   A-East-Aggressive-20 150-tick continuation
+PASS   A-East-Conservative-20 campaign
+PASS   A-East-Conservative-20 exact UI load and resident views
+PASS   A-East-Conservative-20 150-tick continuation
+PASS   A-East-Balanced-30 campaign
+PASS   A-East-Balanced-30 exact UI load and resident views
+PASS   A-East-Balanced-30 150-tick continuation
+PASS   A-East-Aggressive-30 campaign
+PASS   A-East-Aggressive-30 exact UI load and resident views
+PASS   A-East-Aggressive-30 150-tick continuation
+PASS   A-East-Conservative-30 campaign
+PASS   A-East-Conservative-30 exact UI load and resident views
+PASS   A-East-Conservative-30 150-tick continuation
+PASS   B-East-Balanced-10 campaign
+PASS   B-East-Balanced-10 exact UI load and resident views
+PASS   B-East-Balanced-10 150-tick continuation
+PASS   B-East-Aggressive-10 campaign
+PASS   B-East-Aggressive-10 exact UI load and resident views
+PASS   B-East-Aggressive-10 150-tick continuation
+PASS   B-East-Conservative-10 campaign
+PASS   B-East-Conservative-10 exact UI load and resident views
+PASS   B-East-Conservative-10 150-tick continuation
+PASS   B-East-Balanced-20 campaign
+PASS   B-East-Balanced-20 exact UI load and resident views
+PASS   B-East-Balanced-20 150-tick continuation
+PASS   B-East-Aggressive-20 campaign
+PASS   B-East-Aggressive-20 exact UI load and resident views
+PASS   B-East-Aggressive-20 150-tick continuation
+PASS   B-East-Conservative-20 campaign
+PASS   B-East-Conservative-20 exact UI load and resident views
+PASS   B-East-Conservative-20 150-tick continuation
+PASS   B-East-Balanced-30 campaign
+PASS   B-East-Balanced-30 exact UI load and resident views
+PASS   B-East-Balanced-30 150-tick continuation
+PASS   B-East-Aggressive-30 campaign
+PASS   B-East-Aggressive-30 exact UI load and resident views
+PASS   B-East-Aggressive-30 150-tick continuation
+PASS   B-East-Conservative-30 campaign
+PASS   B-East-Conservative-30 exact UI load and resident views
+PASS   B-East-Conservative-30 150-tick continuation
+PASS   C-East-Balanced-10 campaign
+PASS   C-East-Balanced-10 exact UI load and resident views
+PASS   C-East-Balanced-10 150-tick continuation
+PASS   C-East-Aggressive-10 campaign
+PASS   C-East-Aggressive-10 exact UI load and resident views
+PASS   C-East-Aggressive-10 150-tick continuation
+PASS   C-East-Conservative-10 campaign
+PASS   C-East-Conservative-10 exact UI load and resident views
+PASS   C-East-Conservative-10 150-tick continuation
+PASS   C-East-Balanced-20 campaign
+PASS   C-East-Balanced-20 exact UI load and resident views
+PASS   C-East-Balanced-20 150-tick continuation
+PASS   C-East-Aggressive-20 campaign
+PASS   C-East-Aggressive-20 exact UI load and resident views
+PASS   C-East-Aggressive-20 150-tick continuation
+PASS   C-East-Conservative-20 campaign
+PASS   C-East-Conservative-20 exact UI load and resident views
+PASS   C-East-Conservative-20 150-tick continuation
+PASS   C-East-Balanced-30 campaign
+PASS   C-East-Balanced-30 exact UI load and resident views
+PASS   C-East-Balanced-30 150-tick continuation
+PASS   C-East-Aggressive-30 campaign
+PASS   C-East-Aggressive-30 exact UI load and resident views
+PASS   C-East-Aggressive-30 150-tick continuation
+PASS   C-East-Conservative-30 campaign
+PASS   C-East-Conservative-30 exact UI load and resident views
+PASS   C-East-Conservative-30 150-tick continuation

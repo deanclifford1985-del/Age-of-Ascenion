@@ -1,0 +1,7 @@
+Unity 6000.6.9f1    StandaloneWindows64    Succeeded
+Scenes    Assets/Scenes/M1B Living Settlement.unity    Assets/Scenes/Unit Showcase.unity
+Warnings    0
+Errors    0
+Bytes    424948569
+Elapsed    00:00:44.3280038
+Player    Builds/M1B/Crownmere-20261218-210706/Age of Ascension.exe

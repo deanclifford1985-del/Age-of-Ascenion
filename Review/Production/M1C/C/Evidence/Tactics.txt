@@ -1,0 +1,27 @@
+26 passed, 0 failed
+PASS A mixed company recommends the reluctant archer last and requires consent
+PASS Preview a route and a rally deadline with no actions before confirmation
+PASS No self command, duplicate soldier, unappointed leader or merged escort
+PASS Wait for the chosen rally
+PASS Use the proposed route and twelve separate destinations at departure
+PASS Exactly resume a traveling company including reservations and reviews
+PASS Direct intervention releases only the soldier being moved
+PASS A direct order to the commander immediately recalls the remaining company
+PASS A Sergeant may not lead nine subordinates
+PASS No simultaneous service for two commanders. Better leadership shortens the muster
+PASS Patrol reaches both ends and starts another pass
+PASS Standing down an officer returns the group to direct control
+PASS Escort follows the moving ward, leaving its movement to the player
+PASS Defend holds beside an occupied goal. 1:57, 80 Watching for enemies 0 2:56, 79 Holding ground 0 3:51, 80 Holding ground 0 4:51, 82 Holding ground 0 5:51, 84 Holding ground 0 6:57, 79 Holding ground 0 7:48, 78 Holding ground 0 8:48, 80 Holding ground 0 9:48, 82 Holding ground 0 10:48, 84 Holding ground 0 11:45, 78 Holding ground 0 12:56, 80 Holding ground 0
+PASS Regroup starts an immediate non-pursuing march
+PASS Regroup at the bank and recall once. 1:57, 80 Watching for enemies 0 2:49, 78 Recalled to direct control 0 3:51, 80 Holding ground 0 4:51, 82 Holding ground 0 5:51, 84 Holding ground 0 6:49, 79 Recalled to direct control 0 7:48, 78 Holding ground 0 8:48, 80 Holding ground 0 9:48, 82 Holding ground 0 10:48, 84 Holding ground 0 11:45, 78 Holding ground 0 12:48, 79 Recalled to direct control 0
+PASS A raid returns after finite contact time. 1:57, 80 Watching for enemies 0 2:49, 77 Holding ground 0 3:51, 80 Holding ground 0 4:51, 82 Holding ground 0 5:51, 84 Holding ground 0 6:48, 77 Holding ground 0 7:48, 78 Holding ground 0 8:48, 80 Holding ground 0 9:48, 82 Holding ground 0 10:48, 84 Holding ground 0 11:45, 78 Holding ground 0 12:48, 79 Holding ground 0
+PASS Retreat breaks contact without waiting for the rally
+PASS An experienced planner takes a short detour around known opposition
+PASS An unseen force cannot change the planned route or timing
+PASS Assault presses a visible threat
+PASS A vanished enemy cannot steer the assault
+PASS Effective damage triggers the agreed withdrawal threshold
+PASS A lost escort triggers an orderly withdrawal
+PASS Officer death issues one fallback, announces the loss and releases survivors
+PASS Reloading the rally cannot grant command or revive the leader

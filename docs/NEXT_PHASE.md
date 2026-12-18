@@ -1,6 +1,16 @@
 # Crownmere · Next review
 
-**Pause for the owner's Phase 15 playtest.** Use the [verified Phase 15 Windows player](../Review/Production/Phase15/README.md#windows-playtest) from `Builds/Crownmere-Phase15`. The [tracker](../Task%20Progress.md#phase-15) links the results to each task. Do not proceed into combat, new military pricing or expansion during this review.
+**Playtest the three M1C checkpoints.** Start with [First Blood](../Review/Production/M1C/C/README.md). Use the two earlier builds to compare movement and manufacturing in isolation. See [Task Progress](../Task%20Progress.md#phase-20) for delivery evidence and the earlier backlog.
+
+1. Launch the standard settlement and move two workers as a group. Try Hold, a queued waypoint, a same-job target and a role change during a commitment. Check the selected person's Current Thought.
+2. Open **Armory Practice.cmd**, research and make a Bronze Sword. Track the wearer in **Soldiers** and **Career → Combat**. Compare the logistics of producing gear in a fresh settlement.
+3. Enter the Crossing from the menu. Try **O** to give an order and **R** to change officers. Take over a single soldier without disrupting the others. Observe the circle when the enemy arrives. Save during a skirmish, load and finish. Return to town and check the same workers and inventory.
+4. Play the opposite bank. Record where the keep hides an attacker, whether the reason for a withdrawal is clear, and how easily you recover when your commander falls. The [measured scenarios](../Review/Production/M1C/C/README.md#battle-results) include both victories and defeats.
+5. Keep the separate M1A decision under [1.6](../Task%20Progress.md#task-1-6). The unapproved hero powers, outside hiring and siege work remain in the backlog.
+
+## Earlier Phase 15 review
+
+The owner authorized M1C after this release. Use the [verified Phase 15 Windows player](../Review/Production/Phase15/README.md#windows-playtest) from `Builds/Crownmere-Phase15`. The [tracker](../Task%20Progress.md#phase-15) links the results to each task. Phase 15 itself ended before combat development.
 
 For a fresh start, pause with **P**, open **Campfire** and try **Recruit +1**. The panel should show 15 available Food and one reserved bed. Resume and watch for the new idle resident at 30 seconds. Try a Cottage, a partial batch and the optional automatic reserve when you have enough food. The [measured openings](../Review/Production/Phase15/Evidence/Openings/README.md) are available for comparison. Save writes the new V7 slot. An earlier version stays in its original slot.
 

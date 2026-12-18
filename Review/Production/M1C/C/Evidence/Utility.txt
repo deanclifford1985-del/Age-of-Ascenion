@@ -1,0 +1,22 @@
+20 passed, 0 failed
+PASS Stable personality and private match tuning
+PASS Incomplete trait table rejected
+PASS Small gain cannot displace current work
+PASS Nearby work receives temporary preference
+PASS Fast food deliveries matter more during shortage
+PASS Personality changes utility without changing real work time
+MEASURE neutral 66209 industrious 68857 same source 72168 nearby 83423 food 79542 hungry 100223
+PASS Assign an autonomous woodcutter
+PASS A scored job is reserved with a decision cooldown
+PASS Current Thought reports the real decision without changing it
+PASS No switching during labor and deposit remains the next action
+PASS Earned practice preserves attributes and decision replay
+PASS Hold outranks every routine score
+PASS Builder compares remaining work and reserves just the winning project
+PASS Assign an autonomous woodcutter
+PASS A scored job is reserved with a decision cooldown
+PASS Current Thought reports the real decision without changing it
+PASS No switching during labor and deposit remains the next action
+PASS Earned practice preserves attributes and decision replay
+PASS Hold outranks every routine score
+PASS Builder compares remaining work and reserves just the winning project

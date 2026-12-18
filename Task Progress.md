@@ -4,10 +4,11 @@
 
 **Crownmere is playable.** Start with five idle founders and one campsite. Assign professions, place buildings and decide discoveries. Scouts can take exploration objectives. Workers choose how to do their jobs.
 
+- **M1C C · First Blood** · [Windows x64 e13f362](Review/Production/M1C/C/README.md#windows-playtest) · [720p and 1080p](Review/Production/M1C/C/README.md#try-the-crossing) · [16 matches](Review/Production/M1C/C/README.md#battle-results) · [Battle performance](Review/Production/M1C/C/README.md#battle-performance)
 - **M1C B · Industrial Economy** · [Windows x64 edd6701](Review/Production/M1C/B/README.md#windows-playtest) · [Swords, bows and armor](Review/Production/M1C/B/README.md#from-five-founders-to-the-first-sword) · [Practice](Docs/M1C/INDUSTRY.md)
 - **M1C A · Intelligent Settlers** · [Windows x64 cea7627](Review/Production/M1C/A/README.md#windows-playtest) · [720p and 1080p](Review/Production/M1C/A/README.md#try-the-controls) · [50–500 units](Review/Production/M1C/A/README.md#population-measurement)
 - **Phase 15 Windows x64** · [Launch 3c386d2](Review/Production/Phase15/README.md#windows-playtest) · [Gameplay captures](Review/Production/Phase15/README.md#gameplay-captures) · [Balance comparison](Review/Production/Phase15/Evidence/Openings/README.md) · [Controls](Tools/SettlementChecks/PLAY.txt)
-- **M1C approved** · [Intelligent Kingdoms](Docs/M1C/README.md) continues from the Phase 15 owner build. [A · Intelligent Settlers](#phase-16) covers 16–17, [B · Industrial Economy](#phase-18) covers 18 and [C · First Blood](#phase-19) covers 19–20. Each has a separate Windows build and verification gate.
+- **M1C delivered** · [Intelligent Kingdoms](Docs/M1C/README.md) continues from the Phase 15 owner build. [A · Intelligent Settlers](#phase-16) covers 16–17, [B · Industrial Economy](#phase-18) covers 18 and [C · First Blood](#phase-19) covers 19–20. Each has a separate Windows build and verification gate.
 - **Source check** · Session start matched [2522ae5](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/2522ae59725ae02247d380f789ec19be22e77843/Docs/M1B/PLAYTEST_CORRECTIONS.md). The owner approved [Idea 01 only](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/1b6cc35eacae786e907a72df3a5bec970af9dbca/Docs/IDEA_BOARD.md) at `1b6cc35`. The new movement and Scout controls replace conflicting Phase 15 instructions. Prior evidence records its original rules.
 - **Previous Windows x64** · [Play ea1ad72](Review/Production/ConsolidatedM1B/README.md#windows-playtest) · [Verified archive](Review/Production/ConsolidatedM1B/Evidence/Windows/Package.txt) · [Gameplay screenshots](Review/Production/ConsolidatedM1B/Evidence/Player/README.md#captures) · [Current controls](Docs/M1B/SYSTEMS.md)
 - **Previous balance** · [Six openings, replays and enlistment cost](Review/Production/ConsolidatedM1B/Evidence/Openings/README.md) · [West at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/West-Aggressive-10.png) · [East at 10 minutes](Review/Production/ConsolidatedM1B/Evidence/Openings/East-Balanced-10.png) · [Measured shed comparison](Review/Production/ConsolidatedM1B/Evidence/Hauling/README.md)
@@ -35,7 +36,7 @@
 | [9. Crownmere balance and player review](#phase-9) | 6 | 0 | 4 |
 | [10. Population and settlement expansion](#phase-10) | 14 | 0 | 1 |
 | [11. Art and presentation](#phase-11) | 30 | 0 | 0 |
-| [12. Military careers and Field Generals](#phase-12) | 9 | 0 | 1 |
+| [12. Military careers and Field Generals](#phase-12) | 10 | 0 | 0 |
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
@@ -43,10 +44,10 @@
 | [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
 | [18. Manufacturing and equipment](#phase-18) | 8 | 0 | 0 |
 | [19. Combat foundation](#phase-19) | 4 | 0 | 0 |
-| [20. Command and first battle](#phase-20) | 2 | 1 | 0 |
-| **189 tasks** | **169** | **2** | **18** |
+| [20. Command and first battle](#phase-20) | 3 | 0 | 0 |
+| **189 tasks** | **171** | **1** | **17** |
 
-**Of the 18 tasks yet to start, 11 are waiting on earlier work and 7 have no open prerequisite.**
+**Of the 17 tasks yet to start, 11 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -266,7 +267,7 @@ The settlement supports [Campfire recruitment](#task-15-2), family rescues for f
 
 ## 12. Military careers and Field Generals
 
-The career model supports rank changes. Playable command and advanced combat remain deferred.
+[First Blood](Docs/M1C/FIRST_BLOOD.md) implements command and combat in Crownmere Crossing. [12.5](#task-12-5) follows [12.4](#task-12-4), [12.6](#task-12-6) follows [12.5](#task-12-5), and [12.7](#task-12-7) follows [12.6](#task-12-6) to verify the combined result. Standing down preserves rank and military service.
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
@@ -276,7 +277,7 @@ The career model supports rank changes. Playable command and advanced combat rem
 | 12.4 | <a name="task-12-4"></a>Expose one-to-four-star promotions in the roster. Verify that taking command suspends routine labor. Verified in [20.1](#task-20-1). | Completed | — |
 | 12.5 | <a name="task-12-5"></a>Add strategic objectives, force selection, route, rally time and retreat thresholds. Let Generals choose timing and composition. Verified in [20.2](#task-20-2). | Completed | — |
 | 12.6 | <a name="task-12-6"></a>Add leadership meetings, loyalty warnings, recall, retreat and regrouping after a commander is lost. Verified in [20.2](#task-20-2). | Completed | — |
-| 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker. | Not started | — |
+| 12.7 | <a name="task-12-7"></a>Test delegation under fog with five swordsmen, five archers and an archmage against five Centaurs, five Dryads and a Treewalker. [20.3](#task-20-3) verifies both sides and the field reports. | Completed | — |
 | 12.8 | <a name="task-12-8"></a>[B19 melee courses](Review/Production/ConsolidatedM1B/Evidence/Service/Inheritance.txt) require a Cottage. Test walking, cancellation, destroyed yards, cargo, one fee, inheritance and [paid residents](Review/Production/ConsolidatedM1B/Evidence/Service/PaidIntake.txt) on both banks. | Completed | — |
 | 12.9 | <a name="task-12-9"></a>[B21 Archery Range](Review/Production/ConsolidatedM1B/Evidence/Service/Courses.txt) works independently after Cottage and Lumber Shed. Recheck paid residents, simultaneous drills and yard loss on both banks. | Completed | — |
 | 12.10 | <a name="task-12-10"></a>[Permanent service](Review/Production/ConsolidatedM1B/Evidence/Service/README.md) converts earned work once on first graduation. Preserve the civilian record through upgrades, command changes, hero transitions and reloads. Start military XP at zero. | Completed | — |
@@ -285,7 +286,7 @@ The career model supports rank changes. Playable command and advanced combat rem
 
 ## 13. Heroes and competitive rules
 
-The current build supports nominations and saved offers. Playable hero abilities and competitive match validation remain open.
+The current build supports nominations and saved offers. [13.9](#task-13-9) also depends on completed [12.7](#task-12-7). Playable hero abilities and competitive match validation remain open.
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
@@ -297,7 +298,7 @@ The current build supports nominations and saved offers. Playable hero abilities
 | 13.6 | <a name="task-13-6"></a>Implement the six signature abilities and test timing, counterplay, cooldowns and repeat-hit limits. | Not started | [13.4](#task-13-4), [13.5](#task-13-5) |
 | 13.7 | <a name="task-13-7"></a>Show earned titles, rarity, rank and arrival cues without revealing a hidden location. | Not started | [13.4](#task-13-4) |
 | 13.8 | <a name="task-13-8"></a>Verify matched ranked opportunities, meter timing, offer limits, deaths and replacement rules for both factions. | Not started | [13.5](#task-13-5) |
-| 13.9 | <a name="task-13-9"></a>Compare first hero timing, encounter outcomes and missed cues in mirrored playtests. | Not started | [12.7](#task-12-7), [13.6](#task-13-6), [13.7](#task-13-7), [13.8](#task-13-8) |
+| 13.9 | <a name="task-13-9"></a>Compare first hero timing, encounter outcomes and missed cues in mirrored playtests. | Not started | [13.6](#task-13-6), [13.7](#task-13-7), [13.8](#task-13-8) |
 
 <a name="phase-14"></a>
 
@@ -425,9 +426,13 @@ Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-
 | --- | --- | --- | --- |
 | 20.1 | <a name="task-20-1"></a>Expose Sergeant through Field General using the existing leadership, experience and objective gates in [12.4](#task-12-4). [Officers](Docs/M1C/FIRST_BLOOD.md#officer-appointments) passed 44 rank checks. The field roster exposes promotion, recall and stand-down. | Completed | — |
 | 20.2 | <a name="task-20-2"></a>Delegate defend, patrol, capture, raid, assault, escort, retreat and regroup. Preserve intervention, force choice and recall under [12.5](#task-12-5) and [12.6](#task-12-6). [Council of war](Docs/M1C/FIRST_BLOOD.md#council-of-war) passed 26 simulation checks. All eight dispatches, consent, the map and recall ran in a 79-check Windows input trial at 720p. | Completed | — |
-| 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). | In progress | — |
+| 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). [First Blood](Review/Production/M1C/C/README.md) passed 16 matched full-battle replays and 107 player checks per bank. [Opening the battle](Docs/M1C/FIRST_BLOOD.md#battle-for-crownmere-crossing). | Completed | — |
 
 ## Verification notes
+
+### Checkpoint C · First Blood
+
+Phase 20 rechecked the complete authoritative corrections file at `2522ae5` with no change. The [release source](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/e13f36284d77346c37508c759702aa5b5d04bfeb) passed 48 Unity EditMode cases, 1,256 long-run assertions and the separate M1A checks on 12 maps. The [Windows release](Review/Production/M1C/C/README.md) passed both launch modes, 107 battle input checks on each bank and 58 prior-save continuations. [Sixteen scripted matches](Review/Production/M1C/C/README.md#battle-results) ended in ten eliminations and six control wins. Both player victories and defeats were verified. [Measurements and limits](Review/Production/M1C/C/README.md#population-measurement) include single-entrance queues at 250 and 500 residents.
 
 ### Phase 20 · Field command
 

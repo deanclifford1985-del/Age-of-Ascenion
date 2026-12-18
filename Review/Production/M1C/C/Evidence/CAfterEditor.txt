@@ -1,0 +1,1 @@
+Counter({'whitespace .meta': 30, 'Assets\\Settings\\PC_RPAsset.asset': 1, 'ProjectSettings\\GraphicsSettings.asset': 1})

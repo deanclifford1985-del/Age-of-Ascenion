@@ -1,0 +1,24 @@
+21 passed, 0 failed
+PASS East smithy receives a contextual order
+PASS Manufacturing fixture uses delivered inputs
+PASS One hundred basic weapons after Bronze research
+PASS Exactly 3 of 100 have +3 Attack and 97 keep basic weapons
+MEASURE 100 swordsmen, 3 Bronze, 97 basic, bonus 9
+PASS Large inventory and identities survive save and reload
+PASS Give control group three first call on upgrades
+PASS Equal costs. Five swords concentrate into one formation or cover four groups
+MEASURE 20 soldiers, 5 swords. Balanced 2/1/1/1, army 3 0/0/5/0
+PASS Output and demand estimate use recent finished items
+PASS Suspend automatic issue
+PASS One item changes hands without duplication
+PASS Iron replaces Bronze. Usable sword returns to stock
+PASS Record exactly one weapon and armor loss on death
+PASS Automatic issue uses the displaced Bronze piece
+PASS Reconcile all casualties, wearers, production and stored items on reload
+PASS Choose Elite and reject an unknown group
+PASS Elite prioritizes military experience and ignores ineligible archers
+PASS Strongest uses actual Strength
+PASS Swap technique without changing profession commitment
+PASS Frontline armor and optional helmet reach the forward melee fighter. Bow reaches an archer
+PASS One career, all three specialties
+PASS Reconcile mixed gear and all three workshops

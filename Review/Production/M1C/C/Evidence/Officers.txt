@@ -1,0 +1,45 @@
+44 passed, 0 failed
+PASS Crown starts with one appointed Field General
+PASS A recruit, a fifth star and an already serving recall are declined
+PASS Just below the Sergeant level
+PASS Just below the Sergeant leadership gate
+PASS Crown appointment to Sergeant spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Just below the Lieutenant level
+PASS Just below the Lieutenant leadership gate
+PASS One short of the objective threshold
+PASS Crown appointment to Lieutenant spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Just below the Captain level
+PASS Just below the Captain leadership gate
+PASS One short of the objective threshold
+PASS Crown appointment to Captain spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Just below the Field General level
+PASS Just below the Field General leadership gate
+PASS One short of the objective threshold
+PASS Crown appointment to Field General spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Crown command rank, field status and limits survive a save
+PASS Grove starts with one appointed Field General
+PASS A recruit, a fifth star and an already serving recall are declined
+PASS Just below the Sergeant level
+PASS Just below the Sergeant leadership gate
+PASS Grove appointment to Sergeant spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Just below the Lieutenant level
+PASS Just below the Lieutenant leadership gate
+PASS One short of the objective threshold
+PASS Grove appointment to Lieutenant spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Just below the Captain level
+PASS Just below the Captain leadership gate
+PASS One short of the objective threshold
+PASS Grove appointment to Captain spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Just below the Field General level
+PASS Just below the Field General leadership gate
+PASS One short of the objective threshold
+PASS Grove appointment to Field General spends no equipment, title, identity or XP
+PASS Stand down and recall preserve permanent service and exclude labor
+PASS Grove command rank, field status and limits survive a save

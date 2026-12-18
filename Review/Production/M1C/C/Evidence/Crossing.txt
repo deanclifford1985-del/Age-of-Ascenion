@@ -1,0 +1,81 @@
+64 passed, 0 failed
+PASS An empty circle stops both clocks without erasing earlier time
+PASS Both sides keep their cumulative scores during a contest
+PASS 179.9 seconds is still in play
+PASS Exactly 180 seconds wins. Ended battles reject movement and stop the clock
+PASS Crown Bank opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Bank 1915 2 12/0/0/0/0/0/0 12/1800/0/0/0/0/0 Crossing held for 180 seconds
+PASS Crown Bank reaches a valid result in under eight minutes
+PASS Crown Bank an uncontested opponent can take the objective
+PASS Crown Bank end-to-end save replay, casualties and equipment reconcile
+PASS Crown Capture places a full company under its commander
+PASS Crown Capture opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Capture 678 2 0/93/5/1064/1239/6/0 7/31/12/1815/2235/9/0 Elimination
+PASS Crown Capture reaches a valid result in under eight minutes
+PASS Crown Capture end-to-end save replay, casualties and equipment reconcile
+PASS Crown Assault places a full company under its commander
+PASS Crown Assault opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Assault 901 2 0/430/10/1759/2449/6/0 2/31/12/1815/2255/13/0 Elimination
+PASS Crown Assault reaches a valid result in under eight minutes
+PASS Crown Assault end-to-end save replay, casualties and equipment reconcile
+PASS Crown Defend places a full company under its commander
+PASS Crown Defend opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Defend 2756 2 5/0/7/1361/1826/0/0 5/1800/7/1408/2753/6/1 Crossing held for 180 seconds
+PASS Crown Defend reaches a valid result in under eight minutes
+PASS Crown Defend end-to-end save replay, casualties and equipment reconcile
+PASS Crown Advance opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Advance 2627 2 1/165/9/1596/2091/0/0 3/1800/11/1732/2357/12/0 Crossing held for 180 seconds
+PASS Crown Advance reaches a valid result in under eight minutes
+PASS Crown Advance end-to-end save replay, casualties and equipment reconcile
+PASS Crown Pass opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Pass 1689 2 0/255/11/1739/2544/0/0 1/296/12/1815/2935/10/1 Elimination
+PASS Crown Pass reaches a valid result in under eight minutes
+PASS Crown Pass end-to-end save replay, casualties and equipment reconcile
+PASS Crown Flank opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Flank 1515 1 2/79/12/1856/2496/0/0 0/65/10/1795/2345/11/1 Elimination
+PASS Crown Flank reaches a valid result in under eight minutes
+PASS Crown Flank a human player can defeat the autonomous force through ordinary commands
+PASS Crown Flank end-to-end save replay, casualties and equipment reconcile
+PASS Crown Counter opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Crown Counter 2028 1 2/334/12/1856/2956/0/0 0/294/10/1738/2888/10/1 Elimination
+PASS Crown Counter reaches a valid result in under eight minutes
+PASS Crown Counter a human player can defeat the autonomous force through ordinary commands
+PASS Crown Counter end-to-end save replay, casualties and equipment reconcile
+PASS Grove Bank opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Bank 1947 1 12/1800/0/0/0/0/0 12/0/0/0/0/0/0 Crossing held for 180 seconds
+PASS Grove Bank reaches a valid result in under eight minutes
+PASS Grove Bank an uncontested opponent can take the objective
+PASS Grove Bank end-to-end save replay, casualties and equipment reconcile
+PASS Grove Capture places a full company under its commander
+PASS Grove Capture opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Capture 2240 1 7/1800/7/1113/1918/8/0 5/33/5/1128/1303/9/0 Crossing held for 180 seconds
+PASS Grove Capture reaches a valid result in under eight minutes
+PASS Grove Capture end-to-end save replay, casualties and equipment reconcile
+PASS Grove Assault places a full company under its commander
+PASS Grove Assault opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Assault 2299 1 5/1800/8/1411/2091/7/0 4/33/7/1288/1533/0/0 Crossing held for 180 seconds
+PASS Grove Assault reaches a valid result in under eight minutes
+PASS Grove Assault end-to-end save replay, casualties and equipment reconcile
+PASS Grove Defend places a full company under its commander
+PASS Grove Defend opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Defend 708 2 0/0/2/838/1108/9/0 10/128/12/1815/2635/0/0 Elimination
+PASS Grove Defend reaches a valid result in under eight minutes
+PASS Grove Defend end-to-end save replay, casualties and equipment reconcile
+PASS Grove Advance opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Advance 739 1 5/95/12/1856/2376/6/0 0/39/7/1367/1812/0/0 Elimination
+PASS Grove Advance reaches a valid result in under eight minutes
+PASS Grove Advance end-to-end save replay, casualties and equipment reconcile
+PASS Grove Pass opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Pass 1352 1 5/313/12/1856/3556/7/0 0/39/7/1303/1748/0/0 Elimination
+PASS Grove Pass reaches a valid result in under eight minutes
+PASS Grove Pass end-to-end save replay, casualties and equipment reconcile
+PASS Grove Flank opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Flank 892 2 0/482/5/1155/1650/9/0 7/30/12/1815/2235/0/0 Elimination
+PASS Grove Flank reaches a valid result in under eight minutes
+PASS Grove Flank a human player can defeat the autonomous force through ordinary commands
+PASS Grove Flank end-to-end save replay, casualties and equipment reconcile
+PASS Grove Counter opposing force mobilises from a public objective without enemy sight
+MEASURE crossing Grove Counter 999 2 0/0/7/1577/1922/7/0 5/284/12/1815/2515/0/0 Elimination
+PASS Grove Counter reaches a valid result in under eight minutes
+PASS Grove Counter a human player can defeat the autonomous force through ordinary commands
+PASS Grove Counter end-to-end save replay, casualties and equipment reconcile

@@ -1,0 +1,27 @@
+Verified Crownmere Crossing.cmd   -battle
+Crown launch PID 35064
+Responsive Unity window 12 seconds after scene initialization, closed normally, exit 0
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+UnloadTime: 1.511800 ms
+Crownmere Crossing ready   Crown   12 deployed   tick 0
+Input System module state changed to: ShutdownInProgress.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed
+
+Verified Crownmere Crossing Grove.cmd   -battle -grove
+Grove launch PID 42012
+Responsive Unity window 12 seconds after scene initialization, closed normally, exit 0
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+UnloadTime: 1.935600 ms
+Crownmere Crossing ready   Grove   12 deployed   tick 0
+Input System module state changed to: ShutdownInProgress.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

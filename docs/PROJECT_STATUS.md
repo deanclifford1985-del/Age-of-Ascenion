@@ -1,6 +1,17 @@
-# Age of Ascension · Crownmere M1B
+# Age of Ascension · M1C Intelligent Kingdoms
 
-**Phase 15 is ready for owner playtesting.** 18 December 2026 UTC · [m1b-role-based-settlers](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/m1b-role-based-settlers) · Windows source [3c386d2](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/3c386d260b9ff01a4aebaa63c57754a3d6650142) · Unity 6000.6.9f1
+**First Blood is ready for Windows playtesting.** 18 December 2026 UTC · [Source e13f362](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/e13f36284d77346c37508c759702aa5b5d04bfeb) · Unity 6000.6.9f1
+
+Launch `Builds/Crownmere-M1C-C/Windows/Age of Ascension/Age of Ascension.exe`. The standard game keeps the five founders, Campfire, direct orders, local AI, workshop production and permanent military service. Choose **Menu → Play Crown** or **Play Grove** to suspend the settlement for a separate Crownmere Crossing match. Both sides field twelve troops. Win by elimination or 180 cumulative uncontested seconds. Use **O** to delegate and **R** for promotions. The regular and battle saves are separate.
+
+- [A · Intelligent Settlers](../Review/Production/M1C/A/README.md) covers selection, orders, autonomy, traits and performance.
+- [B · Industrial Economy](../Review/Production/M1C/B/README.md) covers Artisan production, equipment research, item ownership and distribution.
+- [C · First Blood](../Review/Production/M1C/C/README.md) covers live combat, orders, both factions, the verified ZIP and migration of earlier saves.
+- [Current review](NEXT_PHASE.md) · [Task Progress](../Task%20Progress.md#phase-20) · [Controls](../Tools/SettlementChecks/PLAY.txt)
+
+## Phase 15 baseline · Crownmere M1B
+
+**Preserved Phase 15 release.** 18 December 2026 UTC · [m1b-role-based-settlers](https://github.com/deanclifford1985-del/Age-of-Ascenion/tree/m1b-role-based-settlers) · Windows source [3c386d2](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/3c386d260b9ff01a4aebaa63c57754a3d6650142) · Unity 6000.6.9f1
 
 Launch `Builds/Crownmere-Phase15/Windows/Age of Ascension/Age of Ascension.exe` from the project root. Use the [Phase 15 release guide](../Review/Production/Phase15/README.md) for the ZIP, screenshots, graphics fallback and test evidence. Keep the prior build for comparisons.
 
@@ -8,7 +19,7 @@ Launch `Builds/Crownmere-Phase15/Windows/Age of Ascension/Age of Ascension.exe` 
 - **Automatic orders.** Off by default. With Auto on, the default reserve keeps a minute of demand after the next order, counting everyone already booked. Cancelling a row refunds it and turns Auto off. Family offers still use their own rules. See [population and food](../Docs/M1B/POPULATION.md).
 - **Saves and careers.** V7 reads earlier slots and keeps the originals. Older paid orders keep their original terms. Commitments, proficiency, permanent service and one-time Career Inheritance remain active. See [controls and saves](../Docs/M1B/SYSTEMS.md).
 - **Observed results.** The [three configurations](../Review/Production/Phase15/Evidence/Openings/README.md) covered both banks, three openings and three checkpoints. All 18 starts had zero missed meals. All reached their planned housing limits by minute 20. Preset A remains the default.
-- **Review gate.** [Task Progress](../Task%20Progress.md#phase-15) records 15.1 through 15.5 as complete. [Owner review](NEXT_PHASE.md) comes before any combat work, new military pricing or expansion. The separate M1A review remains open.
+- **Review gate.** [Task Progress](../Task%20Progress.md#phase-15) records 15.1 through 15.5 as complete. The owner subsequently approved M1C. The separate M1A review remains open.
 
 ## Previous release · V6 rules and evidence
 

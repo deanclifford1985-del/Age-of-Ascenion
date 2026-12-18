@@ -1,0 +1,17 @@
+faction,plan,seconds,victor,condition,Crown_alive,Crown_control_tenths,Crown_kills,Crown_damage,Crown_xp,Crown_regrouped,Crown_reassessments,Grove_alive,Grove_control_tenths,Grove_kills,Grove_damage,Grove_xp,Grove_regrouped,Grove_reassessments
+Crown,Bank,191.5,Grove,Crossing held for 180 seconds,12,0,0,0,0,0,0,12,1800,0,0,0,0,0
+Crown,Capture,67.8,Grove,Elimination,0,93,5,1064,1239,6,0,7,31,12,1815,2235,9,0
+Crown,Assault,90.1,Grove,Elimination,0,430,10,1759,2449,6,0,2,31,12,1815,2255,13,0
+Crown,Defend,275.6,Grove,Crossing held for 180 seconds,5,0,7,1361,1826,0,0,5,1800,7,1408,2753,6,1
+Crown,Advance,262.7,Grove,Crossing held for 180 seconds,1,165,9,1596,2091,0,0,3,1800,11,1732,2357,12,0
+Crown,Pass,168.9,Grove,Elimination,0,255,11,1739,2544,0,0,1,296,12,1815,2935,10,1
+Crown,Flank,151.5,Crown,Elimination,2,79,12,1856,2496,0,0,0,65,10,1795,2345,11,1
+Crown,Counter,202.8,Crown,Elimination,2,334,12,1856,2956,0,0,0,294,10,1738,2888,10,1
+Grove,Bank,194.7,Crown,Crossing held for 180 seconds,12,1800,0,0,0,0,0,12,0,0,0,0,0,0
+Grove,Capture,224.0,Crown,Crossing held for 180 seconds,7,1800,7,1113,1918,8,0,5,33,5,1128,1303,9,0
+Grove,Assault,229.9,Crown,Crossing held for 180 seconds,5,1800,8,1411,2091,7,0,4,33,7,1288,1533,0,0
+Grove,Defend,70.8,Grove,Elimination,0,0,2,838,1108,9,0,10,128,12,1815,2635,0,0
+Grove,Advance,73.9,Crown,Elimination,5,95,12,1856,2376,6,0,0,39,7,1367,1812,0,0
+Grove,Pass,135.2,Crown,Elimination,5,313,12,1856,3556,7,0,0,39,7,1303,1748,0,0
+Grove,Flank,89.2,Grove,Elimination,0,482,5,1155,1650,9,0,7,30,12,1815,2235,0,0
+Grove,Counter,99.9,Grove,Elimination,0,0,7,1577,1922,7,0,5,284,12,1815,2515,0,0

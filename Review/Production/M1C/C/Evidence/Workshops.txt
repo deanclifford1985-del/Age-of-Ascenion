@@ -1,0 +1,28 @@
+27 passed, 0 failed
+PASS Five separate architectural pairs
+PASS No payment for future siege production
+PASS West Blacksmith has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS West Fletcher has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS West Armorsmith has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS West Armory has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS Remove Blacksmith exactly once
+PASS Remove Fletcher exactly once
+PASS Remove Armorsmith exactly once
+PASS Remove Armory exactly once
+PASS No payment for future siege production
+PASS East Blacksmith has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS East Fletcher has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS East Armorsmith has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS East Armory has its own paired name and a reachable door
+PASS Workshop survives reload
+PASS Remove Blacksmith exactly once
+PASS Remove Fletcher exactly once
+PASS Remove Armorsmith exactly once
+PASS Remove Armory exactly once

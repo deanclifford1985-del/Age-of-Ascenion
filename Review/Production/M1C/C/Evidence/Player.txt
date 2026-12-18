@@ -1,0 +1,163 @@
+West720
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Menu 944 sampled colors
+TRIAL FRAME Field 1857 sampled colors
+TRIAL FRAME Service 994 sampled colors
+TRIAL FRAME Roster 1002 sampled colors
+TRIAL FRAME Promotion 999 sampled colors
+TRIAL FRAME Council 1102 sampled colors
+TRIAL FRAME Loyalty 1105 sampled colors
+TRIAL FRAME Escort 1095 sampled colors
+TRIAL FRAME March 1678 sampled colors
+TRIAL FRAME Contact 1730 sampled colors
+TRIAL FRAME BattleMenu 1187 sampled colors
+TRIAL FRAME Skirmish 1688 sampled colors
+TRIAL FRAME Clash 1866 sampled colors
+TRIAL FRAME Delegation 1843 sampled colors
+TRIAL FRAME Regroup 1809 sampled colors
+TRIAL FRAME Defeat 594 sampled colors
+TRIAL FRAME Victory 890 sampled colors
+M1C C PASS  107 checks  1280x720  east False
+TRIAL PASS
+
+East1080
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Menu 1641 sampled colors
+TRIAL FRAME Field 3271 sampled colors
+TRIAL FRAME Service 1959 sampled colors
+TRIAL FRAME Roster 1961 sampled colors
+TRIAL FRAME Promotion 1954 sampled colors
+TRIAL FRAME Council 1958 sampled colors
+TRIAL FRAME Loyalty 1960 sampled colors
+TRIAL FRAME Escort 1976 sampled colors
+TRIAL FRAME March 2985 sampled colors
+TRIAL FRAME Contact 3308 sampled colors
+TRIAL FRAME BattleMenu 2053 sampled colors
+TRIAL FRAME Skirmish 2999 sampled colors
+TRIAL FRAME Clash 3356 sampled colors
+TRIAL FRAME Delegation 3297 sampled colors
+TRIAL FRAME Regroup 3351 sampled colors
+TRIAL FRAME Defeat 1007 sampled colors
+TRIAL FRAME Victory 1660 sampled colors
+M1C C PASS  107 checks  1920x1080  east True
+TRIAL PASS
+
+Campfire
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Settlement 1355 sampled colors
+TRIAL FRAME Campfire 656 sampled colors
+TRIAL FRAME Partial 669 sampled colors
+TRIAL FRAME Restored 872 sampled colors
+TRIAL FRAME NewResident 1640 sampled colors
+TRIAL FRAME Cottage 1906 sampled colors
+TRIAL FRAME FullQueue 1225 sampled colors
+TRIAL FRAME Automatic 1243 sampled colors
+TRIAL FRAME Keep 1211 sampled colors
+TRIAL FRAME KeepSettlement 1927 sampled colors
+PHASE 15 PASS  64 checks  1280x720  east False
+TRIAL PASS
+
+Settlers
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Opening 1355 sampled colors
+TRIAL FRAME Formation 1280 sampled colors
+TRIAL FRAME Scout 1346 sampled colors
+TRIAL FRAME Productive 1661 sampled colors
+TRIAL FRAME CurrentThought 945 sampled colors
+M1C A PASS  40 checks  1280x720  east False
+TRIAL PASS
+
+Practice
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+M1C B PASS  4 checks  1280x720  east False
+TRIAL PASS
+
+MigrationWest
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME A-West-Balanced-10 2126 sampled colors
+TRIAL FRAME A-West-Aggressive-10 2087 sampled colors
+TRIAL FRAME A-West-Conservative-10 2091 sampled colors
+TRIAL FRAME A-West-Balanced-30 2065 sampled colors
+TRIAL FRAME A-West-Aggressive-30 2061 sampled colors
+TRIAL FRAME A-West-Conservative-30 2069 sampled colors
+PHASE 15 REPLAY PASS  81 checks  West
+TRIAL PASS
+
+MigrationEast
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME A-East-Balanced-10 3692 sampled colors
+TRIAL FRAME A-East-Aggressive-10 3455 sampled colors
+TRIAL FRAME A-East-Conservative-10 3483 sampled colors
+TRIAL FRAME A-East-Balanced-30 3574 sampled colors
+TRIAL FRAME A-East-Aggressive-30 3493 sampled colors
+TRIAL FRAME A-East-Conservative-30 3486 sampled colors
+PHASE 15 REPLAY PASS  81 checks  East
+TRIAL PASS
+
+PriorWest
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+M1C MIGRATION PASS  10 checks  West
+TRIAL PASS
+
+PriorEast
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+M1C MIGRATION PASS  10 checks  East
+TRIAL PASS
+
+Profile
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Residents-50 3047 sampled colors
+M1C PROFILE 50,200,20.0,98.61,0.493,4.160,29.44,31,140540,64,3.20,17.91,2.63,0,0,50,13,8.518,30,200,9.64,18.95,22.58,232.14,50
+TRIAL FRAME Residents-100 3190 sampled colors
+M1C PROFILE 100,200,20.0,188.00,0.940,9.291,43.63,58,179340,117,5.85,19.25,-4.78,0,0,100,16,4.064,30,200,13.24,21.03,34.29,293.33,100
+TRIAL FRAME Residents-250 3385 sampled colors
+M1C PROFILE 250,200,20.0,437.78,2.189,15.989,46.37,129,205082,263,13.15,21.67,-4.49,2,0,248,21,4.290,30,200,21.56,33.96,39.97,303.44,250
+TRIAL FRAME Residents-500 3504 sampled colors
+M1C PROFILE 500,200,20.0,1054.04,5.270,32.227,77.48,213,372090,476,23.80,24.34,1.04,20,0,480,22,5.559,30,200,34.87,57.98,83.68,334.24,499
+M1C PROFILE PASS
+TRIAL PASS
+
+Industry
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+d3d12: failed to query info queue interface (0x80004002).
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3070 Laptop GPU (ID=0x24dd)
+TRIAL FRAME Workshops 1784 sampled colors
+TRIAL FRAME Study 1060 sampled colors
+TRIAL FRAME Orders 927 sampled colors
+TRIAL FRAME Techniques 1246 sampled colors
+TRIAL FRAME District 2136 sampled colors
+TRIAL FRAME Priority 1271 sampled colors
+TRIAL FRAME Supply 1327 sampled colors
+TRIAL FRAME Issue 1240 sampled colors
+TRIAL FRAME Veteran 1298 sampled colors
+TRIAL FRAME Combat 1232 sampled colors
+M1C B PASS  94 checks  1280x720  east False
+TRIAL PASS

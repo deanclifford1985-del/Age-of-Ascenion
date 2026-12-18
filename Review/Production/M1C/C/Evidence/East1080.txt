@@ -1,0 +1,107 @@
+PASS   Menu readable controls at 85%
+PASS   Menu readable controls at 100%
+PASS   Menu readable controls at 110%
+PASS   Menu readable controls at 90%
+PASS   Settlement menu enters a separate paused battle with the full company
+PASS   Twelve real rigs and no rendered hidden opponents
+PASS   Five line troops, five bows, one specialist and a command rig
+PASS   Field portraits use the four deployed outfits
+PASS   Field readable controls at 85%
+PASS   Field readable controls at 100%
+PASS   Field readable controls at 110%
+PASS   Field readable controls at 90%
+PASS   Service readable controls at 85%
+PASS   Service readable controls at 100%
+PASS   Service readable controls at 110%
+PASS   Service readable controls at 90%
+PASS   Roster readable controls at 85%
+PASS   Roster readable controls at 100%
+PASS   Roster readable controls at 110%
+PASS   Roster readable controls at 90%
+PASS   One appointed Field General leads the initial muster
+PASS   Promote Eiran to Sergeant once
+PASS   Recall keeps the same rank and military record
+PASS   Promote Leth to Lieutenant once
+PASS   Recall keeps the same rank and military record
+PASS   Promote Faye to Captain once
+PASS   Recall keeps the same rank and military record
+PASS   Promotion readable controls at 85%
+PASS   Promotion readable controls at 100%
+PASS   Promotion readable controls at 110%
+PASS   Promotion readable controls at 90%
+PASS   Promote Niall to Field General once
+PASS   Recall keeps the same rank and military record
+PASS   Roster selects a named field member
+PASS   Recall all twelve field members through a control group
+PASS   Open the council, preview the route and propose eleven soldiers
+PASS   Council readable controls at 85%
+PASS   Council readable controls at 100%
+PASS   Council readable controls at 110%
+PASS   Council readable controls at 90%
+PASS   Low loyalty asks before placing any soldier under command
+PASS   Loyalty readable controls at 90%
+PASS   Changing the force cancels pending consent
+PASS   Choose named troops, custom target, rally limit and health policy
+PASS   Field pick can place the objective via the minimap
+PASS   Confirm a custom company and resume direct play
+PASS   Hold on the bows releases the assigned archer without disbanding the patrol
+PASS   Recall detaches the rest of the patrol
+PASS   Council dispatch through the UI   ·   Defend
+PASS   Council dispatch through the UI   ·   Patrol
+PASS   Council dispatch through the UI   ·   Capture
+PASS   Council dispatch through the UI   ·   Raid
+PASS   Council dispatch through the UI   ·   Assault
+PASS   Escort readable controls at 85%
+PASS   Escort readable controls at 100%
+PASS   Escort readable controls at 110%
+PASS   Escort readable controls at 90%
+PASS   Council dispatch through the UI   ·   Escort
+PASS   Council dispatch through the UI   ·   Retreat
+PASS   Council dispatch through the UI   ·   Regroup
+PASS   Right-click minimap assigns twelve formation slots
+PASS   Shift right-click appends one waypoint per member
+PASS   Hold cancels the march for all twelve
+PASS   A plus minimap click advances under arms
+PASS   March readable controls at 90%
+PASS   Formation is in motion
+PASS   Contact readable controls at 90%
+PASS   Enemy figures appear only inside shared sight
+PASS   Windup and release use the combat animation
+PASS   BattleMenu readable controls at 85%
+PASS   BattleMenu readable controls at 100%
+PASS   BattleMenu readable controls at 110%
+PASS   BattleMenu readable controls at 90%
+PASS   Missile snapshot has a separate file
+PASS   Battle save round trip at the release tick
+PASS   Ninety more ticks preserve exact damage, XP and location
+PASS   Skirmish readable controls at 90%
+PASS   Right-click a rendered opponent to focus a real attack
+PASS   Profile 120 frames with one simulation step each during the fight
+PASS   Clash readable controls at 90%
+PASS   Restart only the field exercise
+PASS   Both autonomous companies and all tactical decisions survive a save and reload
+PASS   Delegation readable controls at 90%
+PASS   The fall of the officer releases the company with a visible regrouping order
+PASS   Regroup readable controls at 90%
+PASS   Restart only the field exercise
+PASS   Defeat after exactly 180 uncontested seconds without casualties
+PASS   Defeat readable controls at 85%
+PASS   Defeat readable controls at 100%
+PASS   Defeat readable controls at 110%
+PASS   Defeat readable controls at 90%
+PASS   Restart only the field exercise
+PASS   Victory by elimination after a second advance on the keep at tick 999
+PASS   Victory readable controls at 85%
+PASS   Victory readable controls at 100%
+PASS   Victory readable controls at 110%
+PASS   Victory readable controls at 90%
+PASS   Final statistics and casualty records can be read back exactly
+PASS   Return to the same untouched settlement and camera
+PASS   Load the finished match from the settlement menu without replaying any awards
+PASS   One tap cannot discard a match
+PASS   Switch banks from the battle menu
+PASS   P and the four-times button run the field across live frames
+PASS   The council pauses a running game
+PASS   Closing the council restores the preceding speed
+PASS   An unfinished exercise can return to the original paused town
+PASS   All field layouts pass

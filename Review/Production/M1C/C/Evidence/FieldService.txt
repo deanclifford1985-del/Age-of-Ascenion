@@ -1,0 +1,14 @@
+13 passed, 0 failed
+PASS An idle battle reloads into its own scenario
+PASS Simultaneous death preserves both verified service awards once
+PASS Combat leaves civilian progression and titles untouched
+PASS The same strike or kill cannot create a second receipt
+PASS The fallen can neither act nor collect another award
+PASS Launching and taking aim award no XP
+PASS Save a flying arrow, match 160 ticks and preserve the first file as backup
+PASS Reject a changed file without altering the running field
+PASS Reject military XP unsupported by effective hits or objectives
+PASS Two living opponents pause the clock and no premature credit appears
+PASS Each participant earns one hold after thirty continuous contested seconds
+PASS Only the occupying veteran earns the challenged crossing after ten seconds
+PASS A second contest, reload and recapture preserve the timer and do not farm deeds
