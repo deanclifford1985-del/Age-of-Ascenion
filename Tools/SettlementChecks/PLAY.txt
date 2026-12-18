@@ -1,4 +1,4 @@
-AGE OF ASCENSION     /     CROWNMERE     /     PHASE 15
+AGE OF ASCENSION     /     CROWNMERE     /     M1C A    INTELLIGENT SETTLERS
 Legacy Defined Games     |     Windows x64     |     Unity 6000.6.9f1
 Development build {revision}     /     m1b-role-based-settlers
 
@@ -32,16 +32,17 @@ decisions, delays and aggregate frame times. Nothing is sent automatically.
    Settlers pick routes and jobs. Reassignment preserves the person, skills
    and cargo. Goods enter stock only when a worker unloads them.
 
-3. Select a Scout to direct that person. With anyone else selected, the
-   first free Scout takes a survey request. Shift + right-click the map
-   or right-click the minimap. Right-click unexplored ground with a civilian
-   selected to assign Scout and survey a circle of 24 tiles.
-   Visit sets a destination. Explore around here searches a circle of 12,
-   24 or 40 tiles. A second Scout can share the search. Click a discovered
-   encounter on the ground to investigate it. Select Scouts below the
-   minimap for progress, saved choices, retries and cancellation.
-   A new order replaces the selected Scout's current assignment.
-   With no Scout, a marker waits. Other workers have no move orders.
+3. Right-click ground or the minimap to move. Shift adds an order.
+   S stops. H holds until released. Resume work restores autonomy.
+   A normal move leaves the current profession, timer and cargo intact.
+   Click Move first to walk past a resource without assigning a job.
+   Right-click a worn storehouse with a Builder to repair it.
+
+   Select a Scout and choose Explore Area, then click a center. R 24
+   cycles the search radius between 12, 24 and 40 tiles. Right-click a
+   known encounter to investigate it. Open Scouts below the minimap to
+   review choices and markers. Auto Explore resumes free scouting.
+   Return Home sends the selected units back to camp.
 
 4. A Scout Report pauses the game when a choice is ready. Each report
    shows the site as your Scout saw it. A later report can show the known
@@ -118,9 +119,12 @@ deliveries and travel.
 
 CONTROLS
 
-W A S D pan    Q / E turn    Wheel zoom    Space follow    Home center
-P pause        F soil        H labels      F2 interface    F3 diagnostics
+Alt + WASD pan    Q / E turn    Wheel zoom    Space follow    Home center
+P pause        F soil        L labels      F2 interface    F3 diagnostics
 Tab or arrows move focus. Enter or Space activates the focused button.
+Drag to select. Shift adds people. Ctrl-click matches type. Double-click
+selects visible matches. Ctrl + 1 to 9 stores a group. Tap to recall or
+double-tap to center.
 Esc dismisses the top layer, then clears focus or selection.
 Click or drag on the minimap to pan. Click a distant profession shield to
 inspect the person. Hover for their name, role and linked roster entry.
@@ -139,7 +143,7 @@ Load and Reset require a second click within six seconds. A fresh start
 leaves the disk save untouched until you press Save. The ordinary menu
 keeps time running. Use P to pause. Scout Reports and training confirmations
 pause local play and restore the previous speed when closed.
-Load looks in Crownmere-v7, then V6 through V2 and the original location.
+Load looks in Crownmere-v8, then V7 through V2 and the original location.
 Campaign and practice saves have separate slots. Save writes the new slot
 and keeps the prior version of that slot as a .bak. Loading an older save
 keeps the original slot, residents, receipts and remaining order times.

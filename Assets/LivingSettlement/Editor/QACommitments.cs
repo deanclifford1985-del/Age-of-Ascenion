@@ -67,11 +67,12 @@ namespace Ascension.Settlers
 
                 s=Settlement.Start(map,east:east);
                 int fog=map.ID(80,80);
-                Check(s.fog[fog]==0 && s.PreviewAssignment(1,fog).role==Job.Scout &&
-                    s.AssignFirst(1,fog) && s.orders.Single().radius==24 && s.orders[0].goal==SurveyGoal.Sweep &&
+                Check(s.fog[fog]==0 && !s.PreviewAssignment(1,fog).Offered && !s.AssignFirst(1,fog) &&
+                    s.Find(1).Role==Job.Idle && s.Issue(1,CivilianOrder.AssignRole,Job.Scout) &&
+                    s.Mark(SurveyGoal.Sweep,fog,1,24)!=0 && s.orders.Single().radius==24 && s.orders[0].goal==SurveyGoal.Sweep &&
                     s.fog[fog]==0 && s.Find(1).marker!=0 && s.CancelMarker(s.Find(1).marker) &&
                     s.DutyLeft(s.Find(1))==3000 && !s.AssignFirst(1,first),
-                    "Unknown terrain offers a circular survey only. Cancelling does not retire the Scout");
+                    "Unknown terrain never sets a profession. Cancelling an explicit survey preserves Scout duty");
                 s=Settlement.Start(map,east:east);
                 var site=SiteAt(s,Facility.LumberShed);
                 Check(s.AssignFirst(4,site.cell) && s.Find(4).Role==Job.Builder && s.Find(4).firstTask==site.id+1 &&

@@ -21,7 +21,7 @@ namespace Ascension.Settlers
         public bool legacyCottage;
         public bool cancelled, complete, clearing;
         public string restriction="";
-        public int progress, laborRemainder;
+        public int progress, laborRemainder, damage;
         public List<Labour> contributions;
         public bool Open => !cancelled && !complete;
     }
@@ -68,7 +68,7 @@ namespace Ascension.Settlers
         public int Next => cursor < route.Count ? route[cursor] : -1;
         public float Speed => (load > 0 ? 17 : 25) + bio.agility * .12f;
         public int Skill => bio.SkillNow;
-        public bool Busy => work == Work.Harvesting || work == Work.Building || work == Work.Drilling;
+        public bool Busy => work == Work.Harvesting || work == Work.Building || work == Work.Drilling || work==Work.Repairing;
     }
 
     public sealed partial class Settlement
@@ -414,6 +414,7 @@ namespace Ascension.Settlers
             var drop = stores.Find(s => s.id == p.store && s.door == p.cell && s.Accepts(p.cargo));
             if (drop == null || !KnownWalkable(p.cell) || drop.nextUnloadTick > ticks) return false;
             drop.nextUnloadTick = ticks + UnloadTicks;
+            if(!drop.Camp)DamageBuilding(drop.id-1,1);
             p.lastPaid = p.batch;
             if (p.cargo == Goods.Wood)
             {
@@ -463,6 +464,7 @@ namespace Ascension.Settlers
         void Arrive(Person p)
         {
             if(p.work==Work.Moving){ArriveOnFoot(p);return;}
+            if(p.work==Work.ToRepair){p.work=Work.Repairing;return;}
             p.route.Clear();
             p.cursor = 0;
             p.fraction = 0;
@@ -627,6 +629,7 @@ namespace Ascension.Settlers
                 }
                 if(p.confirmService || ProcessOrders(p))continue;
                 if (p.Next >= 0) Move(p);
+                else if (p.work==Work.Repairing)Repair(p);
                 else if (p.work == Work.Drilling) Drill(p);
                 else if (p.work == Work.Harvesting) WorkNode(p);
                 else if (p.work == Work.Building) BuildProject(p);
@@ -681,6 +684,8 @@ namespace Ascension.Settlers
             _ when p.Next >= 0 && !string.IsNullOrEmpty(p.blocked) => p.blocked,
             _ when wagon => deploymentTicks == 0 ? "Ready to make camp" : "Unpacking the wagon",
             Work.Moving => (p.Current.kind==InstructionKind.Home?"Returning home":"Moving to "+Tile(p.destination)),
+            Work.ToRepair => "Walking to repairs",
+            Work.Repairing => "Repairing "+DisplayName(jobs[p.Current.reference-1].facility),
             Work.Holding => "Holding position",
             Work.Pausing => p.Current==null ? p.reason+"  ·  "+Max(0,(p.resumeTick-ticks+9)/10)+"s" : "Checking route",
             Work.Idle => "Awaiting a role",

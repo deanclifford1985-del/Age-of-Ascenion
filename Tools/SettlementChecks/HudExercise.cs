@@ -310,11 +310,11 @@ namespace Ascension
             Check(nameplate.width>0,"A visible nameplate");
             yield return TapAt(nameplate.center*Scale);
             Check(living.SelectedId==1,"Click a person by world label");
-            yield return KeyTap(Key.H);
+            yield return KeyTap(Key.L);
             var body=residents[3].body;
             yield return TapAt(ToUI(body.position+Vector3.up*body.localScale.x)*Scale);
             Check(hideTags && living.SelectedId==3,"World body selection without labels");
-            yield return KeyTap(Key.H);
+            yield return KeyTap(Key.L);
             for(int i=0;i<4;i++)yield return Wheel(new Vector2(Screen.width*.48f,Screen.height*.42f),-1);
             if(cam.orthographicSize<=18)yield return Wheel(new Vector2(Screen.width*.48f,Screen.height*.42f),-1);
             yield return DrawFrame();
@@ -349,9 +349,10 @@ namespace Ascension
             yield return TapAt(hudMap.center*hud.U,MouseButton.Right);
             foreach(var person in Village.people)
             foreach(CivilianOrder command in Enum.GetValues(typeof(CivilianOrder)))
-                if(command!=CivilianOrder.AssignRole)AssertTrial(!Village.Issue(person.Id,command),"civilian order firewall");
-            Check(sheet==Sheet.Survey && initial==Village.Snapshot(),"Right click opens Scout choices without issuing any direct order");
-            yield return Tap("Close");
+                if(command!=CivilianOrder.AssignRole)AssertTrial(!Village.Issue(person.Id,command),"targetless commands rejected");
+            Check(!Modal && initial!=Village.Snapshot() && living.Selected.work==Work.Moving,
+                "Minimap right click moves the selected Scout immediately");
+            yield return Tap("Autonomous");
             if(living.Review!=null)
             {
                 Check(living.Review.east==Village.east,"First Play bank agrees with map");

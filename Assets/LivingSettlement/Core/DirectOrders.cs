@@ -5,7 +5,7 @@ using static System.Math;
 namespace Ascension.Settlers
 {
     public enum Autonomy { Autonomous, Directed, Hold }
-    public enum InstructionKind { Move, Home, Work, Investigate, Explore }
+    public enum InstructionKind { Move, Home, Work, Investigate, Explore, Repair }
 
     // Coordinates, never hidden terrain or discovery data, can be queued into fog.
     [Serializable]
@@ -146,7 +146,7 @@ namespace Ascension.Settlers
             o.active=true;
             o.started=ticks;
             if(o.Travel)PlotCourse(p,o);
-            else FinishInstruction(p,"Target unavailable");
+            else BeginPriority(p,o);
         }
 
         void FinishInstruction(Person p,string reason)
@@ -178,7 +178,8 @@ namespace Ascension.Settlers
                 return false;
             }
             if(!o.active)StartInstruction(p,o);
-            else if(o.Travel && p.Next<0)
+            else if(!o.Travel)CheckPriority(p,o);
+            else if(p.Next<0)
             {
                 if(p.cell==o.slot)FinishInstruction(p,"Destination reached");
                 else if(o.blockedUntil<=ticks)PlotCourse(p,o);
@@ -201,6 +202,9 @@ namespace Ascension.Settlers
 
         void CheckInstructions(Person p)
         {
+            if(p.work is Work.ToRepair or Work.Repairing)
+                Require(p.Current is {kind:InstructionKind.Repair} && p.Role==Job.Builder &&
+                        p.load==0 && (p.work==Work.ToRepair?p.Next>=0:p.cell==p.destination),"repair order");
             Require(p.instructions!=null && p.instructions.Count<=QueueLimit &&
                 (uint)p.control<=(uint)Autonomy.Hold &&
                 (p.control==Autonomy.Hold)==(p.work==Work.Holding) &&
@@ -212,9 +216,11 @@ namespace Ascension.Settlers
             for(int i=0;i<p.instructions.Count;i++)
             {
                 var o=p.instructions[i];
-                Require(o!=null && (uint)o.kind<=(uint)InstructionKind.Explore && (uint)o.target<fog.Length &&
+                Require(o!=null && (uint)o.kind<=(uint)InstructionKind.Repair && (uint)o.target<fog.Length &&
                     (uint)o.slot<fog.Length && (!o.active || i==0) && o.attempts>=0 &&
-                    o.started>=0 && o.started<=ticks,"queued target");
+                    o.started>=0 && o.started<=ticks && o.reference>=0 &&
+                    (o.kind is not (InstructionKind.Work or InstructionKind.Repair) || (uint)(o.reference-1)<jobs.Count) &&
+                    (o.kind!=InstructionKind.Explore || o.radius>=6 && o.radius<=48),"queued target");
             }
         }
 

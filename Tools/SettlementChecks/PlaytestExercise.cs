@@ -435,7 +435,7 @@ namespace Ascension
                     Vector2 center=World(cell);
                     if(!hideTags && residents.Values.Any(r=>r.label.Contains(center/Scale)))
                     {
-                        yield return KeyTap(Key.H);
+                        yield return KeyTap(Key.L);
                         Check(hideTags,"Hide the label covering the target with H");
                     }
                     int ground=SurveyPoint(center/hud.U);
@@ -508,20 +508,22 @@ namespace Ascension
                     Village.jobs[person.ticket].cell==fruit,"Original trade credited once before the requested berries");
                 yield return Tap("Person/5");
                 int unknown=Site(48,60);
-                yield return Hover(unknown,Job.Scout,true);
-                Capture("SurveyCircle");
-                yield return TapAt(World(unknown),MouseButton.Right);
+                yield return TapAt(MapAt(unknown),MouseButton.Right);
+                Check(living.Selected.Role==Job.Idle && living.Selected.work==Work.Moving &&
+                    living.Selected.dutyUntil==0 && Village.fog[unknown]==0,"Unknown ground moves without switching roles");
+                yield return Tap("Role/4");
+                yield return Tap("SearchArea");
+                yield return TapAt(MapAt(unknown));
                 Check(living.Selected.Role==Job.Scout && Village.orders.Single().goal==SurveyGoal.Sweep &&
-                    Village.orders[0].radius==24 && Village.fog[unknown]==0,"Unknown ground starts a fog-safe circular survey");
+                    Village.orders[0].radius==24 && Village.fog[unknown]==0,"Explicit fog-safe circular survey");
+                Capture("SurveyCircle");
                 yield return TapAt(MapAt(Village.Home),MouseButton.Right);
-                Check(sheet==Sheet.Survey,"Minimap still opens the survey desk");
-                yield return Tap("Close");
+                Check(!Modal && living.Selected.Current?.Travel==true,"Minimap replaces a search with movement");
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.LeftShift));
                 yield return DrawFrame();
-                yield return TapAt(World(unknown),MouseButton.Right);
-                Check(sheet==Sheet.Survey,"Shift and right click preserves full survey controls");
+                yield return TapAt(MapAt(unknown),MouseButton.Right);
+                Check(!Modal && living.Selected.instructions.Count==2,"Shift and right click queues movement");
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());
-                yield return Tap("Close");
                 Clean();
                 yield return DrawFrame();
                 for(int i=1;i<=4;i++)yield return Role(i,Job.Miner);
@@ -803,7 +805,7 @@ namespace Ascension
                 Capture("Report-Ada");
                 yield return TapAt(MapAt(Village.Home));
                 yield return TapAt(MapAt(Village.Home),MouseButton.Right);
-                foreach(var key in new[]{Key.P,Key.H,Key.F2,Key.F3,Key.Home,Key.Q})yield return KeyTap(key);
+                foreach(var key in new[]{Key.P,Key.H,Key.L,Key.F2,Key.F3,Key.Home,Key.Q})yield return KeyTap(key);
                 living.Advance(.25f);
                 Check(hud.Find("Menu").key==null && shownDecision==a && !a.deferred && Village.ticks==firstTick &&
                     !hidePanels && !hideTags && CameraFixed() && Village.gold==0 && Village.food==12,
@@ -981,24 +983,21 @@ namespace Ascension
             yield return TapAt(MapAt(Site(46,49)));
             Check((focus-focusWas).sqrMagnitude>4 && Village.orders.Count==0,"Left minimap pans without orders");
             yield return TapAt(MapAt(Site(46,49)),MouseButton.Right);
-            Check(sheet==Sheet.Survey && hud.Find("Investigate/0").key==null && !hud.controls.Any(t=>t.key.StartsWith("Investigate/")),
-                "Faint terrain cannot expose an encounter");
+            Check(!Modal && living.Selected.Role==Job.Harvester && living.Selected.Current?.Travel==true &&
+                !hud.controls.Any(t=>t.key.StartsWith("Investigate/")),"Movement cannot reveal a hidden encounter");
             Capture("Context");
-            yield return Tap("Visit");
-            var order=Village.orders.Single();
-            Check(Village.AssignedScouts(order)==0 && Village.MarkerStatus(order).Contains("Pending"),"Pending marker without a Scout");
+            yield return Tap("Autonomous");
             yield return Role(5,Job.Scout);
-            AdvanceTo(()=>Village.AssignedScouts(order)==1,100,false);
-            yield return DrawFrame();
+            yield return TapAt(MapAt(Site(46,49)),MouseButton.Right);
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.LeftShift));
             yield return DrawFrame();
-            yield return TapAt(new Vector2(.5f*Screen.width,.45f*Screen.height),MouseButton.Right);
+            yield return TapAt(MapAt(Village.Home),MouseButton.Right);
             InputSystem.QueueStateEvent(keyboard,new KeyboardState());
             yield return DrawFrame();
-            Check(sheet==Sheet.Survey,"Shift and right click opens Scout menu");
-            yield return Tap("Radius/24");
-            yield return Tap("Sweep");
-            Check(Village.Order(order.id)==null && Village.orders.Single().goal==SurveyGoal.Sweep,"Replace visit with a circular search");
+            Check(living.Selected.instructions.Count==2,"Second move queued");
+            yield return Tap("SearchArea");
+            yield return TapAt(MapAt(Site(46,49)));
+            Check(Village.orders.Single().goal==SurveyGoal.Sweep,"Replace waypoints with a circular search");
             int sweep=Village.orders.Single().id;
             yield return Role(3,Job.Scout);
             AdvanceTo(()=>Village.AssignedScouts(Village.Order(sweep))==2 && Village.Order(sweep).Percent>=40,2000);
@@ -1081,9 +1080,8 @@ namespace Ascension
             Capture("ClearedCottage");
             yield return Role(5,Job.Scout);
             int family=Array.FindIndex(w.sites,a=>a.k=="Refugees" && (a.x>80)==Village.east);
-            yield return TapAt(MapAt(Village.Home-24*d*w.n),MouseButton.Right);
-            yield return Tap("Radius/24");
-            yield return Tap("Sweep");
+            yield return Tap("SearchArea");
+            yield return TapAt(MapAt(Village.Home-24*d*w.n));
             AdvanceTo(()=>Village.DecisionAt(family)!=null,2600,false);
             yield return DrawFrame();
             Check(ReportActive && shownDecision.site==family && reportViews[family+1].photo,
@@ -1280,7 +1278,7 @@ namespace Ascension
                 Check(Village.KnownEncounter(cell)<0,"Undiscovered "+kind+" cannot be investigated yet");
                 yield return TapAt(MapAt(cell),MouseButton.Right);
                 Check(hud.Find("Investigate/"+site).key==null,"No hidden menu hint for "+kind);
-                yield return Tap("Visit");
+                Check(living.Selected.Current?.Travel==true,"Immediate fog movement");
                 AdvanceTo(()=>Village.KnownEncounter(cell)==site,3000,false);
                 Check(Village.DecisionAt(site)==null && Village.Taxicab(Village.Find(5).cell,cell)>2,
                     kind+" sighted en route, outside interaction range");
@@ -1293,9 +1291,7 @@ namespace Ascension
                 Check(SurveyPoint(World(cell)/hud.U)==cell && SurveyPoint(upper/hud.U)==cell,
                     kind+" is selectable at its base and on the model above ground");
                 yield return TapAt(upper,MouseButton.Right);
-                Check(hud.Find("Investigate/"+site).key!=null,"Context menu for observed "+kind);
-                yield return Tap("Close");
-                yield return TapAt(World(cell));
+                Check(!Modal && living.Selected.Current?.kind==InstructionKind.Investigate,"Direct investigation of observed "+kind);
                 Check(Village.orders.Any(m=>m.site==site && m.goal==SurveyGoal.Investigate),"World click marked visible "+kind);
                 AdvanceTo(()=>Village.DecisionAt(site)!=null,3000,false);
                 yield return DrawFrame(4);

@@ -221,6 +221,7 @@ namespace Ascension.Settlers
                         sitesByCell.TryGetValue(t.cell,out int site) && map.sites[site].k==t.type.ToString()),"resource");
                     continue;
                 }
+                Require(t.damage>=0 && t.damage<=100 && (t.complete || t.damage==0),"condition");
                 Require(!t.clearing || !t.complete && t.progress==0 && t.paid==0 && t.owner==0, "clearing");
                 Require((uint)t.facility<=(uint)Facility.Keep && unique.Contains(i) &&
                     (t.facility==Facility.Keep || t.access==Door(t.cell)) && (!t.complete && t.paid==0 || t.paid==ProjectCost(t))

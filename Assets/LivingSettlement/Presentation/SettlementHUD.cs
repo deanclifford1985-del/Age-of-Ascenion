@@ -22,7 +22,7 @@ namespace Ascension
             else if(job is Job.Farmer or Job.Miner)hud.WorkBadge(r,job==Job.Farmer,border);
             else hud.Badge(r,(uint)job<Tools.Length?Tools[(int)job]:"Career",border);
         }
-        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, Survey, ScoutLog, Camp, Promotion }
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, ScoutLog, Camp, Promotion }
         Sheet sheet;
         CrownCanvas hud;
         int projectIndex, confirmProject=-1, scalePercent, listStart, visibleRows, careerTab, historyPage;
@@ -48,7 +48,7 @@ namespace Ascension
             seenSurveyNote=Village.surveyNote;
             seenIntake=Village.arrivalNote;
             homeTag=Rect.zero;
-            surveyCell=-1;
+            ResetCommandInput();
             logPage=0;
             projectIndex=Village.projects.Count-1;
             roster.Clear();
@@ -80,6 +80,8 @@ namespace Ascension
         {
             if(sheet==Sheet.Promotion && value!=Sheet.Promotion)ClearPromotion();
             sheet=value;
+            selecting=false;
+            aiming=Aim.None;
             picker=-1;
             journalPage=historyPage=careerTab=0;
             buildOpen=mapDrag=scrollDrag=false;
@@ -92,6 +94,7 @@ namespace Ascension
         void CancelPanel()
         {
             if(ReportActive){DeferReport();return;}
+            if(selecting || aiming!=Aim.None){selecting=false;aiming=Aim.None;return;}
             if(sheet==Sheet.Promotion){CancelPromotion();return;}
             if(confirmation!="" || confirmProject>=0){ClearConfirmation();return;}
             if(picker>=0){picker=-1;hud?.ClearInput();return;}
@@ -105,6 +108,8 @@ namespace Ascension
         void ClearSelection()
         {
             follow=false;
+            selecting=false;
+            aiming=Aim.None;
             living.ClearSelection();
             hud?.ClearInput();
         }
@@ -141,7 +146,7 @@ namespace Ascension
 
         // One input router owns the click from press to release. Capturing the
         // semantic ID protects re-sorting rows, closing panels and people moving
-        // beneath a button. Only the survey desk takes an exploration objective.
+        // beneath a button. A drag must start on unclaimed game ground.
         static Vector2 TopLeft(Mouse m)
         {
             if(m==null)return new Vector2(-200,-200);
@@ -163,6 +168,7 @@ namespace Ascension
             if(k!=null)
             {
                 if(k.escapeKey.wasPressedThisFrame){CancelPanel();return true;}
+                if(!Modal && !living.Placing && SelectionKeys(k))return true;
                 if(!ReportActive && sheet!=Sheet.Promotion && k.f3Key.wasPressedThisFrame)
                 {
                     OpenSheet(sheet==Sheet.Details ? Sheet.Closed : Sheet.Details);
@@ -190,24 +196,12 @@ namespace Ascension
             if(mouse.rightButton.wasPressedThisFrame)
             {
                 if(ReportActive)return true;
+                selecting=false;
                 if(Modal || living.Placing){CancelPanel();return true;}
                 if(!blocked || hudMap.Contains(q))
                 {
                     int cell=SurveyPoint(q);
-                    if(hudMap.Contains(q) && Village.KnownEncounter(cell)<0)
-                    {
-                        float best=6;
-                        foreach(int i in Village.KnownSites)
-                        {
-                            int at=w.Site(w.sites[i]);
-                            if(Village.KnownEncounter(at)<0)continue;
-                            var pos=hudMap.position+new Vector2(Village.X(at),160-Village.Z(at))*(hudMap.width/160);
-                            float d=Vector2.Distance(pos,q);
-                            if(d<best){best=d;cell=at;}
-                        }
-                    }
-                    if(!hudMap.Contains(q) && ContextClick(q,cell))return true;
-                    SurveyMenu(cell,q);
+                    IssueAt(q,cell,k?.shiftKey.isPressed==true);
                 }
                 return true;
             }
@@ -220,10 +214,17 @@ namespace Ascension
                 hud.pressed=hud.At(point);
                 mapDrag=!Modal && hudMap.Contains(q);
                 scrollDrag=!Modal && !rosterFolded && listLimit>0 && hudScroll.Contains(q);
-                if(!blocked)
+                if(!Modal && aiming!=Aim.None && (!blocked || mapDrag))
+                {
+                    mapDrag=scrollDrag=false;
+                    hud.pressed="";
+                    IssueAt(q,SurveyPoint(q),k?.shiftKey.isPressed==true);
+                }
+                else if(!blocked)
                 {
                     if(buildOpen){buildOpen=false;ClearConfirmation();}
-                    else WorldPress(point);
+                    else if(living.Placing)WorldPress(point);
+                    else {selecting=true;anchor=point;}
                 }
                 else if(Modal && !ReportActive && !dialogBounds.Contains(q))CancelPanel();
             }
@@ -234,13 +235,23 @@ namespace Ascension
             }
             if(mouse.leftButton.wasReleasedThisFrame || !mouse.leftButton.isPressed)
             {
+                if(selecting)
+                {
+                    selecting=false;
+                    if(mouse.leftButton.wasReleasedThisFrame && !Modal)
+                    {
+                        if((point-anchor).sqrMagnitude>=36)PickBox(point,k?.shiftKey.isPressed==true);
+                        else if(!blocked)WorldPress(point);
+                    }
+                    return true;
+                }
                 string pressed=hud.pressed;
                 hud.pressed="";
                 mapDrag=scrollDrag=false;
                 if(pressed!="" && mouse.leftButton.wasReleasedThisFrame && hud.At(point)==pressed)
                     HudCommand(pressed);
             }
-            return blocked || mapDrag || scrollDrag || hud.pressed!="";
+            return blocked || selecting || mapDrag || scrollDrag || hud.pressed!="";
         }
 
         void HudCommand(string key)
@@ -259,6 +270,7 @@ namespace Ascension
                 key!="ChangeChoice/-1" && key!="ChangeChoice/1"))return;
             if(key!="Load" && key!="Reset" && key!="CancelProject" &&
                 key!="Upgrade" && key!="CancelUpgrade")ClearConfirmation();
+            if(!Modal && CommandButton(key))return;
             switch(key)
             {
                 case "Menu":OpenSheet(Sheet.Menu);break;
@@ -313,7 +325,7 @@ namespace Ascension
                         case "Scale":
                             if(System.Array.IndexOf(Sizes,n)>=0){scalePercent=n;ApplySetting(ScaleKey,n);}
                             break;
-                        case "Person":InspectPerson(n,"roster");break;
+                        case "Person":PickResident(n,"roster");break;
                         case "Rank":SortResidents((Job)n);break;
                         case "Role":if(HasPerson && Village.founded)living.Assign((Job)n);break;
                         case "Mining":if(HasPerson)Village.Prefer(living.SelectedId,(Mining)n);break;
@@ -339,7 +351,7 @@ namespace Ascension
             if(Time.unscaledTime>=confirmUntil)ClearConfirmation();
             hud.Begin(scalePercent,TopLeft(Mouse.current));
             hud.allowInput=!Modal;
-            if(!Modal)DrawOrders(false);
+            if(!Modal){DrawInstructions(false);DrawOrders(false);}
             HeaderUI();
             RosterUI();
             MapUI();
@@ -350,7 +362,7 @@ namespace Ascension
             {
                 hud.allowInput=true;
                 hud.modalStart=hud.controls.Count;
-                hud.Fill(R(0,0,HudW,HudH),0x020b17,sheet==Sheet.Survey?.18f:.58f);
+                hud.Fill(R(0,0,HudW,HudH),0x020b17,.58f);
                 MiddleUI();
             }
             else WorldUI();

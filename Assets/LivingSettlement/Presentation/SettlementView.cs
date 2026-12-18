@@ -225,13 +225,14 @@ namespace Ascension
             float dt = Time.unscaledDeltaTime;
             living.Review?.Frame(Application.isFocused,living.Rate,dt);
             bool activating = hud!=null && hud.focus!="";
+            living.PruneSelection();
             bool handled = HudInput(k, mouse);
             bool captured=reading || ReportActive || sheet==Sheet.Promotion || reportFrame==Time.frameCount;
             if (!captured && k != null)
             {
                 if (k.f8Key.wasPressedThisFrame) living.ExportReview();
                 if (!Modal && k.fKey.wasPressedThisFrame) soil = !soil;
-                if (k.hKey.wasPressedThisFrame)
+                if (k.lKey.wasPressedThisFrame)
                 {
                     hideTags = !hideTags;
                     living.Review?.Once(Village,hideTags?"Labels hidden":"Labels shown");
@@ -251,8 +252,9 @@ namespace Ascension
 
                 if (k.pKey.wasPressedThisFrame) PauseGame();
                 if (!Modal) yaw += (k.eKey.isPressed ? 1 : k.qKey.isPressed ? -1 : 0) * dt * 75;
-                var pan = V((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),0,
-                    (k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0));
+                bool navigate=!HasPerson || k.altKey.isPressed;
+                var pan = V((k.dKey.isPressed?1:0)-(k.aKey.isPressed && navigate?1:0),0,
+                    (k.wKey.isPressed?1:0)-(k.sKey.isPressed && navigate?1:0));
                 if (!Modal && pan.sqrMagnitude > 0)
                 {
                     follow = false;

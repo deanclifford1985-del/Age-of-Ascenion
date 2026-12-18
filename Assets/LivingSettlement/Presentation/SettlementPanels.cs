@@ -188,7 +188,7 @@ namespace Ascension
             hud.ModelBadge(R(x+3,y+62,98,98),job.facility,Amber,Village.nation);
             hud.Text(R(x+116,y+54,235,38),Village.DisplayName(job.facility),21,Amber,true,Left,true);
             hud.Text(R(x+116,y+92,328,29),"Site "+index+" of "+active+"   ·   "+Village.Tile(job.cell),17,Pale);
-            hud.Text(R(x+116,y+123,327,33),job.complete?"Complete":job.clearing?"Clearing site":
+            hud.Text(R(x+116,y+123,327,33),job.complete?(job.damage>0?(100-job.damage)+"% condition  ·  Right-click to repair":"Complete"):job.clearing?"Clearing site":
                 progress+"%   ·   "+job.paid+" wood reserved",17,job.complete?Sea:Amber,true);
             if(active>1)
             {
@@ -199,7 +199,7 @@ namespace Ascension
             bool confirm=confirmProject==job.id && confirmRemoval==job.complete;
             string warning=job.complete?"Remove "+Village.DisplayName(job.facility)+" without a wood refund?":
                 job.paid>0?$"Return {job.paid} reserved wood?":"Cancel this blueprint?";
-            hud.Text(R(x,y+194,448,65),confirm?warning:Village.Progress(job),18,
+            hud.Text(R(x,y+194,448,65),confirm?warning:job.damage>0?"Select a Builder and right-click the building to restore it.":Village.Progress(job),18,
                 confirm?Warning:job.complete?Sea:Pale,false,Left,false,true);
             hud.Button("ViewSite",R(x,y+273,175,48),"View site");
             if(job.complete && job.facility==Facility.Keep)

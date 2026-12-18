@@ -36,14 +36,14 @@ namespace Ascension
                 if(p.bio.dead || !residents.TryGetValue(p.Id,out var unit))continue;
                 if(!hideTags && unit.label.Contains(pointer))
                 {
-                    InspectPerson(p.Id,cam.orthographicSize<=18?"name":"shield");
+                    PickResident(p.Id,cam.orthographicSize<=18?"name":"shield");
                     return;
                 }
                 var center=ToUI(unit.body.position+Vector3.up*unit.body.localScale.x);
                 float d=Vector2.Distance(pointer,center);
                 if(d<distance){distance=d;target=p.Id;}
             }
-            if(target>0){InspectPerson(target,"world");return;}
+            if(target>0){PickResident(target,"world");return;}
             int pickedSite=SurveyPoint(point/hud.U);
             if(Village.founded && pickedSite>=0 && Settlement.Inside(w,Village.Home,pickedSite))
             {InspectCamp();return;}
@@ -243,7 +243,7 @@ namespace Ascension
             foreach (var p in Village.people)
             {
                 if (p.bio.dead || !residents.TryGetValue(p.Id,out var unit)) continue;
-                bool active = p.Id == living.SelectedId;
+                bool active = living.Includes(p.Id);
                 Vector3 pos = unit.body.position;
                 float size = unit.body.localScale.x;
                 Vector2 center = ToUI(pos+Vector3.up*size);

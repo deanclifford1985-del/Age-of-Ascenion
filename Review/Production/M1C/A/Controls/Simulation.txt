@@ -1,0 +1,63 @@
+62 passed, 0 failed
+PASS Queued work obeys profession gate
+PASS Each selected source gets one full trip before moving. Mid-cut replay matches
+PASS Order blueprint through the same gate
+PASS Only one Builder can claim a damaged building
+PASS Repairs preserve construction credit and payment through reload
+PASS Investigation followed by a home order
+PASS Report interrupts the queue without spending
+PASS A deferred discovery retains its choice through return home
+PASS Hold releases a survey claim
+PASS Held Scout ignores new marker dispatch
+PASS Auto Explore accepts a pending survey without changing duty
+PASS Queued work obeys profession gate
+PASS Each selected source gets one full trip before moving. Mid-cut replay matches
+PASS Order blueprint through the same gate
+PASS Only one Builder can claim a damaged building
+PASS Repairs preserve construction credit and payment through reload
+PASS Investigation followed by a home order
+PASS Report interrupts the queue without spending
+PASS A deferred discovery retains its choice through return home
+PASS Hold releases a survey claim
+PASS Held Scout ignores new marker dispatch
+PASS Auto Explore accepts a pending survey without changing duty
+PASS Invalid movement has no side effects
+PASS Instant walk and Shift queue
+PASS Selection group stores only distinct living IDs. Save keeps pending waypoints and edge progress
+PASS Arrival starts the configurable delay without a profession
+PASS Movement replay deterministic through both arrivals
+PASS Assigned real wood source
+PASS Move preserves sealed batch and profession lock
+PASS Hold prevents automatic departure
+PASS Hold survives a reload while carrying wood
+PASS Delivery resumes exactly once after detour
+PASS Distinct reachable formation targets West
+PASS Settled formation with no tile collisions (0) on West
+PASS Fog click cannot see or assign a profession
+PASS Move advances over newly observed ground without scouting duty
+PASS Stop clears the rest of the route instantly
+PASS Begin practice training
+PASS Trainee detour keeps course and progress
+PASS Graduate can take direct orders
+PASS A profession change alone cannot release Hold
+PASS A missing order schema cannot silently downgrade a current file
+PASS Invalid movement has no side effects
+PASS Instant walk and Shift queue
+PASS Selection group stores only distinct living IDs. Save keeps pending waypoints and edge progress
+PASS Arrival starts the configurable delay without a profession
+PASS Movement replay deterministic through both arrivals
+PASS Assigned real wood source
+PASS Move preserves sealed batch and profession lock
+PASS Hold prevents automatic departure
+PASS Hold survives a reload while carrying wood
+PASS Delivery resumes exactly once after detour
+PASS Distinct reachable formation targets East
+PASS Settled formation with no tile collisions (0) on East
+PASS Fog click cannot see or assign a profession
+PASS Move advances over newly observed ground without scouting duty
+PASS Stop clears the rest of the route instantly
+PASS Begin practice training
+PASS Trainee detour keeps course and progress
+PASS Graduate can take direct orders
+PASS A profession change alone cannot release Hold
+PASS A missing order schema cannot silently downgrade a current file

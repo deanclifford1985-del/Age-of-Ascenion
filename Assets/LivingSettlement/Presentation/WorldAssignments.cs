@@ -15,8 +15,8 @@ namespace Ascension
         // unobserved models and never intercept a chest or crypt.
         int WorkTarget(Vector2 point,int ground)
         {
-            if(ground<0 || !HasPerson || living.Selected.Military || !Village.founded || hudMap.Contains(point) ||
-                Keyboard.current?.shiftKey.isPressed==true || Village.KnownEncounter(ground)>=0)return -1;
+            if(ground<0 || !HasPerson || living.Selected.Military && living.Selection.Count==1 || !Village.founded || hudMap.Contains(point) ||
+                Village.KnownEncounter(ground)>=0)return -1;
             foreach(var resident in residents.Values)
                 if(!hideTags && resident.label.Contains(point/ProjectUnits))return -1;
             if(Village.fog[ground]!=0 && Village.Node(ground) is {Open:true})return ground;
@@ -28,7 +28,7 @@ namespace Ascension
             {
                 if(t.cancelled || Village.fog[t.cell]==0 || t.type==SiteType.Crop)continue;
                 bool building=t.type==SiteType.Project;
-                if(t.complete && (!building || t.facility!=Facility.Farm))continue;
+                if(t.complete && (!building || t.facility!=Facility.Farm && t.damage==0))continue;
                 if(building && Settlement.Inside(w,t.cell,ground))return t.cell;
                 if(Village.Taxicab(t.cell,ground)>12)continue;
                 float size=building?2.9f:t.type==SiteType.Tree?.83f:1.18f;
@@ -83,20 +83,30 @@ namespace Ascension
             hud.Text(R(left+14,top+h*.5f-2,width-22,h*.5f),detail,16,color,false,Left,true);
         }
 
-        bool ContextClick(Vector2 point,int ground)
+        bool ContextClick(Vector2 point,int ground,bool append)
         {
             int cell=WorkTarget(point,ground);
             if(cell<0)return false;
-            var p=living.Selected;
-            var offer=Village.PreviewAssignment(p.Id,cell);
-            if(!offer.Offered)return false;
-            if(!offer.Allowed)living.Notice(offer.error);
-            else if(!Village.AssignFirst(p.Id,cell))living.Notice("Work changed. Choose another site.");
-            else
+            string first="";
+            // A single node has one reservation. Prefer an already qualified
+            // member, then a free civilian. Leave everyone else at work.
+            for(int pass=0;pass<2;pass++)
+            foreach(int id in living.Selection)
             {
+                var p=Village.Find(id);
+                if(p.Military)continue;
+                var offer=Village.PreviewAssignment(id,cell);
+                if(!offer.Offered)return false;
+                if((offer.role==p.Role)!=(pass==0))continue;
+                if(!offer.Allowed){if(first=="")first=offer.error;continue;}
+                if(!Village.OrderWork(id,cell,append)){first="Work changed or queue full";continue;}
                 previewWorker=null;
-                living.Notice(p.Name+"   ·   "+offer.action+(p.load>0?"   ·   Delivering first":""));
+                living.Notice(p.Name+"   ·   "+(append?"Queued  ·  ":"")+offer.action);
+                MarkDestination(cell);
+                return true;
             }
+            if(first=="")return false;
+            living.Notice(first);
             return true;
         }
     }

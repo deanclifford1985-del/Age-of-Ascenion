@@ -119,7 +119,7 @@ namespace Ascension
                 }
                 var tests=new[]{
                     Send(Key.P,()=>living.Rate==0),
-                    Send(Key.H,()=>hideTags),
+                    Send(Key.L,()=>hideTags),
                     Send(Key.Space,()=>follow),
                     Send(Key.Home,()=>!follow),
                     Send(Key.F,()=>soil),

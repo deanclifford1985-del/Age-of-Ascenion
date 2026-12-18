@@ -37,14 +37,14 @@
 | [13. Heroes and competitive rules](#phase-13) | 3 | 0 | 6 |
 | [14. Crownmere playtest corrections](#phase-14) | 14 | 0 | 0 |
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
-| [16. Traditional RTS controls](#phase-16) | 0 | 1 | 5 |
-| [17. Individual unit intelligence](#phase-17) | 0 | 0 | 7 |
+| [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
+| [17. Individual unit intelligence](#phase-17) | 0 | 1 | 6 |
 | [18. Manufacturing and equipment](#phase-18) | 0 | 0 | 8 |
 | [19. Combat foundation](#phase-19) | 0 | 0 | 4 |
 | [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **138** | **2** | **49** |
+| **189 tasks** | **144** | **2** | **43** |
 
-**Of the 49 tasks yet to start, 43 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 43 tasks yet to start, 37 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -360,12 +360,12 @@ Checkpoint A · [16.1](#task-16-1) after [15.5](#task-15-5) · [16.2](#task-16-2
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 16.1 | <a name="task-16-1"></a>Move any controllable unit on a ground or minimap right-click. Show a brief marker and preserve duty and cargo. | In progress | — |
-| 16.2 | <a name="task-16-2"></a>Select by click, rectangle, Shift, matching type or double-click. Store groups 1–9 and double-tap to center. Show composition. | Not started | [16.1](#task-16-1) |
-| 16.3 | <a name="task-16-3"></a>Resolve known work, investigation, repair and hostile targets. Enforce commitments without assigning Scout in fog. | Not started | [16.1](#task-16-1), [16.2](#task-16-2) |
-| 16.4 | <a name="task-16-4"></a>Queue with Shift, stop, hold and preview routes. Resolve reachable formation slots and collisions. Reserve attack-move for combat. | Not started | [16.2](#task-16-2), [16.3](#task-16-3) |
-| 16.5 | <a name="task-16-5"></a>Offer Scout movement, investigation, explicit area search, auto-exploration, hold and return home. Retain shared knowledge and Scout Reports. | Not started | [16.3](#task-16-3), [16.4](#task-16-4) |
-| 16.6 | <a name="task-16-6"></a>Switch between Autonomous, Directed and Hold. Resume nearby work after a configurable delay. | Not started | [16.4](#task-16-4), [16.5](#task-16-5) |
+| 16.1 | <a name="task-16-1"></a>Move any controllable unit on a ground or minimap right-click. Show a brief marker and preserve duty and cargo. [Physical detours](Review/Production/M1C/A/Controls/Simulation.txt) and both input paths passed. | Completed | — |
+| 16.2 | <a name="task-16-2"></a>Select by click, rectangle, Shift, matching type or double-click. Store groups 1–9 and double-tap to center. Show composition. [Five-person formation](Review/Production/M1C/A/Controls/Formation.png) and group recall passed. | Completed | — |
+| 16.3 | <a name="task-16-3"></a>Resolve known work, investigation, repair and hostile targets. Enforce commitments without assigning Scout in fog. [Work, repairs, report and lock checks](Review/Production/M1C/A/Controls/Simulation.txt) passed. Hostile targets depend on [19.2](#task-19-2). | Completed | — |
+| 16.4 | <a name="task-16-4"></a>Queue with Shift, stop, hold and preview routes. Resolve reachable formation slots and collisions. Reserve attack-move for combat. [Windows and EditMode checks](Review/Production/M1C/A/Controls/Verification.txt) passed. Attack-move activates in [19.2](#task-19-2). | Completed | — |
+| 16.5 | <a name="task-16-5"></a>Offer Scout movement, investigation, explicit area search, auto-exploration, hold and return home. Retain shared knowledge and Scout Reports. [Scout strip](Review/Production/M1C/A/Controls/Scout.png) passed at all four scales. | Completed | — |
+| 16.6 | <a name="task-16-6"></a>Switch between Autonomous, Directed and Hold. Resume nearby work after a configurable delay. V8 retains instructions and groups. Hold and the adjustable delay passed [save and replay checks](Review/Production/M1C/A/Controls/Simulation.txt). | Completed | — |
 
 <a name="phase-17"></a>
 
@@ -375,7 +375,7 @@ Checkpoint A · [17.1](#task-17-1) after [16.6](#task-16-6) · [17.2](#task-17-2
 
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
-| 17.1 | <a name="task-17-1"></a>Extend deterministic local planning to compare available actions for each unit. | Not started | [16.6](#task-16-6) |
+| 17.1 | <a name="task-17-1"></a>Extend deterministic local planning to compare available actions for each unit. | In progress | — |
 | 17.2 | <a name="task-17-2"></a>Prioritize orders, safety, cargo and work. Compare travel, availability, shortages, obstacles and reservations with cooldowns and switching thresholds. | Not started | [17.1](#task-17-1) |
 | 17.3 | <a name="task-17-3"></a>Use fixed attributes for judgment, physical capabilities and coordination. Preserve Career Inheritance and player control. | Not started | [17.1](#task-17-1) |
 | 17.4 | <a name="task-17-4"></a>Evaluate delivered output, construction, mineral priorities, food sources, Scout coverage and workshop demand by profession. | Not started | [17.2](#task-17-2), [17.3](#task-17-3) |
@@ -409,7 +409,7 @@ Checkpoint C · [19.1](#task-19-1) after [18.8](#task-18-8) · [19.2](#task-19-2
 | ID | Task | Status | Waiting on |
 | --- | --- | --- | --- |
 | 19.1 | <a name="task-19-1"></a>Calculate individual health, attack, defenses, speed, range, accuracy, evasion and morale from attributes and actual gear. | Not started | [18.8](#task-18-8) |
-| 19.2 | <a name="task-19-2"></a>Resolve attack orders, attack-move, melee, projectiles, collision, damage, retreat, death and released housing. | Not started | [19.1](#task-19-1), [16.4](#task-16-4) |
+| 19.2 | <a name="task-19-2"></a>Resolve attack orders, attack-move, melee, projectiles, collision, damage, retreat, death and released housing. | Not started | [19.1](#task-19-1) |
 | 19.3 | <a name="task-19-3"></a>Record verified combat and objective contributions once for separate military XP and deeds under [12.3](#task-12-3). | Not started | [19.2](#task-19-2) |
 | 19.4 | <a name="task-19-4"></a>Field Crown Swordsmen, Archers and Archmages against Grove Centaurs, Dryads and Treewalkers with approved silhouettes and motion. | Not started | [19.2](#task-19-2), [19.3](#task-19-3) |
 
@@ -426,6 +426,10 @@ Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-
 | 20.3 | <a name="task-20-3"></a>Deliver First Blood with separate settlement and Crownmere Crossing modes. Verify both 12-person armies, fog, orders, elimination, 180 cumulative uncontested seconds and results under [12.7](#task-12-7). | Not started | [20.2](#task-20-2) |
 
 ## Verification notes
+
+### 16 · Traditional RTS controls
+
+The authoritative playtest corrections matched `2522ae5` again after Phase 16. The M1C control instructions apply to the living settlement. The first 720p run caught five clipped labels at 85% scale. The revised strip measures each label. Both [input trials](Review/Production/M1C/A/Controls/Verification.txt) passed 36 checks, including the four scales, on west 720p D3D12 and east 1080p D3D11. The west log also contained the existing D3D12 information queue warning. [Controls and campaign slots](Docs/M1B/SYSTEMS.md) cover the camera keys, Scout abilities and V8 save fallback. Phase 15 remains playable from its preserved folder. The first public M1C checkpoint follows [17.7](#task-17-7).
 
 **Phase 15** · Player source [3c386d2](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/3c386d260b9ff01a4aebaa63c57754a3d6650142) · [34 Unity tests](Review/Production/Phase15/Evidence/Regression/UnityTests.txt) · [888 settlement checks and endurance](Review/Production/Phase15/Evidence/Regression/Settlement.txt) · [54 matching replays](Review/Production/Phase15/Evidence/Openings/CrossCheck.txt) · [M1A checks](Review/Production/Phase15/Evidence/Survey/Exploration.txt). The extracted Windows build passed 64 Campfire checks per bank, then loaded and continued 27 checkpoints per bank. The [handoff](Review/Production/Phase15/README.md#verification) records the 1× and 4× checks, save coverage and outstanding hardware review. The [design checks](Review/Production/Phase15/Evidence/RevisionChecks.csv) matched `2522ae5` at session start and all five task boundaries.
 

@@ -251,6 +251,19 @@ namespace Ascension
                 .OrderBy(i=>Village.Taxicab(i-w.n*2,around)).ThenBy(i=>Village.east?-i:i).First();
 
             yield return DrawFrame(6);
+            if(LivingSettlement.Option("-trialA"))
+            {
+                var probe=new KingdomProbe
+                {
+                    mouse=mouse,keys=keyboard,folder=audit.folder,draw=n=>DrawFrame(n),
+                    tap=Tap,point=(pos,button,to)=>TapAt(pos,button,to),check=Check,
+                    layout=NonOverlapping,shot=Capture,save=SaveAndLoad,role=Role,build=Build,
+                    advance=(done,limit)=>AdvanceTo(done,limit),plot=PlotNear
+                };
+                yield return SettlerTrial(probe);
+                Debug.Log($"M1C A PASS  {checks} checks  {Screen.width}x{Screen.height}  east {Village.east}");
+                yield break;
+            }
             if(LivingSettlement.Option("-replayOpenings"))
             {
                 // Use only the data beside this test player. The checked-in build

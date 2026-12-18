@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Ascension.Settlers
@@ -12,6 +13,24 @@ namespace Ascension.Settlers
         public Settlement Game { get; private set; }
         public Person Selected => Game.Find(SelectedId);
         public int SelectedId { get; private set; }
+        readonly List<int> selection=new();
+        internal IReadOnlyList<int> Selection=>selection;
+        internal bool Includes(int id)=>selection.Contains(id);
+
+        internal void SelectSet(IEnumerable<int> ids,bool add=false)
+        {
+            if(!add)selection.Clear();
+            foreach(int id in ids)
+                if(Game.Find(id) is {bio:{dead:false}} && !Includes(id))selection.Add(id);
+            SelectedId=selection.Count==0?0:selection[0];
+            Placing=false;
+        }
+
+        internal void PruneSelection()
+        {
+            selection.RemoveAll(id=>Game.Find(id) is not {bio:{dead:false}});
+            if(!Includes(SelectedId))SelectedId=selection.Count==0?0:selection[0];
+        }
         // Pausing a local decision never changes the selected speed, the
         // previous manual pause or Unity's global time scale.
         int requestedRate=1;
@@ -50,6 +69,7 @@ namespace Ascension.Settlers
             if (Game != null) Game.RoleChanged -= Forward;
             Game = settlement;
             Game.RoleChanged += Forward;
+            ClearSelection();
             Select(Game.people.Find(p=>!p.bio.dead)?.Id ?? 1);
             pendingTicks = 0;
             ReportOpen=PromotionOpen=false;
@@ -143,12 +163,15 @@ namespace Ascension.Settlers
         public void Select(int id)
         {
             if (Game.Find(id) is not {bio:{dead:false}}) return;
+            selection.Clear();
+            selection.Add(id);
             SelectedId = id;
             Placing = false;
         }
 
         internal void ClearSelection()
         {
+            selection.Clear();
             SelectedId = 0;
             Placing = false;
         }
@@ -156,7 +179,17 @@ namespace Ascension.Settlers
         public bool Assign(Job job)
         {
             Placing = false;
-            return Game.Issue(SelectedId, CivilianOrder.AssignRole, job);
+            int applied=0;
+            string reason="";
+            foreach(int id in selection)
+            {
+                var p=Game.Find(id);
+                if(selection.Count>1 && p.Enrolled){if(reason=="")reason="Training continues";continue;}
+                if(Game.Issue(id,CivilianOrder.AssignRole,job) || p.Role==job)applied++;
+                else if(reason=="")reason=Game.RoleGate(p,job);
+            }
+            if(reason!="")Notice((applied>0?applied+" assigned  ·  ":"")+reason);
+            return applied>0;
         }
 
         public void TogglePlacement(Facility type=Facility.LumberShed,bool clear=false)

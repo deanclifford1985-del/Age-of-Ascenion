@@ -6,8 +6,71 @@ namespace Ascension.Settlers
 {
     public static partial class QualityChecks
     {
+        static void ManualPriorities(bool east)
+        {
+            var map=Crownmere();
+            var s=Settlement.Start(map,east:east);
+            var p=s.Find(1);
+            int a=s.jobs.First(t=>t.type==SiteType.Tree && s.PreviewAssignment(1,t.cell).Allowed).cell;
+            int b=s.jobs.First(t=>t.type==SiteType.Tree && t.cell!=a && s.PreviewAssignment(1,t.cell).Allowed).cell;
+            int berry=s.jobs.First(t=>t.type==SiteType.Berries && s.PreviewAssignment(1,t.cell).Allowed).cell;
+            Check(s.OrderWork(1,a) && !s.OrderWork(1,berry,true) && p.Role==Job.Lumber && p.dutyUntil==3000 &&
+                s.OrderWork(1,b,true) && s.MoveTo(1,s.Find(2).cell+map.n,true),"Queued work obeys profession gate");
+            Until(s,()=>p.work==Work.Harvesting && p.workDone>0);
+            var twin=Settlement.Restore(map,s.DiskSnapshot());
+            Until(s,()=>p.trips>=2 && p.control==Autonomy.Autonomous);
+            Run(twin,s.ticks-twin.ticks);
+            Check(twin.Snapshot()==s.Snapshot() && p.dutyUntil==3000 && s.Node(a).remaining<s.rules.treeWood &&
+                s.Node(b).remaining<s.rules.treeWood,"Each selected source gets one full trip before moving. Mid-cut replay matches");
+            s=Settlement.Start(map,east:east);
+            var site=SiteAt(s,Facility.LumberShed);
+            s.Issue(1,CivilianOrder.AssignRole,Job.Lumber);
+            Check(s.OrderWork(4,site.cell) && s.Find(4).Role==Job.Builder,"Order blueprint through the same gate");
+            Until(s,()=>site.complete,1800);
+            s.SetControl(1,Autonomy.Hold);
+            Run(s,3);
+            int count=s.completedProjects,paid=s.spentWood;
+            Check(s.DamageBuilding(site.id,24) && s.OrderWork(4,site.cell) && !s.OrderWork(3,site.cell),
+                "Only one Builder can claim a damaged building");
+            Until(s,()=>site.damage<22);
+            twin=Settlement.Restore(map,s.DiskSnapshot());
+            int from=s.ticks;
+            Until(s,()=>site.damage==0);
+            Run(twin,s.ticks-from);
+            Check(twin.Snapshot()==s.Snapshot() && paid==s.spentWood && count==s.completedProjects,
+                "Repairs preserve construction credit and payment through reload");
+            s.Validate();
+            map=Crownmere();
+            int i=Array.FindIndex(map.sites,l=>l.k=="Chest" && (l.x>80)==east);
+            map.sites[i].x=east?139:21;
+            map.sites[i].z=east?85:75;
+            int cell=map.Site(map.sites[i]);
+            s=Settlement.Start(map,east:east);
+            p=s.Find(3);
+            Check(!s.OrderSurvey(1,SurveyGoal.Investigate,cell) && s.Issue(3,CivilianOrder.AssignRole,Job.Scout) &&
+                s.OrderSurvey(3,SurveyGoal.Investigate,cell) && s.MoveTo(3,s.HomeDoor,true,true),"Investigation followed by a home order");
+            Until(s,()=>s.DecisionAt(i)!=null);
+            Check(s.gold==0 && p.work==Work.Discovering && p.instructions.Count==2 &&
+                !s.MoveTo(3,s.Home) && s.Later(i),"Report interrupts the queue without spending");
+            s=Settlement.Restore(map,s.DiskSnapshot());
+            p=s.Find(3);
+            Until(s,()=>p.control==Autonomy.Autonomous);
+            Check(s.Taxicab(p.cell,s.HomeDoor)<4 && s.DecisionAt(i).deferred && s.gold==0,
+                "A deferred discovery retains its choice through return home");
+            Check(s.OrderSurvey(3,SurveyGoal.Sweep,s.Home+10,12) && p.marker>0 &&
+                s.SetControl(3,Autonomy.Hold) && p.marker==0,"Hold releases a survey claim");
+            int place=p.cell;
+            int pending=s.Mark(SurveyGoal.Sweep,s.Home,0,24);
+            Run(s,50);
+            Check(p.cell==place && p.marker==0 && s.SetControl(3,Autonomy.Autonomous),"Held Scout ignores new marker dispatch");
+            s.Tick();
+            Check(p.marker==pending && p.dutyUntil==3000,"Auto Explore accepts a pending survey without changing duty");
+        }
+
         static void ControlChecks()
         {
+            ManualPriorities(false);
+            ManualPriorities(true);
             foreach(bool east in new[]{false,true})
             {
                 var map=Crownmere();
@@ -90,6 +153,8 @@ namespace Ascension.Settlers
                 p=s.Find(1);
                 Until(s,()=>p.Military);
                 Check(s.MoveTo(1,Free(p)) && p.Military && p.bio.InheritanceApplied,"Graduate can take direct orders");
+                Check(s.SetControl(3,Autonomy.Hold) && s.Issue(3,CivilianOrder.AssignRole,Job.Scout) &&
+                    s.Find(3).control==Autonomy.Hold && s.Find(3).Next<0,"A profession change alone cannot release Hold");
                 s.commandSchema=0;
                 bool refused=false;
                 try{Settlement.Restore(map,s.DiskSnapshot());}catch(InvalidDataException){refused=true;}

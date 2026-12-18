@@ -2,7 +2,7 @@
 
 This slice starts on Crownmere, the west bank of seed 12. The opening has a founded campsite, Ada, Bram, Cora, Edric and Linn. Everyone starts idle. There is no survey pawn. The historical M1A sandbox remains a separate scene with its original controls.
 
-[Current Windows release and verification](../../Review/Production/ConsolidatedM1B/README.md) · [Earlier Windows trial and screenshots](../../Review/Production/PlaytestCorrections/README.md) · [Launch guide](../../Tools/SettlementChecks/PLAY.txt) · [Earlier interface](../../Review/Production/CrownmereUI/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md)
+[M1C delivery](../M1C/README.md) · [Phase 15 Windows](../../Review/Production/Phase15/README.md) · [Earlier M1B verification](../../Review/Production/ConsolidatedM1B/README.md) · [Earlier Windows trial and screenshots](../../Review/Production/PlaytestCorrections/README.md) · [Launch guide](../../Tools/SettlementChecks/PLAY.txt) · [Earlier interface](../../Review/Production/CrownmereUI/README.md) · [Unit Showcase](../../Review/Production/Gallery/README.md)
 
 ## Open the match
 
@@ -18,7 +18,7 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 3. Resume. A blueprint can wait for funds. Wood becomes spendable at a real storage entrance. When 24 wood is available a Builder can claim the funded project. The reserved amount remains separate until the shed opens. Reopen Build to check progress, view a site, switch projects or confirm cancellation. Cancel an unfinished site to release its reserve. Removing a completed shed gives no refund.
 4. Follow a worker and open **Career** to check destination, activity, cargo, attributes, trade proficiency and XP. After the 05:00 commitment expires, change a loaded worker to Idle and watch them finish that delivery. The original profession receives the XP. The clockwise yellow ring around the portrait measures progress in the current level. Hover or use Tab to read the ring and each attribute.
 5. **Activity log** shows recent events, deliveries and average loaded trip length. **Career history** includes lifetime accomplishments. In **Hero eligibility**, use **Next path** to change the preferred title and view its requirements before nomination.
-6. The Scout explores without instructions. Shift + right-click terrain or right-click the minimap to choose **Visit this point** or **Explore around here** with radius 12, 24 or 40. Left-click a known encounter to investigate it. A selected Scout takes the request. With anyone else selected, an available Scout claims it. Open **Scouts** below the minimap to review choices and active orders. A new decision opens a **Scout Report**. Choose **Decide later** or press Escape to release its Scout. Open **Review choice** or **Scouts** to return to it.
+6. The Scout explores without instructions. Select **Explore Area** and click a center on the ground or minimap. **R 24** cycles between 12, 24 and 40 tiles. Right-click a known encounter to investigate it. A selected Scout takes the request. With anyone else selected, an available Scout claims it. Open **Scouts** below the minimap to review choices and active orders. A new decision opens a **Scout Report**. Choose **Decide later** or press Escape to release its Scout. Open **Review choice** or **Scouts** to return to it.
 7. Build a **Cottage**, meet the welcome price and reserve shown on the report and welcome a family. Select the new residents from the roster or on the map. Choose **Miner** and Auto, Stone or Gold. A **Harvester** can farm fertile land, gather berries, hunt deer or fish on a known shore. Right-click a completed Farm to make its field the next priority. Check **F** for fertility. See [population and food](POPULATION.md).
 8. A Cottage unlocks Training Grounds. A Cottage and a Shed unlock Archery Range. Open **Training** on an idle arrival or a worker who has finished their five minutes. The [two courses](SERVICE.md) are independent. Review the worker count, last minute of deposits and projected award. Cancel for free or choose **Begin Training**. Reconfirm if the last delivery changes the award. The first graduation grants [Career Inheritance](SERVICE.md#career-inheritance) and military service is permanent. A veteran can retrain in another military class.
 
@@ -27,13 +27,17 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 | Left click a person, label, distant shield or roster row | Inspect and choose a role |
 | Left-click or drag the minimap | Pan without revealing terrain |
 | Right-click a visible resource, field or work site with a civilian selected | Preview on hover, then assign the job and first task in one click |
-| Right-click unexplored ground with a civilian selected | Assign Scout and survey a circle of radius 24 |
-| Shift + right-click terrain or right-click the minimap | Request a visit, search or investigation of a known site |
+| Right-click ground or minimap | Move. Unknown terrain keeps the current profession. Select **Move** first to bypass contextual work. |
+| Shift + right-click | Add a waypoint or task. A dotted bearing in fog shows intent. The unit plans its route over observed land. |
+| Drag on ground, Shift-click, Ctrl-click or double-click | Select a rectangle, add to selection, match the type, or match visible units |
+| Ctrl + 1–9, single or double number tap | Store a group, recall it, or recall and center |
+| S, H, Resume work or Auto Explore | Stop briefly, hold indefinitely, or release the current instruction |
+| Explore Area, Investigate or Return Home | Choose a search center, choose a known encounter, or move to camp |
 | Scouts or the marker alert’s Log button | View, cancel and retry orders or return to a deferred choice |
-| WASD, Q / E, mouse wheel | Pan, rotate, zoom |
+| Alt + WASD, Q / E, mouse wheel | Pan, rotate, zoom |
 | Space or Follow | Center on and follow the selected person |
 | Home, F, P | Center on camp, toggle soil, toggle pause |
-| H, F2 | Toggle names and profession shields, or toggle the panels |
+| L, F2 | Toggle names and profession shields, or toggle the panels |
 | Pause, 1x, 2x, 4x | Set simulation speed |
 | Esc | Dismiss the top confirmation, filter or panel, cancel placement, then clear focus or selection |
 | Hide, Show, wheel, Page Up and Page Down | Collapse, expand or scroll the roster |
@@ -45,7 +49,7 @@ This slice starts on Crownmere, the west bank of seed 12. The opening has a foun
 
 The interface preferences stay local across sessions and resets. Ordinary menus leave time running. Scout Reports and military confirmations pause single-player time. Press **P** to pause and press it again to resume the previous speed.
 
-Beyond orthographic size 18, the shield symbols show the worker’s job. Hover to see the name and active profession. Select a shield to open that person’s usual inspector. **H** hides them with the labels.
+Beyond orthographic size 18, the shield symbols show the worker’s job. Hover to see the name and active profession. Select a shield to open that person’s usual inspector. **L** hides them with the labels.
 
 Hover a shield to link its action with the roster. The top bar shows **Available wood** after reservations. **Reserved wood** is the portion already held for construction and training. The activity log counts goods in transit separately from both balances. A Builder’s wait message follows available wood even between job searches.
 
@@ -59,7 +63,9 @@ The first choice is immediate. Each new working profession lasts at least **five
 
 Select a civilian and hover a world target to see the proposed job or why a switch is blocked. Right-click a known tree, food source, mineral, unfinished blueprint or camp upgrade. The resident delivers any loaded goods before taking that first priority. Choosing another target in the same profession is free. Harvesters can change methods, Miners can switch minerals and Builders can switch sites. Right-clicking a deposit suggests that mineral while it remains available. The explicit Stone or Gold buttons set persistent filters. A worksite must be observed, available and reachable. A new blueprint on forest land needs its trees cleared first.
 
-The worker chooses the approach, tools and drop-off. Subsequent decisions are automatic. No civilian takes direct movement orders or waypoints. A right-click in fog proposes a circular survey without inspecting the hidden contents. For other Scout options, hold Shift or use the minimap. The survey desk can queue a request for the next available Scout. Cancel the marker to return to autonomous scouting. The commitment stays active.
+Movement interrupts the route and releases work reservations. A sealed load keeps its original receipt until actual deposit. A normal arrival pauses for two seconds by default. Set `resumeDelayTicks` in `Crownmere-trials.json` to 0–300 ticks of 0.1 seconds. Hold waits for a new instruction. The commitment timer keeps running in every mode while game time advances.
+
+The worker chooses the approach, tools and drop-off. A group job uses one qualified member per available resource. Queued jobs recheck access and commitments when they reach the front. Each delivery to an outlying store adds one point of handling wear, capped at 100. Right-click the building with a Builder or an eligible civilian to repair it. Wear has no effect on existing storage capacity or goods.
 
 ## State and simulation
 
@@ -91,7 +97,7 @@ Scouts compare the unexplored portion of circular sight at reachable known cells
 
 ## Save policy and career hooks
 
-Campaign, wagon, training and First Play saves now use `Application.persistentDataPath/Crownmere-v7`. The campaign uses `Crownmere-M1B.json`. Separate scenarios use `Crownmere-Wagon.json`, `Crownmere-Training.json` or `Crownmere-Wagon-Training.json`. When a V7 slot is absent, Load checks the matching V6, V5, V4, V3, V2 and original paths in order. Repeated saves leave the old files intact. The previous contents of the V7 slot become a `.json.bak`. A corrupt current slot reports a failure and cannot silently roll you back.
+Campaign, wagon, training and First Play saves now use `Application.persistentDataPath/Crownmere-v8`. The campaign uses `Crownmere-M1B.json`. Separate scenarios use `Crownmere-Wagon.json`, `Crownmere-Training.json` or `Crownmere-Wagon-Training.json`. When a V8 slot is absent, Load checks the matching V7, V6, V5, V4, V3, V2 and original paths in order. Repeated saves leave the old files intact. The previous contents of the V7 slot become a `.json.bak`. A corrupt current slot reports a failure and cannot silently roll you back.
 
 A pre-commitment worker keeps their current job with no retroactive timer. Older job XP and attributes are retained at their original values. The former method and trade scores become floors for performance and are excluded from inherited practice. V5 commitments and base-effort records continue without conversion. A former graduate who returned to civilian life enters reserve in the last recorded military class. Outstanding cargo still reaches stock once. The military record is closed to civilian XP. Ambiguous records stay in their recorded job and the Activity log flags them for review. Earlier service cannot grant another attribute award. The V6 file retains the graduation record, separate military XP, current offers, outstanding commitments and pending confirmation.
 

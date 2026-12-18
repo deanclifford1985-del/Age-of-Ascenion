@@ -88,7 +88,7 @@ namespace Ascension
         enum WorkerState { Idle,Working,Waiting,Blocked }
         WorkerState StatusOf(Person p)
         {
-            if(Village.wagon || p.work==Work.Discovering || p.work==Work.Ready)return WorkerState.Waiting;
+            if(Village.wagon || p.work==Work.Discovering || p.work==Work.Ready || p.work is Work.Holding or Work.Pausing)return WorkerState.Waiting;
             if(p.work==Work.Idle && p.load==0)return WorkerState.Idle;
             if(IsBlocked(p))
             {
@@ -143,7 +143,7 @@ namespace Ascension
             {
                 if(p.bio.dead)continue;
                 live++;
-                if(p.Role==Job.Idle && !p.Enrolled && !p.bio.commanding && p.load==0)idle++;
+                if(p.work==Work.Idle && !p.Enrolled && !p.bio.commanding && p.load==0)idle++;
             }
             float x=Margin,y=TopY+BarSize+11;
             float ideal=Mathf.Clamp(Mathf.Floor((HudH-y-400)/5),64,78);
@@ -175,7 +175,7 @@ namespace Ascension
                 if(row<0)continue;
                 if(row>=visibleRows)break;
                 var r=R(x+10,first+step*row,cardWidth,step-3);
-                bool selected=living.SelectedId==p.Id;
+                bool selected=living.Includes(p.Id);
                 string key="Person/"+p.Id;
                 bool over=hud.Hot(key,r);
                 bool linked=!hideTags && hoveredWorker==p.Id;
@@ -235,6 +235,8 @@ namespace Ascension
             var b=p.bio;
             const float width=980,height=177;
             float x=(HudW-width)*.5f,y=HudH-height-Margin;
+            if(Village.founded && !buildOpen && !living.Placing)CommandStrip(x,y-51,width);
+            if(living.Selection.Count>1){GroupDock(x,y,width,height);return;}
             hud.Panel("Selected",R(x,y,width,height));
             hud.Fill(R(x+272,y+14,1,149),Brass,.75f);
             hud.Fill(R(x+567,y+14,1,149),Brass,.75f);
@@ -400,6 +402,7 @@ namespace Ascension
             }
             foreach(var store in Village.stores)if(store.active)Marker(Point(w.Pos(store.cell)),7,Amber);
             foreach(var v in residents.Values)Marker(Point(v.body.position),3,0xffffff);
+            foreach(int id in living.Selection)if(residents.TryGetValue(id,out var chosen))Marker(Point(chosen.body.position),5,Sea);
             if(HasPerson){Marker(Point(scout),8,Night);Marker(Point(scout),6,Sea);}
             foreach(int i in Village.KnownSites)
             {
@@ -409,11 +412,12 @@ namespace Ascension
                 Marker(a,8,Night);
                 Marker(a,5,Village.Guarded(i)?Alert:Amber);
             }
+            DrawInstructions(true);
             DrawOrders(true);
             hud.Button("Home",R(x+10,y+195,83,31),Village.wagon?"Wagon":Village.HomeTier==1?"Camp":Village.nation==Nation.Grove?"Grove":"Keep",false,true,16);
             hud.Button("Surveys",R(x+97,y+195,93,31),"Scouts",false,true,16);
             if(hudMap.Contains(hud.pointer) || hud.Find("Surveys").rect.Contains(hud.pointer) || hud.focus=="Surveys")
-                hud.tip="Left-click to pan. Right-click to mark a visit or search. Open Scouts for saved sites and orders.";
+                hud.tip="Left-click to pan. Right-click to move. Shift adds a waypoint. Scouts can target an area here.";
         }
     }
 }

@@ -7,9 +7,8 @@ namespace Ascension
 {
     public partial class Survey
     {
-        int surveyCell=-1, searchRadius=24, logPage;
+        int searchRadius=24, logPage;
         string seenSurveyNote="";
-        Vector2 targetPoint;
         readonly List<int> openSites=new();
 
         // Match the landmark geometry for picking, framing and observed size.
@@ -57,20 +56,18 @@ namespace Ascension
             return hit.x<0 || hit.z<0 || hit.x>160 || hit.z>160 ? -1 : w.At(hit);
         }
 
-        void SurveyMenu(int cell, Vector2 point)
-        {
-            if(!Village.founded || cell<0)return;
-            surveyCell=cell;
-            targetPoint=point;
-            OpenSheet(Sheet.Survey);
-        }
-
         int ScoutChoice => HasPerson && Settlement.CanScout(living.Selected)?living.SelectedId:0;
 
         void RequestMarker(SurveyGoal kind,int cell)
         {
             if(cell<0)return;
-            int id=Village.Mark(kind,cell,ScoutChoice,searchRadius);
+            if(ScoutChoice!=0)
+            {
+                DirectSurvey(kind,cell,false);
+                OpenSheet(Sheet.Closed);
+                return;
+            }
+            int id=Village.Mark(kind,cell,0,searchRadius);
             var m=Village.Order(id);
             if(m!=null)
             {
@@ -80,41 +77,6 @@ namespace Ascension
             }
             else living.Notice("That objective is no longer available.");
             OpenSheet(Sheet.Closed);
-        }
-
-        void SurveyMenuUI()
-        {
-            int i=Village.KnownEncounter(surveyCell);
-            Decision c=i<0?null:Village.DecisionAt(i);
-            float width=364,height=i<0?299:351;
-            float x=Mathf.Clamp(targetPoint.x+10,10,HudW-width-10);
-            float y=Mathf.Clamp(targetPoint.y-22,10,HudH-height-10);
-            dialogBounds=R(x,y,width,height);
-            hud.Panel("SurveyMenu",dialogBounds);
-            x+=16;y+=14;
-            hud.Text(R(x,y,251,36),i<0?"Scout orders":w.sites[i].k,23,Amber,true,Left,true);
-            hud.Button("Close",R(x+287,y,45,34),"×");
-            y+=41;
-            string who=ScoutChoice==0?"First available Scout":living.Selected.Name+
-                (living.Selected.marker>0?"  ·  Replace order":"  ·  Selected Scout");
-            hud.Text(R(x,y,332,31),who,17,Sea,true);
-            y+=38;
-            if(i>=0)
-            {
-                hud.Button(c==null?"Investigate/"+i:"ReviewSite/"+i,R(x,y,332,45),
-                    c!=null?"Review decision":"Investigate "+w.sites[i].k,true);
-                y+=52;
-            }
-            hud.Button("Visit",R(x,y,332,44),"Visit this point",i<0);
-            y+=54;
-            hud.Text(R(x,y,93,36),"Radius",17,Pale);
-            for(int j=0;j<3;j++)
-            {
-                int radius=j==0?12:j==1?24:40;
-                hud.Button("Radius/"+radius,R(x+96+j*80,y,75,36),radius.ToString(),radius==searchRadius);
-            }
-            hud.Button("Sweep",R(x,y+44,332,44),"Explore around here");
-            hud.Button("Surveys",R(x,y+96,332,40),"Scout log and markers");
         }
 
         void SurveyLog(Rect r)
@@ -127,7 +89,7 @@ namespace Ascension
             int pages=Mathf.Max(1,(count+5)/6);
             logPage=Mathf.Clamp(logPage,0,pages-1);
             float x=r.x,y=r.y;
-            hud.Text(R(x,y,r.width,40),"Shift + right-click terrain or right-click the minimap for Scout orders.",18,Pale);
+            hud.Text(R(x,y,r.width,40),"Select a Scout, choose Explore Area, then click the ground or minimap.",18,Pale);
             if(count==0)hud.Text(R(x,y+155,r.width,44),"No outstanding markers or encounters",22,Amber,true,Center,true);
             y+=54;
             for(int j=logPage*6;j<Mathf.Min(count,logPage*6+6);j++,y+=70)
@@ -173,8 +135,6 @@ namespace Ascension
         {
             switch(key)
             {
-                case "Visit":RequestMarker(SurveyGoal.Visit,surveyCell);break;
-                case "Sweep":RequestMarker(SurveyGoal.Sweep,surveyCell);break;
                 case "Radius":searchRadius=value;break;
                 case "Surveys":logPage=0;OpenSheet(Sheet.ScoutLog);break;
                 case "SurveyPage":logPage=value;break;

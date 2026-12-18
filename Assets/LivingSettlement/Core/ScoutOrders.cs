@@ -197,7 +197,7 @@ namespace Ascension.Settlers
                 int distance=int.MaxValue;
                 foreach(var p in people)
                 {
-                    if(!CanScout(p)||p.control!=Autonomy.Autonomous||p.work==Work.Discovering || p.load!=0 || m.preferred!=0 && p.Id!=m.preferred)continue;
+                    if(!CanScout(p)||p.control!=Autonomy.Autonomous && !AssignedSurvey(p,m)||p.work==Work.Discovering || p.load!=0 || m.preferred!=0 && p.Id!=m.preferred)continue;
                     var prior=Order(p.marker);
                     if(prior!=null && (prior.preferred==p.Id || AssignedScouts(prior)<2))continue;
                     int d=Taxicab(p.cell,m.cell)+(prior==null?0:map.n*2);

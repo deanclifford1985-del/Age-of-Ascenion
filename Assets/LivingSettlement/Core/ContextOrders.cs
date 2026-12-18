@@ -57,7 +57,7 @@ namespace Ascension.Settlers
             {
                 var t=jobs[id];
                 if(t.cancelled || !Inside(map,t.cell,cell))continue;
-                if(t.Open && !t.clearing)return t;
+                if(t.Open && !t.clearing || t.complete && t.damage>0)return t;
                 if(t.complete && t.facility==Facility.Farm)return Field(t);
             }
             return Node(cell);
@@ -117,28 +117,18 @@ namespace Ascension.Settlers
             return store==null?"No reachable storage":"";
         }
 
-        // The scouting preview consults known routes and the fog mask alone.
-        bool ReachableFrontier(Person p,int cell)
-        {
-            PrepareUnknown(p);
-            int limit=Taxicab(p.cell,cell)+2*radiusWidths.Length;
-            foreach(int i in assignmentRoutes.reached)
-                if(i!=p.cell && Taxicab(i,cell)<=limit && !DestinationInUse(p,i) && PotentialReveal(i)>0)
-                    return true;
-            return false;
-        }
-
         public Assignment PreviewAssignment(int person,int cell)
         {
             if(map==null || !founded || (uint)cell>=fog.Length)return default;
             Person p=Find(person);
             if(p==null || p.bio.dead)return default;
-            bool unknown=fog[cell]==0;
-            Ticket t=unknown?null:PriorityAt(cell);
-            if(!unknown && t==null)return default;
-            Job role=unknown?Job.Scout:TargetJob(t);
-            Job method=unknown?Job.Idle:Method(t.type);
-            string action=unknown?"Scout  ·  explore circle":
+            if(fog[cell]==0)return default;
+            Ticket t=PriorityAt(cell);
+            if(t==null)return default;
+            Job role=TargetJob(t);
+            Job method=Method(t.type);
+            bool repair=t.type==SiteType.Project && t.complete;
+            string action=repair?"Repair  ·  "+DisplayName(t.facility):
                 role==Job.Builder?"Builder  ·  "+DisplayName(t.facility):
                 role==Job.Miner?"Miner  ·  "+t.type:
                 role==Job.Harvester?"Harvester  ·  "+Career.SkillLabel(method):"Lumberjack  ·  fell tree";
@@ -149,13 +139,10 @@ namespace Ascension.Settlers
             {
                 assignmentRoutes??=new KnownPaths(map.n);
                 assignmentRoutes.Search(this,p.cell);
-                if(unknown)
-                {
-                    if(!ReachableFrontier(p,cell))reason="No reachable frontier";
-                }
+                if(repair)reason=RepairAccess(p,t,assignmentRoutes,out _);
                 else reason=AccessFor(p,t,assignmentRoutes,out _,out _);
             }
-            return new Assignment(role,action,reason,unknown?0:t.id+1,method);
+            return new Assignment(role,action,reason,t.id+1,method);
         }
 
         public bool AssignFirst(int person,int cell)
@@ -164,8 +151,18 @@ namespace Ascension.Settlers
             var intent=PreviewAssignment(person,cell);
             if(!intent.Allowed)return false;
             var p=Find(person);
-            if(p.Role!=intent.role && !Issue(person,CivilianOrder.AssignRole,intent.role))return false;
-            if(intent.role==Job.Scout)return Mark(SurveyGoal.Sweep,cell,person,24)!=0;
+            if(p.control!=Autonomy.Autonomous)
+            {
+                Interrupt(p);
+                ReturnToDuty(p);
+            }
+            if(IsRepair(intent))return OrderWork(person,cell);
+            return CommitWork(p,intent,false);
+        }
+
+        bool CommitWork(Person p,Assignment intent,bool queued)
+        {
+            if(p.Role!=intent.role && !AssignJob(p.Id,CivilianOrder.AssignRole,intent.role,queued))return false;
             if(p.Role==Job.Miner)
             {
                 p.priority=jobs[intent.ticket-1].type==SiteType.Gold?Mining.Gold:Mining.Stone;

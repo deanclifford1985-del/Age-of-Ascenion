@@ -10,7 +10,7 @@ namespace Ascension.Settlers
     {
         Idle, Planning, Approach, Harvesting, Hauling, Building, Exploring,
         Discovering, Returning, Waiting, Command, Unloading, SteppingAside, Mustering, Drilling, Ready,
-        Moving, Holding, Pausing
+        Moving, Holding, Pausing, ToRepair, Repairing
     }
 
     [Serializable]
@@ -138,14 +138,17 @@ namespace Ascension.Settlers
         public static bool Civilian(Job trade) => trade is Job.Idle or Job.Harvester or Job.Lumber or Job.Builder or Job.Scout or Job.Miner;
 
         // Every interface, including the first-target shortcut, assigns the profession here.
-        public bool Issue(int id, CivilianOrder order, Job role = Job.Idle)
+        public bool Issue(int id, CivilianOrder order, Job role = Job.Idle) => AssignJob(id,order,role,false);
+
+        bool AssignJob(int id,CivilianOrder order,Job role,bool keepOrders)
         {
             var p = Find(id);
             if (order != CivilianOrder.AssignRole || RoleGate(p,role)!="") return false;
             if (p.Enrolled) CancelCourse(id);
             else if (p.Role == role) return false;
             if (p.Role == role) return true;
-            ForgetInstructions(p);
+            bool hold=!keepOrders && p.control==Autonomy.Hold;
+            if(!keepOrders)ForgetInstructions(p);
             LeaveScout(p);
             ReleaseWork(p);
             p.firstTask=0;
@@ -156,6 +159,7 @@ namespace Ascension.Settlers
             p.blocked = "";
             p.work = role == Job.Idle ? Work.Idle : Work.Planning;
             ResumeDuty(p);
+            if(hold){p.control=Autonomy.Hold;p.work=Work.Holding;p.reason="Holding this position until released";}
             RoleChanged?.Invoke(p.Id, role);
             return true;
         }
