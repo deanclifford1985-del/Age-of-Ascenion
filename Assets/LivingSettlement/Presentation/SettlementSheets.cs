@@ -90,7 +90,8 @@ namespace Ascension
             var r=R((HudW-width)*.5f,(HudH-height)*.5f,width,height);
             dialogBounds=r;
             hud.Panel("Dialog",r);
-            hud.Text(R(r.x+25,r.y+12,width-152,45),title,28,Amber,true,Left,true);
+            if(sheet==Sheet.Camp)hud.Button("Armory",R(r.xMax-321,r.y+15,196,38),"Armory   ·   I");
+            hud.Text(R(r.x+25,r.y+12,width-(sheet==Sheet.Camp?354:152),45),title,28,Amber,true,Left,true);
             hud.Button("Close",R(r.xMax-109,r.y+15,89,38),"Close");
             hud.Fill(R(r.x+20,r.y+66,width-40,1.6f),Brass);
             return R(r.x+26,r.y+80,width-52,height-100);
@@ -101,6 +102,7 @@ namespace Ascension
             switch(sheet)
             {
                 case Sheet.Camp:CampUI(Dialog("Crownmere  ·  "+Village.HomeName,1128,688));break;
+                case Sheet.Armory:ArmoryUI(Dialog(Village.DisplayName(Facility.Armory)+"   ·   "+Village.HomeName,1128,704));break;
                 case Sheet.Menu:MenuUI(Dialog("Settlement menu",724,544));break;
                 case Sheet.OrdersLog:LogUI(Dialog(diagnosticLog?"Planning log":"Settlement activity",804,633));break;
                 case Sheet.Career:CareerUI(Dialog("Career record",932,706));break;

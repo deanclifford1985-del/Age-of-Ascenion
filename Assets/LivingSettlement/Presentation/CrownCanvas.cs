@@ -142,6 +142,8 @@ namespace Ascension
             smaller.Clear();
             foreach(var item in blueprints.Values)if(item)Object.Destroy(item);
             blueprints.Clear();
+            foreach(var item in gearIcons.Values)if(item)Object.Destroy(item);
+            gearIcons.Clear();
             if(rocks)Object.Destroy(rocks);
             if(farmer)Object.Destroy(farmer);
             if(miner)Object.Destroy(miner);
@@ -292,6 +294,13 @@ namespace Ascension
                 rocks=mound.Icon("Stone");
             }
             Badge(rect,"",Brass,rocks,true);
+        }
+        readonly Dictionary<(Kit,int),Texture2D> gearIcons=new();
+        internal void GearBadge(Rect r,Kit kind,int level,int ring=Brass)
+        {
+            var key=(kind,level);
+            if(!gearIcons.TryGetValue(key,out var image))gearIcons.Add(key,image=Workshop.GearIcons.Draw(kind,level));
+            Badge(r,"",ring,image,true);
         }
         internal void ModelBadge(Rect r,Facility type,int ring=Brass,Nation nation=Nation.Crown)
         {

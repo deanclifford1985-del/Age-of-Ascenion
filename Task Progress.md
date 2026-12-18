@@ -40,12 +40,12 @@
 | [15. Campfire recruitment and Cottage playtest](#phase-15) | 5 | 0 | 0 |
 | [16. Traditional RTS controls](#phase-16) | 6 | 0 | 0 |
 | [17. Individual unit intelligence](#phase-17) | 7 | 0 | 0 |
-| [18. Manufacturing and equipment](#phase-18) | 6 | 1 | 1 |
+| [18. Manufacturing and equipment](#phase-18) | 7 | 1 | 0 |
 | [19. Combat foundation](#phase-19) | 0 | 0 | 4 |
 | [20. Command and first battle](#phase-20) | 0 | 0 | 3 |
-| **189 tasks** | **157** | **2** | **30** |
+| **189 tasks** | **158** | **2** | **29** |
 
-**Of the 30 tasks yet to start, 24 are waiting on earlier work and 6 have no open prerequisite.**
+**Of the 29 tasks yet to start, 23 are waiting on earlier work and 6 have no open prerequisite.**
 
 **Waiting on** lists only the numbers of unfinished prerequisites. Select a number to jump to that task. A dash means no open prerequisite. Proposed work still needs scheduling. In progress means part of the task is documented and work or a decision remains.
 
@@ -398,8 +398,8 @@ Checkpoint B · [18.1](#task-18-1) after [17.7](#task-17-7) and [12.10](#task-12
 | 18.4 | <a name="task-18-4"></a>Configure five melee, ranged and armor tiers. Research unlocks recipes without granting army bonuses. [Tier tables](Tools/SettlementChecks/Crownmere-trials.example.json) grant no global bonus. | Completed | — |
 | 18.5 | <a name="task-18-5"></a>Use obtainable materials for queued workshop orders with timed labor, reservations, refunds, interruption, storage and reload. [Manufacturing tests](Assets/LivingSettlement/Editor/QAForge.cs) cover a real ore delivery, a paused bench, demolition, reload, refunds and corrupt receipts. | Completed | — |
 | 18.6 | <a name="task-18-6"></a>Issue by elite, strength, frontline, army or balanced priority. Support manual assignment, returns and casualty loss. [Distribution tests](Assets/LivingSettlement/Editor/QADistribution.cs) reached three of 100 and split five of 20 as 2/1/1/1 or 0/0/5/0. | Completed | — |
-| 18.7 | <a name="task-18-7"></a>Show Armory stock, tiers, wearers, demand, production rates, estimated time, queue, policies and personal equipment. | In progress | — |
-| 18.8 | <a name="task-18-8"></a>Verify 3 of 100, compare five pieces among 20, reconcile losses, replacement, cancellation, site destruction and reload. Deliver Industrial Economy. | Not started | [18.7](#task-18-7) |
+| 18.7 | <a name="task-18-7"></a>Show Armory stock, tiers, wearers, demand, production rates, estimated time, queue, policies and personal equipment. [Armory controls and first commission](Docs/M1C/INDUSTRY.md) exercised from five founders in the [Windows input test](Assets/LivingSettlement/Presentation/IndustrialTrial.cs). | Completed | — |
+| 18.8 | <a name="task-18-8"></a>Verify 3 of 100, compare five pieces among 20, reconcile losses, replacement, cancellation, site destruction and reload. Deliver Industrial Economy. [Four recipe tiers and queue accounting](Assets/LivingSettlement/Editor/QATiers.cs) consumed 55 Metal, with 1 in stock. Release verification underway. | In progress | — |
 
 <a name="phase-19"></a>
 

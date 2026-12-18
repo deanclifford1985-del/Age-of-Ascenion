@@ -14,6 +14,8 @@ Use a deterministic local utility score over reachable alternatives, player inte
 
 ## B · Industrial Economy
 
+[First commission, buildings, recipes and distribution](INDUSTRY.md)
+
 Research unlocks recipes. An Artisan works at the shop to turn reserved materials into individual items. Basic gear remains available at graduation. B15 Blacksmith and Thornforge, a Fletcher, an Armorsmith and B24 Armory and Barkforge use the [architecture catalog](../Production/BUILDINGS.md). Leave B23 compatible with siege production. Record ownership, returns and losses by item and person. Support elite, strongest, frontline, army and balanced priorities plus manual assignment. Expose production and demand. Prove the 100-person and 20-person supply cases.
 
 ## C · First Blood

@@ -51,7 +51,7 @@ namespace Ascension.Settlers
 
         public string FieldReport(Ticket t) => t.ripeTick==0 ? t.owner==0?"Needs planting":"Planting":
             t.ripeTick>ticks?"Growing  ·  "+((t.ripeTick-ticks+9)/10)+"s":
-            "Harvest ready  ·  "+t.remaining+" food";
+            "Ready · "+t.remaining+" food";
 
         string FieldWait()
         {

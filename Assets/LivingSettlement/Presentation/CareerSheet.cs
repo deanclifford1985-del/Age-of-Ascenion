@@ -17,7 +17,13 @@ namespace Ascension
             hud.Text(R(x+102,y+(longName?61:43),351,31),$"{DisplayedRole(p)}   ·   Level {b.Level}   ·   {b.xp} XP",18,Sea,true);
             hud.Text(R(x+474,y+5,404,30),$"{b.LevelXp} / {Career.XpPerLevel} XP to level {b.Level+1}",17,Pale,false,Right);
             hud.Meter(R(x+476,y+45,402,10),(float)b.LevelXp/Career.XpPerLevel,Amber);
-            hud.Text(R(x+460,y+62,418,30),$"Command rank   {b.stars} / 4 stars",16,Pale,false,Right);
+            if(p.Military)
+            {
+                hud.Button("Gear",R(x+478,y+59,272,39),
+                    "Gear  +"+Village.WeaponBonus(p)+" ATK  +"+Village.ArmorBonus(p)+" DEF");
+                hud.Text(R(x+755,y+62,123,30),$"Rank {b.stars}/4",16,Pale,false,Right);
+            }
+            else hud.Text(R(x+460,y+62,418,30),$"Command rank   {b.stars} / 4 stars",16,Pale,false,Right);
             hud.Button("CareerTab/0",R(x,y+106,138,44),"Overview",careerTab==0);
             hud.Button("CareerTab/4",R(x+145,y+106,199,44),"Current Thought",careerTab==4);
             hud.Button("CareerTab/3",R(x+351,y+106,145,44),"Job skills",careerTab==3);

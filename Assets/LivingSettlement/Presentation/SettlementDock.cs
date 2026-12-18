@@ -16,6 +16,16 @@ namespace Ascension
             // preference switches both cohorts without depending on profession.
             bool alternate=originalFaces^(((p.Id-1)/Faces.Length)%2!=0);
             hud.Badge(rect,FaceKey(p.Id),border,view?.portrait,alternate);
+            if(p.Military && !p.bio.dead && Village.Item(p.weapon) is Piece gear)
+            {
+                float size=Mathf.Clamp(rect.width*.38f,21,34);
+                hud.GearBadge(R(rect.xMax-size,rect.yMax-size,size,size),gear.kind,gear.tier,gear.tier==0?Ice:Sea);
+                if(Village.ArmorBonus(p)>0)
+                {
+                    var plate=Village.Item(p.helmet!=0?p.helmet:p.armor);
+                    hud.GearBadge(R(rect.x,rect.yMax-size,size,size),plate.kind,plate.tier,Sea);
+                }
+            }
         }
         void HeaderUI()
         {
@@ -25,8 +35,8 @@ namespace Ascension
             hud.Badge(R(x+13,y+9,56,56),"Crown",Amber);
             hud.Text(R(x+79,y+6,152,35),"Crownmere",24,Amber,true,Left,true);
             string pop=Village.Population+"/"+Village.Capacity;
-            hud.Text(R(x+80,y+39,151,26),living.Review==null?"Population  "+pop:
-                living.Review.Bank+"  ·  Pop. "+pop,17,Village.Population>Village.Capacity?Warning:Ivory);
+            hud.Text(R(x+80,y+39,151,26),living.Review==null?(hud.U<.8f || pop.Length>5?"Pop.  ":"Population  ")+pop:
+                living.Review.Bank+(hud.U<.8f?" · ":"  ·  Pop. ")+pop,17,Village.Population>Village.Capacity?Warning:Ivory);
             if(hud.allowInput && R(x,y,229,BarSize).Contains(hud.pointer))
                 hud.tip="Residents / beds. A finished Cottage adds "+Village.rules.cottageCapacity+" beds."+
                     (Village.order.Active?$" {Village.HeldBeds} reserved for recruitment.":"");
@@ -324,8 +334,9 @@ namespace Ascension
                 hud.Text(R(x+588,y+53,364,35),"Service level   "+b.MilitaryLevel+"     ·     "+b.militaryXP+" military XP",17,Sea,true);
                 hud.Text(R(x+588,y+85,365,30),b.InheritanceApplied?"Career Inheritance    +"+b.graduation.Total:
                     b.service==ServiceOrigin.Hired?"Hired soldier":"Earlier service retained",17,Pale);
-                hud.Button("Training",R(x+586,y+119,158,44),p.Enrolled?"Drill progress":"Training",false,!b.commanding);
-                hud.Button("ServiceHistory",R(x+751,y+119,207,44),"Service record");
+                hud.Button("Training",R(x+586,y+119,129,44),p.Enrolled?"Drill progress":"Training",false,!b.commanding);
+                hud.Button("Gear",R(x+721,y+119,79,44),"Gear");
+                hud.Button("ServiceHistory",R(x+806,y+119,152,44),hud.U<.76f?"Record":"Service record");
                 return;
             }
             bool miner=p.Role==Job.Miner && !p.Enrolled;

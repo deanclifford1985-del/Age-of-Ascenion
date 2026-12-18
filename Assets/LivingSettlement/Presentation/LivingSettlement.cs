@@ -49,7 +49,9 @@ namespace Ascension.Settlers
         public bool TrainingScenario => trainingYard || Option("-training");
         public bool WagonScenario => startWithWagon || Option("-wagon");
         internal FirstPlay Review { get; private set; }
-        CampaignSlot Campaign => new(Application.persistentDataPath,WagonScenario,TrainingScenario,Review?.east);
+        public bool IndustryScenario=>!TrainingScenario && !WagonScenario && Option("-industry") && !Option("-firstPlay");
+        CampaignSlot Campaign => new(IndustryScenario?Path.Combine(Application.persistentDataPath,"ArmoryPractice"):
+            Application.persistentDataPath,WagonScenario,TrainingScenario,Review?.east);
         public string SavePath => testSlot ?? Campaign.current;
         [NonSerialized] internal string testSlot; // Editor replay uses its own temporary save.
         // Store a fraction of a tick, not seconds. At 4x a 250ms catch-up
@@ -130,10 +132,28 @@ namespace Ascension.Settlers
             if (!TrainingScenario && !WagonScenario && Option("-firstPlay"))
                 Review ??= new FirstPlay(Option("-east"));
 #endif
+            if(IndustryScenario)
+            {
+                try
+                {
+                    var file=Path.Combine(Path.GetDirectoryName(Application.dataPath),"Armory-Practice.json");
+                    var session=Settlement.Load(map,file);
+                    if(session.wagon || session.practice || !session.HasArmory)throw new InvalidDataException("Expected Armory practice");
+                    Adopt(session);
+                    SetRate(0);
+                    Notice("Armory practice  ·  Press I for production. P resumes play.");
+                    return;
+                }
+                catch(Exception ex)
+                {
+                    Debug.LogWarning("Practice file unavailable. "+ex.Message);
+                }
+            }
             bool reset = Game != null;
             var settings=LocalRules(out bool invalid);
             Adopt(Settlement.Start(map,east:Review?.east??Option("-east"),wagon:WagonScenario,settings:settings,practice:TrainingScenario));
             if(invalid)Notice("Invalid Crownmere-trials.json. Using default playtest values.");
+            if(IndustryScenario)Notice("Practice file unavailable. Starting from five founders.");
             Review?.Begin(Game,reset ? "Settlement reset" : "Founded camp");
         }
 
@@ -157,6 +177,7 @@ namespace Ascension.Settlers
         public void ResetSettlement()
         {
             Begin(Game.Map);
+            if(IndustryScenario)return;
             Notice(Game.wagon ? "New wagon at the clearing. Your disk save is unchanged." : "New settlement founded. Your disk save is unchanged.");
         }
 

@@ -176,6 +176,11 @@ namespace Ascension
                     if(hovered)hud.tip=Village.Purpose(type)+(gate!=""?"  ·  "+gate:"");
                     hud.Focus(key,card);
                 }
+                if(IndustryTab)
+                {
+                    hud.Button("Armory",R(x+260,y+186,254,63),"Open Armory   ·   I");
+                    hud.Text(R(x+6,y+258,504,51),"Assign an Artisan at a workshop. Order research, refine Stone into Metal and make equipment at the Armory.",16,Pale,false,Left,false,true);
+                }
                 string locked=Village.Locked(blueprint);
                 int missing=Village.Price(blueprint)-Village.wood;
                 bool builder=Village.HasBuilder;

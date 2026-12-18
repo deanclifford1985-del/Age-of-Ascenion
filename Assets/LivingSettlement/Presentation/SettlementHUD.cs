@@ -23,7 +23,7 @@ namespace Ascension
             else if(job is Job.Farmer or Job.Miner)hud.WorkBadge(r,job==Job.Farmer,border);
             else hud.Badge(r,(uint)job<Tools.Length?Tools[(int)job]:"Career",border);
         }
-        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, ScoutLog, Camp, Promotion }
+        enum Sheet { Closed, Career, OrdersLog, Training, Roster, Menu, Details, Discovery, ScoutLog, Camp, Promotion, Armory }
         Sheet sheet;
         CrownCanvas hud;
         int projectIndex, confirmProject=-1, scalePercent, listStart, visibleRows, careerTab, historyPage;
@@ -62,6 +62,7 @@ namespace Ascension
             buildOpen=Village.wagon;
             clearFirst=showSites=false;
             blueprint=Facility.LumberShed;
+            ResetArmory();
             rosterFolded=mapDrag=scrollDrag=false;
             shownDecision=null;
             returnSpeed=1;
@@ -170,6 +171,11 @@ namespace Ascension
             if(k!=null)
             {
                 if(k.escapeKey.wasPressedThisFrame){CancelPanel();return true;}
+                if(k.iKey.wasPressedThisFrame && Village.founded && (!Modal || sheet==Sheet.Armory))
+                {
+                    if(Modal)OpenSheet(Sheet.Closed);else OpenArmory();
+                    return true;
+                }
                 if(!Modal && !living.Placing && SelectionKeys(k))return true;
                 if(!ReportActive && sheet!=Sheet.Promotion && k.f3Key.wasPressedThisFrame)
                 {
@@ -275,6 +281,8 @@ namespace Ascension
             if(!Modal && CommandButton(key))return;
             switch(key)
             {
+                case "Armory":OpenArmory();break;
+                case "Gear":OpenArmory(HasPerson?living.Selected.Id:0);break;
                 case "Menu":OpenSheet(Sheet.Menu);break;
                 case "Close":OpenSheet(Sheet.Closed);break;
                 case "Pause":PauseGame();break;
@@ -319,6 +327,7 @@ namespace Ascension
                     int split=key.IndexOf('/');
                     int n=split>0?int.Parse(key.Substring(split+1),System.Globalization.CultureInfo.InvariantCulture):0;
                     string verb=split>0?key.Substring(0,split):key;
+                    if(sheet==Sheet.Armory){ArmoryCommand(verb,n);return;}
                     if(ScoutAction(verb,n))return;
                     switch(verb)
                     {

@@ -1,4 +1,4 @@
-AGE OF ASCENSION     /     CROWNMERE     /     M1C A    INTELLIGENT SETTLERS
+AGE OF ASCENSION     /     CROWNMERE     /     M1C B    INDUSTRIAL ECONOMY
 Legacy Defined Games     |     Windows x64     |     Unity 6000.6.9f1
 Development build {revision}     /     m1b-role-based-settlers
 
@@ -117,6 +117,22 @@ requirements. The yellow ring tracks progress to the next level. Hover or
 focus any of the six attributes for its meaning. Activity log shows work,
 deliveries and travel.
 
+ARMORY PRACTICE
+
+Launch Armory Practice.cmd to open an established settlement, paused.
+Press I, choose Make one and press P to resume. Check Orders as a worker
+walks to the Blacksmith. One of the two Swordsmen receives a Bronze Sword.
+Select Soldiers to inspect, reclaim and issue individual items. Use Ctrl
+and a number to assign a group, then pick that army under Distribution.
+Reset restores the original practice town. Saves use a separate slot.
+
+In your own settlement, recruit a Miner and choose Stone. Open Build and
+Workshops. Build a Blacksmith and Armory. Assign an Artisan by right-click
+on a finished workshop or choose the role in the roster. Press I. Refine
+Stone into Metal and study Bronze. Each Make order produces one piece.
+Train a soldier to receive it. Bows need a Fletcher. Use the Armorsmith
+for armor and helmets. Orders reserve materials until filled or canceled.
+
 CURRENT THOUGHT
 
 Open Career, then Current Thought for the live activity, reason and next
@@ -157,7 +173,7 @@ Load and Reset require a second click within six seconds. A fresh start
 leaves the disk save untouched until you press Save. The ordinary menu
 keeps time running. Use P to pause. Scout Reports and training confirmations
 pause local play and restore the previous speed when closed.
-Load looks in Crownmere-v8, then V7 through V2 and the original location.
+Load looks in Crownmere-v9, then V8 through V2 and the original location.
 Campaign and practice saves have separate slots. Save writes the new slot
 and keeps the prior version of that slot as a .bak. Loading an older save
 keeps the original slot, residents, receipts and remaining order times.
@@ -184,6 +200,7 @@ Unit Showcase.cmd   (-showcase)   View all 144 stage variants. Click a figure.
   Up / Down changes role. Left / Right changes action. Q / E turns figures.
   H labels. L mesh detail. Space pause. Wheel zoom. Home returns to all roles.
 
+Armory Practice.cmd (-industry)   Study and make gear with two Artisans.
 Wagon Opening.cmd   (-wagon)      Found the campsite from the Crown wagon.
 Career Training.cmd (-training)   Free, short practice courses at camp.
   Qualified founders enter permanent military service in that save.

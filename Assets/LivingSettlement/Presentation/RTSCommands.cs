@@ -108,8 +108,8 @@ namespace Ascension
                     var p=Village.Find(id);
                     if(!p.Enrolled && Village.RoleGate(p,role)=="")free++;
                 }
-                float width=i<4?133:178;
-                var r=R(x+433+(i<4?i:i-4)*width,y+47+(i/4)*58,width-5,52);
+                float buttonWidth=i<4?133:178;
+                var r=R(x+433+(i<4?i:i-4)*buttonWidth,y+47+(i/4)*58,buttonWidth-5,52);
                 string key="Role/"+(int)role;
                 bool hover=hud.Hot(key,r,free>0);
                 hud.Skin(r,free==0?"Disabled":hover?"Hover":"Button");

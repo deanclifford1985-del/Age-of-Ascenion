@@ -260,7 +260,7 @@ namespace Ascension
                 yield return ProfileKingdoms(audit.folder,Capture);
                 yield break;
             }
-            if(LivingSettlement.Option("-trialA"))
+            if(LivingSettlement.Option("-trialA") || LivingSettlement.Option("-trialB"))
             {
                 var probe=new KingdomProbe
                 {
@@ -269,8 +269,47 @@ namespace Ascension
                     layout=NonOverlapping,shot=Capture,save=SaveAndLoad,role=Role,build=Build,
                     advance=(done,limit)=>AdvanceTo(done,limit),plot=PlotNear
                 };
+                if(LivingSettlement.Option("-trialB"))
+                {
+                    yield return IndustrialTrial(probe);
+                    Debug.Log($"M1C B PASS  {checks} checks  {Screen.width}x{Screen.height}  east {Village.east}");
+                    yield break;
+                }
                 yield return SettlerTrial(probe);
                 Debug.Log($"M1C A PASS  {checks} checks  {Screen.width}x{Screen.height}  east {Village.east}");
+                yield break;
+            }
+            if(LivingSettlement.Option("-priorCheckpoint"))
+            {
+                string bank=Village.east?"East":"West";
+                string input=Path.Combine(Path.GetDirectoryName(Application.dataPath),"States");
+                foreach(string code in LivingSettlement.Option("-withIndustry")?new[]{"A","B"}:new[]{"A"})
+                {
+                    string name=code+"-"+bank;
+                    string file=Path.Combine(input,name+".json");
+                    string original=File.ReadAllText(file);
+                    var source=Settlement.Load(w,file);
+                    Check(source.east==Village.east && source.founded && !source.wagon &&
+                        (code=="A" || source.pieces.Count>=9 && source.manualIssue),name+" original checkpoint");
+                    File.Copy(file,living.testSlot,true);
+                    yield return Tap("Menu");
+                    yield return Tap("Load");
+                    yield return Tap("Load");
+                    Check(living.Rate==0 && Village.Snapshot()==source.Snapshot() &&
+                        Village.people.Where(p=>!p.bio.dead).All(p=>residents.ContainsKey(p.Id)),name+" older file opened from Menu");
+                    yield return SaveAndLoad();
+                    int goal=source.ticks+150;
+                    AdvanceTo(()=>Village.ticks==goal,150);
+                    while(source.ticks<goal)
+                    {
+                        source.Tick();
+                        while(source.NextReport is Decision decision)
+                            AssertTrial(source.Later(decision.site),"Defer report");
+                    }
+                    Check(source.Snapshot()==Village.Snapshot() && File.ReadAllText(file)==original,name+" exact continuation, prior file intact");
+                    Village.Validate();
+                }
+                Debug.Log($"M1C MIGRATION PASS  {checks} checks  {bank}");
                 yield break;
             }
             if(LivingSettlement.Option("-replayOpenings"))
