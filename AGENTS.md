@@ -8,7 +8,9 @@ The project owner requests game features and reviews the result. The development
 
 The owner approved Phases 16–20 on `m1b-role-based-settlers` after the Phase 15 playtest. Follow [the M1C guide](Docs/M1C/README.md) and [Task Progress](Task%20Progress.md#phase-16). Only [Idea 01](https://github.com/deanclifford1985-del/Age-of-Ascenion/blob/1b6cc35eacae786e907a72df3a5bec970af9dbca/Docs/IDEA_BOARD.md) is incorporated from the idea board. Deliver, verify and preserve **A Intelligent Settlers**, **B Industrial Economy**, then **C First Blood** separately. Notify the owner at each playable checkpoint and continue. Keep main, previous builds, M1A, personal saves and approved artwork intact. Continue the design file checks below. The M1C directive supersedes conflicting older controls.
 
-Follow [Industrial Economy](Docs/M1C/INDUSTRY.md) for workshop changes. Keep gear tied to serials, distinct from research and paid for exactly once. Preserve the prior V8 and older save slots. The V9 Armory practice launcher uses its own saves. Use only isolated test slots during verification.
+Follow [Industrial Economy](Docs/M1C/INDUSTRY.md) for workshop changes. Keep gear tied to serials, distinct from research and paid for exactly once. V10 reads V9 and older saves. Preserve the original slots and the played V9 Armory practice file. Use only isolated test slots during verification.
+
+Follow [First Blood](Docs/M1C/FIRST_BLOOD.md) for combat, officers, direct intervention and the Council of War. The normal Menu offers both factions in Crownmere Crossing. Keep the exercise separate from the suspended settlement. Field saves use `Crownmere-Crossing/Battle.sav` with a backup. Never advance a paused town or transfer exercise losses, items or XP into it. Preserve shared sight, rank qualifications, observed routes, effective contributions and individual equipment. Recheck both factions, movement overrides, fallen officers, cumulative control, elimination, final results and in-flight saves alongside settlement and M1A regression checks.
 
 ## Phase 15 baseline
 

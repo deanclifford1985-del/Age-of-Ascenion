@@ -1,4 +1,4 @@
-AGE OF ASCENSION     /     CROWNMERE     /     M1C B    INDUSTRIAL ECONOMY
+AGE OF ASCENSION     /     CROWNMERE     /     M1C C    FIRST BLOOD
 Legacy Defined Games     |     Windows x64     |     Unity 6000.6.9f1
 Development build {revision}     /     m1b-role-based-settlers
 
@@ -7,6 +7,12 @@ GET STARTED
 Extract the entire folder before launching. Leave the executable, data folder
 and runtime libraries together. Double-click Age of Ascension.exe for the
 standard opening with five idle settlers, eight beds and 40 Food.
+
+To play a battle, open Crownmere Crossing.cmd for the Crown or Crownmere
+Crossing Grove.cmd for the Grove. You can also use Menu from the regular
+settlement to take either side. The exercise starts paused with twelve
+soldiers selected. Press C to look at the keep. O opens the Council of War.
+Press P when ready.
 
 For an uncoached session, open First Play West.cmd or First Play East.cmd
 and use the companion worksheet. Stop reading this guide here for now.
@@ -78,7 +84,7 @@ BUILDINGS AND PROFESSIONS     /     DEFAULT TRIAL PRICES IN WOOD
 The camp accepts all goods. Miner can favour Stone or Gold or use Auto.
 Scouting can reopen work for anyone waiting for a new source. Harvesters
 gather berries, farm, hunt and fish. Planting starts crop growth. A worker
-must return to harvest and deliver food. Advanced combat is future work.
+must return to harvest and deliver food. Battles use their own exercise.
 
 CAMPFIRE
 
@@ -133,6 +139,33 @@ Stone into Metal and study Bronze. Each Make order produces one piece.
 Train a soldier to receive it. Bows need a Fletcher. Use the Armorsmith
 for armor and helmets. Orders reserve materials until filled or canceled.
 
+CROWNMERE CROSSING
+
+Win by eliminating the other army or holding the central circle for a
+total of 180 uncontested seconds. An empty or contested island stops both
+clocks. The keep blocks arrows and movement. Its two flanks are open.
+Your army shares sight. Enemy strength stays hidden until the result.
+
+Select a soldier or company. Right-click the terrain or minimap to move.
+Right-click an enemy in sight to attack. For attack movement press A and
+click the map. Shift queues more orders. H holds position. S stops. Use
+Retreat for an immediate withdrawal. P pauses. Home returns to your bank.
+
+R opens the roster. Inspect a veteran to promote, stand down or recall.
+O opens orders. Choose an officer and a mission. Pick a point on the map
+or an ally to escort. Recommend proposes a mix. Click names to change it.
+Set the maximum rally time and the percentage of total health at which to
+withdraw. Confirm a low loyalty choice twice or remove the marked soldier.
+You can intervene directly. Moving the officer recalls the whole company.
+If the standard falls, the survivors regroup. Recall a reserve officer in
+the roster and issue new orders or use attack movement to rejoin the fight.
+
+Record shows the score. Menu saves or loads the battle, restarts it, changes
+sides or returns to your previous settlement. Save before leaving to keep
+the exercise. The armies, XP and casualties stay in the separate battle slot
+Crownmere-Crossing/Battle.sav. Both banks use this one file and its backup.
+A settlement soldier's Career and Combat show how equipment affects stats.
+
 CURRENT THOUGHT
 
 Open Career, then Current Thought for the live activity, reason and next
@@ -173,7 +206,7 @@ Load and Reset require a second click within six seconds. A fresh start
 leaves the disk save untouched until you press Save. The ordinary menu
 keeps time running. Use P to pause. Scout Reports and training confirmations
 pause local play and restore the previous speed when closed.
-Load looks in Crownmere-v9, then V8 through V2 and the original location.
+Load looks in Crownmere-v10, then V9 through V2 and the original location.
 Campaign and practice saves have separate slots. Save writes the new slot
 and keeps the prior version of that slot as a .bak. Loading an older save
 keeps the original slot, residents, receipts and remaining order times.
@@ -200,6 +233,8 @@ Unit Showcase.cmd   (-showcase)   View all 144 stage variants. Click a figure.
   Up / Down changes role. Left / Right changes action. Q / E turns figures.
   H labels. L mesh detail. Space pause. Wheel zoom. Home returns to all roles.
 
+Crownmere Crossing.cmd (-battle)  Lead the Crown on the west bank.
+Crownmere Crossing Grove.cmd (-battle -grove)  Lead the Grove in the east.
 Armory Practice.cmd (-industry)   Study and make gear with two Artisans.
 Wagon Opening.cmd   (-wagon)      Found the campsite from the Crown wagon.
 Career Training.cmd (-training)   Free, short practice courses at camp.

@@ -57,7 +57,7 @@ The Crown is playable in this scenario. The Grove ceremony is exercised in simul
 
 * `BeginCourse` takes a person and a career. Military jobs cannot bypass training through the civilian order API. Normal play uses the facility and economy rules above. The practice interval is confined to the separate scenario.
 * Arrival, drill progress and cancellation share the normal simulation, save and path systems. A sealed batch belongs to its original delivery and credits the original trade once. A role change event fires only on completion or actual reassignment.
-* A drill awards no combat XP, kill credit, damage, command star or hero roll. Effective military contributions and their idempotent event records belong to 12.3. A title never grants troop capacity. Promotions, appointment, recall and stand-down operate on the independent career record. The player-facing command flow starts at 12.4.
+* A drill awards no combat XP, kill credit, damage, command star or hero roll. Effective military contributions and their idempotent event records belong to 12.3. A title never grants troop capacity. Promotions, appointment, recall and stand-down operate on the independent career record. The [Crossing roster and Council of War](../M1C/FIRST_BLOOD.md#officer-appointments) implement 12.4–12.7 for the battle scenario. See the **Combat** tab in a settlement veteran’s career for personal stats and issued bonuses.
 * [Historical play mode evidence](../../Review/Production/Training/README.md) and [simulation tests](../../Assets/LivingSettlement/Editor/QAService.cs) cover the handoff, full and cancelled courses, concurrent students and save continuity.
 
 ## Future Scout to Spy path

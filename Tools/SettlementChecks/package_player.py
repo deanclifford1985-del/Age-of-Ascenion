@@ -11,6 +11,8 @@ PAYLOAD = (
     "UnityPlayer.dll", "UnityCrashHandler64.exe", "dstorage.dll", "dstoragecore.dll",
 )
 MODES = {
+    "Crownmere Crossing": "-battle",
+    "Crownmere Crossing Grove": "-battle -grove",
     "Armory Practice": "-industry",
     "First Play West": "-firstPlay",
     "First Play East": "-firstPlay -east",

@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using Timer=System.Diagnostics.Stopwatch;
 using System.Linq;
 using Ascension.Settlers;
 using Ascension.Workshop;
@@ -30,6 +31,32 @@ namespace Ascension
                     layoutErrors+=title+" "+percent+" "+list+" | ";
                 else t.check(true,msg);
             }
+        }
+
+        IEnumerator MeasureBattle(KingdomProbe t)
+        {
+            var end=new WaitForEndOfFrame();
+            var data=new System.Text.StringBuilder();
+            data.AppendLine("tick,alive,projectiles,tick_ms,frame_ms,unity_alloc_mib");
+            int prior=Field.ticks;
+            yield return t.draw(5);
+            for(int i=0;i<120;i++)
+            {
+                long start=Timer.GetTimestamp();
+                living.SetRate(1);
+                living.Advance(Settlement.Step);
+                living.SetRate(0);
+                long ticked=Timer.GetTimestamp();
+                yield return end;
+                long finish=Timer.GetTimestamp();
+                double simulation=(ticked-start)*1000.0/Timer.Frequency;
+                double frame=(finish-start)*1000.0/Timer.Frequency;
+                double allocated=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576.0;
+                int livingCount=Field.Own.Survivors+Field.Opponent.Survivors;
+                data.AppendLine(FormattableString.Invariant($"{Field.ticks},{livingCount},{Field.flying.Count},{simulation:F4},{frame:F3},{allocated:F2}"));
+            }
+            File.WriteAllText(Path.Combine(t.folder,"BattlePerformance.csv"),data.ToString());
+            t.check(Field.ticks==prior+120,"Profile 120 frames with one simulation step each during the fight");
         }
 
         IEnumerator CrossingTrial(KingdomProbe t)
@@ -189,11 +216,112 @@ namespace Ascension
             var line=Field.Own.units.First(f=>f.Alive);
             focus=w.Pos(line.Cell);
             yield return FieldFrames(t,"Skirmish",false);
+            var target=Field.Opponent.units.First(f=>f.Alive && Field.Own.Sees(f.Cell));
+            focus=w.Pos(target.Cell);
+            yield return t.draw(4);
+            yield return t.tap("Line/0");
+            var view=opposing[target.id];
+            var pixel=ProjectField(view.body.position+Vector3.up*(view.height*view.body.localScale.x*.48f));
+            var clicked=PickField(pixel,false);
+            yield return t.AtPoint(pixel*hud.U,true);
+            t.check(clicked!=null && Field.Own.units.Where(f=>f.Alive).All(f=>f.Goal?.action==FieldAction.Attack &&
+                f.Goal.target==clicked.Key),"Right-click a rendered opponent to focus a real attack");
+            focus=w.Pos(Field.Center);
+            yield return MeasureBattle(t);
+            yield return FieldFrames(t,"Clash",false);
+
+            // Fresh matches via the same menu and the same minimap as a player.
+            IEnumerator Restart()
+            {
+                yield return t.tap("Menu");
+                yield return t.tap("Reset");
+                yield return t.tap("Reset");
+                yield return t.draw(3);
+                t.check(!Modal && Field.ticks==0 && Field.Own.Survivors==12 && Field.Opponent.Survivors==12 &&
+                    Field.crown.control+Field.grove.control==0 && living.Selection.Count==12,"Restart only the field exercise");
+            }
+            yield return Restart();
+            yield return t.tap("Orders");
+            yield return t.tap("Dispatch");
+            yield return t.tap("Dispatch");
+            t.advance(()=>Field.ticks>=85,90);
+            yield return t.tap("Center");
+            yield return t.tap("Menu");
+            yield return t.tap("Save");
+            string formation=Field.Snapshot();
+            yield return t.tap("Load");
+            yield return t.tap("Load");
+            t.check(Field.Snapshot()==formation && Field.Own.orders.Count==1 && Field.Opponent.orders.Count==1,
+                "Both autonomous companies and all tactical decisions survive a save and reload");
+            yield return t.tap("Center");
+            t.advance(()=>Field.ticks>=230,160);
+            yield return FieldFrames(t,"Delegation",false);
+            t.advance(()=>Field.Own.regrouped>0 || Field.Finished,5000);
+            yield return t.draw(3);
+            t.check(Field.Own.regrouped>0 && !Field.Own.Find(12).Alive && Field.Own.orders.Count==0 &&
+                Field.Own.alertUntil>Field.ticks,"The fall of the officer releases the company with a visible regrouping order");
+            yield return FieldFrames(t,"Regroup",false);
+            yield return Restart();
+            yield return t.tap("Center");
+            t.advance(()=>Field.Finished,3000);
+            yield return t.draw(3);
+            t.check(sheet==Sheet.FieldResults && !Field.Won && Field.Opponent.control==Crossing.WinTicks &&
+                Field.Own.Survivors==12 && Field.Opponent.Survivors==12 && living.Rate==0,
+                "Defeat after exactly 180 uncontested seconds without casualties");
+            yield return FieldFrames(t,"Defeat");
+            yield return Restart();
+            yield return t.tap("Center");
+            yield return t.Press(Key.A);
+            yield return t.AtPoint(Spot(east?Field.Center:Field.Opponent.Home));
+            t.advance(()=>Field.ticks>=(east?100:450),460);
+            yield return t.draw(3);
+            yield return t.tap("Line/0");
+            yield return t.Press(Key.A);
+            yield return t.AtPoint(Spot(Field.Center));
+            t.advance(()=>Field.Finished,5200);
+            yield return t.draw(3);
+            t.check(Field.Won && sheet==Sheet.FieldResults && Field.Opponent.Survivors==0 &&
+                Field.Own.units.Sum(f=>f.kills)==12 && Field.Opponent.kit.All(k=>k.lostWith!=0),
+                "Victory by elimination after a second advance on the keep at tick "+Field.ticks);
+            yield return FieldFrames(t,"Victory");
+            yield return t.tap("Save");
+            t.check(Crossing.Restore(w,File.ReadAllText(living.FieldSlot)).Snapshot()==Field.Snapshot(),
+                "Final statistics and casualty records can be read back exactly");
+            yield return t.tap("ReturnTown");
+            yield return t.draw(5);
+            t.check(Field==null && town==Village && town.Snapshot()==snapshot &&
+                (focus-original).sqrMagnitude<.01f,"Return to the same untouched settlement and camera");
+            yield return t.tap("Menu");
+            yield return t.tap("LoadBattle");
+            yield return t.draw(4);
+            t.check(sheet==Sheet.FieldResults && Field.Won && Field.ticks>0 &&
+                Field.Snapshot()==File.ReadAllText(living.FieldSlot),
+                "Load the finished match from the settlement menu without replaying any awards");
+            var previous=Field.player;
+            yield return t.tap("Menu");
+            yield return t.tap("SwitchSide");
+            t.check(Field.Finished && Field.player==previous,"One tap cannot discard a match");
+            yield return t.tap("SwitchSide");
+            yield return t.draw(4);
+            t.check(Field.player!=previous && Field.ticks==0 && !Modal && living.Selection.Count==12,
+                "Switch banks from the battle menu");
+            yield return t.Press(Key.P);
+            yield return t.tap("Speed/4");
+            for(int i=0;i<120 && Field.ticks==0;i++)yield return t.draw(1);
+            t.check(Field.ticks>0 && living.Rate==4,"P and the four-times button run the field across live frames");
+            yield return t.Press(Key.O);
+            int waiting=Field.ticks;
+            yield return t.draw(6);
+            t.check(Field.ticks==waiting && sheet==Sheet.FieldOrders && living.Rate==0,
+                "The council pauses a running game");
+            yield return t.Press(Key.Escape);
+            t.check(living.Rate==4 && !Modal,"Closing the council restores the preceding speed");
+            yield return t.Press(Key.P);
             yield return t.tap("Menu");
             yield return t.tap("ReturnTown");
             yield return t.tap("ReturnTown");
-            t.check(Field==null && town==Village && town.Snapshot()==snapshot &&
-                (focus-original).sqrMagnitude<.01f,"Return to the same untouched settlement and camera");
+            t.check(Field==null && town==Village && living.Rate==0 && Village.Snapshot()==snapshot,
+                "An unfinished exercise can return to the original paused town");
             t.check(layoutErrors=="",("All field layouts pass "+layoutErrors).TrimEnd());
         }
     }

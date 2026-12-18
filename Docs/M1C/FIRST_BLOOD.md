@@ -2,6 +2,21 @@
 
 [Task Progress](../../Task%20Progress.md#phase-19) · [Individual orders](INTELLIGENCE.md) · [Production](INDUSTRY.md) · [Permanent service](../M1B/SERVICE.md)
 
+## Battle for Crownmere Crossing
+
+Start a settlement and use **Menu → Play Crown** or **Play Grove**. In the Windows package, **Crownmere Crossing.cmd** and **Crownmere Crossing Grove.cmd** are direct shortcuts. The exercise opens paused. You can look around with **C** for the keep, **Home** for your bank and **Alt + WASD** to pan. Press **P** to start or pause. The top bar also has speed controls. Both armies begin with all twelve troops on their own bank.
+
+- Crown deploys five Swordsmen, five Archers, an Archmage and a Field General.
+- Grove deploys five Centaurs, five Dryads, a Treewalker and a Grove Warden.
+- Victory requires eliminating all opposition or holding the central circle for 180 cumulative uncontested seconds. Empty and contested time adds nothing. Both sides keep earned time. Simultaneous annihilation is a draw.
+- The terrain, objective and two control totals are public. The opposing roster, military statistics and equipment losses are sealed until the result. Only current shared vision reveals enemy positions. The original Crownmere keep is solid. Try taking a flank if the two armies are holding opposite sides of the island.
+
+Right-click ground to move and a visible enemy to attack. Press **A** then click to advance and engage on the way. Use **Shift** to queue. **H** holds, **S** stops and **Retreat** withdraws to the bank. Click a roster name for one unit, a company button for a line, or select directly on the map. Press **R** to inspect veterans for command. Use **O** to issue a strategic order or recall a company. Keep an eye on the top of the screen for a fallen officer.
+
+Open **Record** for a running total. A final report shows the outcome and each army's control, survivors, kills, damage, military XP, lost items and attack totals. Save before leaving to resume later. The battle menu can restart, switch banks or restore the town and its camera. The settlement menu can also load a battle.
+
+Each match has its own people. The exercise never advances the town clock or transfers units, equipment, XP or casualties to it. Both armies use one local battle slot under `Application.persistentDataPath/Crownmere-Crossing/Battle.sav` with `.bak` on replacement. Settlements use `Crownmere-v10` and can still read earlier slots. The Armory practice file in the package remains the played Checkpoint B town. In the settlement, inspect a military graduate under **Career → Combat** to see the effect of issued equipment.
+
 ## Personal combat statistics
 
 A unit has a fighting style, its own attributes and its issued gear. A title or a rank does not change the style. A graduate keeps the values on the graduation record, including its one-time inheritance. The equipment ledger supplies the currently worn weapon and armor bonuses. An item in the Armory, on another soldier or lost in the field has no effect. Civilians have health but no damaging attack.

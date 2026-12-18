@@ -56,6 +56,7 @@ namespace Ascension
             CreateCompany(Field.Opponent,opposing);
             CameraPose();
             RenderCompanies();
+            Debug.Log($"Crownmere Crossing ready   {Field.player}   {Field.Own.Survivors} deployed   tick {Field.ticks}");
             return true;
         }
 

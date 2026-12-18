@@ -429,6 +429,10 @@ Checkpoint C · [20.1](#task-20-1) after [19.3](#task-19-3) and [19.4](#task-19-
 
 ## Verification notes
 
+### Phase 20 · Field command
+
+The [Council of war](Docs/M1C/FIRST_BLOOD.md#council-of-war) and eight orders landed in [7123055](https://github.com/deanclifford1985-del/Age-of-Ascenion/commit/7123055fc603803d7234f2c0c6da1508c5f6b613). A unit arriving at a defended post can now hold next to a friendly occupant. The opponent reassesses a standoff around the keep and can rejoin the battle after withdrawing. Both formerly stalled cases now finish in the [scenario suite](Assets/LivingSettlement/Editor/QACrossing.cs). The 16 full matches matched their mid-battle restores. The command and battle suites passed 26 and 64 checks respectively. The complete EditMode run passed all 48 cases.
+
 ### Phase 19 · Combat foundation
 
 The design document matched `2522ae5` after Phase 19. The fixed simulation passed 1,121 assertions before the keep check was added. The revised combat and service groups then passed 23 and 13 checks. Two pre-release Windows script runs passed 40 checks per bank, including the deployed portraits and an exact 90-tick replay after loading a missile. The geometry now blocks movement and fire through the central keep. The initial layout pass exposed two truncated help lines at 85%. Both were shortened and retested.
