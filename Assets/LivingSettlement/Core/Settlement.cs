@@ -9,7 +9,8 @@ namespace Ascension.Settlers
     public enum Work
     {
         Idle, Planning, Approach, Harvesting, Hauling, Building, Exploring,
-        Discovering, Returning, Waiting, Command, Unloading, SteppingAside, Mustering, Drilling, Ready
+        Discovering, Returning, Waiting, Command, Unloading, SteppingAside, Mustering, Drilling, Ready,
+        Moving, Holding, Pausing
     }
 
     [Serializable]
@@ -144,6 +145,7 @@ namespace Ascension.Settlers
             if (p.Enrolled) CancelCourse(id);
             else if (p.Role == role) return false;
             if (p.Role == role) return true;
+            ForgetInstructions(p);
             LeaveScout(p);
             ReleaseWork(p);
             p.firstTask=0;
@@ -166,6 +168,7 @@ namespace Ascension.Settlers
             var p = Find(id);
             if (!founded || p == null || p.bio.dead || p.Enrolled) return false;
             if (!(standDown ? p.bio.StandDown() : advance ? p.bio.Appoint() : p.bio.Recall())) return false;
+            ForgetInstructions(p);
             LeaveScout(p);
             ReleaseWork(p);
             p.firstTask=0;

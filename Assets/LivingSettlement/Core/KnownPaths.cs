@@ -7,7 +7,8 @@ namespace Ascension.Settlers
     // current cell, so a resource-to-store estimate equals the actual return trip.
     internal sealed class KnownPaths
     {
-        readonly int[] cost, from, heap, index, stamp;
+        readonly int[] cost, from, heap, index, stamp, score;
+        int goal;
         int generation, count, n;
         public readonly List<int> reached = new List<int>(2048);
 
@@ -15,6 +16,7 @@ namespace Ascension.Settlers
         {
             n = size;
             cost = new int[n*n];
+            score = new int[n*n];
             from = new int[n*n];
             heap = new int[n*n];
             index = new int[n*n];
@@ -33,7 +35,8 @@ namespace Ascension.Settlers
             if (!towardStore) result.Reverse();
         }
 
-        bool Earlier(int a, int b) => cost[a] < cost[b] || cost[a] == cost[b] && a < b;
+        bool Earlier(int a, int b) => score[a] < score[b] || score[a] == score[b] &&
+            (cost[a]>cost[b] || cost[a]==cost[b] && a<b);
         void Put(int pos, int id)
         {
             heap[pos] = id;
@@ -53,7 +56,10 @@ namespace Ascension.Settlers
                 if (value >= cost[i]) return;
                 slot = index[i];
             }
+            // Existing fields use Dijkstra. The direct path variant uses the
+            // same admissible 10-unit Manhattan bound as the Crownmere map.
             cost[i] = value;
+            score[i] = goal<0 ? value : value+10*(Math.Abs(i%n-goal%n)+Math.Abs(i/n-goal/n));
             from[i] = via;
             while (slot > 0)
             {
@@ -82,8 +88,10 @@ namespace Ascension.Settlers
             return value;
         }
 
-        public void Search(Settlement game, int start, bool reverse = false, int budget = int.MaxValue, int avoid = -1, int excludePlot = -1)
+        public void Search(Settlement game, int start, bool reverse = false, int budget = int.MaxValue, int avoid = -1, int excludePlot = -1,
+            int toward=-1, HashSet<int> closed=null)
         {
+            goal=toward;
             reached.Clear();
             count = 0;
             if (++generation == int.MaxValue) { Array.Clear(stamp, 0, stamp.Length); generation = 1; }
@@ -93,13 +101,14 @@ namespace Ascension.Settlers
             {
                 int i = Pop();
                 reached.Add(i);
+                if(i==goal)break;
                 if (i % n != 0) Visit(i - 1);
                 if (i % n != n - 1) Visit(i + 1);
                 if (i >= n) Visit(i - n);
                 if (i < cost.Length - n) Visit(i + n);
                 void Visit(int next)
                 {
-                    if (next == avoid || !game.KnownWalkable(next) ||
+                    if (next == avoid || closed!=null && closed.Contains(next) || !game.KnownWalkable(next) ||
                         excludePlot>=0 && Settlement.Inside(game.Map,excludePlot,next)) return;
                     Offer(next, i, cost[i] + game.MoveCost(reverse ? i : next));
                 }

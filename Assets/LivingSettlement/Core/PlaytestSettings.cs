@@ -10,6 +10,7 @@ namespace Ascension.Settlers
     {
         public WorkTuning work=new WorkTuning();
         public SettlementTuning growth=new SettlementTuning();
+        public int resumeDelayTicks=20;
         public int campCapacity=8, cottageCapacity=5;
         public int openingFood=40, foodPerMinute=3, welcomePerPerson=12, coverageSeconds=60;
         public int fishFood=144, deerFood=64, escapeEvery=5;
@@ -30,6 +31,7 @@ namespace Ascension.Settlers
             foreach(int value in new[]{openingFood,foodPerMinute,welcomePerPerson,coverageSeconds,traineeWood,
                 cottagesForGrounds,cottagesForRange,shedsForRange,escapeEvery})
                 if(value<0||value>10000)throw new InvalidDataException("Expected non-negative trial settings up to 10000");
+            if(resumeDelayTicks<0||resumeDelayTicks>300)throw new InvalidDataException("Use a movement pause between 0 and 30 seconds");
             if(farmFertility<0||farmFertility>100)throw new InvalidDataException("Fertility is a percentage");
             if(work==null)throw new InvalidDataException("Missing job settings");
             var result=(PlaytestSettings)MemberwiseClone();

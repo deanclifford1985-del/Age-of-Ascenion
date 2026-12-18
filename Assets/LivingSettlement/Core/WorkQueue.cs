@@ -101,7 +101,7 @@ namespace Ascension.Settlers
         public static Settlement Start(Basin map, Nation faction = Nation.Crown, bool east = false, bool wagon = false,
             PlaytestSettings settings=null,bool practice=false)
         {
-            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=2, rules=(settings??new PlaytestSettings()).CheckedCopy() };
+            var s = new Settlement { seed = map.seed, expansion=1, foodSchema=1, growthSchema=2, commandSchema=1, rules=(settings??new PlaytestSettings()).CheckedCopy() };
             s.practice=practice;
             s.suppliesPending=true;
             if (wagon)
@@ -462,6 +462,7 @@ namespace Ascension.Settlers
 
         void Arrive(Person p)
         {
+            if(p.work==Work.Moving){ArriveOnFoot(p);return;}
             p.route.Clear();
             p.cursor = 0;
             p.fraction = 0;
@@ -508,7 +509,7 @@ namespace Ascension.Settlers
         {
             foreach (var other in people)
             {
-                if (p == other || other.cell != target || !other.Busy) continue;
+                if (p == other || other.bio.dead || other.cell != target || !other.Busy && !other.InTransit) continue;
                 p.blocked = "Waiting for " + other.bio.name + " to clear";
                 if (p.destination == target || plannedThisTick || p.nextDetour > ticks) return true;
                 plannedThisTick = true;
@@ -544,12 +545,19 @@ namespace Ascension.Settlers
             int target = p.Next;
             if (!KnownWalkable(target) || Taxicab(p.cell, target) != 1)
             {
+                if(p.work==Work.Moving)
+                {
+                    ReleaseWork(p);
+                    p.work=Work.Pausing;
+                    p.reason="Checking another route";
+                    return;
+                }
                 if(p.marker>0)PathFailure(p,Order(p.marker));
                 p.lookingFor=0;
                 Wait(p, "Path blocked", .2f);
                 return;
             }
-            if (YieldToWorker(p,target))
+            if (p.work==Work.Moving ? YieldInFormation(p,target) : YieldToWorker(p,target))
             {
                 if(p.marker>0 && ++p.stalledAt>=40) PathFailure(p,Order(p.marker));
                 return;
@@ -575,7 +583,7 @@ namespace Ascension.Settlers
                 p.due = clock;
                 return;
             }
-            if (p.work == Work.Exploring || p.work == Work.Returning) ScoutStep(p);
+            if (p.work == Work.Exploring || p.work == Work.Returning || p.work==Work.Moving && CanScout(p)) ScoutStep(p);
             if (p.Next == -1 && p.work != Work.Discovering && p.work != Work.Waiting) Arrive(p);
         }
 
@@ -617,7 +625,7 @@ namespace Ascension.Settlers
                     if(p.Enrolled)CancelCourse(p.Id);
                     continue;
                 }
-                if(p.confirmService)continue;
+                if(p.confirmService || ProcessOrders(p))continue;
                 if (p.Next >= 0) Move(p);
                 else if (p.work == Work.Drilling) Drill(p);
                 else if (p.work == Work.Harvesting) WorkNode(p);
@@ -672,6 +680,9 @@ namespace Ascension.Settlers
         {
             _ when p.Next >= 0 && !string.IsNullOrEmpty(p.blocked) => p.blocked,
             _ when wagon => deploymentTicks == 0 ? "Ready to make camp" : "Unpacking the wagon",
+            Work.Moving => (p.Current.kind==InstructionKind.Home?"Returning home":"Moving to "+Tile(p.destination)),
+            Work.Holding => "Holding position",
+            Work.Pausing => p.Current==null ? p.reason+"  ·  "+Max(0,(p.resumeTick-ticks+9)/10)+"s" : "Checking route",
             Work.Idle => "Awaiting a role",
             Work.Planning when p.load > 0 => "Finding storage",
             Work.Planning when p.Enrolled => "Finding a training place",

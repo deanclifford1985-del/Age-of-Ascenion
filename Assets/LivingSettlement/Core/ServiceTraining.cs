@@ -92,6 +92,7 @@ namespace Ascension.Settlers
             p.tuition=Tuition;
             wood-=p.tuition;
             heldWood+=p.tuition;
+            ForgetInstructions(p);
             LeaveScout(p);
             ReleaseWork(p);
             p.firstTask=0;
@@ -109,6 +110,7 @@ namespace Ascension.Settlers
         {
             var p=Find(id);
             if(p==null || !p.Enrolled)return false;
+            ForgetInstructions(p);
             ReleaseWork(p);
             wood+=p.tuition;
             heldWood-=p.tuition;

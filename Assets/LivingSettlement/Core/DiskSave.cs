@@ -10,8 +10,8 @@ namespace Ascension.Settlers
     // the compact format. A corrupt current slot must surface an error.
     internal readonly struct CampaignSlot
     {
-        internal readonly string current, previous, compact, expanded, unified, commitments, service;
-        internal string ReadPath => File.Exists(current)?current:File.Exists(service)?service:File.Exists(commitments)?commitments:File.Exists(unified)?unified:File.Exists(expanded)?expanded:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
+        internal readonly string current, previous, compact, expanded, unified, commitments, service, campfire;
+        internal string ReadPath => File.Exists(current)?current:File.Exists(campfire)?campfire:File.Exists(service)?service:File.Exists(commitments)?commitments:File.Exists(unified)?unified:File.Exists(expanded)?expanded:File.Exists(compact)?compact:File.Exists(previous)?previous:current;
         internal CampaignSlot(string root,bool wagon,bool training,bool? reviewEast=null)
         {
             string name=reviewEast.HasValue ? (reviewEast.Value?"Crownmere-Review-East.json":"Crownmere-Review-West.json") :
@@ -23,15 +23,16 @@ namespace Ascension.Settlers
             unified=Path.Combine(root,"Crownmere-v4",name);
             commitments=Path.Combine(root,"Crownmere-v5",name);
             service=Path.Combine(root,"Crownmere-v6",name);
-            current=Path.Combine(root,"Crownmere-v7",name);
+            campfire=Path.Combine(root,"Crownmere-v7",name);
+            current=Path.Combine(root,"Crownmere-v8",name);
         }
     }
 
     public sealed partial class Settlement
     {
-        // Keep every earlier slot intact, including V6 orders and V5 commitments.
+        // Keep every earlier slot intact, including the Phase 15 Campfire.
         // Preserve version 1 simulation IDs and the original order of discovery.
-        internal const int DiskVersion = 7;
+        internal const int DiskVersion = 8;
         const int RecordBytes = 8;
 
         [Serializable]
@@ -98,7 +99,8 @@ namespace Ascension.Settlers
                 file.map.Length > 4*((cells*(1+RecordBytes)+2)/3)) throw Corrupt();
 
             if(file.version>=6 && (s.serviceSchema!=1 || s.careerSchema!=1))throw Corrupt();
-            if(file.version==DiskVersion && s.growthSchema!=2 || file.version==6 && s.growthSchema!=1)throw Corrupt();
+            if(file.version>=8 && s.commandSchema!=1)throw Corrupt();
+            if(file.version>=7 && s.growthSchema!=2 || file.version==6 && s.growthSchema!=1)throw Corrupt();
             byte[] bytes;
             try { bytes = Convert.FromBase64String(file.map); }
             catch (FormatException) { throw Corrupt(); }

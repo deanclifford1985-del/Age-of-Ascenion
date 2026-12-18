@@ -70,6 +70,7 @@ namespace Ascension.Settlers
                 throw new InvalidDataException("This save is not a matching Crownmere settlement");
             s.RestoreSettings();
             s.MigrateRoster();
+            s.RestoreControls();
             s.MigrateFood();
             s.MigratePractice();
             s.Bind(world);
@@ -95,11 +96,21 @@ namespace Ascension.Settlers
 
         public static Settlement Load(Basin world, string file) => Restore(world, File.ReadAllText(file));
 
+        static void Require(bool ok,string item)
+        {
+            if (!ok) throw new InvalidDataException("Inconsistent settlement " + item);
+        }
+
         internal void Validate()
         {
-            void Require(bool ok, string item)
+            Require(commandSchema==1 && groups!=null && groups.Count<=9,"control groups");
+            var numbers=new HashSet<int>();
+            foreach(var g in groups)
             {
-                if (!ok) throw new InvalidDataException("Inconsistent settlement " + item);
+                Require(g!=null && g.number>=1 && g.number<=9 && numbers.Add(g.number) &&
+                    g.members!=null && g.members.Count>0,"control group");
+                var members=new HashSet<int>();
+                foreach(int id in g.members)Require(Find(id)!=null && members.Add(id),"control group member");
             }
 
             Require(ticks >= 0 && people.Count >= Names.Length && stores[0].Camp && HomeDoor == Home - 2 * map.n, "founders");
@@ -128,6 +139,7 @@ namespace Ascension.Settlers
             foreach (var p in people)
             {
                 Require(p?.bio != null, "missing career");
+                CheckInstructions(p);
                 var b = p.bio;
                 Require(p.Id <= Names.Length ? p.admissionKey == 0 && !p.fromHousehold :
                     p.admissionKey > 0 && admissions.Add(p.admissionKey), "admission key");
@@ -143,7 +155,7 @@ namespace Ascension.Settlers
                     ? founded && ValidCourse(p.course) && (p.course!=p.Role || b.service==ServiceOrigin.PriorService) && !b.dead && !b.commanding &&
                         p.ticket<0 && p.drillTicks>=0 && p.drillTicks<TrainingTicks &&
                         p.tuition==Tuition && RightYard(p) &&
-                        (drill || muster || p.work==Work.Planning || p.work==Work.Waiting ||
+                        (drill || muster || p.InTransit || p.work==Work.Planning || p.work==Work.Waiting ||
                             (p.work==Work.Hauling || p.work==Work.Unloading) && p.load>0)
                     : p.drillTicks==0 && p.tuition==0 && p.yard==0 && !muster && !drill, "training course");
                 held+=p.tuition;

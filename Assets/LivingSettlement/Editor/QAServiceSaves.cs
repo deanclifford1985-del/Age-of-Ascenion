@@ -114,7 +114,7 @@ namespace Ascension.Settlers
             bool invalid=false;
             try{Settlement.Restore(map,ambiguous.DiskSnapshot());}
             catch(InvalidDataException){invalid=true;}
-            Check(invalid,"A current V7 file with missing service records is never remigrated");
+            Check(invalid,"A current V8 file with missing service records is never remigrated");
             var preserved=Settlement.Restore(map,ambiguous.Snapshot());
             Check(preserved.serviceNotes.Contains("Edric") && preserved.Find(4).Role==Job.Idle &&
                 preserved.Find(4).bio.stars==1 && !preserved.Find(4).bio.InheritanceApplied,
